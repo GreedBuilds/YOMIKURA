@@ -118,7 +118,9 @@ Open `http://localhost:3000` and navigate to Login, Register, Forgot Password, E
 
 - Responsive, illustrated manga-panel authentication pages
 - Washi Light / Sumi Dark theme toggle with stored preference
-- Official locally vendored Sakuga VFX animated button and checkbox controls
+- Official MIT-licensed Sakuga VFX buttons and checkbox, plus homepage input, tab filters, demo rating and toast feedback
+- Clean independent hero artwork and re-cropped sample covers (no screenshot buttons, page dots or rank labels)
+- Homepage visual QA documented in [QA-001 through QA-012](docs/QA_HOMEPAGE_2026-11-21.md)
 - Basic form validation, password reveal, visible UI-preview feedback
 - Original generated YOMIKURA artwork, resized for the auth experience
 
