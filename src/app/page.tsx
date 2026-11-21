@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, BookOpenText, Bookmark, ChevronDown, ChevronLeft, ChevronRight, Compass, Drama, Flame, Heart, Layers, Menu, Moon, Search, Star, Sun, Sword, WandSparkles, Zap, Coffee, Smile, Telescope, Ghost, Users, PlayCircle } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
+import { SakugaAction } from "@/components/sakuga-action";
 import "./home-experience.css";
 
 type Book = { title: string; jp: string; tags: string[]; type: "Manga" | "Light Novel"; rating: string; change: string; art: string; chapter: string; progress: number };
@@ -93,7 +94,7 @@ export default function Home() {
             <p className="ym-hero-jp" lang="ja">{featuredBook.jp}</p>
             {dark&&<p className="ym-hero-meta"><BookOpen size={15}/> Manga <span>Fantasy / Action / Drama</span></p>}
             <p className="ym-hero-description">{featuredBook.summary}</p>
-            <div className="ym-hero-actions"><a href="#trending" className="ym-btn ym-btn-primary"><BookOpen size={18}/> {dark?"Start Reading":"Read Now"} <ArrowRight size={17}/></a><Link href="/login" className="ym-btn ym-btn-secondary"><Bookmark size={17}/> {dark?"Browse Collection":"Add to Library"}</Link></div>
+            <div className="ym-hero-actions"><SakugaAction type="button" onClick={()=>document.getElementById("trending")?.scrollIntoView({behavior:"smooth"})}><BookOpen size={18}/> {dark?"Start Reading":"Read Now"} <ArrowRight size={17}/></SakugaAction><Link href="/login" className="ym-btn ym-btn-secondary"><Bookmark size={17}/> {dark?"Browse Collection":"Add to Library"}</Link></div>
           </div>
           <button className="ym-hero-nav ym-hero-next" aria-label="Next featured title" onClick={()=>setFeaturedIndex(v=>(v+1)%featured.length)}><ChevronRight size={24}/></button>
           <div className="ym-hero-dots" aria-label="Featured title selection">{featured.map((b,i)=><button key={b.title} className={i===featuredIndex?"is-selected":""} onClick={()=>setFeaturedIndex(i)} aria-label={`View ${b.title}`}/>)}</div>
