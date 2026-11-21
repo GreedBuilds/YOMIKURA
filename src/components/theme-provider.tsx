@@ -1,30 +1,40 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 
 export type Theme = "light" | "dark";
 type ThemeContextValue = { theme: Theme; setTheme: (theme: Theme) => void };
 const ThemeContext = createContext<ThemeContextValue | null>(null);
+const themeEvent = "yomikura-theme-change";
+
+function getTheme(): Theme {
+  if (typeof window === "undefined") return "light";
+  const stored = window.localStorage.getItem("yomikura-theme");
+  if (stored === "dark" || stored === "light") return stored;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function subscribe(callback: () => void) {
+  window.addEventListener(themeEvent, callback);
+  window.addEventListener("storage", callback);
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  media.addEventListener("change", callback);
+  return () => {
+    window.removeEventListener(themeEvent, callback);
+    window.removeEventListener("storage", callback);
+    media.removeEventListener("change", callback);
+  };
+}
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("light");
+  const theme = useSyncExternalStore(subscribe, getTheme, () => "light");
+  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
 
-  useEffect(() => {
-    const stored = window.localStorage.getItem("yomikura-theme");
-    const defaultTheme: Theme = stored === "dark" || stored === "light"
-      ? stored
-      : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    setThemeState(defaultTheme);
-    document.documentElement.dataset.theme = defaultTheme;
-  }, []);
-
-  function setTheme(next: Theme) {
-    setThemeState(next);
-    document.documentElement.dataset.theme = next;
+  const setTheme = (next: Theme) => {
     window.localStorage.setItem("yomikura-theme", next);
-  }
-
+    window.dispatchEvent(new Event(themeEvent));
+  };
   return <ThemeContext.Provider value={{ theme, setTheme }}>{children}</ThemeContext.Provider>;
 }
 
