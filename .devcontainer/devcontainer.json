@@ -1,9 +1,9 @@
 {
   "name": "YOMIKURA QA — Next.js",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
-  "postCreateCommand": "npm install --no-audit --no-fund && bash scripts/setup-graphify.sh",
+  "postCreateCommand": "npm install --no-audit --no-fund && (bash scripts/setup-graphify.sh || echo '[YOMIKURA] Optional Graphify setup was incomplete. The Next.js preview is still available; rerun the script when needed.')",
   "postAttachCommand": {
-    "yomikura-dev-server": "npm run dev -- --hostname 0.0.0.0"
+    "yomikura-dev-server": "bash scripts/ensure-dev-server.sh"
   },
   "forwardPorts": [
     3000
