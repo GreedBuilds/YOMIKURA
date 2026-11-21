@@ -1,0 +1,191 @@
+"use client";
+
+import { createElement, useEffect, useRef, useState } from "react";
+
+type SakugaTextInput = HTMLElement & { value: string };
+type SakugaTabsHost = HTMLElement & { selected: number; value: string };
+type SakugaRatingHost = HTMLElement & { value: number };
+type SakugaToastHost = HTMLElement & { show: (message: string) => void };
+
+/**
+ * Original Sakuga custom elements handle the animation.
+ * These React bridges only synchronize application state and provide native
+ * controls before the official scripts have been registered.
+ */
+export function SakugaSearch({
+  value, onChange,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const elementRef = useRef<SakugaTextInput | null>(null);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+
+  useEffect(() => {
+    let active = true;
+    let cleanup: (() => void) | undefined;
+    const attach = () => {
+      const host = elementRef.current;
+      if (!host || !active) return;
+      const inner = host.shadowRoot?.querySelector("input");
+      if (!inner) return;
+      const listener = () => onChangeRef.current(host.value);
+      inner.addEventListener("input", listener);
+      cleanup = () => inner.removeEventListener("input", listener);
+    };
+    if (window.customElements.get("sakuga-input")) attach();
+    else void window.customElements.whenDefined("sakuga-input").then(attach);
+    return () => { active = false; cleanup?.(); };
+  }, []);
+
+  useEffect(() => {
+    const host = elementRef.current;
+    if (host && host.value !== value) host.value = value;
+  }, [value]);
+
+  return <>
+    {createElement("sakuga-input", {
+      ref: elementRef,
+      className: "ym-sakuga-search",
+      type: "search",
+      label: "Search manga, light novels, or authors",
+      placeholder: "Search manga, light novels, authors...",
+      value,
+    })}
+    <input
+      className="ym-search-fallback"
+      type="search"
+      aria-label="Search manga, light novels, or authors"
+      placeholder="Search manga, light novels, authors..."
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+    />
+  </>;
+}
+
+const choices = [
+  { value: "all", label: "All Titles" },
+  { value: "manga", label: "Manga" },
+  { value: "novel", label: "Light Novels" },
+] as const;
+
+export type FormatFilter = (typeof choices)[number]["value"];
+
+export function SakugaFormatTabs({
+  value, onChange,
+}: {
+  value: FormatFilter;
+  onChange: (value: FormatFilter) => void;
+}) {
+  const tabsRef = useRef<SakugaTabsHost | null>(null);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+
+  useEffect(() => {
+    let active = true;
+    let cleanup: (() => void) | undefined;
+    const attach = () => {
+      const element = tabsRef.current;
+      if (!active || !element) return;
+      const handler = (event: Event) => {
+        const selected = (event as CustomEvent<{ value: string }>).detail?.value;
+        if (selected === "all" || selected === "manga" || selected === "novel")
+          onChangeRef.current(selected);
+      };
+      element.addEventListener("change", handler);
+      cleanup = () => element.removeEventListener("change", handler);
+    };
+    if (window.customElements.get("sakuga-tabs")) attach();
+    else void window.customElements.whenDefined("sakuga-tabs").then(attach);
+    return () => { active = false; cleanup?.(); };
+  }, []);
+
+  useEffect(() => {
+    const index = choices.findIndex((item) => item.value === value);
+    const element = tabsRef.current;
+    if (element && index >= 0 && element.selected !== index) element.selected = index;
+  }, [value]);
+
+  return <div className="ym-format-tools" aria-label="Filter titles by format">
+    {createElement("sakuga-tabs", {
+      ref: tabsRef,
+      className: "ym-sakuga-tabs",
+      label: "Filter titles by format",
+      selected: String(choices.findIndex((item) => item.value === value)),
+    }, ...choices.map((choice) => createElement("option", {
+      key: choice.value,
+      value: choice.value,
+    }, choice.label)))}
+    <div className="ym-format-fallback" role="group" aria-label="Filter titles by format">
+      {choices.map((choice) => <button
+        key={choice.value}
+        type="button"
+        aria-pressed={value === choice.value}
+        className={value === choice.value ? "is-active" : ""}
+        onClick={() => onChange(choice.value)}
+      >{choice.label}</button>)}
+    </div>
+  </div>;
+}
+
+export function SakugaRatingDemo() {
+  const [rating, setRating] = useState(0);
+  const [fallbackNotice, setFallbackNotice] = useState("");
+  const ratingRef = useRef<SakugaRatingHost | null>(null);
+  const toastRef = useRef<SakugaToastHost | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    let cleanup: (() => void) | undefined;
+    const attach = () => {
+      const element = ratingRef.current;
+      if (!element || !active) return;
+      const handler = () => {
+        const next = Number(element.value) || 0;
+        setRating(next);
+        const message = next > 0
+          ? `Animation preview: ${next}/5 stars. Ratings are not saved.`
+          : "Demo rating cleared. Nothing was saved.";
+        if (window.customElements.get("sakuga-toast") && toastRef.current) {
+          toastRef.current.show(message);
+        } else setFallbackNotice(message);
+      };
+      element.addEventListener("change", handler);
+      cleanup = () => element.removeEventListener("change", handler);
+    };
+    if (window.customElements.get("sakuga-rating")) attach();
+    else void window.customElements.whenDefined("sakuga-rating").then(attach);
+    return () => { active = false; cleanup?.(); };
+  }, []);
+
+  return <div className="ym-rating-demo">
+    <p className="ym-rating-caption">Try the Sakuga rating animation</p>
+    {createElement("sakuga-rating", {
+      ref: ratingRef,
+      className: "ym-sakuga-rating",
+      label: "Demo star rating, no data saved",
+      value: String(rating),
+    })}
+    <div className="ym-rating-fallback" role="group" aria-label="Try a demo rating">
+      {[1, 2, 3, 4, 5].map((star) => <button
+        key={star}
+        type="button"
+        aria-label={`Preview ${star} star rating`}
+        aria-pressed={rating === star}
+        onClick={() => {
+          setRating(star);
+          setFallbackNotice("Animation preview only. Ratings are not saved.");
+        }}
+      >{star <= rating ? "★" : "☆"}</button>)}
+    </div>
+    <small>Preview interaction only — ratings are not submitted.</small>
+    {createElement("sakuga-toast", {
+      ref: toastRef,
+      className: "ym-sakuga-toast",
+      duration: "3.5",
+      message: "UI animation preview",
+    })}
+    {fallbackNotice && <span className="ym-fallback-notice" role="status">{fallbackNotice}</span>}
+  </div>;
+}
