@@ -67,14 +67,14 @@ The clean hero images were generated as artwork, *not screenshots of a completed
 
 ### Official Sakuga Components
 
-- `public/sakuga-vfx/button.js` — primary CTA and theme-action feedback
+- `public/sakuga-vfx/button.js` — primary CTA feedback (kept outside the compact header)
 - `public/sakuga-vfx/checkbox.js` — authentication forms
 - `public/sakuga-vfx/input.js` — search focus and typing dust
 - `public/sakuga-vfx/tabs.js` — functional manga/light-novel format filters
 - `public/sakuga-vfx/rating.js` — interactive **demo-only** star rating
 - `public/sakuga-vfx/toast.js` — feedback when demo rating changes
 
-These are upstream MIT-licensed components, not CSS animations masquerading as Sakuga. Original upstream notices remain under `public/sakuga-vfx/LICENSE`. We do not install the 500KB animated toggle in the compact header: a real Sakuga animated button is used for the theme action to preserve compact layout and performance.
+These are upstream MIT-licensed components, not CSS animations masquerading as Sakuga. Original upstream notices remain under `public/sakuga-vfx/LICENSE`. We do not install the 500KB animated toggle in the compact header. Following QA-015, the header theme control uses a native keyboard-accessible button with light CSS feedback to avoid overlapping canvas effects; the hero CTA and other supported interactions still use original Sakuga components.
 
 **Important:** Sample ratings, comments, manga, reading progress and account actions are not real backend data. The rating demo explicitly states **nothing is saved**; no success message implies a real submission.
 
@@ -84,9 +84,23 @@ These are upstream MIT-licensed components, not CSS animations masquerading as S
 - [ ] Every manga card and thumbnail contains art only, with one actual rank number where intended.
 - [ ] Search has one clear focus boundary, accepting typing without resetting the caret.
 - [ ] Home and Explore icons differ.
-- [ ] Sakuga search, category tabs, theme switch, rating and toast respond to keyboard/pointer events.
+- [ ] Sakuga search, category tabs, primary CTA, rating and toast respond to keyboard/pointer events; the native theme switch remains keyboard-operable.
 - [ ] Filters work for All, Manga and Light Novels without fake database changes.
 - [ ] No horizontal overflow or broken assets at 320px, 390px, tablet and desktop.
 - [ ] CI and Vercel Preview pass on the exact final commit.
 
 Browser screenshots and interaction testing remain mandatory before calling these changes fully visually approved.
+
+## QA-013–QA-015 — Carousel & Header Collision Follow-up (2026-11-21)
+
+**Status:** Source changes committed on `development`; live browser visual QA still required.
+
+| ID | Reported regression | Targeted change | Verification |
+| --- | --- | --- | --- |
+| QA-013 | Start Reading / Browse Collection overlaps arrow-and-dot pagination | Moved all carousel navigation into `.ym-featured-pagination`, a separate document-flow sibling below the hero; hero now expands to fit its text and action buttons | Test desktop 1920/1366, tablet 1024, mobile 390/320; activate arrows/dots and check no overlap |
+| QA-014 | Active Home underline is harsh/misaligned | Removed legacy underline pseudo-element and replaced with subdued active pill, preserving keyboard focus | Check Sumi Dark / Washi Light, keyboard tab |
+| QA-015 | Header search/theme/account components clip or overlap under Sakuga effects | Changed header theme switch to a standard accessible button with restrained transition; added intermediate two-row header and mobile wrap, min-width constraints | Check 1280, 1024, 780, 390 and 320 widths; toggle theme, enter search, open mobile nav |
+
+**Files:** `src/app/page.tsx`, `src/app/qa-header-carousel.css`, and this QA journal. The page imports the collision-fix CSS after all other homepage styles so its layout fixes take precedence. Existing Sakuga primary CTA, input, tabs, rating, toast and auth checkbox remain in place. This is strictly UI / Preview work: no login backend, database, production promotion or `main` merge.
+
+**Acceptance remains browser-dependent:** source-level changes, TypeScript, lint, and build success do not establish pixel-perfect results. Inspect the new Vercel Preview after CI passes and note any regressions in both themes.
