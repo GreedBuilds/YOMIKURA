@@ -104,3 +104,18 @@ Browser screenshots and interaction testing remain mandatory before calling thes
 **Files:** `src/app/page.tsx`, `src/app/qa-header-carousel.css`, and this QA journal. The page imports the collision-fix CSS after all other homepage styles so its layout fixes take precedence. Existing Sakuga primary CTA, input, tabs, rating, toast and auth checkbox remain in place. This is strictly UI / Preview work: no login backend, database, production promotion or `main` merge.
 
 **Acceptance remains browser-dependent:** source-level changes, TypeScript, lint, and build success do not establish pixel-perfect results. Inspect the new Vercel Preview after CI passes and note any regressions in both themes.
+
+## QA-016 — Sakuga Rating Toast Hidden at Footer (2026-11-21)
+
+**Reported:** The Sakuga rating animation is attractive, but its one-line toast and large manga-style motion effects disappear behind the footer. The fixed-size toast also truncates verbose demo text.
+
+**Root cause:** The toast was rendered inside the homepage `<main>` stacking context (`isolation:isolate`), while the footer has its own higher positioned stacking layer; `z-index:9999` on the nested toast cannot escape its ancestor stacking context.
+
+**Fix:**
+- Mount the official `sakuga-toast` through React's `createPortal` directly under `document.body`, instead of nesting it under the community/rating section.
+- Use a hydration-safe browser check to avoid server/client markup divergence.
+- Give the global toast its own theme-aware fixed overlay, high stacking order, clear bottom and side padding, and pointer access for the close button.
+- Keep animation text within the upstream component's 236px single-line constraint (e.g. `Demo: 4/5 stars`), while retaining the permanent note that ratings are a preview and are **not saved**.
+- Retain reduced-motion behavior from original Sakuga implementation.
+
+**Verification:** TypeScript, lint, build, and Vercel Preview on exact final `development` SHA; browser regression at the footer for dark/light desktop, 390px and 320px mobile. Focus rating, select/clear stars, confirm toast stays above footer, dismiss using the built-in close button. Do not describe this as pixel-perfect until browser-confirmed.
