@@ -1,0 +1,26 @@
+{
+  "name": "YOMIKURA QA — Next.js",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postCreateCommand": "npm install --no-audit --no-fund",
+  "postAttachCommand": {
+    "yomikura-dev-server": "npm run dev -- --hostname 0.0.0.0"
+  },
+  "forwardPorts": [
+    3000
+  ],
+  "portsAttributes": {
+    "3000": {
+      "label": "YOMIKURA — UI QA",
+      "onAutoForward": "openPreview",
+      "visibility": "private"
+    }
+  },
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "src/app/page.tsx",
+        "docs/QA_PREVIEW.md"
+      ]
+    }
+  }
+}
