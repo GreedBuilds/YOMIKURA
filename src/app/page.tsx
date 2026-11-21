@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Bell, BookMarked, BookOpen, BookOpenText, Bookmark, ChevronDown, ChevronLeft, ChevronRight, Clock3, Compass, Drama, Flame, Heart, Layers, Library, Menu, MessageCircle, Moon, Search, Sparkles, Star, Sun, Sword, WandSparkles, Zap, Coffee, Smile, Telescope, Ghost, Users, PlayCircle } from "lucide-react";
+import { ArrowRight, BookOpen, BookOpenText, Bookmark, ChevronDown, ChevronLeft, ChevronRight, Compass, Drama, Flame, Heart, Layers, Menu, Moon, Search, Star, Sun, Sword, WandSparkles, Zap, Coffee, Smile, Telescope, Ghost, Users, PlayCircle } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import "./home-experience.css";
 
