@@ -119,3 +119,26 @@ Browser screenshots and interaction testing remain mandatory before calling thes
 - Retain reduced-motion behavior from original Sakuga implementation.
 
 **Verification:** TypeScript, lint, build, and Vercel Preview on exact final `development` SHA; browser regression at the footer for dark/light desktop, 390px and 320px mobile. Focus rating, select/clear stars, confirm toast stays above footer, dismiss using the built-in close button. Do not describe this as pixel-perfect until browser-confirmed.
+
+## QA-017 — Integrated Sakuga Featured Carousel (2026-11-21)
+
+**User-approved reference:** The featured banner should have **< / >** navigation at the LEFT and RIGHT edges of the artwork, with compact pagination dots at BOTTOM-RIGHT. The previously introduced stand-alone `FEATURED STORIES 01 / 02` bar was explicitly rejected and remains removed. The main art, title, synopsis, and CTA must remain readable.
+
+**Implementation:**
+- Restored a functional `featuredIndex` with wraparound previous/next and direct dot selection; both Washi Light and Sumi Dark demo features are supported.
+- Uses the actual vendored MIT-licensed `sakuga-button` custom element with `variant="secondary"` for restrained manga-style arrow interaction. This avoids an overwhelming full-sized burst inside the carousel and still benefits from Sakuga's own reduced-motion behavior.
+- Controls live INSIDE the hero, not in a separate section. Decorative scenery remains clipped, while the hero allows effects to extend without cutting the animation.
+- On desktop, arrows are vertically aligned at the outside edges; pagination dots remain at bottom-right. On mobile/tablet, arrows move into a reserved bottom control lane, preventing title/CTA overlap. Native fallback controls remain accessible until the custom element loads.
+- Each arrow contains screen-reader-only text, and dot controls have meaningful labels, active state and visible keyboard focus.
+- No unrelated changes to the reader, authorization, backend, or production branch.
+
+**Files:** `src/app/page.tsx` and `src/app/qa-sakuga-hero-nav.css` (loaded last).
+
+**Acceptance checklist:** 
+- [ ] Arrows animate on click/tap and correctly cycle between featured titles in both themes.
+- [ ] Dots select the correct slide and reflect its selected state.
+- [ ] Controls do not overlap title, description, Start Reading, or Browse Collection.
+- [ ] Dots remain bottom-right; there is no standalone pagination strip.
+- [ ] Check narrow widths 320/390, tablet 780/1024, and desktop 1366/1920.
+- [ ] Reduced motion: effects are minimal or absent when OS preference is active.
+- [ ] Confirm browser rendering on protected Vercel Preview; CI/build alone is not visual approval.
