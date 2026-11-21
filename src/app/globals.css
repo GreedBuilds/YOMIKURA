@@ -420,3 +420,13 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}
 }
+
+
+/* A real Sakuga VFX checkbox is shown after its custom element is defined.
+   The standard checkbox is available as an accessible loading fallback. */
+.sakuga-checkbox-wrap { display: inline-flex; align-items: center; min-height: 24px; }
+.sakuga-checkbox-wrap .sakuga-checkbox:not(:defined) { display: none; }
+.sakuga-checkbox-wrap .sakuga-checkbox:defined + .sakuga-checkbox-fallback { display: none; }
+.sakuga-checkbox-fallback { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; color: var(--ink-soft); font-size: 12px; }
+.sakuga-checkbox-fallback input { width: 17px; height: 17px; accent-color: var(--violet-deep); }
+.sakuga-checkbox { color: var(--ink-soft); font-size: 12px; --sk-ink: var(--ink); --sk-acc: var(--rose); }
