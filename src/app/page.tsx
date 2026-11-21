@@ -11,6 +11,7 @@ import "./qa-readability.css";
 import "./qa-clean-art-and-sakuga.css";
 import "./qa-header-carousel.css";
 import "./qa-sakuga-hero-nav.css";
+import "./qa-interaction-coverage.css";
 
 type Book = { title: string; jp: string; tags: string[]; type: "Manga" | "Light Novel"; rating: string; change: string; art: string; chapter: string; progress: number };
 const books: Book[] = [
