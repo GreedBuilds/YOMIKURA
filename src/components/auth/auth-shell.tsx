@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, BookOpenText, Feather, Heart, ScrollText, Sparkles } from "lucide-react";
+import { ArrowLeft, Bell, BookOpenText, Feather, Heart, ScrollText, Sparkles } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import type { ReactNode } from "react";
@@ -9,9 +9,10 @@ import type { ReactNode } from "react";
 export type AuthMode = "login" | "register" | "forgot" | "verify" | "reset" | "author";
 
 const adornments = [
-  { icon: BookOpenText, title: "Read", caption: "Discover stories worth staying for." },
-  { icon: Heart, title: "Save", caption: "Keep your library close." },
-  { icon: Feather, title: "Create", caption: "Bring original worlds to life." },
+  { icon: BookOpenText, title: "Read", caption: "Discover manga and light novels." },
+  { icon: Heart, title: "Save", caption: "Build and manage your library." },
+  { icon: Bell, title: "Follow", caption: "Get updates on your favorite series." },
+  { icon: Feather, title: "Publish", caption: "Share original works as an approved author." },
 ];
 
 export function AuthShell({
@@ -28,7 +29,7 @@ export function AuthShell({
   children: ReactNode;
 }) {
   return (
-    <div className="site-page auth-page">
+    <div className={`site-page auth-page auth-page--${mode}`}>
       <SiteHeader />
       <div className="auth-body">
         <aside className="story-pane" aria-label="Yomikura story illustration">
