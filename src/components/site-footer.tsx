@@ -7,7 +7,7 @@ export function SiteFooter() {
       <div><BookOpenText size={19} /><span>YOMIKURA <span lang="ja">読み蔵</span></span></div>
       <p>Read. Imagine. Belong. <span lang="ja">物語の先へ。</span></p>
       <div className="footer-links">
-        <Link href="/">Explore</Link>
+        <Link href="/explore">Explore</Link>
         <Link href="/author/apply">Become an Author</Link>
         <a href="https://github.com/GreedBuilds/YOMIKURA" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>

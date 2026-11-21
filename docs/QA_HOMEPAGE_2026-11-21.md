@@ -167,3 +167,24 @@ Browser screenshots and interaction testing remain mandatory before calling thes
 - [ ] User visually checks protected Vercel Preview; browser confirmation is mandatory before pixel-perfect claim.
 
 No `main` merge, PR, or production promotion.
+
+
+## QA-019 & QA-020 — Remove Surprise Scrolling and Add Dedicated Pages
+
+**Date:** 2026-11-21 | **Branch:** `development`
+
+- **QA-019:** Genre cards no longer call `scrollIntoView()`. They only update the active genre filter and a polite inline result count. The user's scroll position stays under their control. The separate `/genres` page also filters in place.
+- **QA-020:** Main header navigation now uses Next.js route links: Home `/`, Explore `/explore`, Library `/library`, Latest `/latest`, and Genres `/genres`. No hash-based section navigation. Active state is derived from `usePathname()` with `aria-current="page"`.
+- **Pages:** `/explore` lists searchable and filterable sample titles; `/genres` shows genre selection and matching titles; `/latest` shows sample chapter updates. All include YOMIKURA branding, theme, safe Sakuga inputs/tabs and responsive navigation.
+- **Library security:** `/library` redirects to `/login` until real authentication and storage are integrated, rather than displaying a falsely protected/private library. The login UI is still a preview and does not authenticate.
+- **Navigation consistency:** Homepage hero browsing CTA and section View All links point to actual browsing pages. Shared footer links and auth-site Explore navigation also use routes.
+
+### Acceptance tests
+- [ ] Click any homepage category: content filters, but scroll position does not change.
+- [ ] Click Explore, Latest, Genres from header: route changes to correct URL, not a homepage anchor.
+- [ ] Directly open/reload `/explore`, `/latest`, `/genres`, `/library`; no 404.
+- [ ] Click Library: redirect to `/login`; no fake user library exposed.
+- [ ] Verify active nav indication matches path and keyboard focus remains visible.
+- [ ] Both themes and 320px, 390px, 780px, 1024px, and 1440px viewport layouts do not overlap.
+- [ ] Search, format tabs, and genre filtering still work without automatic scrolling.
+- [ ] Verify actual rendered navigation with authenticated Vercel Preview browser; build green alone is not visual approval.

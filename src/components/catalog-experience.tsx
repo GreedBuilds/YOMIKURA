@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Layers, Star, Zap } from "lucide-react";
+import { ArrowRight, BookOpen, Layers, Star } from "lucide-react";
 import { CatalogHeader, CatalogFooter } from "@/components/catalog-navigation";
 import { SakugaFormatTabs, type FormatFilter } from "@/components/sakuga-experiences";
 import { books, genres } from "@/lib/catalog-preview";

@@ -13,7 +13,7 @@ export function SiteHeader() {
         <span className="brand-wordmark">YOMIKURA <span lang="ja">読み蔵</span></span>
       </Link>
       <nav className="header-links" aria-label="Main navigation">
-        <Link href="/">Explore <ArrowUpRight size={14} /></Link>
+        <Link href="/explore">Explore <ArrowUpRight size={14} /></Link>
         <Link href="/login">Log in</Link>
         <Link href="/register" className="header-join">Join Yomikura</Link>
       </nav>

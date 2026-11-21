@@ -200,3 +200,16 @@ The user rejected the extra 01/02 Featured Stories strip and provided an annotat
 **Artifacts:** `src/app/sakuga-interaction-guard.css`, `src/app/qa-interaction-coverage.css`, `scripts/check-sakuga-guard.mjs`, `docs/SAKUGA_INTERACTION_AUDIT.md`, `.github/workflows/ci.yml`.
 
 **Scope:** UI Preview, `development` only. No PR, production release or `main` merge.
+
+
+## Entry 014 — Real Page Navigation and Non-Scrolling Category Filters — 2026-11-21
+
+**Branch:** `development` | **QA IDs:** 019, 020
+
+The user reported two navigation regressions: selecting a genre unexpectedly moved the scrollbar to Trending Manga, and clicking the primary Explore/Latest/Genres links only jumped to sections within the homepage.
+
+**Decision:** Navigation and filtering are different interactions. Category selection updates the filter state only, preserving the user's scroll position; navigation opens a dedicated URL and has an accurate active indicator. Shared header/footer components prevent the homepage and browsing pages from diverging.
+
+**Implementation:** Extracted fictional catalog data for reuse; introduced `CatalogHeader` and `CatalogFooter`, dedicated `/explore`, `/genres`, and `/latest` preview pages; provided `/library` with an explicit login redirect until real auth is wired; replaced homepage hash links and scrolling handlers. Maintained Washi/Sumi design, safe Sakuga controls, responsive layouts, and original fictional content notices. Auth screens' Explore link now points to `/explore`.
+
+**Verification:** GitHub CI (typecheck, lint, build), Next.js route generation, and Vercel Preview on final commit; browser review needed for both themes and mobile/desktop. No change to `main`, production, or backend.
