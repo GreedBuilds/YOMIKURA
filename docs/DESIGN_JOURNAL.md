@@ -1,0 +1,65 @@
+# YOMIKURA 読み蔵 — Design & Development Journal
+
+**Version:** 1.0 · **Started:** 2026-11-21
+
+## Recording Rules
+
+Log date, phase, stories, decision, implementation status, evidence, blockers, and next action. **Proposed**, **agreed**, **implemented**, **tested**, and **approved** are different statuses.
+
+## Entry 001 — Product Foundations — 2026-11-21
+
+**Status:** Product direction agreed; implementation pending.
+
+- Name: **YOMIKURA 読み蔵**, manga and light-novel platform.
+- Inspired by the NovelaArchives academic group project, independently rebuilt.
+- Prioritize existing repository references: KomaEngine, Manga Viewer, Tuon Manga, Komu, and Prattyush Reader.
+- Primary visual language: Sakuga VFX; shadcn/ui supports structural components only.
+- Themes: Washi Light and Sumi Dark, comfortable manga paper/ink texture and selective halftone.
+- Reader screen must avoid interruptive animation and preserve page legibility.
+- Role model: Guest, Reader, Author, Admin.
+- Guest reads public content; Reader accounts save personal data and permit moderated participation.
+- Author may control **own** works only; Admin approves publications and manages site.
+
+## Entry 002 — NovelaArchives Architecture Review — 2026-11-21
+
+**Status:** Read-only static assessment.
+
+The original private PHP project was reviewed for architecture and workflows. It is a book marketplace with buyer/seller roles, purchase/auction features, and text/PDF reading rather than a manga-first platform. Its monolithic areas, authentication approach, dependency practices, and repository hygiene favor a clean rebuild rather than direct inheritance.
+
+**Decision:** Reference functionality and history, not source code by default. Verify collaborator permissions and third-party licensing before any selective reuse. Keep detailed security-review artifacts out of publicly released documentation until remediated and disclosure is appropriate.
+
+## Entry 003 — Repository Initialization — 2026-11-21
+
+**Status:** Repository created; no application implementation.
+
+- GitHub: `GreedBuilds/YOMIKURA`, private, default branch `main`.
+- Standard MIT license for original YOMIKURA source, credited to Armando R. Abarado Jr. (GreedBuilds).
+- Root `README.md` includes origins, team appreciation, project scope, and planned stack.
+- `SECURITY.md` establishes non-public vulnerability reporting and planned controls.
+- Node.js `.gitignore` initialized.
+- `development` intended for upcoming implementation changes.
+
+## Decision Log
+
+| Topic | Decision | State |
+| --- | --- | --- |
+| Source reuse | New clean codebase; source reuse subject to permission | Agreed |
+| License | Standard MIT for original YOMIKURA work | Agreed |
+| Security | GitHub security policy; no embedded credentials | Agreed |
+| UI | Sakuga-centered manga identity, two themes | Agreed |
+| Stack | Next.js + TypeScript + Supabase + Vercel | Proposed |
+| Branch workflow | `main` baseline, `development` work | Agreed |
+| Release | No deployment until testing and review | Agreed |
+
+## Daily Log Template
+
+### YYYY-MM-DD — Phase XX — Title
+
+- **Stories:** US-...
+- **Goal:**
+- **Changes:**
+- **Design/technical decisions:**
+- **Tests and evidence:**
+- **Risks/blockers:**
+- **Status:** Proposed / Designed / Implemented / Tested / Approved
+- **Next action:**
