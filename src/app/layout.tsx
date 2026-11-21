@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+import Script from "next/script";
+import { ThemeProvider } from "@/components/theme-provider";
+import "@/app/globals.css";
+
+export const metadata: Metadata = {
+  title: { default: "YOMIKURA 読み蔵", template: "%s | YOMIKURA 読み蔵" },
+  description: "A Japanese-inspired manga and light novel reading platform.",
+  robots: { index: false, follow: false },
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+        {/* Original MIT-licensed Sakuga VFX controls, vendored locally. */}
+        <Script src="/sakuga-vfx/button.js" strategy="afterInteractive" />
+        <Script src="/sakuga-vfx/checkbox.js" strategy="afterInteractive" />
+      </body>
+    </html>
+  );
+}
