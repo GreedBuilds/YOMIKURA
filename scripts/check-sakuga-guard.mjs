@@ -5,6 +5,8 @@ import { readFileSync } from "node:fs";
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const layout = read("src/app/layout.tsx");
 const page = read("src/app/page.tsx");
+const catalogNavigation = read("src/components/catalog-navigation.tsx");
+const catalogExperience = read("src/components/catalog-experience.tsx");
 const globalGuard = read("src/app/sakuga-interaction-guard.css");
 const homeGuard = read("src/app/qa-interaction-coverage.css");
 const hero = read("src/app/qa-sakuga-hero-nav.css");
@@ -25,9 +27,20 @@ const checks = [
   ["category controls have bounded local effects", () => assert.match(homeGuard, /\.ym-category::before/)],
   ["nav/category/cards/footer and forms audited", () => assert.match(homeGuard, /\.ym-footer-col a/)],
   ["original Sakuga search/filter/rating used", () => {
-    assert.match(page, /<SakugaSearch /);
+    assert.match(catalogNavigation, /<SakugaSearch /);
     assert.match(page, /<SakugaFormatTabs /);
     assert.match(page, /<SakugaRatingDemo/);
+  }],
+  ["category filters never auto-scroll", () => {
+    assert.doesNotMatch(page, /scrollIntoView/);
+    assert.doesNotMatch(catalogExperience, /scrollIntoView/);
+  }],
+  ["main navigation has real URL routes", () => {
+    for(const route of ["/", "/explore", "/library", "/latest", "/genres"])
+      assert.ok(catalogNavigation.includes(`href:"${route}"`), `Missing route: ${route}`);
+    assert.match(catalogNavigation, /usePathname/);
+    assert.match(catalogNavigation, /aria-current/);
+    assert.doesNotMatch(catalogNavigation, /href:"#/);
   }],
   ["original auth submit/remember controls used", () => {
     assert.match(auth, /<SakugaAction type="submit">/);
