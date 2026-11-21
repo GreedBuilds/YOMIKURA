@@ -57,6 +57,20 @@
 .ym-home .ym-title-card--dark .ym-cover,
 .ym-home .ym-title-card--light .ym-cover { border: 0 !important; }
 
+/* Community concept art is clean illustrative artwork too, not a mockup image. */
+.ym-home .ym-community-image,
+:root:not([data-theme="dark"]) .ym-home .ym-community-image {
+  background-image: url("/art/yomikura-hero-light.webp") !important;
+  background-size: cover !important;
+  background-position: 78% center !important;
+  border: 1px solid var(--ym-line-strong);
+  border-radius: 14px;
+  box-shadow: -10px 11px 0 var(--ym-wash);
+}
+:root[data-theme="dark"] .ym-home .ym-community-image {
+  background-image: url("/art/yomikura-hero-dark.webp") !important;
+}
+
 /* Brand colors shared by genuine Sakuga JS controls (shadow DOM inherits vars). */
 .ym-home {
   --sk-ink: #8e639e;
