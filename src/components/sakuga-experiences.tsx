@@ -1,6 +1,7 @@
 "use client";
 
 import { createElement, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 type SakugaTextInput = HTMLElement & { value: string };
 type SakugaTabsHost = HTMLElement & { selected: number; value: string };
@@ -145,6 +146,8 @@ export function SakugaFormatTabs({
 export function SakugaRatingDemo() {
   const [rating, setRating] = useState(0);
   const [fallbackNotice, setFallbackNotice] = useState("");
+  const [feedbackMounted, setFeedbackMounted] = useState(false);
+  useEffect(() => { setFeedbackMounted(true); }, []);
   const ratingRef = useRef<SakugaRatingHost | null>(null);
   const toastRef = useRef<SakugaToastHost | null>(null);
 
@@ -157,10 +160,13 @@ export function SakugaRatingDemo() {
       const handler = () => {
         const next = Number(element.value) || 0;
         setRating(next);
+        // Original Sakuga toast is a 236px one-line component.
+        // Keep the animated message concise; permanent disclaimer stays nearby.
         const message = next > 0
-          ? `Animation preview: ${next}/5 stars. Ratings are not saved.`
-          : "Demo rating cleared. Nothing was saved.";
+          ? `Demo rating: ${next}/5 stars`
+          : "Demo rating cleared";
         if (window.customElements.get("sakuga-toast") && toastRef.current) {
+          setFallbackNotice("");
           toastRef.current.show(message);
         } else setFallbackNotice(message);
       };
@@ -188,17 +194,22 @@ export function SakugaRatingDemo() {
         aria-pressed={rating === star}
         onClick={() => {
           setRating(star);
-          setFallbackNotice("Animation preview only. Ratings are not saved.");
+          setFallbackNotice(`Demo rating: ${star}/5 stars`);
         }}
       >{star <= rating ? "★" : "☆"}</button>)}
     </div>
     <small>Preview interaction only — ratings are not submitted.</small>
-    {createElement("sakuga-toast", {
-      ref: toastRef,
-      className: "ym-sakuga-toast",
-      duration: "3.5",
-      message: "UI animation preview",
-    })}
-    {fallbackNotice && <span className="ym-fallback-notice" role="status">{fallbackNotice}</span>}
+    {feedbackMounted && createPortal(
+      <div className="ym-feedback-portal" aria-label="Rating preview feedback">
+        {createElement("sakuga-toast", {
+          ref: toastRef,
+          className: "ym-sakuga-toast",
+          duration: "3.5",
+          message: "Demo rating preview",
+        })}
+        {fallbackNotice && <span className="ym-fallback-notice" role="status">{fallbackNotice}</span>}
+      </div>,
+      document.body,
+    )}
   </div>;
 }
