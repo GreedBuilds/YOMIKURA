@@ -77,6 +77,21 @@ We are studying these projects for patterns, not automatically importing their c
 
 Third-party licenses, art/content rights, and attribution must be individually reviewed before incorporating source or media. Only content with appropriate publishing rights may be hosted.
 
+## Developer Knowledge Graph — Graphify
+
+YOMIKURA uses the official [Graphify](https://github.com/Graphify-Labs/graphify) tool to map code relationships during development. It is a **local developer tool**, not an application feature or an external hosted data service.
+
+New GitHub Codespaces install Graphify automatically after the npm setup. For an **existing Codespace** on `development`, run:
+
+```bash
+git pull --ff-only origin development
+bash scripts/setup-graphify.sh
+```
+
+Then open `graphify-out/graph.html`, or query the graph with `graphify query "authentication components"`. This initial setup scans code locally without sending the project to an LLM or cloud service. Generated `graphify-out/` is not committed.
+
+See [Graphify developer guide](docs/GRAPHIFY.md) for commands, refresh rules, and privacy notes.
+
 ## Security
 
 See [SECURITY.md](SECURITY.md) for vulnerability reporting and the early-stage security policy. Do not disclose potential security issues or sensitive credentials in public issues.
