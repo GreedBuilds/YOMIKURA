@@ -60,7 +60,7 @@ export function AuthShell({
           <div className="auth-ambient sakura-ambient" aria-hidden="true" />
           <div className="auth-ambient halftone-ambient" aria-hidden="true" />
           <div className="auth-topline">
-            <Link href="/" className="back-link"><ArrowLeft size={16} /> Back to explore</Link>
+            <Link href="/explore" className="back-link"><ArrowLeft size={16} /> Back to explore</Link>
             <span className="preview-chip">DESIGN PREVIEW · v0.1</span>
           </div>
           <section className="paper-card" aria-labelledby="auth-title">

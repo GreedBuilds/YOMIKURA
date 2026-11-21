@@ -1,0 +1,540 @@
+/*
+ * YOMIKURA QA-022 / QA-023 — Authentication pages visual fidelity pass.
+ * Frontend/layout ONLY. No authentication, storage, server, or API changes.
+ * Loaded after globals.css to resolve old conflicting 3+1 feature columns,
+ * collapsed login story copy, crowded fields, and cramped desktop workspace.
+ */
+
+/* Balanced split-view at desktop; comfortable form width, not tiny fields. */
+.auth-page .auth-body{
+  width:100%;
+  max-width:1740px;
+  min-height:0;
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);
+  align-items:stretch;
+  border-inline:1px solid var(--line);
+}
+.auth-page .story-pane{
+  min-width:0;
+  padding:clamp(31px,2.5vw,45px) clamp(29px,3.5vw,64px) 46px;
+  background:
+    radial-gradient(ellipse at 14% 9%,var(--wash),transparent 46%),
+    repeating-linear-gradient(140deg,transparent 0 19px,rgba(158,122,173,.035) 19px 20px),
+    var(--page-soft);
+  border-right:1px solid var(--line-strong);
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  overflow:hidden;
+  gap:0;
+}
+.auth-page .story-pane-top{
+  width:100%;max-width:670px;margin:0 auto;
+}
+.auth-page .story-index{font-size:12px;letter-spacing:.13em;}
+.auth-page .sticker{font-size:13px;}
+.auth-page .story-art,
+.auth-page--login .story-art{
+  flex:0 0 auto;
+  width:100%;
+  max-width:670px;
+  height:clamp(385px,31vw,490px);
+  min-height:0;
+  max-height:none;
+  margin:24px auto 20px;
+  position:relative;
+  opacity:1;
+}
+.auth-page .story-art::before{
+  inset:2% 7% 4% 3%;
+  transform:rotate(-1.5deg);
+  border-color:var(--line-strong);
+}
+.auth-page .story-art::after{
+  inset:10% -9% 5% 65%;
+  opacity:.6;
+}
+.auth-page .story-illustration{
+  top:0;
+  left:0;
+  width:83%;
+  height:100%;
+  background-position:left center;
+  background-size:contain;
+  filter:drop-shadow(10px 13px 15px rgba(54,31,68,.20));
+}
+.auth-page .art-halo{right:7%;top:18%;width:49%;opacity:.75;}
+.auth-page .art-caption{
+  right:3%;
+  top:15%;
+  padding:18px 12px;
+  font-size:21px;
+}
+.auth-page .story-pane-copy{
+  width:100%;
+  max-width:670px;
+  margin:0 auto;
+  padding:0 2px 8px;
+}
+.auth-page--login .story-pane-copy > .eyebrow{display:flex;}
+.auth-page--login .story-pane-copy > h2{display:block;}
+.auth-page--login .story-pane-copy > p{display:block;}
+.auth-page .story-pane-copy .eyebrow{font-size:11px;letter-spacing:.12em;line-height:1.5;}
+.auth-page .story-pane-copy h2{
+  max-width:610px;
+  font-size:clamp(34px,2.65vw,46px);
+  line-height:1.12;
+  margin:12px 0 12px;
+}
+.auth-page .story-pane-copy > p{
+  max-width:590px;
+  font-size:15px;
+  line-height:1.62;
+  margin:0;
+}
+.auth-page .story-features,
+.auth-page--register .story-features,
+.auth-page--login .story-features{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  width:100%;
+  margin:23px 0 0;
+  padding:0;
+}
+.auth-page .story-features > div,
+.auth-page--register .story-features > div{
+  min-width:0;
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  min-height:91px;
+  padding:16px 14px;
+  border:1px solid var(--line-strong);
+  border-radius:11px;
+  background:color-mix(in srgb,var(--paper) 67%,transparent);
+  box-shadow:0 3px 0 color-mix(in srgb,var(--line) 45%,transparent);
+}
+.auth-page .story-features > div svg{
+  flex:0 0 auto;
+  width:22px;height:22px;
+  color:var(--violet-deep);
+}
+.auth-page .story-features span{gap:5px;min-width:0;}
+.auth-page .story-features strong{font-size:15px;line-height:1.2;}
+.auth-page .story-features small{
+  display:block;
+  font-size:12px;
+  line-height:1.45;
+  color:var(--ink-soft);
+}
+.auth-page .story-pane-number{right:23px;bottom:15px;font-size:10px;}
+
+/* Login area: wider form and human-readable spacing while preserving the
+   original Washi / Sumi paper-card composition and Sakuga CTA. */
+.auth-page .auth-workspace{
+  width:100%;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-direction:column;
+  overflow:clip;
+  padding:clamp(34px,3.2vw,54px) clamp(25px,4vw,65px) 58px;
+}
+.auth-page .auth-topline,
+.auth-page .paper-card{
+  width:100%;
+  max-width:640px;
+}
+.auth-page .auth-topline{
+  min-height:34px;
+  gap:16px;
+}
+.auth-page .back-link{
+  font-size:14px;
+  min-height:34px;
+}
+.auth-page .preview-chip{
+  font-size:10px;
+  padding:7px 12px;
+}
+.auth-page .paper-card{
+  margin-top:22px;
+  padding:clamp(30px,3.3vw,49px) clamp(25px,3.3vw,48px) 38px;
+  border-radius:13px;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--wash) 44%,transparent),var(--shadow-card);
+}
+:root[data-theme="dark"] .auth-page .paper-card{
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--wash) 48%,transparent),0 20px 55px rgba(0,0,0,.28);
+}
+.auth-page .paper-label{font-size:11px;letter-spacing:.11em;line-height:1.5;}
+.auth-page .brush-hatch{margin:17px 0 -4px;}
+.auth-page .paper-card h1{
+  display:block;
+  font-size:clamp(35px,3.25vw,49px);
+  line-height:1.1;
+  margin:21px 0 12px;
+}
+.auth-page .auth-subtitle{
+  max-width:510px;
+  margin-bottom:29px;
+  font-size:15px;
+  line-height:1.65;
+}
+.auth-page .auth-form{gap:21px;}
+.auth-page .field-group{gap:9px;}
+.auth-page .field-group > label{font-size:14px;line-height:1.35;}
+.auth-page .field-wrap{
+  width:100%;
+  position:relative;
+  border-radius:12px;
+  isolation:isolate;
+  overflow:hidden;
+}
+.auth-page .field-wrap input,
+.auth-page .field-wrap textarea{
+  width:100%;
+  min-height:57px;
+  border-radius:12px;
+  font-size:15px;
+  padding:16px 56px 16px 49px;
+  position:relative;
+  z-index:1;
+}
+.auth-page .field-wrap:not(:has(.field-icon)) input,
+.auth-page .field-wrap textarea{padding-left:18px;}
+.auth-page .field-wrap input::placeholder,
+.auth-page .field-wrap textarea::placeholder{opacity:.95;}
+.auth-page .field-icon{
+  left:17px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:3;
+}
+.auth-page .password-toggle,
+.auth-page .password-toggle:hover,
+.auth-page .password-toggle:focus-visible{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:absolute;
+  right:11px;
+  top:50%;
+  transform:translateY(-50%);
+  width:39px;
+  height:39px;
+  min-width:39px;
+  padding:0;
+  z-index:4;
+  border-radius:9px;
+  color:var(--ink-soft);
+}
+.auth-page .password-toggle:hover,
+.auth-page .password-toggle:focus-visible{
+  color:var(--violet-deep);
+  background:var(--wash);
+}
+.auth-page .field-wrap .ym-sakuga-local-canvas{
+  z-index:2!important;
+  border-radius:12px!important;
+}
+.auth-page .form-between{
+  gap:18px;
+  margin:4px 0 0;
+  min-height:42px;
+  font-size:14px;
+  flex-wrap:wrap;
+}
+.auth-page .form-between a{font-size:14px;}
+.auth-page .sakuga-checkbox-wrap{min-height:40px;}
+.auth-page .sakuga-checkbox-fallback{font-size:14px;gap:11px;}
+.auth-page .sakuga-checkbox-fallback input{width:20px;height:20px;}
+.auth-page .sakuga-checkbox{font-size:14px;}
+.auth-page .form-action{margin-top:8px;min-height:60px;}
+.auth-page .form-action .sakuga-action::part(button),
+.auth-page .form-action .sakuga-fallback{
+  min-height:57px;
+  font-size:16px;
+  border-radius:12px;
+}
+.auth-page .auth-divider{font-size:13px;margin:4px 0 1px;}
+.auth-page .google-button{
+  min-height:55px;
+  font-size:15px;
+}
+.auth-page .auth-switch{
+  margin:26px 0 0;
+  font-size:14px;
+  line-height:1.6;
+}
+.auth-page .auth-switch a{font-size:14px;}
+.auth-page .card-footnote{
+  margin-top:26px;
+  padding-top:21px;
+  font-size:12px;
+  line-height:1.5;
+  text-align:center;
+}
+.auth-page .auth-trust{
+  max-width:640px;
+  margin:20px auto 0;
+  font-size:12px;
+  line-height:1.5;
+}
+.auth-page .form-section-title{font-size:15px;}
+.auth-page .upload-drop{min-height:151px;padding:16px;}
+.auth-page .upload-drop strong{font-size:14px;}
+.auth-page .upload-drop small{font-size:12px;}
+.auth-page .author-agreement{font-size:13px;}
+.auth-page .process-note strong{font-size:14px;}
+.auth-page .process-note small{font-size:12px;}
+
+/* Auth pages get the same considered footer hierarchy as the homepage. */
+.auth-page .site-footer{
+  display:grid;
+  grid-template-columns:minmax(230px,1.05fr) minmax(220px,1fr) minmax(260px,1.1fr);
+  align-items:center;
+  gap:24px 36px;
+  min-height:193px;
+  padding:38px clamp(28px,5vw,80px) 27px;
+  border-top:2px solid var(--line-strong);
+  background:
+    radial-gradient(ellipse at 95% 85%,var(--wash),transparent 42%),
+    repeating-linear-gradient(138deg,transparent 0 26px,rgba(167,121,185,.024) 27px 28px),
+    var(--paper);
+  font-size:14px;
+}
+.auth-page .site-footer > div:first-child{
+  font-size:24px;
+  line-height:1.25;
+  gap:12px;
+}
+.auth-page .site-footer > div:first-child svg{width:27px;height:27px;flex-shrink:0;}
+.auth-page .site-footer p{
+  display:block;
+  font-size:15px;
+  line-height:1.55;
+  max-width:260px;
+}
+.auth-page .site-footer .footer-links{
+  justify-content:flex-end;
+  gap:13px 23px;
+  font-size:14px;
+}
+.auth-page .site-footer small{
+  grid-column:1/-1;
+  display:block;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  font-size:12px;
+  line-height:1.5;
+}
+
+/* Intermediate desktop: don't compress the form to support a 3+1 sidebar. */
+@media(max-width:1260px){
+  .auth-page .auth-body{
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  }
+  .auth-page .story-pane{
+    padding:30px 25px 36px;
+  }
+  .auth-page .story-art,
+  .auth-page--login .story-art{
+    height:clamp(330px,33vw,435px);
+    margin-bottom:16px;
+  }
+  .auth-page .story-pane-copy h2{font-size:clamp(30px,3vw,40px);}
+  .auth-page .story-features{gap:9px;}
+  .auth-page .story-features > div{padding:11px;min-height:85px;}
+  .auth-page .story-features small{font-size:11px;}
+  .auth-page .auth-workspace{padding:30px 29px 45px;}
+  .auth-page .paper-card{padding:35px 29px 32px;}
+  .auth-page .site-footer{grid-template-columns:1fr 1fr;gap:18px 24px;}
+  .auth-page .site-footer .footer-links{grid-column:1/-1;justify-content:flex-start;}
+}
+@media(max-width:940px){
+  .auth-page .auth-body{
+    display:flex;
+    flex-direction:column;
+    border-inline:0;
+  }
+  .auth-page .story-pane{
+    display:grid;
+    grid-template-columns:minmax(245px,.73fr) minmax(0,1fr);
+    grid-template-areas:"meta meta" "art copy";
+    align-items:center;
+    gap:14px 23px;
+    min-height:0;
+    padding:25px clamp(22px,4vw,44px);
+    border-right:0;
+    border-bottom:1px solid var(--line-strong);
+  }
+  .auth-page .story-pane-top{grid-area:meta;max-width:none;}
+  .auth-page .story-art,
+  .auth-page--login .story-art{
+    grid-area:art;
+    position:relative;
+    inset:auto;
+    width:100%;
+    max-width:none;
+    height:350px;
+    min-height:0;
+    margin:0;
+    opacity:1;
+  }
+  .auth-page .story-illustration{width:82%;}
+  .auth-page .art-caption{font-size:15px;padding:11px 8px;}
+  .auth-page .story-pane-copy{
+    grid-area:copy;
+    max-width:none;
+    width:100%;
+    margin:0;
+    padding:0;
+  }
+  .auth-page .story-pane-copy h2{
+    max-width:440px;
+    font-size:clamp(29px,4.2vw,38px);
+    margin:9px 0;
+  }
+  .auth-page .story-pane-copy > p{
+    max-width:430px;
+    font-size:14px;
+  }
+  .auth-page .story-features,
+  .auth-page--login .story-features,
+  .auth-page--register .story-features{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    margin-top:15px;
+  }
+  .auth-page .story-features > div{
+    min-height:74px;
+    padding:9px;
+    gap:8px;
+  }
+  .auth-page .story-features > div svg{width:18px;height:18px;}
+  .auth-page .story-features strong{font-size:13px;}
+  .auth-page .story-features small{display:block;font-size:11px;}
+  .auth-page .story-pane-number{display:none;}
+  .auth-page .auth-workspace{
+    width:100%;
+    padding:37px 25px 55px;
+  }
+  .auth-page .paper-card,
+  .auth-page .auth-topline{max-width:690px;}
+}
+@media(max-width:620px){
+  .auth-page .site-header{
+    min-height:0;
+    padding:13px 17px;
+  }
+  .auth-page .auth-body{width:100%;}
+  .auth-page .story-pane{
+    display:block;
+    position:relative;
+    overflow:hidden;
+    min-height:215px;
+    padding:19px 18px 23px;
+  }
+  .auth-page .story-pane-top{margin:0 0 17px;}
+  .auth-page .sticker{font-size:11px;}
+  .auth-page .story-art,
+  .auth-page--login .story-art{
+    position:absolute;
+    top:41px;
+    right:-12px;
+    left:auto;
+    width:46%;
+    height:195px;
+    margin:0;
+    opacity:.33;
+    pointer-events:none;
+  }
+  .auth-page .story-art::before{display:none;}
+  .auth-page .story-illustration{left:0;width:100%;background-position:right center;}
+  .auth-page .art-caption{display:none;}
+  .auth-page .story-pane-copy{
+    width:100%;
+    position:relative;
+    z-index:2;
+  }
+  .auth-page .story-pane-copy .eyebrow{font-size:10px;}
+  .auth-page .story-pane-copy h2{
+    max-width:75%;
+    font-size:clamp(25px,6.2vw,32px);
+    line-height:1.13;
+    margin:10px 0;
+  }
+  .auth-page .story-pane-copy > p{
+    max-width:75%;
+    font-size:13px;
+    line-height:1.5;
+  }
+  .auth-page .story-features,
+  .auth-page--login .story-features,
+  .auth-page--register .story-features{display:none;}
+  .auth-page .auth-workspace{
+    padding:23px 16px 43px;
+  }
+  .auth-page .auth-topline{gap:8px;}
+  .auth-page .back-link{font-size:12px;}
+  .auth-page .preview-chip{
+    font-size:9px;
+    padding:6px 8px;
+    letter-spacing:.03em;
+  }
+  .auth-page .paper-card{
+    margin-top:16px;
+    padding:30px 22px 28px;
+  }
+  .auth-page .paper-card h1{
+    font-size:clamp(31px,8vw,39px);
+    margin:20px 0 12px;
+  }
+  .auth-page .auth-subtitle{
+    font-size:14px;
+    margin-bottom:22px;
+  }
+  .auth-page .auth-form{gap:17px;}
+  .auth-page .field-group > label{font-size:13px;}
+  .auth-page .field-wrap input,
+  .auth-page .field-wrap textarea{
+    min-height:53px;
+    font-size:14px;
+    padding-right:51px;
+  }
+  .auth-page .auth-switch{font-size:13px;}
+  .auth-page .site-footer{
+    grid-template-columns:1fr;
+    gap:14px;
+    min-height:0;
+    padding:30px 19px 24px;
+  }
+  .auth-page .site-footer > div:first-child{font-size:20px;}
+  .auth-page .site-footer p{font-size:14px;}
+  .auth-page .site-footer .footer-links{
+    grid-column:auto;
+    gap:12px 17px;
+    font-size:13px;
+  }
+  .auth-page .site-footer small{grid-column:auto;}
+}
+@media(max-width:370px){
+  .auth-page .story-pane-copy h2{max-width:84%;font-size:25px;}
+  .auth-page .story-pane-copy > p{max-width:83%;font-size:12px;}
+  .auth-page .paper-card{padding:26px 17px 25px;}
+  .auth-page .paper-label{letter-spacing:.04em;font-size:10px;}
+  .auth-page .form-between{gap:11px;}
+  .auth-page .preview-chip{font-size:8px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .auth-page .field-wrap input,
+  .auth-page .field-wrap textarea,
+  .auth-page .password-toggle{
+    transition:none!important;
+  }
+}

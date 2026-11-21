@@ -11,6 +11,8 @@ const globalGuard = read("src/app/sakuga-interaction-guard.css");
 const homeGuard = read("src/app/qa-interaction-coverage.css");
 const hero = read("src/app/qa-sakuga-hero-nav.css");
 const auth = read("src/components/auth/auth-screen.tsx");
+const authShell = read("src/components/auth/auth-shell.tsx");
+const authLayout = read("src/app/auth-layout-qa.css");
 const experience = read("src/components/sakuga-experiences.tsx");
 const sakugaLayer = read("src/components/sakuga-interaction-layer.tsx");
 const sakugaSurfaceCss = read("src/app/sakuga-interaction-layer.css");
@@ -65,6 +67,21 @@ const checks = [
     assert.match(catalogNavigation, /data-sakuga-ink="compact"/);
     assert.match(catalogExperience, /data-sakuga-ink="panel"/);
     assert.match(catalogExperience, /data-sakuga-ink="card"/);
+  }],
+  ["auth QA design overrides are loaded for all routes", () => {
+    assert.match(layout, /auth-layout-qa\.css/);
+    assert.match(authLayout, /\.auth-page--login \.story-pane-copy > h2\{display:block/);
+    assert.match(authLayout, /\.auth-page--login \.story-pane-copy > p\{display:block/);
+    assert.match(authLayout, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+    assert.match(authLayout, /\.auth-page \.password-toggle/);
+    assert.match(authLayout, /@media\(max-width:940px\)/);
+    assert.match(authLayout, /@media\(max-width:620px\)/);
+    assert.match(authShell, /href="\/explore" className="back-link"/);
+  }],
+  ["auth preview remains frontend-only", () => {
+    assert.match(auth, /No account or password action has been sent/);
+    assert.match(auth, /form onSubmit=\{submit\}/);
+    assert.doesNotMatch(auth, /fetch\(|axios|supabase\.auth/);
   }],
   ["rating toast stays portal mounted", () => assert.match(experience, /createPortal\(/)],
 ];

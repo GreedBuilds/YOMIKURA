@@ -217,3 +217,12 @@ The user reported two navigation regressions: selecting a genre unexpectedly mov
 ## Entry 015 — Sakuga Required Without Overlapping (2026-11-21)
 
 QA screenshots exposed missing click animation on category tiles, primary nav and the theme toggle. Decision: retain official Sakuga Web Components where available, and add an MIT-attributed, element-bounded Canvas adaptation of the same wedges/speed lines/impact-ring/kira glint motifs for links, genre tiles, manga cards, footer, compact controls and auth form labels. The local canvas is noninteractive and limited to its own target. Reduced-motion and real semantic anchors/buttons are preserved. See `docs/SAKUGA_INTERACTION_AUDIT.md`. Changes limited to `development`, subject to CI and visual QA.
+
+
+## Entry 016 — Authentication UI Readability & Layout Repair — 2026-11-22
+
+**Scope:** QA-022; UI/design only. User requested a focused cleanup of the Login page screenshot and all shared authentication views, with **no backend, database, auth provider, requests or migrations**.
+
+The prior Login view deliberately hid its left-story title and description, used a 3+1 feature grid, placed portrait artwork into a small area surrounded by empty space, squeezed the form into a narrow card, and had a thin low-readability footer. The password-eye control was also subject to conflicting hover transforms. Introduced `src/app/auth-layout-qa.css` as a scoped post-global visual patch restoring the left editorial panel, enlarging art, making features 2×2 with readable descriptions, expanding the form and field controls, stabilizing password-eye placement and Sakuga field clipping, and improving tablet/mobile split-view and footer.
+
+**Invariant:** all sign-in, register, recovery, verification, and author screens remain UI-only previews, with no credential transmission. No PR, `main` merge or production promotion. CI and actual visual QA required.

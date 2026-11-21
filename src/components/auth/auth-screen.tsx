@@ -46,7 +46,7 @@ function Field({
         {multiline
           ? <textarea id={id} name={name} value={value} onChange={e => onChange(e.target.value)} required={required} minLength={minLength} rows={4} placeholder={placeholder} />
           : <input id={id} name={name} type={inputType} value={value} onChange={e => onChange(e.target.value)} required={required} minLength={minLength} autoComplete={autoComplete} placeholder={placeholder} />}
-        {password && <button className="password-toggle" type="button" onClick={() => setShow(!show)} aria-label={show ? "Hide " + label : "Show " + label}>{show ? <EyeOff size={18}/> : <Eye size={18}/>}</button>}
+        {password && <button className="password-toggle" data-sakuga-ink="compact" type="button" onClick={() => setShow(!show)} aria-pressed={show} aria-label={show ? "Hide " + label : "Show " + label}>{show ? <EyeOff size={18}/> : <Eye size={18}/>}</button>}
       </div>
     </div>
   );
@@ -149,7 +149,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
         {(mode === "login" || mode === "register") && (
           <>
             <div className="auth-divider"><span>or continue with</span></div>
-            <button type="button" className="google-button" onClick={() => setNotice({kind:"info",message:"Google sign-in will be enabled after a verified OAuth integration is configured."})}><GoogleMark/> Continue with Google</button>
+            <button type="button" data-sakuga-ink="compact" className="google-button" onClick={() => setNotice({kind:"info",message:"Google sign-in will be enabled after a verified OAuth integration is configured."})}><GoogleMark/> Continue with Google</button>
           </>
         )}
       </form>
