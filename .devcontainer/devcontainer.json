@@ -1,7 +1,7 @@
 {
   "name": "YOMIKURA QA — Next.js",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
-  "postCreateCommand": "npm install --no-audit --no-fund",
+  "postCreateCommand": "npm install --no-audit --no-fund && bash scripts/setup-graphify.sh",
   "postAttachCommand": {
     "yomikura-dev-server": "npm run dev -- --hostname 0.0.0.0"
   },
