@@ -39,3 +39,18 @@
 - Port 3000 defaults to **private**, so the viewer must be signed in to the authorized GitHub account.
 - Codespaces consumes the GitHub account's compute and storage allowance. The environment is stopped when idle; usage and potential charges depend on the account's settings.
 - Do not enable production hosting or merge to `main` to run QA.
+
+## Rebuild Container notice and duplicate port 3001
+
+A **Rebuild Container** notification may appear when `.devcontainer/devcontainer.json` changes on GitHub and the existing Codespace has not applied the new configuration. This is **not** proof that the application is broken. The latest `development` configuration uses `scripts/ensure-dev-server.sh` during `postAttachCommand` to prevent repeatedly starting the Next.js server.
+
+**Inspect local changes before rebuilding.** GitHub Codespaces may have Next.js-generated modifications (`next-env.d.ts`, `tsconfig.json`), a locally generated `package-lock.json`, and Graphify agent skill files. These are not necessarily errors. Never reset, delete, or discard them blindly.
+
+- The app's intended URL is the **private port 3000** browser preview.
+- If port 3001 appears, an extra dev server was probably started when port 3000 was already occupied.
+- A browser session on an existing Codespace may not pick up changed `postAttachCommand` behavior until its dev-container environment is rebuilt.
+- Save important working files first. Rebuild from VS Code's **Codespaces: Rebuild Container** only when ready to adopt the changed container configuration; GitHub documents how it preserves the workspace but rebuilds container layers.
+- If the Next.js preview is already working, rebuilding is **not required to keep testing the current UI**.
+- Do not attempt to fix this with `git reset --hard`, `git clean -fd`, deleting the Codespace, or forcing a merge into `main`.
+
+Graphify is optional developer tooling. A failed Graphify install should not prevent the normal Next.js development UI from starting; rerun `bash scripts/setup-graphify.sh` later if needed.
