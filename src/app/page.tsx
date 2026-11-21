@@ -1,47 +1,124 @@
+"use client";
+
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookHeart, BookOpen, Feather, Sparkles } from "lucide-react";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
+import { ArrowRight, Bell, BookMarked, BookOpen, BookOpenText, Bookmark, ChevronDown, ChevronLeft, ChevronRight, Clock3, Compass, Drama, Flame, Heart, Layers, Library, Menu, MessageCircle, Moon, Search, Sparkles, Star, Sun, Sword, WandSparkles, Zap, Coffee, Smile, Telescope, Ghost, Users, PlayCircle } from "lucide-react";
+import { useTheme } from "@/components/theme-provider";
+import "./home-experience.css";
 
-const journeys = [
-  { href: "/login", title: "Welcome back", label: "Login", icon: BookOpen, jp: "おかえりなさい" },
-  { href: "/register", title: "Begin your story", label: "Register", icon: BookHeart, jp: "物語をはじめよう" },
-  { href: "/forgot-password", title: "Find your way back", label: "Recover account", icon: Sparkles, jp: "もう一度" },
-  { href: "/author/apply", title: "Create something new", label: "Author studio", icon: Feather, jp: "創作の世界へ" },
+type Book = { title: string; jp: string; tags: string[]; type: "Manga" | "Light Novel"; rating: string; change: string; art: string; chapter: string; progress: number };
+const books: Book[] = [
+  {title:"Nightbound Contract",jp:"夜奏のレイヴン",tags:["Action","Supernatural"],type:"Manga",rating:"4.9",change:"32%",art:"night",chapter:"Ch. 56 — Oath",progress:88},
+  {title:"Echoes of the Last Library",jp:"最後の図書館の残響",tags:["Fantasy","Adventure"],type:"Light Novel",rating:"4.8",change:"28%",art:"echo",chapter:"Vol. 2 Ch. 7 — The Sealed Room",progress:45},
+  {title:"After School, Still You",jp:"放課後、また君と",tags:["Romance","School"],type:"Manga",rating:"4.9",change:"21%",art:"school",chapter:"Ch. 24 — The Festival Night",progress:72},
+  {title:"Re:World Craftsman",jp:"リ・ワールドの職人",tags:["Isekai","Slice of Life"],type:"Light Novel",rating:"4.7",change:"19%",art:"craft",chapter:"Ch. 41 — The City of Artisans",progress:60},
+  {title:"The Daughter of the Crimson Clan",jp:"紅蓮の娘",tags:["Historical","Drama"],type:"Manga",rating:"4.8",change:"16%",art:"crimson",chapter:"Ch. 67 — A Choice in the Rain",progress:65},
+  {title:"The Sakura Archive",jp:"桜のアーカイブ",tags:["Romance","Fantasy"],type:"Manga",rating:"4.9",change:"24%",art:"sakura",chapter:"Ch. 42 — The Promise at the Old Library",progress:72},
+  {title:"Crimson Vow",jp:"紅の誓い",tags:["Action","Drama"],type:"Manga",rating:"4.8",change:"23%",art:"vow",chapter:"Ch. 18 — What I Left Behind",progress:45},
+  {title:"Blue Summer Letters",jp:"青い夏の手紙",tags:["Slice of Life","Romance"],type:"Manga",rating:"4.8",change:"20%",art:"summer",chapter:"Ch. 27 — A Letter for You",progress:88},
+  {title:"Moonlit Contract",jp:"月の契約",tags:["Fantasy","Mystery"],type:"Manga",rating:"4.7",change:"18%",art:"moonlit",chapter:"Ch. 67 — Under the Same Moon",progress:36},
+  {title:"Rising Striker",jp:"ライジング・ストライカー",tags:["Sports","Action"],type:"Manga",rating:"4.7",change:"16%",art:"striker",chapter:"Ch. 92 — Final Whistle",progress:34},
+  {title:"Quiet Snowfall",jp:"静かな降雪",tags:["Drama","Romance"],type:"Manga",rating:"4.6",change:"14%",art:"snow",chapter:"Ch. 12 — First Snow",progress:17},
 ];
-
+const darkSelection = books.slice(0,5);
+const lightSelection = books.slice(5,11);
+const genres = [
+  {name:"Action",jp:"アクション",Icon:Sword}, {name:"Fantasy",jp:"ファンタジー",Icon:WandSparkles},
+  {name:"Romance",jp:"恋愛",Icon:Heart}, {name:"Slice of Life",jp:"日常",Icon:Coffee},
+  {name:"Mystery",jp:"ミステリー",Icon:Search}, {name:"Sci-Fi",jp:"SF",Icon:Telescope},
+  {name:"Drama",jp:"ドラマ",Icon:Drama}, {name:"Comedy",jp:"コメディ",Icon:Smile},
+  {name:"Isekai",jp:"異世界",Icon:Ghost}
+];
+function SampleCover({ book, small=false }: {book: Book; small?: boolean}) {
+  return <span className={`ym-cover ym-cover--${book.art}${small ? " ym-cover--mini" : ""}`} role="img" aria-label={`Illustrated concept art for ${book.title}`}><span className="ym-cover-glimmer" /></span>;
+}
+function MockTitleCard({ book, rank, layout }: {book:Book; rank:number; layout:"dark"|"light"}) {
+  return <Link href="/login" className={`ym-title-card ym-title-card--${layout}`} aria-label={`Preview ${book.title}; log in to explore upcoming reader features`}>
+    <span className="ym-rank">{rank}</span>
+    <SampleCover book={book} />
+    <span className="ym-title-info">
+      <strong>{book.title}</strong><small className="ym-title-jp" lang="ja">{book.jp}</small>
+      <span className="ym-title-tags">{book.tags.map(t=><em key={t}>{t}</em>)}</span>
+      <span className="ym-score"><Star size={12} fill="currentColor"/> {book.rating}<span className="ym-rise">↑ {book.change}</span></span>
+    </span>
+  </Link>;
+}
+function SectionHeading({ icon:Icon, title, jp, extra, href }: {icon:typeof BookOpen; title:string; jp:string; extra?:string; href?:string}) {
+  return <div className="ym-section-heading">
+    <span className="ym-section-symbol"><Icon size={23} strokeWidth={1.8}/></span>
+    <div><h2>{title} <span lang="ja">{jp}</span></h2>{extra&&<p>{extra}</p>}</div>
+    {href&&<a href={href} className="ym-section-more">View All <ArrowRight size={15}/></a>}
+  </div>;
+}
 export default function Home() {
+  const {theme,setTheme} = useTheme();
+  const [search,setSearch] = useState("");
+  const [genre,setGenre] = useState("All");
+  const [featuredIndex,setFeaturedIndex] = useState(0);
+  const [menu,setMenu] = useState(false);
+  const dark = theme === "dark";
+  const selection = dark ? darkSelection : lightSelection;
+  const filtered = useMemo(()=> selection.filter(b=>(genre==="All"||b.tags.some(t=>t.toLowerCase()===genre.toLowerCase()))&&(b.title.toLowerCase().includes(search.toLowerCase())||b.tags.some(t=>t.toLowerCase().includes(search.toLowerCase())))),[selection,genre,search]);
+  const featured = dark ? [
+    {title:"The Violet Blade Chronicle", jp:"紫乃刃の年代記", summary:"A wandering swordswoman and a world on the brink of collapse. A grand fantasy of blades, bonds, and the price of salvation."},
+    {title:"The Moonlit Alchemist",jp:"月下の錬金術師",summary:"Alchemy, secrets, and the wonders beneath a moonlit sky."}
+  ] : [
+    {title:"The Sakura Archive",jp:"桜のアーカイブ",summary:"A quiet girl, a forgotten library, and a book that can rewrite time. A romantic fantasy about memory, loss, and second chances."},
+    {title:"Blue Summer Letters",jp:"青い夏の手紙",summary:"An unexpected letter reopens a summer of treasured memories."}
+  ];
+  const featuredBook = featured[featuredIndex % featured.length];
   return (
-    <div className="site-page home-page">
-      <SiteHeader />
-      <main className="home-main">
-        <div className="home-kicker"><span className="ink-star">✦</span> 読み蔵 ・ A NEW CHAPTER</div>
-        <h1>Every story begins <em>somewhere.</em></h1>
-        <p className="home-intro">A quiet corner for manga, light novels, and the people who love them. Step into the first chapter of YOMIKURA.</p>
-        <div className="home-actions">
-          <Link className="main-link" href="/register">Start your journey <ArrowRight size={19} /></Link>
-          <Link className="quiet-link" href="/login">I already have an account</Link>
-        </div>
-        <div className="home-illustration" aria-hidden="true">
-          <span className="home-moon" /><span className="home-mountain mountain-one" /><span className="home-mountain mountain-two" />
-          <span className="floating-panel panel-one">読</span><span className="floating-panel panel-two">み</span><span className="floating-panel panel-three">蔵</span>
-        </div>
-        <section className="journey-section" aria-labelledby="journey-title">
-          <div className="section-topline"><p>01 / AUTHENTICATION EXPERIENCE</p><h2 id="journey-title">Choose your next panel.</h2></div>
-          <div className="journey-grid">
-            {journeys.map(({ href, title, label, icon: Icon, jp }) => (
-              <Link className="journey-card" href={href} key={href}>
-                <span className="journey-icon"><Icon size={23}/></span>
-                <span className="journey-jp" lang="ja">{jp}</span>
-                <strong>{title}</strong>
-                <span>{label} <ArrowRight size={16} /></span>
-              </Link>
-            ))}
+    <div className="ym-home">
+      <header className="ym-nav">
+        <Link href="/" className="ym-brand" aria-label="YOMIKURA homepage"><span className="ym-brand-icon"><BookOpenText size={30}/></span><span><b>YOMIKURA <i lang="ja">読み蔵</i></b><small>Manga & Light Novel Platform</small></span></Link>
+        <nav className={menu ? "ym-navlinks is-open" : "ym-navlinks"} aria-label="Main navigation">
+          <a className="ym-nav-selected" href="#top"><Compass size={17}/> <span>Home</span></a>
+          <a href="#trending"><Compass size={17}/> <span>Explore</span></a>
+          <Link href="/login"><BookOpen size={17}/> <span>Library</span></Link>
+          <a href="#updates"><Zap size={17}/> <span>Latest</span></a>
+          <a href="#genres"><Layers size={17}/> <span>Genres</span><ChevronDown size={14}/></a>
+        </nav>
+        <label className="ym-search"><Search size={18}/><input aria-label="Search demo titles" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search manga, light novels, authors..."/><kbd>/</kbd></label>
+        <button className="ym-theme" onClick={()=>setTheme(dark?"light":"dark")} aria-label={dark?"Switch to Washi Light":"Switch to Sumi Dark"} title={dark?"Washi Light":"Sumi Dark"}>{dark?<Moon size={19}/>:<Sun size={19}/>}<span>{dark?"Sumi Dark":"Washi Light"}</span></button>
+        <Link className="ym-user" href="/login" title="Log in to Yomikura" aria-label="Log in"><span>読</span></Link>
+        <button className="ym-mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu}><Menu size={24}/></button>
+      </header>
+      <main id="top">
+        <section className="ym-hero" aria-label="Featured reading concept">
+          <div className="ym-hero-scenery" aria-hidden="true"><span className="ym-hero-moon"/><span className="ym-hero-art"/><span className="ym-hero-petals"/><span className="ym-hero-kanji">物語を開こう</span></div>
+          <button className="ym-hero-nav ym-hero-prev" aria-label="Previous featured title" onClick={()=>setFeaturedIndex(v=>(v+featured.length-1)%featured.length)}><ChevronLeft size={24}/></button>
+          <div className="ym-hero-copy">
+            <span className="ym-featured-label">FEATURED <span lang="ja">— 注目作品</span></span>
+            <h1>{featuredBook.title}</h1>
+            <p className="ym-hero-jp" lang="ja">{featuredBook.jp}</p>
+            {dark&&<p className="ym-hero-meta"><BookOpen size={15}/> Manga <span>Fantasy / Action / Drama</span></p>}
+            <p className="ym-hero-description">{featuredBook.summary}</p>
+            <div className="ym-hero-actions"><a href="#trending" className="ym-btn ym-btn-primary"><BookOpen size={18}/> {dark?"Start Reading":"Read Now"} <ArrowRight size={17}/></a><Link href="/login" className="ym-btn ym-btn-secondary"><Bookmark size={17}/> {dark?"Browse Collection":"Add to Library"}</Link></div>
           </div>
-          <p className="home-stage-note">This is the authentication UI preview. Catalog, readers, and dashboards are planned for upcoming phases. Account services are not connected yet.</p>
+          <button className="ym-hero-nav ym-hero-next" aria-label="Next featured title" onClick={()=>setFeaturedIndex(v=>(v+1)%featured.length)}><ChevronRight size={24}/></button>
+          <div className="ym-hero-dots" aria-label="Featured title selection">{featured.map((b,i)=><button key={b.title} className={i===featuredIndex?"is-selected":""} onClick={()=>setFeaturedIndex(i)} aria-label={`View ${b.title}`}/>)}</div>
         </section>
+        <section className="ym-categories" id="genres">
+          <div className="ym-cat-intro"><h2>{dark?"Explore by Category":"Categories"}</h2><p>{dark?"作品カテゴリから探す":"Browse manga by what you love."}</p></div>
+          <div className="ym-cat-row">{genres.slice(0,dark?9:7).map(({name,jp,Icon})=><button key={name} className={genre===name?"ym-category is-active":"ym-category"} onClick={()=>{setGenre(genre===name?"All":name);document.getElementById("trending")?.scrollIntoView({behavior:"smooth"})}}><Icon size={22}/><span>{name}</span><small lang="ja">{jp}</small></button>)}</div>
+        </section>
+        <section className="ym-trending" id="trending">
+          <SectionHeading title={dark?"Trending Manga":"Trending Titles"} jp={dark?"トレンド作品":""} icon={Flame} extra={dark?undefined:"The most popular manga right now on YOMIKURA."} href="#trending" />
+          {search||genre!=="All"?<div className="ym-filter-summary">Showing demo results {genre!=="All"?`for ${genre}`:""}{search?` matching “${search}”`:""} <button onClick={()=>{setSearch("");setGenre("All")}}>Clear filters</button></div>:null}
+          {filtered.length>0?<div className="ym-title-grid">{filtered.map((book,i)=><MockTitleCard key={book.title} book={book} rank={i+1} layout={dark?"dark":"light"}/>)}</div>:<p className="ym-empty">No sample titles match. Try another category or keyword.</p>}
+        </section>
+        <div className="ym-dashboard">
+          <section className="ym-reading" id="reading"><SectionHeading title="Continue Reading" jp={dark?"続きを読む":""} icon={BookOpen} extra={dark?undefined:"Pick up where you left off."} href="/login"/>
+            <div className="ym-reading-list">{(dark?[books[2],books[1],books[0],books[4]]:[books[5],books[6],books[7]]).map(b=><Link key={b.title} href="/login" className="ym-reading-item"><SampleCover book={b} small/><div><b>{b.title}</b><small>{b.chapter}</small><span className="ym-progress"><i style={{width:`${b.progress}%`}}/></span></div><span className="ym-reading-percent">{b.progress}%</span><PlayCircle className="ym-play" size={22}/></Link>)}</div>
+            <small className="ym-demo-note">Illustrative reading progress — sign in to save your own history.</small>
+          </section>
+          <section className="ym-updates" id="updates"><SectionHeading title="Latest Chapters" jp={dark?"最新の更新":""} icon={Zap} extra={dark?undefined:"New chapters from your favorite series."} href="#updates"/>
+            <div className="ym-update-list">{[books[3],books[4],books[0],books[1],books[2]].slice(0,dark?5:3).map((b,i)=><Link href="/login" className="ym-update-item" key={b.title}><SampleCover book={b} small/><span><strong>{b.title}</strong><small>{b.chapter}</small></span><em>NEW</em><time>{[12,26,41,60,120][i]} min ago</time></Link>)}</div>
+          </section>
+          <section className="ym-community"><div className="ym-community-image" aria-hidden="true"/><div className="ym-community-content"><SectionHeading title={dark?"Community & Ratings":"Join the YOMIKURA Community"} jp={dark?"コミュニティ・評価":""} icon={Users}/><p>{dark?"Join the discussion. Rate, review, and follow your favorite creators.":"Rate, review, discuss, and connect with fellow manga fans from around the world."}</p><div className="ym-community-score"><Star fill="currentColor" size={23}/><strong>4.8<span> / 5</span></strong></div><small>Concept-only sample rating</small><Link href="/register" className="ym-btn ym-btn-primary"><Users size={18}/> Join the Community <ArrowRight size={17}/></Link></div></section>
+        </div>
       </main>
-      <SiteFooter />
+      <footer className="ym-footer"><div className="ym-footer-brand"><BookOpenText size={34}/><span><b>YOMIKURA <span lang="ja">読み蔵</span></b><small>Read. Discover. Collect.<br/>A home for manga lovers worldwide.</small></span></div><div className="ym-footer-links"><a href="#trending">Browse Manga</a><a href="#genres">Genres</a><Link href="/login">Library</Link><Link href="/author/apply">For Creators</Link><Link href="/register">Join</Link></div><span className="ym-footer-copy">© 2026 YOMIKURA 読み蔵 · Design preview</span></footer>
     </div>
   );
 }
