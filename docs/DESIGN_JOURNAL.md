@@ -170,3 +170,15 @@ The second user QA set (QA-008–012) identified screenshot-embedded carousel ar
 **Affected files:** `src/components/sakuga-experiences.tsx`, `src/app/qa-clean-art-and-sakuga.css`, and QA documentation. No database, `main` merge, or production release.
 
 **Verification:** Pending final CI and browser comparison on the updated Vercel Preview.
+
+## Entry 012 — Sakuga Edge Controls in Featured Banner — 2026-11-21
+
+**Branch:** `development`.
+
+The user rejected the extra 01/02 Featured Stories strip and provided an annotated mockup showing left/right arrow controls integrated into the featured artwork and unobtrusive dots at bottom-right. The reference for animation is the official `finktheartist/sakuga-vfx` gallery and `button` component.
+
+**Decision:** Restore a working carousel that changes the featured title but keep navigation *inside the hero*, and use the upstream Sakuga **secondary** button animation for the left/right arrows. Unlike the primary impact variant, the secondary arrow response is restrained and less likely to obscure the artwork. Keep pagination as small, accessible native buttons. Use a reserved navigation lane on narrow devices so active reading CTAs are not obscured.
+
+**Source changes:** `src/app/page.tsx`, `src/app/qa-sakuga-hero-nav.css`.
+
+**Status:** Committed; CI, Vercel Preview, and browser-level validation are recorded separately. No pull request, `main` merge, or production promotion.
