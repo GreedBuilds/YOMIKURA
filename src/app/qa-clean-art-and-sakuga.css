@@ -1,0 +1,274 @@
+/*
+ * YOMIKURA — QA-008 to QA-012, clean art and genuine Sakuga controls.
+ * Keeps the approved QA-001–007 responsive sizing rules intact.
+ */
+
+/* Artwork is NEW independent illustration, never a cropped website screenshot. */
+.ym-home .ym-hero-art,
+:root[data-theme="dark"] .ym-home .ym-hero-art,
+:root:not([data-theme="dark"]) .ym-home .ym-hero-art {
+  background-image: url("/art/yomikura-hero-light.webp") !important;
+  background-size: cover !important;
+  background-position: center 43% !important;
+  background-repeat: no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+:root[data-theme="dark"] .ym-home .ym-hero-art {
+  background-image: url("/art/yomikura-hero-dark.webp") !important;
+  background-position: center 43% !important;
+}
+.ym-home .ym-hero-scenery::after {
+  background: linear-gradient(90deg,#fffbfe 0%,rgba(255,251,254,.95) 24%,rgba(255,251,254,.56) 49%,transparent 82%) !important;
+}
+:root[data-theme="dark"] .ym-home .ym-hero-scenery::after {
+  background: linear-gradient(90deg,#1d1725 0%,rgba(29,23,37,.98) 22%,rgba(29,23,37,.70) 48%,transparent 84%) !important;
+}
+
+/* Portrait atlases are remade from illustrated portions ONLY.
+   There are no printed numerals, screenshot borders or UI strips in these files. */
+.ym-home .ym-cover--night,.ym-home .ym-cover--echo,
+.ym-home .ym-cover--school,.ym-home .ym-cover--craft,
+.ym-home .ym-cover--crimson {
+  background-image: url("/art/yomikura-covers-dark.webp") !important;
+  background-size: 500% 100% !important;
+  background-position-y: center !important;
+}
+.ym-home .ym-cover--night { background-position-x: 0% !important; }
+.ym-home .ym-cover--echo { background-position-x: 25% !important; }
+.ym-home .ym-cover--school { background-position-x: 50% !important; }
+.ym-home .ym-cover--craft { background-position-x: 75% !important; }
+.ym-home .ym-cover--crimson { background-position-x: 100% !important; }
+.ym-home .ym-cover--sakura,.ym-home .ym-cover--vow,
+.ym-home .ym-cover--summer,.ym-home .ym-cover--moonlit,
+.ym-home .ym-cover--striker,.ym-home .ym-cover--snow {
+  background-image: url("/art/yomikura-covers-light.webp") !important;
+  background-size: 600% 100% !important;
+  background-position-y: center !important;
+}
+.ym-home .ym-cover--sakura { background-position-x: 0% !important; }
+.ym-home .ym-cover--vow { background-position-x: 20% !important; }
+.ym-home .ym-cover--summer { background-position-x: 40% !important; }
+.ym-home .ym-cover--moonlit { background-position-x: 60% !important; }
+.ym-home .ym-cover--striker { background-position-x: 80% !important; }
+.ym-home .ym-cover--snow { background-position-x: 100% !important; }
+.ym-home .ym-cover { background-repeat: no-repeat !important; }
+.ym-home .ym-title-card--dark .ym-cover,
+.ym-home .ym-title-card--light .ym-cover { border: 0 !important; }
+
+/* Brand colors shared by genuine Sakuga JS controls (shadow DOM inherits vars). */
+.ym-home {
+  --sk-ink: #8e639e;
+  --sk-card: #fff8fc;
+  --sk-pri: #e7a0ca;
+  --sk-pri-ink: #281b31;
+  --sk-acc: #e3a0cb;
+  --sk-dim: #886b91;
+  --sk-bw: 1px;
+  --sk-r: 10px;
+  --sk-sh: none;
+}
+:root[data-theme="dark"] .ym-home {
+  --sk-ink: #bba1d1;
+  --sk-card: #282132;
+  --sk-pri: #e2a2ce;
+  --sk-pri-ink: #251329;
+  --sk-acc: #f3abd5;
+  --sk-dim: #b9a3c3;
+  --sk-sh: none;
+}
+
+/* QA-010: one unified focus boundary. Neither native nor shadow input gets
+   a separate pink rectangle inside the search shell. */
+.ym-home .ym-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 190px;
+  padding: 0 10px 0 13px;
+  border: 1px solid var(--ym-line-strong) !important;
+  outline: none;
+  box-shadow: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ym-home .ym-search:focus-within {
+  outline: none;
+  border-color: var(--ym-violet) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb,var(--ym-violet) 25%,transparent);
+}
+.ym-home .ym-search input,
+.ym-home .ym-search input:focus,
+.ym-home .ym-search input:focus-visible {
+  background: transparent;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.ym-home .ym-search > svg { flex-shrink: 0; }
+.ym-home .ym-search kbd { flex-shrink: 0; }
+.ym-home .ym-sakuga-search {
+  min-width: 0;
+  flex: 1 1 auto;
+  width: 100%;
+  --sk-input-width: 100%;
+  --sk-bw: 0px;
+  --sk-card: transparent;
+  --sk-sh: none;
+}
+.ym-home .ym-sakuga-search::part(input) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  display: block;
+  height: 39px;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 6px 3px;
+  background: transparent !important;
+  color: var(--ym-ink) !important;
+  font: 500 13px/1.4 "Segoe UI",Inter,system-ui,sans-serif !important;
+}
+.ym-home .ym-sakuga-search::part(input):focus,
+.ym-home .ym-sakuga-search::part(input):focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.ym-home .ym-sakuga-search::part(input)::placeholder { color: var(--ym-soft); opacity: .95; }
+.ym-home .ym-sakuga-search:not(:defined) { display: none; }
+.ym-home .ym-sakuga-search:defined + .ym-search-fallback { display: none; }
+.ym-home .ym-search-fallback { font-size: 13px; flex: 1 1 auto; min-width: 0; }
+
+/* Sakuga tap action for the theme switch; real JS canvas/impact effect. */
+.ym-theme-effect { display: inline-flex; align-items: center; flex-shrink: 0; --sk-r: 999px; }
+.ym-theme-effect .sakuga-action-wrap, .ym-theme-effect .sakuga-action { display: inline-flex; width: auto; }
+.ym-theme-effect .sakuga-action { min-width: 106px; }
+.ym-theme-effect .sakuga-action::part(button) {
+  width: auto !important; min-height: 40px !important;
+  padding: 7px 12px !important; border-radius: 999px !important;
+  background: var(--ym-panel) !important;
+  border: 1px solid var(--ym-line-strong) !important;
+  box-shadow: none !important;
+  color: var(--ym-violet) !important;
+  font: 750 12px/1.3 "Segoe UI",system-ui,sans-serif !important;
+  gap: 6px !important;
+}
+.ym-theme-effect .sakuga-fallback {
+  min-height: 40px; width: auto; padding: 7px 12px;
+  background: var(--ym-panel); color: var(--ym-violet);
+  border-color: var(--ym-line-strong); border-radius: 999px;
+  box-shadow: none; font: 750 12px "Segoe UI",system-ui,sans-serif;
+}
+
+/* Actual native Sakuga tabs are functional filters; fallback works without JS. */
+.ym-format-tools {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 0 0 18px;
+  position: relative;
+  z-index: 2;
+}
+.ym-sakuga-tabs {
+  max-width: 100%;
+  color: var(--ym-ink);
+  --sk-card: var(--ym-panel);
+  --sk-ink: var(--ym-violet);
+  --sk-pri: var(--ym-wash);
+  --sk-r: 11px;
+  --sk-sh: none;
+}
+.ym-sakuga-tabs:not(:defined) { display: none; }
+.ym-sakuga-tabs:defined + .ym-format-fallback { display: none; }
+.ym-format-fallback {
+  display: inline-flex; flex-wrap: wrap; gap: 8px;
+}
+.ym-format-fallback button {
+  border: 1px solid var(--ym-line-strong);
+  border-radius: 9px;
+  background: var(--ym-panel);
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ym-format-fallback button.is-active { background: var(--ym-wash); border-color: var(--ym-violet); }
+
+/* Interactive rating is a DEMO only, without a database write or fake success. */
+.ym-rating-demo {
+  padding: 15px 0 12px;
+  margin: 18px 0 19px;
+  border-top: 1px solid var(--ym-line);
+  border-bottom: 1px solid var(--ym-line);
+  width: max-content;
+  max-width: 100%;
+  position: relative;
+}
+.ym-rating-caption {
+  font: 750 14px/1.4 "Segoe UI",system-ui,sans-serif !important;
+  color: var(--ym-ink) !important;
+  margin: 0 0 4px !important;
+}
+.ym-sakuga-rating { display: inline-block; --sk-pri: #eca4cd; --sk-card: var(--ym-panel); }
+.ym-sakuga-rating:not(:defined) { display: none; }
+.ym-sakuga-rating:defined + .ym-rating-fallback { display: none; }
+.ym-rating-fallback { display: inline-flex; align-items: center; gap: 2px; }
+.ym-rating-fallback button {
+  border: 0; background: none; font-size: 24px;
+  color: var(--ym-violet); min-width: 36px; min-height: 36px;
+}
+.ym-rating-demo > small {
+  display: block;
+  font-size: 12px;
+  color: var(--ym-soft);
+  line-height: 1.5;
+  margin-top: 5px;
+}
+.ym-sakuga-toast {
+  position: fixed;
+  z-index: 9999;
+  bottom: 25px;
+  left: 25px;
+  width: 236px;
+  height: 56px;
+  --sk-card: var(--ym-panel);
+  --sk-ink: var(--ym-violet);
+  --sk-pri: var(--ym-pink);
+}
+.ym-sakuga-toast:not(:defined) { display: none; }
+.ym-fallback-notice {
+  position: fixed;
+  z-index: 9999;
+  left: 20px;
+  bottom: 20px;
+  background: var(--ym-panel);
+  color: var(--ym-ink);
+  border: 1px solid var(--ym-violet);
+  border-radius: 10px;
+  padding: 12px;
+  max-width: 300px;
+  font-size: 13px;
+}
+.ym-home .ym-community,
+.ym-home .ym-community-content { overflow: visible !important; }
+.ym-home .ym-community .ym-community-image { pointer-events: none; z-index: 0; }
+
+/* Contextual transparency: demo data cannot pretend to be real ratings. */
+.ym-home .ym-demo-note,
+.ym-home .ym-rating-demo small { color: var(--ym-soft); }
+
+/* QA-011: consistent distinct Home vs Explore icons, with readable nav. */
+.ym-home .ym-navlinks a > svg { width: 17px; height: 17px; stroke-width: 1.8; }
+
+/* Motion safety: Sakuga itself honors OS reduced-motion settings. */
+@media (max-width: 780px) {
+  .ym-home .ym-search { flex-basis: 240px; }
+  .ym-theme-effect .sakuga-action::part(button) { padding: 7px 10px !important; }
+}
+@media (max-width: 590px) {
+  .ym-theme-effect .sakuga-action::part(button) span,
+  .ym-theme-effect .sakuga-fallback span { display: none; }
+  .ym-theme-effect .sakuga-action { min-width: 42px; }
+  .ym-format-tools { overflow-x: auto; padding-bottom: 15px; }
+  .ym-home .ym-search { flex-basis: 100%; }
+  .ym-home .ym-sakuga-search::part(input) { height: 37px; }
+  .ym-sakuga-toast { left: 12px; bottom: 12px; }
+}
