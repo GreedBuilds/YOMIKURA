@@ -109,7 +109,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
         {mode === "verify" && (
           <div className="verification-art" aria-hidden="true">
             <div className="mail-orbit"><Mail size={45}/><span className="orbit-star top">✦</span><span className="orbit-star bottom">✧</span></div>
-            <p>We'll add a verified email flow when Supabase Auth is ready.</p>
+            <p>We&apos;ll add a verified email flow when Supabase Auth is ready.</p>
           </div>
         )}
 
