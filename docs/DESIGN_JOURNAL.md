@@ -182,3 +182,21 @@ The user rejected the extra 01/02 Featured Stories strip and provided an annotat
 **Source changes:** `src/app/page.tsx`, `src/app/qa-sakuga-hero-nav.css`.
 
 **Status:** Committed; CI, Vercel Preview, and browser-level validation are recorded separately. No pull request, `main` merge, or production promotion.
+
+
+## Entry 013 — Sakuga Interactive-Surface Audit and Header Canvas Guard — 2026-11-21
+
+**User feedback:** Pink animated shards extend across the homepage header/search when interacting with Sakuga components. Requested tracking for every clickable surface and appropriate Sakuga application everywhere it fits, without visual overlaps.
+
+**Investigation:** Verified that the upstream Sakuga VFX animation core uses `canvas.sakuga-fx` at fixed viewport positioning and `z-index:2147483000`, which escapes local search clipping. Thus, this was not simply an input outline or padding problem.
+
+**Decisions:**
+- Keep authentic upstream Sakuga effects for high-value action controls, tabs, search and demo rating, but layer its *global particle canvas below opaque home/auth header surfaces*.
+- Keep original licensed scripts untouched; use a global CSS guard with higher cascade importance plus isolated headers. The toast uses its own previously installed high-priority portal.
+- Use restrained manga ink-inspired CSS states on navigation, text links, cards, genre selection and other compact click targets. Those are explicitly **Sakuga-inspired**, not falsely labeled as native components.
+- Keep native password, upload and form fields for accessibility, focus/caret behavior and reduced clutter. No nested buttons inside anchors; no animation implying unauthenticated preview actions were saved.
+- Create a route-level clickable inventory and source regression checks as part of CI. Real browser QA is still necessary.
+
+**Artifacts:** `src/app/sakuga-interaction-guard.css`, `src/app/qa-interaction-coverage.css`, `scripts/check-sakuga-guard.mjs`, `docs/SAKUGA_INTERACTION_AUDIT.md`, `.github/workflows/ci.yml`.
+
+**Scope:** UI Preview, `development` only. No PR, production release or `main` merge.
