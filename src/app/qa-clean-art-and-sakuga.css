@@ -135,7 +135,6 @@
   outline: none !important;
   box-shadow: none !important;
 }
-.ym-home .ym-sakuga-search::part(input)::placeholder { color: var(--ym-soft); opacity: .95; }
 .ym-home .ym-sakuga-search:not(:defined) { display: none; }
 .ym-home .ym-sakuga-search:defined + .ym-search-fallback { display: none; }
 .ym-home .ym-search-fallback { font-size: 13px; flex: 1 1 auto; min-width: 0; }
