@@ -100,3 +100,17 @@ The successful build proves source compilation and lint compliance, **not** live
 - Graphify maps the codebase. Manual user stories and the design journal still own product requirements and decisions; Graphify does not replace them.
 
 **Verification needed:** Run the setup script in the current Codespace, verify `graphify god-nodes --top 5` and open `graphify-out/graph.html`. No cloud graph sync, MCP service, or production runtime change.
+
+## Entry 007 — Codespaces QA Environment Repair — 2026-11-21
+
+**Branch:** `development`  
+**Status:** Repo-side fix committed; live Codespace rebuild not performed.
+
+- Observed the existing `psychic-space-yodel` Codespace was active on `development`, with Next.js-generated `next-env.d.ts` and `tsconfig.json` modifications, a locally untracked `package-lock.json`, and Graphify agent skill outputs. No evidence of a broken repository build.
+- Found multiple open development server terminals. A subsequent Next.js process had moved from occupied port 3000 to 3001.
+- Added `scripts/ensure-dev-server.sh` and changed `.devcontainer/devcontainer.json` to avoid starting another server when port 3000 is already occupied.
+- Made Graphify setup best-effort, so an optional developer tool install will not block the core Next.js QA environment.
+- Added safe rebuild and port-troubleshooting guidance to `docs/QA_PREVIEW.md`.
+- Preserved local uncommitted changes; did **not** rebuild/reset the running Codespace, merge, or deploy.
+
+**Remaining verification:** After the running Codespace has adopted the updated container config, verify one Next.js dev server on port 3000, no extra server on 3001, and browser QA loads normally.
