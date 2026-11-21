@@ -147,3 +147,16 @@ The second user QA set (QA-008–012) identified screenshot-embedded carousel ar
 **Tradeoff:** The upstream Sakuga Toggle component has a large animated sprite and tall effect margins, so the compact theme switch uses the official Sakuga Button instead of loading the heavy toggle into the header. Similarly, the original Sakuga Progress widget is not forced into tiny reading-progress cards.
 
 **Evidence:** `docs/QA_HOMEPAGE_2026-11-21.md`; GitHub CI and Vercel Preview must be verified at the final commit. No merge, PR or production release.
+
+## Entry 010 — Hero Pagination and Header Collision Fixes — 2026-11-21
+
+**Branch:** `development`  
+**Scope:** QA-013, QA-014, QA-015, following user screenshot review.
+
+- Moved the hero carousel arrows and dot indicators out of the hero artwork and into a separate flow-based strip below the featured section. The hero is now content-sized (with a minimum height), preventing primary action buttons from sharing the same absolute coordinates as navigation.
+- Replaced the harsh and misaligned active Home underline with a subtle tab highlight; retained the keyboard focus indicator and distinct Home/Explore icons.
+- Avoided applying a Sakuga impact animation within the compact theme/profile header group: the theme switch is now a native accessible button with restrained hover movement. Sakuga remains present on the actual primary CTA, search input, title-format tabs, ratings demo, toasts and authentication checkbox.
+- Added an intermediate two-row header for tablet/small desktop widths and stable stacked navigation/search for narrow mobile screens, with explicit min-width and overflow rules.
+- Scope is visual UI and interaction only; `main`, backend routes and production were untouched.
+
+**Validation:** GitHub CI TypeScript/lint/build and Vercel Preview needed on final commit. Visual comparison in the authenticated browser must still verify Sumi Dark/Washi Light and widths 320/390/780/1024/1366/1920.
