@@ -2,11 +2,13 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, BookOpenText, Bookmark, ChevronDown, ChevronLeft, ChevronRight, Compass, Drama, Flame, Heart, Layers, Menu, Moon, Search, Star, Sun, Sword, WandSparkles, Zap, Coffee, Smile, Telescope, Ghost, Users, PlayCircle } from "lucide-react";
+import { ArrowRight, BookOpen, BookOpenText, Bookmark, ChevronDown, ChevronLeft, ChevronRight, House, Compass, Drama, Flame, Heart, Layers, Menu, Moon, Search, Star, Sun, Sword, WandSparkles, Zap, Coffee, Smile, Telescope, Ghost, Users, PlayCircle } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { SakugaAction } from "@/components/sakuga-action";
+import { SakugaSearch, SakugaFormatTabs, SakugaRatingDemo, type FormatFilter } from "@/components/sakuga-experiences";
 import "./home-experience.css";
 import "./qa-readability.css";
+import "./qa-clean-art-and-sakuga.css";
 
 type Book = { title: string; jp: string; tags: string[]; type: "Manga" | "Light Novel"; rating: string; change: string; art: string; chapter: string; progress: number };
 const books: Book[] = [
@@ -56,11 +58,12 @@ export default function Home() {
   const {theme,setTheme} = useTheme();
   const [search,setSearch] = useState("");
   const [genre,setGenre] = useState("All");
+  const [format,setFormat] = useState<FormatFilter>("all");
   const [featuredIndex,setFeaturedIndex] = useState(0);
   const [menu,setMenu] = useState(false);
   const dark = theme === "dark";
   const selection = dark ? darkSelection : lightSelection;
-  const filtered = useMemo(()=> selection.filter(b=>(genre==="All"||b.tags.some(t=>t.toLowerCase()===genre.toLowerCase()))&&(b.title.toLowerCase().includes(search.toLowerCase())||b.tags.some(t=>t.toLowerCase().includes(search.toLowerCase())))),[selection,genre,search]);
+  const filtered = useMemo(()=> selection.filter(b=>(genre==="All"||b.tags.some(t=>t.toLowerCase()===genre.toLowerCase()))&&(format==="all" || (format==="manga" ? b.type === "Manga" : b.type === "Light Novel"))&&(b.title.toLowerCase().includes(search.toLowerCase())||b.tags.some(t=>t.toLowerCase().includes(search.toLowerCase())))),[selection,genre,search,format]);
   const featured = dark ? [
     {title:"The Violet Blade Chronicle", jp:"紫乃刃の年代記", summary:"A wandering swordswoman and a world on the brink of collapse. A grand fantasy of blades, bonds, and the price of salvation."},
     {title:"The Moonlit Alchemist",jp:"月下の錬金術師",summary:"Alchemy, secrets, and the wonders beneath a moonlit sky."}
@@ -74,14 +77,14 @@ export default function Home() {
       <header className="ym-nav">
         <Link href="/" className="ym-brand" aria-label="YOMIKURA homepage"><span className="ym-brand-icon"><BookOpenText size={30}/></span><span><b>YOMIKURA <i lang="ja">読み蔵</i></b><small>Manga & Light Novel Platform</small></span></Link>
         <nav className={menu ? "ym-navlinks is-open" : "ym-navlinks"} aria-label="Main navigation">
-          <a className="ym-nav-selected" href="#top"><Compass size={17}/> <span>Home</span></a>
+          <a className="ym-nav-selected" href="#top"><House size={17}/> <span>Home</span></a>
           <a href="#trending"><Compass size={17}/> <span>Explore</span></a>
           <Link href="/login"><BookOpen size={17}/> <span>Library</span></Link>
           <a href="#updates"><Zap size={17}/> <span>Latest</span></a>
           <a href="#genres"><Layers size={17}/> <span>Genres</span><ChevronDown size={14}/></a>
         </nav>
-        <label className="ym-search"><Search size={18}/><input aria-label="Search demo titles" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search manga, light novels, authors..."/><kbd>/</kbd></label>
-        <button className="ym-theme" onClick={()=>setTheme(dark?"light":"dark")} aria-label={dark?"Switch to Washi Light":"Switch to Sumi Dark"} title={dark?"Washi Light":"Sumi Dark"}>{dark?<Moon size={19}/>:<Sun size={19}/>}<span>{dark?"Sumi Dark":"Washi Light"}</span></button>
+        <label className="ym-search"><Search size={18}/><SakugaSearch value={search} onChange={setSearch}/><kbd>/</kbd></label>
+        <span className="ym-theme-effect" title={dark?"Switch to Washi Light":"Switch to Sumi Dark"}><SakugaAction type="button" variant="secondary" onClick={()=>setTheme(dark?"light":"dark")}>{dark?<Moon size={18}/>:<Sun size={18}/>}<span>{dark?"Sumi Dark":"Washi Light"}</span></SakugaAction></span>
         <Link className="ym-user" href="/login" title="Log in to Yomikura" aria-label="Log in"><span>読</span></Link>
         <button className="ym-mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu}><Menu size={24}/></button>
       </header>
@@ -111,7 +114,8 @@ export default function Home() {
         </section>
         <section className="ym-trending" id="trending">
           <SectionHeading title={dark?"Trending Manga":"Trending Titles"} jp={dark?"トレンド作品":""} icon={Flame} extra={dark?undefined:"The most popular manga right now on YOMIKURA."} href="#trending" />
-          {search||genre!=="All"?<div className="ym-filter-summary">Showing demo results {genre!=="All"?`for ${genre}`:""}{search?` matching “${search}”`:""} <button onClick={()=>{setSearch("");setGenre("All")}}>Clear filters</button></div>:null}
+          <SakugaFormatTabs value={format} onChange={setFormat}/>
+          {search||genre!=="All"||format!=="all"?<div className="ym-filter-summary">Showing demo results {genre!=="All"?`for ${genre}`:""}{search?` matching “${search}”`:""}{format!=="all"?` · ${format==="manga"?"Manga":"Light novels"}`:""} <button onClick={()=>{setSearch("");setGenre("All");setFormat("all")}}>Clear filters</button></div>:null}
           {filtered.length>0?<div className="ym-title-grid">{filtered.map((book,i)=><MockTitleCard key={book.title} book={book} rank={i+1} layout={dark?"dark":"light"}/>)}</div>:<p className="ym-empty">No sample titles match. Try another category or keyword.</p>}
         </section>
         <div className="ym-dashboard">
@@ -122,7 +126,7 @@ export default function Home() {
           <section className="ym-updates" id="updates"><SectionHeading title="Latest Chapters" jp={dark?"最新の更新":""} icon={Zap} extra={dark?undefined:"New chapters from your favorite series."} href="#updates"/>
             <div className="ym-update-list">{[books[3],books[4],books[0],books[1],books[2]].slice(0,dark?5:3).map((b,i)=><Link href="/login" className="ym-update-item" key={b.title}><SampleCover book={b} small/><span><strong>{b.title}</strong><small>{b.chapter}</small></span><em>NEW</em><time>{[12,26,41,60,120][i]} min ago</time></Link>)}</div>
           </section>
-          <section className="ym-community"><div className="ym-community-image" aria-hidden="true"/><div className="ym-community-content"><SectionHeading title={dark?"Community & Ratings":"Join the YOMIKURA Community"} jp={dark?"コミュニティ・評価":""} icon={Users}/><p>{dark?"Join the discussion. Rate, review, and follow your favorite creators.":"Rate, review, discuss, and connect with fellow manga fans from around the world."}</p><div className="ym-community-score"><Star fill="currentColor" size={23}/><strong>4.8<span> / 5</span></strong></div><small>Concept-only sample rating</small><Link href="/register" className="ym-btn ym-btn-primary"><Users size={18}/> Join the Community <ArrowRight size={17}/></Link></div></section>
+          <section className="ym-community"><div className="ym-community-image" aria-hidden="true"/><div className="ym-community-content"><SectionHeading title={dark?"Community & Ratings":"Join the YOMIKURA Community"} jp={dark?"コミュニティ・評価":""} icon={Users}/><p>{dark?"Join the discussion. Rate, review, and follow your favorite creators.":"Rate, review, discuss, and connect with fellow manga fans from around the world."}</p><div className="ym-community-score"><Star fill="currentColor" size={23}/><strong>4.8<span> / 5</span></strong></div><small>Concept-only sample rating</small><SakugaRatingDemo/><Link href="/register" className="ym-btn ym-btn-primary"><Users size={18}/> Join the Community <ArrowRight size={17}/></Link></div></section>
         </div>
       </main>
       <footer className="ym-footer">
