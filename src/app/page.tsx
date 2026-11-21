@@ -6,6 +6,7 @@ import { ArrowRight, BookOpen, BookOpenText, Bookmark, ChevronDown, ChevronLeft,
 import { useTheme } from "@/components/theme-provider";
 import { SakugaAction } from "@/components/sakuga-action";
 import "./home-experience.css";
+import "./qa-readability.css";
 
 type Book = { title: string; jp: string; tags: string[]; type: "Manga" | "Light Novel"; rating: string; change: string; art: string; chapter: string; progress: number };
 const books: Book[] = [
@@ -87,7 +88,6 @@ export default function Home() {
       <main id="top">
         <section className="ym-hero" aria-label="Featured reading concept">
           <div className="ym-hero-scenery" aria-hidden="true"><span className="ym-hero-moon"/><span className="ym-hero-art"/><span className="ym-hero-petals"/><span className="ym-hero-kanji">物語を開こう</span></div>
-          <button className="ym-hero-nav ym-hero-prev" aria-label="Previous featured title" onClick={()=>setFeaturedIndex(v=>(v+featured.length-1)%featured.length)}><ChevronLeft size={24}/></button>
           <div className="ym-hero-copy">
             <span className="ym-featured-label">FEATURED <span lang="ja">— 注目作品</span></span>
             <h1>{featuredBook.title}</h1>
@@ -96,12 +96,18 @@ export default function Home() {
             <p className="ym-hero-description">{featuredBook.summary}</p>
             <div className="ym-hero-actions"><SakugaAction type="button" onClick={()=>document.getElementById("trending")?.scrollIntoView({behavior:"smooth"})}><BookOpen size={18}/> {dark?"Start Reading":"Read Now"} <ArrowRight size={17}/></SakugaAction><Link href="/login" className="ym-btn ym-btn-secondary"><Bookmark size={17}/> {dark?"Browse Collection":"Add to Library"}</Link></div>
           </div>
-          <button className="ym-hero-nav ym-hero-next" aria-label="Next featured title" onClick={()=>setFeaturedIndex(v=>(v+1)%featured.length)}><ChevronRight size={24}/></button>
-          <div className="ym-hero-dots" aria-label="Featured title selection">{featured.map((b,i)=><button key={b.title} className={i===featuredIndex?"is-selected":""} onClick={()=>setFeaturedIndex(i)} aria-label={`View ${b.title}`}/>)}</div>
+          <div className="ym-hero-controls" aria-label="Featured story controls">
+            <button className="ym-hero-nav ym-hero-prev" aria-label="Previous featured title" onClick={()=>setFeaturedIndex(v=>(v+featured.length-1)%featured.length)}><ChevronLeft size={22}/></button>
+            <div className="ym-hero-dots" aria-label="Featured title selection">{featured.map((b,i)=><button key={b.title} className={i===featuredIndex?"is-selected":""} onClick={()=>setFeaturedIndex(i)} aria-label={`View ${b.title}`} aria-current={i===featuredIndex?"true":undefined}/>)}</div>
+            <button className="ym-hero-nav ym-hero-next" aria-label="Next featured title" onClick={()=>setFeaturedIndex(v=>(v+1)%featured.length)}><ChevronRight size={22}/></button>
+          </div>
         </section>
         <section className="ym-categories" id="genres">
           <div className="ym-cat-intro"><h2>{dark?"Explore by Category":"Categories"}</h2><p>{dark?"作品カテゴリから探す":"Browse manga by what you love."}</p></div>
-          <div className="ym-cat-row">{genres.slice(0,dark?9:7).map(({name,jp,Icon})=><button key={name} className={genre===name?"ym-category is-active":"ym-category"} onClick={()=>{setGenre(genre===name?"All":name);document.getElementById("trending")?.scrollIntoView({behavior:"smooth"})}}><Icon size={22}/><span>{name}</span><small lang="ja">{jp}</small></button>)}</div>
+          <div className="ym-cat-row">
+            <button className={genre==="All"?"ym-category is-active":"ym-category"} onClick={()=>{setGenre("All");document.getElementById("trending")?.scrollIntoView({behavior:"smooth"})}} aria-pressed={genre==="All"}><Layers size={22}/><span>All Genres</span><small lang="ja">すべて</small></button>
+            {genres.map(({name,jp,Icon})=><button key={name} className={genre===name?"ym-category is-active":"ym-category"} onClick={()=>{setGenre(genre===name?"All":name);document.getElementById("trending")?.scrollIntoView({behavior:"smooth"})}} aria-pressed={genre===name}><Icon size={22}/><span>{name}</span><small lang="ja">{jp}</small></button>)}
+          </div>
         </section>
         <section className="ym-trending" id="trending">
           <SectionHeading title={dark?"Trending Manga":"Trending Titles"} jp={dark?"トレンド作品":""} icon={Flame} extra={dark?undefined:"The most popular manga right now on YOMIKURA."} href="#trending" />
@@ -119,7 +125,22 @@ export default function Home() {
           <section className="ym-community"><div className="ym-community-image" aria-hidden="true"/><div className="ym-community-content"><SectionHeading title={dark?"Community & Ratings":"Join the YOMIKURA Community"} jp={dark?"コミュニティ・評価":""} icon={Users}/><p>{dark?"Join the discussion. Rate, review, and follow your favorite creators.":"Rate, review, discuss, and connect with fellow manga fans from around the world."}</p><div className="ym-community-score"><Star fill="currentColor" size={23}/><strong>4.8<span> / 5</span></strong></div><small>Concept-only sample rating</small><Link href="/register" className="ym-btn ym-btn-primary"><Users size={18}/> Join the Community <ArrowRight size={17}/></Link></div></section>
         </div>
       </main>
-      <footer className="ym-footer"><div className="ym-footer-brand"><BookOpenText size={34}/><span><b>YOMIKURA <span lang="ja">読み蔵</span></b><small>Read. Discover. Collect.<br/>A home for manga lovers worldwide.</small></span></div><div className="ym-footer-links"><a href="#trending">Browse Manga</a><a href="#genres">Genres</a><Link href="/login">Library</Link><Link href="/author/apply">For Creators</Link><Link href="/register">Join</Link></div><span className="ym-footer-copy">© 2026 YOMIKURA 読み蔵 · Design preview</span></footer>
+      <footer className="ym-footer">
+        <div className="ym-footer-inner">
+          <div className="ym-footer-top">
+            <div className="ym-footer-brand">
+              <div className="ym-footer-mark"><BookOpenText size={34}/><span lang="ja">読</span></div>
+              <div><b>YOMIKURA <span lang="ja">読み蔵</span></b><p>Where stories find their readers.</p><small>Discover manga and light novels in a calm, artful reading space.</small></div>
+            </div>
+            <nav className="ym-footer-columns" aria-label="Footer navigation">
+              <div className="ym-footer-col"><h3>Explore <span lang="ja">探す</span></h3><a href="#trending">Trending Titles</a><a href="#genres">Genres & Categories</a><a href="#updates">Latest Chapters</a></div>
+              <div className="ym-footer-col"><h3>Readers <span lang="ja">読む</span></h3><Link href="/login">My Library</Link><Link href="/login">Continue Reading</Link><Link href="/register">Create Account</Link></div>
+              <div className="ym-footer-col"><h3>Creators <span lang="ja">作る</span></h3><Link href="/author/apply">Become an Author</Link><Link href="/register">Join the Community</Link><a href="#top">Back to Top</a></div>
+            </nav>
+          </div>
+          <div className="ym-footer-bottom"><small>© 2026 YOMIKURA 読み蔵. Original YOMIKURA interface.</small><span>UI preview · Fictional showcase titles · Only authorized content will be published.</span></div>
+        </div>
+      </footer>
     </div>
   );
 }
