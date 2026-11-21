@@ -28,7 +28,7 @@ function subscribe(callback: () => void) {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const theme = useSyncExternalStore(subscribe, getTheme, () => "light");
+  const theme = useSyncExternalStore<Theme>(subscribe, getTheme, () => "light");
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
 
   const setTheme = (next: Theme) => {
