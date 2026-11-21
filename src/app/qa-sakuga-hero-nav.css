@@ -1,0 +1,234 @@
+/*
+ * QA-017 — featured banner controls integrated into the artwork
+ * User-approved direction: subtle < > at opposite hero edges, dots in the
+ * bottom-right corner, no separate pagination strip and no CTA overlap.
+ * Uses original vendored Sakuga VFX <sakuga-button variant="secondary">.
+ * This file loads AFTER the historical hero CSS, superseding old control rules.
+ */
+
+/* Keep illustration clipped to the backdrop, NOT the control's effects. */
+.ym-home .ym-hero,
+:root:not([data-theme="dark"]) .ym-home .ym-hero {
+  position: relative;
+  overflow: visible !important;
+}
+.ym-home .ym-hero-scenery {
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.ym-home .ym-hero-copy {
+  position: relative;
+  z-index: 5;
+}
+.ym-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Parent layer does not intercept primary CTA links, selection, or scrolling.
+   Only the two real Sakuga controls accept pointer events. */
+.ym-home .ym-hero-edge-nav {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  pointer-events: none;
+}
+.ym-home .ym-hero-arrow {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  pointer-events: auto;
+  --sk-r: 14px;
+  --sk-bw: 1px;
+  --sk-alt-line: var(--ym-line-strong);
+  --sk-alt-sh: none;
+  --sk-card: var(--ym-panel);
+  --sk-ink: var(--ym-violet);
+  --sk-acc: var(--ym-pink);
+}
+.ym-home .ym-hero-arrow--prev { left: clamp(16px, 1.7vw, 31px); }
+.ym-home .ym-hero-arrow--next { right: clamp(16px, 1.7vw, 31px); }
+.ym-home .ym-hero-arrow .sakuga-action-wrap,
+.ym-home .ym-hero-arrow .sakuga-action {
+  display: inline-flex;
+  width: 48px !important;
+  height: 48px;
+  min-width: 0 !important;
+  align-items: center;
+  justify-content: center;
+}
+.ym-home .ym-hero-arrow .sakuga-action::part(button) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 48px !important;
+  width: 48px !important;
+  min-height: 48px !important;
+  height: 48px !important;
+  padding: 0 !important;
+  border: 1px solid var(--ym-line-strong) !important;
+  border-radius: 14px !important;
+  color: var(--ym-ink) !important;
+  background: color-mix(in srgb, var(--ym-panel) 87%, transparent) !important;
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--ym-ink) 13%, transparent) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+.ym-home .ym-hero-arrow .sakuga-action::part(button):focus-visible {
+  outline: 3px solid var(--ym-violet);
+  outline-offset: 3px;
+}
+.ym-home .ym-hero-arrow .sakuga-fallback {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: 1px solid var(--ym-line-strong);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ym-panel) 87%, transparent);
+  color: var(--ym-ink);
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--ym-ink) 13%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.ym-home .ym-hero-arrow .sakuga-fallback:focus-visible {
+  outline: 3px solid var(--ym-violet);
+  outline-offset: 3px;
+}
+.ym-home .ym-hero-arrow svg {
+  display: block;
+  flex-shrink: 0;
+  stroke-width: 2.2;
+}
+.ym-home .ym-hero-arrow:hover .sakuga-fallback {
+  border-color: var(--ym-pink);
+}
+
+/* Dots stay discreet and easy to tap. They do not have a second navigation
+   strip, and do not contain animated arrows that would obscure the artwork. */
+.ym-home .ym-hero-indicators {
+  position: absolute;
+  z-index: 8;
+  bottom: 17px;
+  right: clamp(24px, 2.2vw, 42px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 37px;
+  padding: 3px 7px;
+  border: 1px solid color-mix(in srgb, var(--ym-line-strong) 85%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ym-paper) 79%, transparent);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--ym-ink) 10%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.ym-home .ym-hero-indicators button {
+  display: inline-grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  min-width: 29px;
+  min-height: 29px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.ym-home .ym-hero-indicators .ym-hero-indicator-dot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ym-line-strong);
+  transition: width 180ms ease, height 180ms ease, transform 180ms ease, background 180ms ease;
+}
+.ym-home .ym-hero-indicators button:hover .ym-hero-indicator-dot {
+  background: var(--ym-violet);
+  transform: scale(1.15);
+}
+.ym-home .ym-hero-indicators button.is-current .ym-hero-indicator-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--ym-pink);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ym-violet) 25%, transparent);
+}
+.ym-home .ym-hero-indicators button:focus-visible {
+  outline: 2px solid var(--ym-violet);
+  outline-offset: 0;
+}
+
+/* At tablet and small mobile widths, arrows move down into a reserved control
+   lane, so they never sit on the title, summary, or CTA actions. */
+@media (max-width: 780px) {
+  .ym-home .ym-hero,
+  :root:not([data-theme="dark"]) .ym-home .ym-hero {
+    box-sizing: border-box;
+    min-height: 480px !important;
+    padding-bottom: 84px !important;
+  }
+  .ym-home .ym-hero-arrow {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+    width: 42px;
+    height: 42px;
+  }
+  .ym-home .ym-hero-arrow--prev { left: 17px; }
+  .ym-home .ym-hero-arrow--next { right: 17px; }
+  .ym-home .ym-hero-arrow .sakuga-action-wrap,
+  .ym-home .ym-hero-arrow .sakuga-action {
+    width: 42px !important;
+    height: 42px !important;
+  }
+  .ym-home .ym-hero-arrow .sakuga-action::part(button) {
+    width: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    height: 42px !important;
+    border-radius: 12px !important;
+  }
+  .ym-home .ym-hero-arrow .sakuga-fallback {
+    width: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+  .ym-home .ym-hero-indicators {
+    right: 74px;
+    bottom: 18px;
+    min-height: 38px;
+  }
+}
+@media (max-width: 540px) {
+  .ym-home .ym-hero,
+  :root:not([data-theme="dark"]) .ym-home .ym-hero {
+    min-height: 490px !important;
+    padding-bottom: 83px !important;
+  }
+  .ym-home .ym-hero-arrow--prev { left: 12px; }
+  .ym-home .ym-hero-arrow--next { right: 12px; }
+  .ym-home .ym-hero-indicators { right: 65px; bottom: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ym-home .ym-hero-indicators .ym-hero-indicator-dot {
+    transition: none !important;
+    transform: none !important;
+  }
+}
