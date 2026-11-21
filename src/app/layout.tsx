@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
 import "@/app/globals.css";
+import "@/app/sakuga-interaction-guard.css";
 
 export const metadata: Metadata = {
   title: { default: "YOMIKURA 読み蔵", template: "%s | YOMIKURA 読み蔵" },
