@@ -40,8 +40,14 @@ export function SakugaSearch({
   }, []);
 
   useEffect(() => {
-    const host = elementRef.current;
-    if (host && host.value !== value) host.value = value;
+    let active = true;
+    const sync = () => {
+      const host = elementRef.current;
+      if (active && host && host.value !== value) host.value = value;
+    };
+    if (window.customElements.get("sakuga-input")) sync();
+    else void window.customElements.whenDefined("sakuga-input").then(sync);
+    return () => { active = false; };
   }, [value]);
 
   return <>
@@ -102,9 +108,16 @@ export function SakugaFormatTabs({
   }, []);
 
   useEffect(() => {
-    const index = choices.findIndex((item) => item.value === value);
-    const element = tabsRef.current;
-    if (element && index >= 0 && element.selected !== index) element.selected = index;
+    let active = true;
+    const sync = () => {
+      const index = choices.findIndex((item) => item.value === value);
+      const element = tabsRef.current;
+      if (active && element && index >= 0 && element.selected !== index)
+        element.selected = index;
+    };
+    if (window.customElements.get("sakuga-tabs")) sync();
+    else void window.customElements.whenDefined("sakuga-tabs").then(sync);
+    return () => { active = false; };
   }, [value]);
 
   return <div className="ym-format-tools" aria-label="Filter titles by format">
