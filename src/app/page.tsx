@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, BookOpenText, Bookmark, ChevronDown, House, Compass, Drama, Flame, Heart, Layers, Menu, Moon, Search, Star, Sun, Sword, WandSparkles, Zap, Coffee, Smile, Telescope, Ghost, Users, PlayCircle } from "lucide-react";
+import { ArrowRight, BookOpen, BookOpenText, Bookmark, ChevronDown, ChevronLeft, ChevronRight, House, Compass, Drama, Flame, Heart, Layers, Menu, Moon, Search, Star, Sun, Sword, WandSparkles, Zap, Coffee, Smile, Telescope, Ghost, Users, PlayCircle } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { SakugaAction } from "@/components/sakuga-action";
 import { SakugaSearch, SakugaFormatTabs, SakugaRatingDemo, type FormatFilter } from "@/components/sakuga-experiences";
@@ -10,6 +10,7 @@ import "./home-experience.css";
 import "./qa-readability.css";
 import "./qa-clean-art-and-sakuga.css";
 import "./qa-header-carousel.css";
+import "./qa-sakuga-hero-nav.css";
 
 type Book = { title: string; jp: string; tags: string[]; type: "Manga" | "Light Novel"; rating: string; change: string; art: string; chapter: string; progress: number };
 const books: Book[] = [
@@ -60,6 +61,7 @@ export default function Home() {
   const [search,setSearch] = useState("");
   const [genre,setGenre] = useState("All");
   const [format,setFormat] = useState<FormatFilter>("all");
+  const [featuredIndex,setFeaturedIndex] = useState(0);
   const [menu,setMenu] = useState(false);
   const dark = theme === "dark";
   const selection = dark ? darkSelection : lightSelection;
@@ -71,7 +73,7 @@ export default function Home() {
     {title:"The Sakura Archive",jp:"桜のアーカイブ",summary:"A quiet girl, a forgotten library, and a book that can rewrite time. A romantic fantasy about memory, loss, and second chances."},
     {title:"Blue Summer Letters",jp:"青い夏の手紙",summary:"An unexpected letter reopens a summer of treasured memories."}
   ];
-  const featuredBook = featured[0];
+  const featuredBook = featured[featuredIndex % featured.length];
   return (
     <div className="ym-home">
       <header className="ym-nav">
@@ -89,15 +91,38 @@ export default function Home() {
         <button className="ym-mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu}><Menu size={24}/></button>
       </header>
       <main id="top">
-        <section className="ym-hero" aria-label="Featured reading concept">
+        <section className="ym-hero" aria-label="Featured reading concept" aria-roledescription="carousel">
           <div className="ym-hero-scenery" aria-hidden="true"><span className="ym-hero-moon"/><span className="ym-hero-art"/><span className="ym-hero-petals"/><span className="ym-hero-kanji">物語を開こう</span></div>
-          <div className="ym-hero-copy">
+          <div className="ym-hero-copy" aria-live="polite" aria-atomic="true">
             <span className="ym-featured-label">FEATURED <span lang="ja">— 注目作品</span></span>
             <h1>{featuredBook.title}</h1>
             <p className="ym-hero-jp" lang="ja">{featuredBook.jp}</p>
             {dark&&<p className="ym-hero-meta"><BookOpen size={15}/> Manga <span>Fantasy / Action / Drama</span></p>}
             <p className="ym-hero-description">{featuredBook.summary}</p>
             <div className="ym-hero-actions"><SakugaAction type="button" onClick={()=>document.getElementById("trending")?.scrollIntoView({behavior:"smooth"})}><BookOpen size={18}/> {dark?"Start Reading":"Read Now"} <ArrowRight size={17}/></SakugaAction><Link href="/login" className="ym-btn ym-btn-secondary"><Bookmark size={17}/> {dark?"Browse Collection":"Add to Library"}</Link></div>
+          </div>
+          <div className="ym-hero-edge-nav" role="group" aria-label="Featured story navigation">
+            <div className="ym-hero-arrow ym-hero-arrow--prev">
+              <SakugaAction type="button" variant="secondary" onClick={()=>setFeaturedIndex(i=>(i+featured.length-1)%featured.length)}>
+                <ChevronLeft size={22} aria-hidden="true"/>
+                <span className="ym-visually-hidden">Previous featured story</span>
+              </SakugaAction>
+            </div>
+            <div className="ym-hero-arrow ym-hero-arrow--next">
+              <SakugaAction type="button" variant="secondary" onClick={()=>setFeaturedIndex(i=>(i+1)%featured.length)}>
+                <ChevronRight size={22} aria-hidden="true"/>
+                <span className="ym-visually-hidden">Next featured story</span>
+              </SakugaAction>
+            </div>
+          </div>
+          <div className="ym-hero-indicators" role="group" aria-label="Choose featured story">
+            {featured.map((story,i)=><button
+              key={story.title} type="button"
+              className={i===featuredIndex?"is-current":""}
+              onClick={()=>setFeaturedIndex(i)}
+              aria-label={`Show featured story ${i+1}: ${story.title}`}
+              aria-current={i===featuredIndex?"true":undefined}
+            ><span className="ym-hero-indicator-dot" aria-hidden="true"/></button>)}
           </div>
         </section>
         <section className="ym-categories" id="genres">
