@@ -1,0 +1,10 @@
+/* Sakuga VFX MIT-attributed bounded effects on links, genre tiles, cards, theme and form controls. */
+.ym-sakuga-ink-host{position:relative!important}
+.ym-sakuga-local-canvas{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  max-width:100%!important;display:block!important;pointer-events:none!important;
+  user-select:none!important;z-index:7!important;border-radius:inherit!important;
+  clip-path:inset(0 round 7px)
+}
+.ym-home :is(.ym-category,.ym-title-card,.ym-reading-item,.ym-catalog-book,.ym-catalog-chapter).ym-sakuga-ink-host{isolation:isolate}
+@media(prefers-reduced-motion:reduce){.ym-sakuga-local-canvas{display:none!important}}
