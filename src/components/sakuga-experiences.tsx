@@ -163,7 +163,7 @@ export function SakugaRatingDemo() {
         // Original Sakuga toast is a 236px one-line component.
         // Keep the animated message concise; permanent disclaimer stays nearby.
         const message = next > 0
-          ? `Demo rating: ${next}/5 stars`
+          ? `Demo: ${next}/5 stars`
           : "Demo rating cleared";
         if (window.customElements.get("sakuga-toast") && toastRef.current) {
           setFallbackNotice("");
@@ -194,7 +194,7 @@ export function SakugaRatingDemo() {
         aria-pressed={rating === star}
         onClick={() => {
           setRating(star);
-          setFallbackNotice(`Demo rating: ${star}/5 stars`);
+          setFallbackNotice(`Demo: ${star}/5 stars`);
         }}
       >{star <= rating ? "★" : "☆"}</button>)}
     </div>
