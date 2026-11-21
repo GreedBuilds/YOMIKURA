@@ -16,12 +16,12 @@ type Fields = { fullName: string; email: string; password: string; confirm: stri
 const initialFields: Fields = { fullName: "", email: "", password: "", confirm: "", penName: "", portfolio: "", bio: "", message: "" };
 
 const pageCopy: Record<AuthMode, { label: string; title: string; subtitle: string }> = {
-  login: { label: "SIGN IN", title: "Welcome back.", subtitle: "The next chapter is waiting right where you left it." },
-  register: { label: "CREATE ACCOUNT", title: "Your story starts here.", subtitle: "Create a free Reader account and build a library of stories you love." },
-  forgot: { label: "ACCOUNT RECOVERY", title: "Forgot your password?", subtitle: "Enter your email address to request a secure reset link." },
-  verify: { label: "EMAIL VERIFICATION", title: "Check your inbox.", subtitle: "Confirm your email address to complete your YOMIKURA account." },
-  reset: { label: "RESET PASSWORD", title: "Write a new beginning.", subtitle: "Choose a new password for your account." },
-  author: { label: "CREATOR STUDIO", title: "Become an author.", subtitle: "Tell us about the original stories you want to share with readers." },
+  login: { label: "ログイン · SIGN IN", title: "Welcome Back", subtitle: "Log in to your YOMIKURA account." },
+  register: { label: "アカウント作成 · CREATE ACCOUNT", title: "Create an Account", subtitle: "Join YOMIKURA 読み蔵 and be part of a community that reads, follows, and creates." },
+  forgot: { label: "パスワード再設定 · ACCOUNT RECOVERY", title: "Forgot Your Password?", subtitle: "Enter your email and we’ll send you a secure password reset link." },
+  verify: { label: "メール認証 · EMAIL VERIFICATION", title: "Verify Your Email", subtitle: "Check your inbox for your email verification link." },
+  reset: { label: "パスワード再設定 · RESET PASSWORD", title: "Reset Your Password", subtitle: "Choose a new password for your account." },
+  author: { label: "作家申請 · AUTHOR APPLICATION", title: "Become a Creator on YOMIKURA", subtitle: "Share your original manga or light novel work and apply to become a creator." },
 };
 
 type FieldName = keyof Fields;
@@ -93,7 +93,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
   return (
     <AuthShell mode={mode} {...section}>
       <form onSubmit={submit} className="auth-form">
-        {mode === "register" && <Field label="Display name" name="fullName" placeholder="How should we call you?" autoComplete="nickname" required icon={<UserRound size={18}/>} {...props("fullName")} />}
+        {mode === "register" && <Field label="Full Name" name="fullName" placeholder="Enter your name" autoComplete="nickname" required icon={<UserRound size={18}/>} {...props("fullName")} />}
 
         {(mode === "login" || mode === "register" || mode === "forgot" || mode === "verify") && emailField}
         {(mode === "login" || mode === "register" || mode === "reset") && passwordField}
@@ -154,7 +154,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
         )}
       </form>
 
-      {mode === "login" && <p className="auth-switch">New to YOMIKURA? <Link href="/register">Create an account <ArrowRight size={15}/></Link></p>}
+      {mode === "login" && <p className="auth-switch">Don’t have an account? <Link href="/register">Create an account <ArrowRight size={15}/></Link></p>}
       {mode === "register" && <p className="auth-switch">Already have an account? <Link href="/login">Log in <ArrowRight size={15}/></Link></p>}
       {(mode === "forgot" || mode === "verify" || mode === "reset") && <p className="auth-switch"><Link href="/login"><ArrowLeft size={15}/> Return to login</Link></p>}
       {mode === "author" && <p className="auth-switch">Not registered yet? <Link href="/register">Create a reader account <ArrowRight size={15}/></Link></p>}
