@@ -83,3 +83,51 @@
 @media(max-width:590px){.ym-nav{height:auto;min-height:56px;flex-wrap:wrap;padding:9px 13px}.ym-brand{flex:1}.ym-brand small{font-size:8px}.ym-search{order:5;flex:1 0 100%;height:34px;margin-top:4px}.ym-hero{height:340px!important}.ym-hero-copy{margin-left:45px!important;max-width:none;width:75%!important;padding-top:25px!important}.ym-hero h1{font-size:34px!important}.ym-hero-description{font-size:11px}.ym-hero-art{width:72%!important;right:-24%!important;opacity:.32!important}.ym-hero-kanji{font-size:11px;right:3%;top:12px}.ym-hero-nav{width:25px;height:31px}.ym-hero-prev{left:7px}.ym-hero-next{right:7px}.ym-hero-dots{right:12%;bottom:8px}.ym-featured-label{font-size:9px}.ym-hero-jp{font-size:13px}.ym-btn{font-size:10px;min-height:30px;padding:7px 9px;gap:5px}.ym-hero-actions{gap:7px}.ym-categories{padding:12px 14px;gap:9px}.ym-cat-intro h2{font-size:19px}.ym-category{height:67px;min-width:96px}.ym-trending,.ym-dashboard{padding-left:12px;padding-right:12px}.ym-title-grid,:root:not([data-theme="dark"]) .ym-title-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ym-title-card--dark{height:178px}.ym-title-info strong{font-size:15px}.ym-title-card--light{min-height:154px;height:auto;flex-direction:column}.ym-title-card--light .ym-cover{width:100%;height:110px}.ym-title-card--light .ym-title-info{padding:5px}.ym-title-card--light .ym-title-info strong{font-size:13px}.ym-title-card--light .ym-title-jp{display:none}.ym-reading-list{grid-template-columns:1fr 1fr}.ym-reading-item .ym-cover{width:54px}.ym-reading-percent{display:none}.ym-dashboard,:root:not([data-theme="dark"]) .ym-dashboard{grid-template-columns:1fr;gap:14px}.ym-reading,:root:not([data-theme="dark"]) .ym-reading{grid-column:auto}.ym-reading-list,:root:not([data-theme="dark"]) .ym-reading-list{display:flex;flex-direction:column}.ym-updates,.ym-community{padding:7px 10px}.ym-footer{padding:19px 16px;gap:14px}.ym-footer-links{justify-content:flex-start;gap:12px}}
 @media(max-width:370px){.ym-brand b{font-size:17px}.ym-user{display:none}.ym-title-grid{grid-template-columns:1fr}.ym-hero-copy{width:82%!important}.ym-hero h1{font-size:29px!important}.ym-section-more{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.ym-home *,.ym-home *:before,.ym-home *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Fidelity pass: use REAL artwork cropped from the user-approved generated mockups.
+   The artwork is concept material, not a live manga catalog or published third-party media. */
+.ym-hero-art,
+:root[data-theme="dark"] .ym-hero-art,
+:root:not([data-theme="dark"]) .ym-hero-art {
+  top:0!important;right:0!important;width:74%!important;height:100%!important;
+  border:0!important;box-shadow:none!important;transform:none!important;
+  opacity:1!important;background-repeat:no-repeat;background-size:cover;
+  background-position:right center;filter:none!important;
+}
+.ym-hero-art {background-image:url("/art/home-hero-light.webp");}
+:root[data-theme="dark"] .ym-hero-art {background-image:url("/art/home-hero-dark.webp");}
+.ym-hero-moon,.ym-hero-petals,.ym-hero-kanji {display:none!important}
+.ym-hero-scenery::after {background:linear-gradient(90deg,#fff9fd 0%,rgba(255,249,253,.94) 25%,rgba(255,249,253,.38) 49%,transparent 76%)!important}
+:root[data-theme="dark"] .ym-hero-scenery::after {background:linear-gradient(90deg,#1f1827 0%,rgba(31,24,39,.96) 24%,rgba(31,24,39,.46) 49%,transparent 77%)!important}
+.ym-cover,.ym-title-card .ym-cover,:root[data-theme="dark"] .ym-cover{
+  background-repeat:no-repeat;
+  background-color:var(--ym-panel);
+  filter:none!important;
+}
+.ym-cover--night,.ym-cover--echo,.ym-cover--school,.ym-cover--craft,.ym-cover--crimson{
+  background-image:url("/art/home-covers-dark.webp")!important;
+  background-size:500% 100%!important;
+}
+.ym-cover--night{background-position:0% 50%!important}
+.ym-cover--echo{background-position:25% 50%!important}
+.ym-cover--school{background-position:50% 50%!important}
+.ym-cover--craft{background-position:75% 50%!important}
+.ym-cover--crimson{background-position:100% 50%!important}
+.ym-cover--sakura,.ym-cover--vow,.ym-cover--summer,.ym-cover--moonlit,.ym-cover--striker,.ym-cover--snow{
+  background-image:url("/art/home-covers-light.webp")!important;
+  background-size:600% 100%!important;
+}
+.ym-cover--sakura{background-position:0% 50%!important}
+.ym-cover--vow{background-position:20% 50%!important}
+.ym-cover--summer{background-position:40% 50%!important}
+.ym-cover--moonlit{background-position:60% 50%!important}
+.ym-cover--striker{background-position:80% 50%!important}
+.ym-cover--snow{background-position:100% 50%!important}
+@media(max-width:780px){
+  .ym-hero-art,:root[data-theme="dark"] .ym-hero-art,:root:not([data-theme="dark"]) .ym-hero-art{
+     width:100%!important;right:-17%!important;opacity:.78!important;
+  }
+  .ym-hero-scenery::after{background:linear-gradient(90deg,#fff9fd 0%,rgba(255,249,253,.93) 38%,rgba(255,249,253,.40) 74%,transparent)!important}
+  :root[data-theme="dark"] .ym-hero-scenery::after{background:linear-gradient(90deg,#1f1827 0%,rgba(31,24,39,.95) 38%,rgba(31,24,39,.46) 77%,transparent)!important}
+}
