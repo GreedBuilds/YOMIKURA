@@ -264,7 +264,7 @@
   .ym-theme-effect .sakuga-action::part(button) { padding: 7px 10px !important; }
 }
 @media (max-width: 590px) {
-  .ym-theme-effect .sakuga-action::part(button) span,
+  .ym-theme-effect .sakuga-action > span,
   .ym-theme-effect .sakuga-fallback span { display: none; }
   .ym-theme-effect .sakuga-action { min-width: 42px; }
   .ym-format-tools { overflow-x: auto; padding-bottom: 15px; }
