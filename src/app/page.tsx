@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, BookOpenText, Bookmark, ChevronDown, ChevronLeft, ChevronRight, House, Compass, Drama, Flame, Heart, Layers, Menu, Moon, Search, Star, Sun, Sword, WandSparkles, Zap, Coffee, Smile, Telescope, Ghost, Users, PlayCircle } from "lucide-react";
+import { ArrowRight, BookOpen, BookOpenText, Bookmark, ChevronDown, House, Compass, Drama, Flame, Heart, Layers, Menu, Moon, Search, Star, Sun, Sword, WandSparkles, Zap, Coffee, Smile, Telescope, Ghost, Users, PlayCircle } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { SakugaAction } from "@/components/sakuga-action";
 import { SakugaSearch, SakugaFormatTabs, SakugaRatingDemo, type FormatFilter } from "@/components/sakuga-experiences";
@@ -60,7 +60,6 @@ export default function Home() {
   const [search,setSearch] = useState("");
   const [genre,setGenre] = useState("All");
   const [format,setFormat] = useState<FormatFilter>("all");
-  const [featuredIndex,setFeaturedIndex] = useState(0);
   const [menu,setMenu] = useState(false);
   const dark = theme === "dark";
   const selection = dark ? darkSelection : lightSelection;
@@ -72,7 +71,7 @@ export default function Home() {
     {title:"The Sakura Archive",jp:"桜のアーカイブ",summary:"A quiet girl, a forgotten library, and a book that can rewrite time. A romantic fantasy about memory, loss, and second chances."},
     {title:"Blue Summer Letters",jp:"青い夏の手紙",summary:"An unexpected letter reopens a summer of treasured memories."}
   ];
-  const featuredBook = featured[featuredIndex % featured.length];
+  const featuredBook = featured[0];
   return (
     <div className="ym-home">
       <header className="ym-nav">
@@ -101,17 +100,6 @@ export default function Home() {
             <div className="ym-hero-actions"><SakugaAction type="button" onClick={()=>document.getElementById("trending")?.scrollIntoView({behavior:"smooth"})}><BookOpen size={18}/> {dark?"Start Reading":"Read Now"} <ArrowRight size={17}/></SakugaAction><Link href="/login" className="ym-btn ym-btn-secondary"><Bookmark size={17}/> {dark?"Browse Collection":"Add to Library"}</Link></div>
           </div>
         </section>
-        <div className="ym-featured-pagination" role="group" aria-label="Featured stories navigation">
-          <div className="ym-featured-pagination-label">
-            <span>FEATURED STORIES <span lang="ja">注目作品</span></span>
-            <strong>{String(featuredIndex+1).padStart(2,"0")} / {String(featured.length).padStart(2,"0")}</strong>
-          </div>
-          <div className="ym-hero-controls">
-            <button type="button" className="ym-hero-nav ym-hero-prev" aria-label="Previous featured title" onClick={()=>setFeaturedIndex(v=>(v+featured.length-1)%featured.length)}><ChevronLeft size={22}/></button>
-            <div className="ym-hero-dots" aria-label="Featured title selection">{featured.map((b,i)=><button type="button" key={b.title} className={i===featuredIndex?"is-selected":""} onClick={()=>setFeaturedIndex(i)} aria-label={`View ${b.title}`} aria-current={i===featuredIndex?"true":undefined}/>)}</div>
-            <button type="button" className="ym-hero-nav ym-hero-next" aria-label="Next featured title" onClick={()=>setFeaturedIndex(v=>(v+1)%featured.length)}><ChevronRight size={22}/></button>
-          </div>
-        </div>
         <section className="ym-categories" id="genres">
           <div className="ym-cat-intro"><h2>{dark?"Explore by Category":"Categories"}</h2><p>{dark?"作品カテゴリから探す":"Browse manga by what you love."}</p></div>
           <div className="ym-cat-row">
