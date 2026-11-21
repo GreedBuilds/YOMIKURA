@@ -9,6 +9,7 @@ import { SakugaSearch, SakugaFormatTabs, SakugaRatingDemo, type FormatFilter } f
 import "./home-experience.css";
 import "./qa-readability.css";
 import "./qa-clean-art-and-sakuga.css";
+import "./qa-header-carousel.css";
 
 type Book = { title: string; jp: string; tags: string[]; type: "Manga" | "Light Novel"; rating: string; change: string; art: string; chapter: string; progress: number };
 const books: Book[] = [
