@@ -14,7 +14,7 @@ Manga and light novels, guest-accessible public reading, account-synced reader d
 | 00 — Research | Review source references, reuse rights and architectural risks | Reference and licensing decisions recorded | In progress |
 | 01 — Requirements | Stories, roles, permissions, data schema | Backlog and access matrix approved | Planned |
 | 02 — Design | Washi Light and Sumi Dark UI, manga styling, responsive screens | Screens and interaction states reviewed | In progress — auth UI drafted |
-| 03 — Repository & CI | Git structure, tooling, linting, test skeleton | Reproducible build with green CI | In progress — build unverified |
+| 03 — Repository & CI | Git structure, tooling, linting, test skeleton | Reproducible build with green CI | In progress — CI green; lockfile and browser tests pending |
 | 04 — Identity | Auth, sessions, RLS, role assignment | Guest/Reader/Author/Admin access tests pass | Planned |
 | 05 — Discovery | Home, catalog, search, filtering, title detail | Browse flows work on desktop and mobile | Planned |
 | 06 — Readers | Manga page reader and novel text reader | RTL/LTR/vertical navigation works; accessible controls | Planned |

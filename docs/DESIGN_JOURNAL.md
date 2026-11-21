@@ -77,3 +77,12 @@ No identity provider, database, author-approval workflow or production hosting i
 
 **Next actions:** Resolve dependency lockfile, check CI build, inspect responsive browser screenshots, add Supabase Auth with secure callback and server-side RLS/ownership controls after setup.
 
+
+## Entry 005 — CI Verification — 2026-11-21
+
+**Branch:** `development`  
+**Status:** Automated build checks passed; browser/production authentication tests pending.
+
+GitHub Actions [run 44901147098](https://github.com/GreedBuilds/YOMIKURA/actions/runs/44901147098) completed successfully with Node 22: npm install, `tsc --noEmit`, ESLint, and `next build`. The earlier failed runs identified a JSX escaping issue and React theme-state lint/type issues; both were corrected before this successful run.
+
+The successful build proves source compilation and lint compliance, **not** live account functionality, pixel-perfect visual parity, accessibility certification, or production readiness.

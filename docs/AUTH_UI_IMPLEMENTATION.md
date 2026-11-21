@@ -48,7 +48,7 @@ They share one `window.SakugaFX` animation canvas. The original components switc
 - [x] Mobile layout breakpoints and reduced-motion styles authored
 - [x] Client-side password matching validation authored
 - [x] No false claims of successful authentication or publication
-- [ ] Dependency install and Next.js production build tested
+- [x] Dependency install, TypeScript, lint, and Next.js production build passed in GitHub Actions (2026-11-21)
 - [ ] Browser screenshots reviewed against generated mockups
 - [ ] Keyboard/screen-reader manual checks
 - [ ] Supabase project connected and OAuth verified
