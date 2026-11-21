@@ -179,6 +179,14 @@
 .ym-home .ym-cover--moonlit { background-position: 61.80% 50% !important; }
 .ym-home .ym-cover--striker { background-position: 80.90% 50% !important; }
 .ym-home .ym-cover--snow { background-position: 100% 50% !important; }
+/* The Washi sprite also contains printed "#2" labels along its top strip.
+   Zoom vertically and align to the bottom to exclude that strip from every cover. */
+.ym-home .ym-cover--sakura, .ym-home .ym-cover--vow,
+.ym-home .ym-cover--summer, .ym-home .ym-cover--moonlit,
+.ym-home .ym-cover--striker, .ym-home .ym-cover--snow {
+  background-size: 784.61% 135% !important;
+  background-position-y: 100% !important;
+}
 
 /* Larger manga covers; art gets breathing room and full-size genre/readability. */
 .ym-home .ym-title-grid,
