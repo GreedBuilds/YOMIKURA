@@ -1,7 +1,13 @@
 "use client";
 
-import { createElement, useEffect, useRef, useState } from "react";
+import { createElement, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+
+// A hydration-safe browser signal lets React portal feedback to <body>
+// without a synchronous setState-in-effect or server/client markup mismatch.
+function subscribeToHydration() { return () => {}; }
+function clientHydrationSnapshot() { return true; }
+function serverHydrationSnapshot() { return false; }
 
 type SakugaTextInput = HTMLElement & { value: string };
 type SakugaTabsHost = HTMLElement & { selected: number; value: string };
@@ -146,8 +152,7 @@ export function SakugaFormatTabs({
 export function SakugaRatingDemo() {
   const [rating, setRating] = useState(0);
   const [fallbackNotice, setFallbackNotice] = useState("");
-  const [feedbackMounted, setFeedbackMounted] = useState(false);
-  useEffect(() => { setFeedbackMounted(true); }, []);
+  const feedbackMounted = useSyncExternalStore(subscribeToHydration, clientHydrationSnapshot, serverHydrationSnapshot);
   const ratingRef = useRef<SakugaRatingHost | null>(null);
   const toastRef = useRef<SakugaToastHost | null>(null);
 
