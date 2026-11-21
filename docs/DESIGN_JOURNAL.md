@@ -63,3 +63,17 @@ The original private PHP project was reviewed for architecture and workflows. It
 - **Risks/blockers:**
 - **Status:** Proposed / Designed / Implemented / Tested / Approved
 - **Next action:**
+
+## Entry 004 — Authentication UI Implementation — 2026-11-21
+
+**Branch:** `development`  
+**Status:** Implemented in source; build and end-to-end testing pending.
+
+Built the initial Next.js 16 + React 19 + TypeScript/Tailwind project shell with responsive Login, Register, Forgot Password, Email Verification, Reset Password, and Author Application routes. Added a small preview homepage linking the pages. Applied Washi Light and Sumi Dark theme tokens, manga panel/brush motifs, and project-generated illustration crops.
+
+Imported the **original** Sakuga VFX `sakuga-button` and `sakuga-checkbox` custom elements from the official MIT-licensed repository with the upstream license preserved. Primary button, remember-me checkbox, and selected UI transitions follow the Sakuga design source; native validated text/password fields remain accessible.
+
+No identity provider, database, author-approval workflow or production hosting is connected. Forms intentionally report preview-only status, never successful account creation.
+
+**Next actions:** Resolve dependency lockfile, check CI build, inspect responsive browser screenshots, add Supabase Auth with secure callback and server-side RLS/ownership controls after setup.
+
