@@ -86,3 +86,17 @@ No identity provider, database, author-approval workflow or production hosting i
 GitHub Actions [run 44901147098](https://github.com/GreedBuilds/YOMIKURA/actions/runs/44901147098) completed successfully with Node 22: npm install, `tsc --noEmit`, ESLint, and `next build`. The earlier failed runs identified a JSX escaping issue and React theme-state lint/type issues; both were corrected before this successful run.
 
 The successful build proves source compilation and lint compliance, **not** live account functionality, pixel-perfect visual parity, accessibility certification, or production readiness.
+
+## Entry 006 — Graphify Code Knowledge Graph — 2026-11-21
+
+**Branch:** `development`  
+**Status:** Project integration files committed; Codespaces install and graph extraction not yet runtime-verified.
+
+- Confirmed official reference: `Graphify-Labs/graphify`; official PyPI package `graphifyy`.
+- Added `scripts/setup-graphify.sh` to install a pinned isolated CLI (v0.9.114), register the official project-scoped agent skill and VS Code Copilot integration, and generate `graphify-out/graph.json` / `graph.html` locally using `--code-only`.
+- Configured the Codespaces development environment to execute this script after npm dependencies are installed.
+- Excluded `graphify-out/` from Git to avoid committing private derived source relationships.
+- Documented safe operation and graph refresh in `docs/GRAPHIFY.md`.
+- Graphify maps the codebase. Manual user stories and the design journal still own product requirements and decisions; Graphify does not replace them.
+
+**Verification needed:** Run the setup script in the current Codespace, verify `graphify god-nodes --top 5` and open `graphify-out/graph.html`. No cloud graph sync, MCP service, or production runtime change.
