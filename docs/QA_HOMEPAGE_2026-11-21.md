@@ -40,3 +40,53 @@
 ## Release Rule
 
 `development` only. No PR, merge into `main`, or Production deployment without explicit approval.
+
+
+---
+
+## Second QA Pass — QA-008 through QA-012
+
+**Scope:** The second set of user screenshots identified design artifacts that were embedded in the picture files themselves, a doubled focus outline, repeated navigation icons, and very limited use of the official Sakuga VFX collection.
+
+| ID | Finding | Change on `development` | Verification needed |
+| --- | --- | --- | --- |
+| QA-008 | Baked carousel arrows, dots, buttons and dark line in featured image | Replace full-page screenshot crop with newly generated independent, text-free hero illustrations for both themes | Desktop/mobile screenshot check |
+| QA-009 | Tiny top bars, rank remnants, screenshot edges on sample art | Rebuild both cover sprites from only the illustrated interiors; replace screenshot-based atlas URLs | Inspect all 11 sample covers |
+| QA-010 | Double pink search focus outline | Single parent `:focus-within` border; suppress internal native/shadow input border; use the official Sakuga input animation | Keyboard/typing/focus test |
+| QA-011 | Same compass for Home and Explore | Distinct House for Home, Compass for Explore; keep common icon sizing | Header inspection |
+| QA-012 | Sakuga style not actually apparent throughout UI | Vendor and load original MIT-licensed input, tabs, rating, and toast in addition to existing button/checkbox; connect native search, content format filters, demo star rating and theme action | Real browser interaction checks |
+
+### New Assets
+
+- `public/art/yomikura-hero-dark.webp`
+- `public/art/yomikura-hero-light.webp`
+- `public/art/yomikura-covers-dark.webp`
+- `public/art/yomikura-covers-light.webp`
+
+The clean hero images were generated as artwork, *not screenshots of a completed webpage*. Cover sprites use painted portions only and contain **no embedded UI controls or printed ranking badges**. One HTML ranking badge remains per card.
+
+### Official Sakuga Components
+
+- `public/sakuga-vfx/button.js` — primary CTA and theme-action feedback
+- `public/sakuga-vfx/checkbox.js` — authentication forms
+- `public/sakuga-vfx/input.js` — search focus and typing dust
+- `public/sakuga-vfx/tabs.js` — functional manga/light-novel format filters
+- `public/sakuga-vfx/rating.js` — interactive **demo-only** star rating
+- `public/sakuga-vfx/toast.js` — feedback when demo rating changes
+
+These are upstream MIT-licensed components, not CSS animations masquerading as Sakuga. Original upstream notices remain under `public/sakuga-vfx/LICENSE`. We do not install the 500KB animated toggle in the compact header: a real Sakuga animated button is used for the theme action to preserve compact layout and performance.
+
+**Important:** Sample ratings, comments, manga, reading progress and account actions are not real backend data. The rating demo explicitly states **nothing is saved**; no success message implies a real submission.
+
+### Pending Acceptance Checks
+
+- [ ] Dark and light hero images have no dots, arrows, black bars, lettering or button fragments.
+- [ ] Every manga card and thumbnail contains art only, with one actual rank number where intended.
+- [ ] Search has one clear focus boundary, accepting typing without resetting the caret.
+- [ ] Home and Explore icons differ.
+- [ ] Sakuga search, category tabs, theme switch, rating and toast respond to keyboard/pointer events.
+- [ ] Filters work for All, Manga and Light Novels without fake database changes.
+- [ ] No horizontal overflow or broken assets at 320px, 390px, tablet and desktop.
+- [ ] CI and Vercel Preview pass on the exact final commit.
+
+Browser screenshots and interaction testing remain mandatory before calling these changes fully visually approved.
