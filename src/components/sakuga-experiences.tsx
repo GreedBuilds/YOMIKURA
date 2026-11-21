@@ -20,7 +20,7 @@ export function SakugaSearch({
 }) {
   const elementRef = useRef<SakugaTextInput | null>(null);
   const onChangeRef = useRef(onChange);
-  onChangeRef.current = onChange;
+  useEffect(() => { onChangeRef.current = onChange; }, [onChange]);
 
   useEffect(() => {
     let active = true;
@@ -86,7 +86,7 @@ export function SakugaFormatTabs({
 }) {
   const tabsRef = useRef<SakugaTabsHost | null>(null);
   const onChangeRef = useRef(onChange);
-  onChangeRef.current = onChange;
+  useEffect(() => { onChangeRef.current = onChange; }, [onChange]);
 
   useEffect(() => {
     let active = true;
