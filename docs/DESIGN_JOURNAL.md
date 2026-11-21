@@ -127,3 +127,23 @@ Seven user-reported visual issues were grouped into one design-fidelity pass: ca
 **Decision:** Prefer comfortable human-readable proportions over packing five miniature cards into every viewport width. Cards reflow across breakpoints; keep user-approved illustration assets and legitimate Sakuga effects. Footer navigation only links to existing routes and anchors.
 
 **Evidence and remaining work:** `docs/QA_HOMEPAGE_2026-11-21.md` maps each finding to a code change and browser acceptance checks. Automated source/CI and live Vercel Preview need to be checked on the final commit; do not claim pixel-perfect parity without screenshot comparison. No PR, merge or production release.
+
+## Entry 009 — Artwork Cleanup & Sakuga Integration — 2026-11-21
+
+**Branch:** `development`  
+**Status:** Implemented; final CI/preview and signed-in browser QA pending.
+
+The second user QA set (QA-008–012) identified screenshot-embedded carousel arrows, dots, rank borders and black strips; an extra search outline; duplicate Home/Explore icons; and insufficient real Sakuga VFX use.
+
+**Resolution:**
+- Generated new clean Sumi Dark and Washi Light hero illustrations with no UI text/controls.
+- Composed new cover sprites from illustrated character portions only, without screenshot borders or embedded ranking numbers.
+- Changed cover/background CSS references to standalone `yomikura-*.webp` assets while preserving the separate HTML rank badge.
+- Unified search focus to the outer search container; retained a native fallback input.
+- Assigned Home its own house icon; kept Explore's compass icon.
+- Installed original MIT-licensed Sakuga Input, Tabs, Rating and Toast components (in addition to Button and Checkbox), with React state bridges and fallbacks; tabs filter demo content, rating demonstrates effects without saving to a database, and theme uses a compact Sakuga action.
+- Preserved responsive QA-001–007 layout/typography changes and reduced-motion handling.
+
+**Tradeoff:** The upstream Sakuga Toggle component has a large animated sprite and tall effect margins, so the compact theme switch uses the official Sakuga Button instead of loading the heavy toggle into the header. Similarly, the original Sakuga Progress widget is not forced into tiny reading-progress cards.
+
+**Evidence:** `docs/QA_HOMEPAGE_2026-11-21.md`; GitHub CI and Vercel Preview must be verified at the final commit. No merge, PR or production release.
