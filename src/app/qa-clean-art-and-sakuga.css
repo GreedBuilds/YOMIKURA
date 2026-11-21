@@ -285,3 +285,77 @@
   .ym-home .ym-sakuga-search::part(input) { height: 37px; }
   .ym-sakuga-toast { left: 12px; bottom: 12px; }
 }
+
+/* QA-016 — Sakuga rating toast must stay ABOVE the footer.
+   The original fixed toast was nested inside the isolated <main> stacking
+   context. It is now portal-mounted as a direct child of <body>.
+   Colors are repeated here because CSS variables under .ym-home do not
+   inherit across that portal boundary. */
+.ym-feedback-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  isolation: isolate;
+  pointer-events: none;
+  overflow: visible;
+  color: #2d2139;
+  --ym-panel: #fff9fc;
+  --ym-ink: #2d2139;
+  --ym-violet: #8e639e;
+  --ym-pink: #eba3c8;
+  --ym-soft: #786382;
+  --sk-ink: #8e639e;
+  --sk-card: #fff9fc;
+  --sk-pri: #eba3c8;
+  --sk-pri-ink: #281b31;
+  --sk-acc: #eba3c8;
+  --sk-dim: #786382;
+  --sk-bw: 1px;
+  --sk-r: 10px;
+  --sk-sh: 0 8px 26px rgba(46, 25, 50, .19);
+}
+:root[data-theme="dark"] .ym-feedback-portal {
+  color: #f8edf5;
+  --ym-panel: #26212d;
+  --ym-ink: #f8edf5;
+  --ym-violet: #c899de;
+  --ym-pink: #f0a6ce;
+  --ym-soft: #c3b1c5;
+  --sk-ink: #c899de;
+  --sk-card: #282132;
+  --sk-pri: #f0a6ce;
+  --sk-pri-ink: #251329;
+  --sk-acc: #f0a6ce;
+  --sk-dim: #c3b1c5;
+  --sk-sh: 0 8px 26px rgba(6, 3, 10, .42);
+}
+.ym-feedback-portal .ym-sakuga-toast {
+  position: fixed;
+  z-index: 2;
+  left: max(20px, env(safe-area-inset-left));
+  right: auto;
+  top: auto;
+  bottom: max(86px, calc(env(safe-area-inset-bottom) + 70px));
+  width: 236px;
+  height: 56px;
+  pointer-events: auto;
+}
+.ym-feedback-portal .ym-fallback-notice {
+  position: fixed;
+  z-index: 2;
+  left: max(20px, env(safe-area-inset-left));
+  right: auto;
+  top: auto;
+  bottom: max(86px, calc(env(safe-area-inset-bottom) + 70px));
+  margin: 0;
+  max-width: min(300px, calc(100vw - 40px));
+  pointer-events: auto;
+  box-shadow: var(--sk-sh);
+}
+@media (max-width: 590px) {
+  .ym-feedback-portal .ym-sakuga-toast,
+  .ym-feedback-portal .ym-fallback-notice {
+    left: max(14px, env(safe-area-inset-left));
+    bottom: max(82px, calc(env(safe-area-inset-bottom) + 66px));
+  }
+}
