@@ -114,3 +114,16 @@ The successful build proves source compilation and lint compliance, **not** live
 - Preserved local uncommitted changes; did **not** rebuild/reset the running Codespace, merge, or deploy.
 
 **Remaining verification:** After the running Codespace has adopted the updated container config, verify one Next.js dev server on port 3000, no extra server on 3001, and browser QA loads normally.
+
+## Entry 008 — Consolidated Homepage QA-001 through QA-007 — 2026-11-21
+
+**Branch:** `development`  
+**Status:** Implementation committed, automated build and deployed-browser review to be verified.
+
+Seven user-reported visual issues were grouped into one design-fidelity pass: category spacing, duplicate numbers embedded in mockup cover crops, hero arrows, tiny lower-section text, overcompressed layout, weak footer, and missing visible washi/sumi textures.
+
+**Code changes:** Reworked homepage category filtering with an All Genres option, grouped carousel navigation, replaced the thin footer with Explore/Readers/Creators columns, added a dedicated responsive typography/layout stylesheet, improved card and progress sizes, and cropped the reference-derived cover sprites to hide printed ranking numerals while preserving the single HTML rank badge. Reinforced paper grain and halftone patterns without touching any future chapter reader rendering.
+
+**Decision:** Prefer comfortable human-readable proportions over packing five miniature cards into every viewport width. Cards reflow across breakpoints; keep user-approved illustration assets and legitimate Sakuga effects. Footer navigation only links to existing routes and anchors.
+
+**Evidence and remaining work:** `docs/QA_HOMEPAGE_2026-11-21.md` maps each finding to a code change and browser acceptance checks. Automated source/CI and live Vercel Preview need to be checked on the final commit; do not claim pixel-perfect parity without screenshot comparison. No PR, merge or production release.
