@@ -3,6 +3,8 @@ import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
 import "@/app/globals.css";
 import "@/app/sakuga-interaction-guard.css";
+import "@/app/sakuga-interaction-layer.css";
+import { SakugaInteractionLayer } from "@/components/sakuga-interaction-layer";
 
 export const metadata: Metadata = {
   title: { default: "YOMIKURA 読み蔵", template: "%s | YOMIKURA 読み蔵" },
@@ -14,7 +16,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider><SakugaInteractionLayer/>{children}</ThemeProvider>
         {/* Original MIT-licensed Sakuga VFX controls, vendored locally. */}
         <Script src="/sakuga-vfx/button.js" strategy="afterInteractive" />
         <Script src="/sakuga-vfx/checkbox.js" strategy="afterInteractive" />

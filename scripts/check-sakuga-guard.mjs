@@ -12,6 +12,8 @@ const homeGuard = read("src/app/qa-interaction-coverage.css");
 const hero = read("src/app/qa-sakuga-hero-nav.css");
 const auth = read("src/components/auth/auth-screen.tsx");
 const experience = read("src/components/sakuga-experiences.tsx");
+const sakugaLayer = read("src/components/sakuga-interaction-layer.tsx");
+const sakugaSurfaceCss = read("src/app/sakuga-interaction-layer.css");
 
 const checks = [
   ["global layer guard imported", () => assert.match(layout, /sakuga-interaction-guard\.css/)],
@@ -45,6 +47,24 @@ const checks = [
   ["original auth submit/remember controls used", () => {
     assert.match(auth, /<SakugaAction type="submit">/);
     assert.match(auth, /<SakugaCheckbox label="Remember me"/);
+  }],
+  ["Sakuga ink effects mounted globally and scoped to local controls", () => {
+    assert.match(layout, /SakugaInteractionLayer/);
+    assert.match(layout, /sakuga-interaction-layer\.css/);
+    assert.match(sakugaLayer, /document\.addEventListener\("pointerover"/);
+    assert.match(sakugaLayer, /document\.addEventListener\("pointerdown"/);
+    assert.match(sakugaLayer, /document\.addEventListener\("focusin"/);
+    assert.match(sakugaLayer, /prefers-reduced-motion/);
+    assert.match(sakugaLayer, /\.sakuga-action-wrap/);
+    assert.match(sakugaSurfaceCss, /pointer-events:none!important/);
+  }],
+  ["Sakuga surface modes on nav, genre cards, theme and catalog", () => {
+    assert.match(page, /data-sakuga-ink="panel"/);
+    assert.match(page, /data-sakuga-ink="card"/);
+    assert.match(catalogNavigation, /data-sakuga-ink="tab"/);
+    assert.match(catalogNavigation, /data-sakuga-ink="compact"/);
+    assert.match(catalogExperience, /data-sakuga-ink="panel"/);
+    assert.match(catalogExperience, /data-sakuga-ink="card"/);
   }],
   ["rating toast stays portal mounted", () => assert.match(experience, /createPortal\(/)],
 ];

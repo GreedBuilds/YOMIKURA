@@ -19,3 +19,7 @@ The `public/art/auth-washi.webp` and `public/art/auth-sumi.webp` illustrations o
 KomaEngine, Manga Viewer, Tuon Manga, Komu, and Prattyush Manga Reader informed architecture and UX research. No third-party application code from those repositories is included in this implementation.
 
 Any future reused code or third-party artwork requires a separate license and publishing-rights review.
+
+### YOMIKURA Sakuga link/card adaptation
+
+`src/components/sakuga-interaction-layer.tsx` adapts the original MIT-licensed Sakuga VFX ticks, lines, burst and kira motifs for semantic hyperlinks, genre tiles, manga cards and compact controls. These animations are project-specific adaptations, not official upstream Sakuga components. The original author's copyright and MIT license are retained above and in `public/sakuga-vfx/LICENSE`.

@@ -12,7 +12,7 @@ import { useEffect } from "react";
  */
 type Point={x:number;y:number};
 type State={canvas:HTMLCanvasElement;frame:number};
-const CLICKABLE="a[href],button,label.upload-drop";
+const CLICKABLE="a[href],button,label.upload-drop,label.check-line";
 const NATIVE=".sakuga-action-wrap,.sakuga-checkbox-wrap,.ym-sakuga-search,.ym-sakuga-tabs,.ym-sakuga-rating,sakuga-button,sakuga-tabs,sakuga-input,sakuga-rating,sakuga-checkbox";
 const limit=(n:number,min:number,max:number)=>Math.min(max,Math.max(min,n));
 const ease=(k:number)=>1-Math.pow(1-limit(k,0,1),3);

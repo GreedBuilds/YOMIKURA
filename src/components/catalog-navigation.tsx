@@ -21,25 +21,25 @@ export function CatalogHeader({search,onSearchChange}:{search:string;onSearchCha
   const [open,setOpen]=useState(false);
   const dark=theme==="dark";
   return <header className="ym-nav">
-    <Link href="/" className="ym-brand" aria-label="YOMIKURA homepage">
+    <Link href="/" data-sakuga-ink="compact" className="ym-brand" aria-label="YOMIKURA homepage">
       <span className="ym-brand-icon"><BookOpenText size={30}/></span>
       <span><b>YOMIKURA <i lang="ja">読み蔵</i></b><small>Manga & Light Novel Platform</small></span>
     </Link>
     <nav id="ym-primary-navigation" className={open?"ym-navlinks is-open":"ym-navlinks"} aria-label="Main navigation">
       {destinations.map(({href,label,Icon})=><Link
-        key={href} href={href} onClick={()=>setOpen(false)}
+        data-sakuga-ink="tab" key={href} href={href} onClick={()=>setOpen(false)}
         className={pathname===href?"ym-nav-selected":undefined}
         aria-current={pathname===href?"page":undefined}
       ><Icon size={17}/><span>{label}</span></Link>)}
     </nav>
     <label className="ym-search"><Search size={18}/><SakugaSearch value={search} onChange={onSearchChange}/><kbd>/</kbd></label>
-    <button type="button" className="ym-theme" onClick={()=>setTheme(dark?"light":"dark")}
+    <button type="button" data-sakuga-ink="compact" className="ym-theme" onClick={()=>setTheme(dark?"light":"dark")}
       aria-label={dark?"Switch to Washi Light":"Switch to Sumi Dark"}
       title={dark?"Switch to Washi Light":"Switch to Sumi Dark"}>
       {dark?<Moon size={18}/>:<Sun size={18}/>}<span>{dark?"Sumi Dark":"Washi Light"}</span>
     </button>
     <Link className="ym-user" href="/login" title="Log in to Yomikura" aria-label="Log in"><span>読</span></Link>
-    <button className="ym-mobile-menu" type="button" onClick={()=>setOpen(!open)} aria-label="Toggle navigation"
+    <button data-sakuga-ink="compact" className="ym-mobile-menu" type="button" onClick={()=>setOpen(!open)} aria-label="Toggle navigation"
       aria-controls="ym-primary-navigation" aria-expanded={open}><Menu size={24}/></button>
   </header>;
 }

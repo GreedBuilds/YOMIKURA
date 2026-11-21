@@ -213,3 +213,7 @@ The user reported two navigation regressions: selecting a genre unexpectedly mov
 **Implementation:** Extracted fictional catalog data for reuse; introduced `CatalogHeader` and `CatalogFooter`, dedicated `/explore`, `/genres`, and `/latest` preview pages; provided `/library` with an explicit login redirect until real auth is wired; replaced homepage hash links and scrolling handlers. Maintained Washi/Sumi design, safe Sakuga controls, responsive layouts, and original fictional content notices. Auth screens' Explore link now points to `/explore`.
 
 **Verification:** GitHub CI (typecheck, lint, build), Next.js route generation, and Vercel Preview on final commit; browser review needed for both themes and mobile/desktop. No change to `main`, production, or backend.
+
+## Entry 015 — Sakuga Required Without Overlapping (2026-11-21)
+
+QA screenshots exposed missing click animation on category tiles, primary nav and the theme toggle. Decision: retain official Sakuga Web Components where available, and add an MIT-attributed, element-bounded Canvas adaptation of the same wedges/speed lines/impact-ring/kira glint motifs for links, genre tiles, manga cards, footer, compact controls and auth form labels. The local canvas is noninteractive and limited to its own target. Reduced-motion and real semantic anchors/buttons are preserved. See `docs/SAKUGA_INTERACTION_AUDIT.md`. Changes limited to `development`, subject to CI and visual QA.

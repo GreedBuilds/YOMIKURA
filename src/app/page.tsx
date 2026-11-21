@@ -21,7 +21,7 @@ function SampleCover({ book, small=false }: {book: Book; small?: boolean}) {
   return <span className={`ym-cover ym-cover--${book.art}${small ? " ym-cover--mini" : ""}`} role="img" aria-label={`Illustrated concept art for ${book.title}`}><span className="ym-cover-glimmer" /></span>;
 }
 function MockTitleCard({ book, rank, layout }: {book:Book; rank:number; layout:"dark"|"light"}) {
-  return <Link href="/login" className={`ym-title-card ym-title-card--${layout}`} aria-label={`Preview ${book.title}; log in to explore upcoming reader features`}>
+  return <Link href="/login" data-sakuga-ink="card" className={`ym-title-card ym-title-card--${layout}`} aria-label={`Preview ${book.title}; log in to explore upcoming reader features`}>
     <span className="ym-rank">{rank}</span>
     <SampleCover book={book} />
     <span className="ym-title-info">
@@ -97,8 +97,8 @@ export default function Home() {
         <section className="ym-categories" id="genres">
           <div className="ym-cat-intro"><h2>{dark?"Explore by Category":"Categories"}</h2><p>{dark?"作品カテゴリから探す":"Browse manga by what you love."}</p></div>
           <div className="ym-cat-row">
-            <button className={genre==="All"?"ym-category is-active":"ym-category"} onClick={()=>setGenre("All")} aria-pressed={genre==="All"}><Layers size={22}/><span>All Genres</span><small lang="ja">すべて</small></button>
-            {genres.map(({name,jp,Icon})=><button key={name} className={genre===name?"ym-category is-active":"ym-category"} onClick={()=>setGenre(genre===name?"All":name)} aria-pressed={genre===name}><Icon size={22}/><span>{name}</span><small lang="ja">{jp}</small></button>)}
+            <button type="button" data-sakuga-ink="panel" className={genre==="All"?"ym-category is-active":"ym-category"} onClick={()=>setGenre("All")} aria-pressed={genre==="All"}><Layers size={22}/><span>All Genres</span><small lang="ja">すべて</small></button>
+            {genres.map(({name,jp,Icon})=><button type="button" data-sakuga-ink="panel" key={name} className={genre===name?"ym-category is-active":"ym-category"} onClick={()=>setGenre(genre===name?"All":name)} aria-pressed={genre===name}><Icon size={22}/><span>{name}</span><small lang="ja">{jp}</small></button>)}
           </div>
           {genre!=="All"&&<p className="ym-category-feedback" role="status" aria-live="polite">
             <strong>{genre}</strong> selected — {filtered.length} matching sample {filtered.length===1?"title":"titles"} in Trending below. No automatic scrolling.
@@ -108,7 +108,7 @@ export default function Home() {
         <section className="ym-trending" id="trending">
           <SectionHeading title={dark?"Trending Manga":"Trending Titles"} jp={dark?"トレンド作品":""} icon={Flame} extra={dark?undefined:"The most popular manga right now on YOMIKURA."} href="/explore" />
           <SakugaFormatTabs value={format} onChange={setFormat}/>
-          {search||genre!=="All"||format!=="all"?<div className="ym-filter-summary">Showing demo results {genre!=="All"?`for ${genre}`:""}{search?` matching “${search}”`:""}{format!=="all"?` · ${format==="manga"?"Manga":"Light novels"}`:""} <button onClick={()=>{setSearch("");setGenre("All");setFormat("all")}}>Clear filters</button></div>:null}
+          {search||genre!=="All"||format!=="all"?<div className="ym-filter-summary">Showing demo results {genre!=="All"?`for ${genre}`:""}{search?` matching “${search}”`:""}{format!=="all"?` · ${format==="manga"?"Manga":"Light novels"}`:""} <button type="button" data-sakuga-ink="compact" onClick={()=>{setSearch("");setGenre("All");setFormat("all")}}>Clear filters</button></div>:null}
           {filtered.length>0?<div className="ym-title-grid">{filtered.map((book,i)=><MockTitleCard key={book.title} book={book} rank={i+1} layout={dark?"dark":"light"}/>)}</div>:<p className="ym-empty">No sample titles match. Try another category or keyword.</p>}
         </section>
         <div className="ym-dashboard">

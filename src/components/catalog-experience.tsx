@@ -33,9 +33,9 @@ export function CatalogExperience({section}:{section:Section}){
   const genresBlock=<section className="ym-catalog-genres" aria-labelledby="catalog-genres-label">
     <div className="ym-catalog-subhead"><h2 id="catalog-genres-label">Genres <span lang="ja">ジャンル</span></h2><span>Choose a category</span></div>
     <div className="ym-cat-row">
-      <button type="button" className={genre==="All"?"ym-category is-active":"ym-category"}
+      <button type="button" data-sakuga-ink="panel" className={genre==="All"?"ym-category is-active":"ym-category"}
         aria-pressed={genre==="All"} onClick={()=>setGenre("All")}><Layers size={22}/><span>All Genres</span><small lang="ja">すべて</small></button>
-      {genres.map(({name,jp,Icon})=><button type="button" key={name}
+      {genres.map(({name,jp,Icon})=><button type="button" data-sakuga-ink="panel" key={name}
         className={genre===name?"ym-category is-active":"ym-category"} aria-pressed={genre===name}
         onClick={()=>setGenre(genre===name?"All":name)}><Icon size={22}/><span>{name}</span><small lang="ja">{jp}</small></button>)}
     </div>
@@ -66,12 +66,12 @@ export function CatalogExperience({section}:{section:Section}){
         {entries.length===0
           ? <div className="ym-catalog-empty">No sample stories match your filters. Try another genre or search.</div>
           : section==="latest"
-            ? <div className="ym-catalog-chapters">{entries.map(b=><Link href="/login" className="ym-catalog-chapter" key={b.title}>
+            ? <div className="ym-catalog-chapters">{entries.map(b=><Link href="/login" data-sakuga-ink="card" className="ym-catalog-chapter" key={b.title}>
                 <span className={`ym-catalog-cover ym-cover ym-cover--${b.art}`} aria-hidden="true"/>
                 <span className="ym-catalog-chapter-info"><strong>{b.title}</strong><small lang="ja">{b.jp}</small><em>{b.chapter}</em></span>
                 <span className="ym-catalog-demo-tag">SAMPLE</span><ArrowRight size={19}/>
               </Link>)}</div>
-            : <div className="ym-catalog-book-grid">{entries.map(b=><Link href="/login" className="ym-catalog-book" key={b.title}>
+            : <div className="ym-catalog-book-grid">{entries.map(b=><Link href="/login" data-sakuga-ink="card" className="ym-catalog-book" key={b.title}>
                 <span className={`ym-catalog-book-art ym-cover ym-cover--${b.art}`} aria-hidden="true"/>
                 <span className="ym-catalog-book-body">
                   <span className="ym-catalog-book-type"><BookOpen size={14}/>{b.type}</span>

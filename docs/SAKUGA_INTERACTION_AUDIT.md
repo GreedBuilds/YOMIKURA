@@ -101,3 +101,23 @@ The `AuthScreen` component powers `/login`, `/register`, `/forgot-password`, `/r
 ## References / Rights
 
 Sakuga VFX: https://github.com/finktheartist/sakuga-vfx (MIT; vendored notices under `public/sakuga-vfx/LICENSE`). YOMIKURA is a separate project. Only original/licensed artwork is intended for production content.
+
+## QA-021 — Sakuga Required for Every Applicable Clickable Control
+
+**User decision:** Real Sakuga-inspired animated feedback is required, not an optional static hover border. The official MIT Sakuga repository has no native anchor, genre-card or manga-card component, so YOMIKURA preserves native HTML semantics and uses a bounded adaptation of its ticks, lines, burst and kira motifs.
+
+**Implementation:** `src/components/sakuga-interaction-layer.tsx` is mounted once in the root layout. Hover, pointer press, keyboard activation and visible focus fire a temporary local Canvas effect inside each semantic anchor, button or upload/checkbox label. It never animates a full-page overlay, never changes routing or scroll behavior, and honors `prefers-reduced-motion`. Official Sakuga controls are excluded to prevent double firing. Active animation clears after about half a second.
+
+| Surface | Effect |
+| --- | --- |
+| All Genres and 9 genre cards; homepage and Explore/Genres/Latest | Local Sakuga wedges, manga speed lines, ring and glint |
+| Header Home, Explore, Library, Latest, Genres | Local Sakuga compact impact; active page remains highlighted |
+| Washi/Sumi theme switch, logo, account menu, mobile navigation | Local Sakuga compact impact |
+| Trending, Continue Reading, Latest, catalog book and chapter cards | Local Sakuga card impact |
+| Footer links, secondary CTA, View All, Clear Filters, pagination dots | Local Sakuga ink impact |
+| Standard auth links, Google demo, show/hide password, upload area and agreement checkbox | Local Sakuga ink impact |
+| Main CTA and featured arrows | Original native Sakuga buttons (unchanged) |
+| Search, tabs, rating and notifications | Original native Sakuga inputs/tabs/rating/toast (unchanged) |
+| Authentication submit and remember-me | Original native Sakuga button and checkbox (unchanged) |
+
+**Design safeguards:** No nested button inside a link; no global overlay over search, title cards or footer; reduced-motion users retain visible focus; disabled buttons do not animate. Link targets and navigation behaviors are unchanged. Real browser review remains necessary to confirm visual results on desktop/mobile in both themes.
