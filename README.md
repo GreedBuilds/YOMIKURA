@@ -2,7 +2,7 @@
 
 **A Japanese-inspired manga and light novel reading and publishing platform.**
 
-> **Status:** Planning / pre-alpha. Repository initialized; application implementation and deployment have not started.
+> **Status:** Pre-alpha UI implementation on the `development` branch. Authentication screens are interactive design previews; no account backend or deployment is connected.
 
 YOMIKURA is an independently developed reimagining of the academic project **NovelaArchives**, with a manga-first user experience, accessible reading, a unified Sakuga-inspired design language, and a maintainable modern architecture.
 
@@ -84,3 +84,28 @@ See [SECURITY.md](SECURITY.md) for vulnerability reporting and the early-stage s
 ## License
 
 YOMIKURA's **original source code** is licensed under the [MIT License](LICENSE), subject to third-party licenses and rights for incorporated materials. The MIT license does not grant rights to third-party manga, artwork, or original NovelaArchives code.
+
+## Preview the Authentication UI
+
+The first live-code UI phase has been implemented on `development`.
+
+```bash
+git switch development
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000` and navigate to Login, Register, Forgot Password, Email Verification, Reset Password or Author Application.
+
+`npm run typecheck`, `npm run lint`, and `npm run build` are available for verification. The installation and build have **not yet been verified** in this environment.
+
+### Current Interactive Design
+
+- Responsive, illustrated manga-panel authentication pages
+- Washi Light / Sumi Dark theme toggle with stored preference
+- Official locally vendored Sakuga VFX animated button and checkbox controls
+- Basic form validation, password reveal, visible UI-preview feedback
+- Original generated YOMIKURA artwork, resized for the auth experience
+
+**Auth is not connected.** Form submissions do not create or authenticate accounts, send emails or upload files. Google sign-in is intentionally disabled until proper OAuth configuration and verified callbacks are implemented. See [Authentication UI Notes](docs/AUTH_UI_IMPLEMENTATION.md), [Third-party Notices](docs/THIRD_PARTY_NOTICES.md), and [Security Policy](SECURITY.md).
+
