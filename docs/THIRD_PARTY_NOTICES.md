@@ -6,13 +6,13 @@ Source: https://github.com/finktheartist/sakuga-vfx
 Copyright (c) 2026 Justin Finkelman  
 License: MIT (copy included at `public/sakuga-vfx/LICENSE`)
 
-YOMIKURA incorporates the upstream original `button/button.js` and `checkbox/checkbox.js` as locally vendored custom elements. The original animation core, artwork paths, and source license notices are retained in these files.
+YOMIKURA incorporates the original upstream `button/button.js`, `checkbox/checkbox.js`, `input/input.js`, `tabs/tabs.js`, `rating/rating.js`, and `toast/toast.js` as locally vendored custom elements in `public/sakuga-vfx/`. The original animation core, artwork paths, and license attribution are retained. React wrappers synchronize browser events and app state without claiming these effects are independently authored.
 
-Read the upstream implementation and docs before changing or adding further components. The project honors `prefers-reduced-motion` and overrides the provided `--sk-*` color variables for the two theme variants.
+Read the upstream implementation and docs before changing or adding further components. The rating showcase is not connected to a database and the theme uses the official compact button control; the much heavier animated toggle is not bundled. The project honors `prefers-reduced-motion` and overrides the provided `--sk-*` color variables for the two theme variants.
 
 ## YOMIKURA Concept Artwork
 
-The `public/art/auth-washi.webp` and `public/art/auth-sumi.webp` illustrations are cropped from YOMIKURA's own generated design mockups and are used as original project artwork references. They are not copied from third-party manga titles.
+The `public/art/auth-washi.webp` and `public/art/auth-sumi.webp` illustrations originate from YOMIKURA design mockups. The `public/art/yomikura-hero-dark.webp` and `yomikura-hero-light.webp` illustrations were independently generated without embedded UI. The `yomikura-covers-dark.webp` and `yomikura-covers-light.webp` sprites contain illustration-only portions of YOMIKURA-generated concept artwork, with printed ranks, borders, and mockup controls excluded. They are design references, not real titles or licensed third-party manga.
 
 ## Other References
 
