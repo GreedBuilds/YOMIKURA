@@ -160,3 +160,13 @@ The second user QA set (QA-008–012) identified screenshot-embedded carousel ar
 - Scope is visual UI and interaction only; `main`, backend routes and production were untouched.
 
 **Validation:** GitHub CI TypeScript/lint/build and Vercel Preview needed on final commit. Visual comparison in the authenticated browser must still verify Sumi Dark/Washi Light and widths 320/390/780/1024/1366/1920.
+
+## Entry 011 — Rating Toast Layer Isolation Fix — 2026-11-21
+
+**Branch:** `development`. **Issue:** QA-016 (Sakuga rating toast appears behind the footer, message gets cut).
+
+**Decision:** Treat ephemeral toasts as global feedback rather than children of a particular page section. We preserve the original Sakuga component and portal it to `document.body` with its own high-priority theme-aware stacking surface, outside `main` and footer layering. The animation text is reduced to fit the upstream 236px one-line UI; the longer demo-only warning stays in the rating section.
+
+**Affected files:** `src/components/sakuga-experiences.tsx`, `src/app/qa-clean-art-and-sakuga.css`, and QA documentation. No database, `main` merge, or production release.
+
+**Verification:** Pending final CI and browser comparison on the updated Vercel Preview.
