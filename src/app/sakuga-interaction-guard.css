@@ -1,0 +1,127 @@
+/*
+ * Global Sakuga safety guard — QA-018
+ * Original Sakuga components paint their particles onto a fixed global canvas
+ * at z-index: 2147483000. That layer must stay BELOW all site headers.
+ * The user's screenshot showed pink particles spilling across the search bar.
+ *
+ * We do NOT patch third-party scripts or remove their licensed animation.
+ * Page-wide effects remain visible over content but are below opaque headers;
+ * the toast itself stays in its separate high-priority React portal.
+ */
+body canvas.sakuga-fx,
+canvas.sakuga-fx {
+  z-index: 4 !important;
+  pointer-events: none !important;
+}
+
+/* Headers are deliberate top-level interactive layers, not effect canvases. */
+.site-page .site-header {
+  position: relative;
+  z-index: 40 !important;
+  isolation: isolate;
+  background-color: var(--paper);
+}
+.ym-home .ym-nav {
+  position: relative;
+  z-index: 40 !important;
+  isolation: isolate;
+  background-color: var(--ym-paper);
+}
+:root[data-theme="dark"] .ym-home .ym-nav { background-color: #201b28; }
+
+/* Main content remains behind navigation without clipping the hero's native
+ * Sakuga components or the global toast portal. */
+.site-page main, .ym-home main { position: relative; }
+.ym-home .ym-search {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden !important;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.ym-home .ym-sakuga-search {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  isolation: isolate;
+  contain: paint;
+}
+.ym-home .ym-search:focus-within {
+  border-color: var(--ym-violet) !important;
+  outline: none !important;
+}
+.ym-home .ym-search :is(input, input:focus, input:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.ym-home .ym-search > kbd {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Bounded Sakuga-inspired ink feedback for compact links. These are NOT
+ * native Sakuga components: those would create large particles in dense UI.
+ * Real canvas effects stay on original Sakuga buttons, tabs, rating, etc. */
+.site-page .header-links a:not(.header-join),
+.site-page .back-link,
+.site-page .auth-switch a,
+.site-page .site-footer a {
+  text-decoration: none;
+  text-underline-offset: 5px;
+  background-image: linear-gradient(90deg, var(--violet-deep), var(--rose));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 2px;
+  transition: color .18s ease, background-size .22s ease;
+}
+.site-page .header-links a:not(.header-join):hover,
+.site-page .header-links a:not(.header-join):focus-visible,
+.site-page .back-link:hover,
+.site-page .back-link:focus-visible,
+.site-page .auth-switch a:hover,
+.site-page .auth-switch a:focus-visible,
+.site-page .site-footer a:hover,
+.site-page .site-footer a:focus-visible {
+  background-size: 100% 2px;
+}
+.site-page .header-links .header-join,
+.site-page .theme-button,
+.site-page .google-button,
+.site-page .password-toggle {
+  transition: transform .15s ease, border-color .2s ease, background-color .2s ease;
+}
+.site-page .header-links .header-join:hover,
+.site-page .theme-button:hover,
+.site-page .google-button:hover {
+  transform: translateY(-1px);
+}
+.site-page .password-toggle:hover { transform: scale(1.07); }
+.site-page .upload-drop {
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.site-page .upload-drop:hover,
+.site-page .upload-drop:focus-within {
+  border-color: var(--violet-deep);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--violet) 13%, transparent);
+}
+.site-page .upload-drop:focus-within {
+  outline: 2px solid var(--violet-deep);
+  outline-offset: 3px;
+}
+.site-page .google-button:focus-visible,
+.site-page .password-toggle:focus-visible,
+.site-page .theme-button:focus-visible {
+  outline: 2px solid var(--violet-deep);
+  outline-offset: 3px;
+}
+
+/* Avoid trapping click animations on top of header text or link targets. */
+@media (prefers-reduced-motion: reduce) {
+  .site-page :is(a,button,label) {
+    transition: none !important;
+    transform: none !important;
+  }
+}
