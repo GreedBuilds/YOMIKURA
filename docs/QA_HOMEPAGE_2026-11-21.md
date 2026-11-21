@@ -142,3 +142,28 @@ Browser screenshots and interaction testing remain mandatory before calling thes
 - [ ] Check narrow widths 320/390, tablet 780/1024, and desktop 1366/1920.
 - [ ] Reduced motion: effects are minimal or absent when OS preference is active.
 - [ ] Confirm browser rendering on protected Vercel Preview; CI/build alone is not visual approval.
+
+
+## QA-018 — Sakuga Full-Screen FX Overlaps Header (2026-11-21)
+
+**User evidence:** A visible pink impact fragment appears above/near the homepage search input and theme switch; other compact UI controls may be covered by shared Sakuga animations. The user also requested a systematic inventory of ALL clickable surfaces and expanded safe Sakuga coverage, with no overlapping controls.
+
+**Source-verified cause:** Each vendored Sakuga component contains the upstream animation core; it initializes `canvas.sakuga-fx` with `position:fixed; z-index:2147483000`. That global canvas paints over the page header regardless of the local React component or search container's `overflow:hidden`.
+
+**Changes:**
+1. `src/app/sakuga-interaction-guard.css` loads globally through `src/app/layout.tsx`; it forces global Sakuga effects canvas to `z-index:4!important`, while home/auth headers are opaque and isolated at `z-index:40`. Inner search stays clipped to its boundary and still uses the original Sakuga input.
+2. `src/app/qa-interaction-coverage.css`, imported last on the homepage, adds *bounded Sakuga-inspired* ink-hover, focus, hatching and micro-transitions to header links, genre cards, manga cards, chapter rows, demo controls, filter actions and footer links. No giant explosions are attached to compact links.
+3. Existing upstream Sakuga button, checkbox, input, tabs, rating and toast components remain active in suitable spaces. The original JS files are unchanged and retain MIT attribution.
+4. Authentication/creator header, links, password reveal, Google preview CTA and native upload interactions receive restrained feedback. Dense input areas retain native semantics.
+5. `docs/SAKUGA_INTERACTION_AUDIT.md` inventories clickable elements by route/surface and documents which use official Sakuga versus bounded CSS versus native.
+6. `scripts/check-sakuga-guard.mjs` is invoked by GitHub CI to guard important source invariants and catch reintroduced header layer conflicts. It does not certify actual rendering.
+
+**Acceptance:**
+- [ ] No pink particles appear over search, theme, login icon or top-nav after typing/search focus and clicking Sakuga controls.
+- [ ] No blue/pink shadows, particles or animation overflow over other tappable buttons.
+- [ ] Dark/light themes, 320/390/780/1024/1280/1366/1920px remain readable and keyboard-accessible.
+- [ ] Original Sakuga CTA, hero arrow, format tabs, rating, and toast interactions remain functional.
+- [ ] Source guard script passes; TypeScript/lint/build green; Preview READY at final SHA.
+- [ ] User visually checks protected Vercel Preview; browser confirmation is mandatory before pixel-perfect claim.
+
+No `main` merge, PR, or production promotion.
