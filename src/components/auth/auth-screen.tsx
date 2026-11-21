@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { AuthShell, type AuthMode } from "@/components/auth/auth-shell";
 import { SakugaAction } from "@/components/sakuga-action";
+import { SakugaCheckbox } from "@/components/sakuga-checkbox";
 
 type Notice = { kind: "info" | "error"; message: string };
 type Fields = { fullName: string; email: string; password: string; confirm: string; penName: string; portfolio: string; bio: string; message: string };
@@ -100,7 +101,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
 
         {mode === "login" && (
           <div className="form-between">
-            <label className="check-line"><input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)}/><span>Remember me</span></label>
+            <SakugaCheckbox label="Remember me" checked={remember} onChange={setRemember} />
             <Link href="/forgot-password">Forgot password?</Link>
           </div>
         )}
