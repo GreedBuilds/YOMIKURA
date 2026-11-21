@@ -84,7 +84,7 @@ export default function Home() {
           <a href="#genres"><Layers size={17}/> <span>Genres</span><ChevronDown size={14}/></a>
         </nav>
         <label className="ym-search"><Search size={18}/><SakugaSearch value={search} onChange={setSearch}/><kbd>/</kbd></label>
-        <span className="ym-theme-effect" title={dark?"Switch to Washi Light":"Switch to Sumi Dark"}><SakugaAction type="button" variant="secondary" onClick={()=>setTheme(dark?"light":"dark")}>{dark?<Moon size={18}/>:<Sun size={18}/>}<span>{dark?"Sumi Dark":"Washi Light"}</span></SakugaAction></span>
+        <button type="button" className="ym-theme" onClick={()=>setTheme(dark?"light":"dark")} aria-label={dark?"Switch to Washi Light":"Switch to Sumi Dark"} title={dark?"Switch to Washi Light":"Switch to Sumi Dark"}>{dark?<Moon size={18}/>:<Sun size={18}/>}<span>{dark?"Sumi Dark":"Washi Light"}</span></button>
         <Link className="ym-user" href="/login" title="Log in to Yomikura" aria-label="Log in"><span>読</span></Link>
         <button className="ym-mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu}><Menu size={24}/></button>
       </header>
@@ -99,12 +99,18 @@ export default function Home() {
             <p className="ym-hero-description">{featuredBook.summary}</p>
             <div className="ym-hero-actions"><SakugaAction type="button" onClick={()=>document.getElementById("trending")?.scrollIntoView({behavior:"smooth"})}><BookOpen size={18}/> {dark?"Start Reading":"Read Now"} <ArrowRight size={17}/></SakugaAction><Link href="/login" className="ym-btn ym-btn-secondary"><Bookmark size={17}/> {dark?"Browse Collection":"Add to Library"}</Link></div>
           </div>
-          <div className="ym-hero-controls" aria-label="Featured story controls">
-            <button className="ym-hero-nav ym-hero-prev" aria-label="Previous featured title" onClick={()=>setFeaturedIndex(v=>(v+featured.length-1)%featured.length)}><ChevronLeft size={22}/></button>
-            <div className="ym-hero-dots" aria-label="Featured title selection">{featured.map((b,i)=><button key={b.title} className={i===featuredIndex?"is-selected":""} onClick={()=>setFeaturedIndex(i)} aria-label={`View ${b.title}`} aria-current={i===featuredIndex?"true":undefined}/>)}</div>
-            <button className="ym-hero-nav ym-hero-next" aria-label="Next featured title" onClick={()=>setFeaturedIndex(v=>(v+1)%featured.length)}><ChevronRight size={22}/></button>
-          </div>
         </section>
+        <div className="ym-featured-pagination" role="group" aria-label="Featured stories navigation">
+          <div className="ym-featured-pagination-label">
+            <span>FEATURED STORIES <span lang="ja">注目作品</span></span>
+            <strong>{String(featuredIndex+1).padStart(2,"0")} / {String(featured.length).padStart(2,"0")}</strong>
+          </div>
+          <div className="ym-hero-controls">
+            <button type="button" className="ym-hero-nav ym-hero-prev" aria-label="Previous featured title" onClick={()=>setFeaturedIndex(v=>(v+featured.length-1)%featured.length)}><ChevronLeft size={22}/></button>
+            <div className="ym-hero-dots" aria-label="Featured title selection">{featured.map((b,i)=><button type="button" key={b.title} className={i===featuredIndex?"is-selected":""} onClick={()=>setFeaturedIndex(i)} aria-label={`View ${b.title}`} aria-current={i===featuredIndex?"true":undefined}/>)}</div>
+            <button type="button" className="ym-hero-nav ym-hero-next" aria-label="Next featured title" onClick={()=>setFeaturedIndex(v=>(v+1)%featured.length)}><ChevronRight size={22}/></button>
+          </div>
+        </div>
         <section className="ym-categories" id="genres">
           <div className="ym-cat-intro"><h2>{dark?"Explore by Category":"Categories"}</h2><p>{dark?"作品カテゴリから探す":"Browse manga by what you love."}</p></div>
           <div className="ym-cat-row">
