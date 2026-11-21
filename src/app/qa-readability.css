@@ -346,7 +346,7 @@
 .ym-footer-mark span { position: absolute; font: 800 14px "Yu Mincho",serif; bottom: 4px; right: 6px; }
 .ym-home .ym-footer-brand > div:last-child { min-width: 0; }
 .ym-home .ym-footer-brand b { display: block; font-size: clamp(25px,2vw,32px); letter-spacing: -.035em; }
-.ym-home .ym-footer-brand b span { font-size: .6em; }
+.ym-home .ym-footer-brand b span { display: inline; font-size: .6em; }
 .ym-home .ym-footer-brand p { font: italic 19px/1.25 var(--ym-serif); margin: 12px 0; color: var(--ym-violet); }
 .ym-home .ym-footer-brand small { display: block; max-width: 350px; margin: 0; line-height: 1.7; font-size: 14px; }
 .ym-footer-columns { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; }
