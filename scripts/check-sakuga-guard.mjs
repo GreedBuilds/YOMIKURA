@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+// Source-level regression guard, not a substitute for browser visual QA.
+const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+const layout = read("src/app/layout.tsx");
+const page = read("src/app/page.tsx");
+const globalGuard = read("src/app/sakuga-interaction-guard.css");
+const homeGuard = read("src/app/qa-interaction-coverage.css");
+const hero = read("src/app/qa-sakuga-hero-nav.css");
+const auth = read("src/components/auth/auth-screen.tsx");
+const experience = read("src/components/sakuga-experiences.tsx");
+
+const checks = [
+  ["global layer guard imported", () => assert.match(layout, /sakuga-interaction-guard\.css/)],
+  ["home interaction coverage imported", () => assert.match(page, /qa-interaction-coverage\.css/)],
+  ["upstream full-screen canvas put below headers", () => assert.match(globalGuard, /canvas\.sakuga-fx\s*\{[\s\S]*?z-index:\s*4\s*!important/)],
+  ["homepage header above particles", () => assert.match(globalGuard, /\.ym-home \.ym-nav\s*\{[\s\S]*?z-index:\s*40\s*!important/)],
+  ["auth header above particles", () => assert.match(globalGuard, /\.site-page \.site-header\s*\{[\s\S]*?z-index:\s*40\s*!important/)],
+  ["search input has clipping shell", () => assert.match(globalGuard, /\.ym-home \.ym-search\s*\{[\s\S]*?overflow:\s*hidden\s*!important/)],
+  ["hero arrows are native Sakuga secondary", () => assert.match(page, /ym-hero-arrow--prev[\s\S]*?SakugaAction type="button" variant="secondary"[\s\S]*?ym-hero-arrow--next[\s\S]*?SakugaAction type="button" variant="secondary"/)],
+  ["hero dots inside banner", () => assert.match(page, /ym-hero-indicators/)],
+  ["no rejected extra carousel strip", () => assert.doesNotMatch(page, /ym-featured-pagination"/)],
+  ["responsive hero navigation lane", () => assert.match(hero, /@media \(max-width: 780px\)/)],
+  ["category controls have bounded local effects", () => assert.match(homeGuard, /\.ym-category::before/)],
+  ["nav/category/cards/footer and forms audited", () => assert.match(homeGuard, /\.ym-footer-col a/)],
+  ["original Sakuga search/filter/rating used", () => {
+    assert.match(page, /<SakugaSearch /);
+    assert.match(page, /<SakugaFormatTabs /);
+    assert.match(page, /<SakugaRatingDemo/);
+  }],
+  ["original auth submit/remember controls used", () => {
+    assert.match(auth, /<SakugaAction type="submit">/);
+    assert.match(auth, /<SakugaCheckbox label="Remember me"/);
+  }],
+  ["rating toast stays portal mounted", () => assert.match(experience, /createPortal\(/)],
+];
+
+for (const [label, check] of checks) {
+  try { check(); console.log(`PASS ${label}`); }
+  catch (error) { console.error(`FAIL ${label}: ${error.message}`); process.exitCode = 1; }
+}
+if (!process.exitCode) console.log(`Sakuga guard: ${checks.length} source checks passed.`);
