@@ -253,3 +253,8 @@ User QA showed the previous QA-026 separation as two visible empty bands above a
 ## Entry 020 — Original Two-Panel Manga Scene on Auth Pages — 2026-11-22
 
 QA-028: A user screenshot showed the Login illustration's right half as a large decorative empty pane; source confirmed it was a CSS concentric-ring and halo motif rather than a missing asset. We preserve the existing manga-reader illustration in both themes, replace the empty visual with **original inline SVG manga art** (moon, Japanese-style castle, sakura branches, halftone, frame accents) that completes the spread, reduce the ring motif, and retain the Japanese vertical caption. The detailed second panel is hidden on smaller screens for legibility. Existing auth forms, Sakuga controls, full-bleed layout and shared footer are unchanged. No backend, auth, PR or `main` changes.
+
+
+## Entry 021 — Replace Flat Vector Auth Scene With Existing Manga Paintings — 2026-11-22
+
+After user review, QA-028's original SVG castle was rejected because it was icon-like and inconsistent with the highly detailed manga-girl artwork. **Revised design decision:** use the same original painted hero artworks already shipped with YOMIKURA as the right-hand atmospheric scene, cropped to keep other characters out of the frame. The existing manga-girl portrait remains separate in the foreground; the scene blends using a gradual mask, without an added poster border. Theme-specific paintings keep Washi Light and Sumi Dark cohesive. Mobile/tablet show the portrait alone. No changes to login form, footer, auth behavior, backend, GitHub main or production.

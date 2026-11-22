@@ -94,9 +94,11 @@ const checks = [
     assert.match(authShell, /<StoryMangaScene\s*\/>/);
     assert.match(layout, /auth-story-spread\.css/);
     assert.match(authScene, /story-spread-scene/);
-    assert.match(authScene, /story-scene-svg/);
-    assert.match(authScene, /ymSakuraBloom/);
+    assert.doesNotMatch(authScene, /<svg|story-scene-svg|ymSakuraBloom/);
+    assert.match(authSceneCss, /yomikura-hero-light\.webp/);
+    assert.match(authSceneCss, /yomikura-hero-dark\.webp/);
     assert.match(authSceneCss, /\.auth-page \.story-spread-scene/);
+    assert.match(authSceneCss, /mask-image: linear-gradient/);
     assert.match(authSceneCss, /@media \(max-width: 940px\)/);
     assert.match(authSceneCss, /pointer-events: none/);
     assert.match(authSceneCss, /\.story-art::after[^{]*\{\s*content: none/);
