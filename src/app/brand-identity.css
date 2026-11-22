@@ -1,0 +1,72 @@
+/*
+ * YOMIKURA — universal identity.
+ * One uploaded artwork asset for both light and dark mode.
+ * No separate theme image and no fake vector claim.
+ * Responsive, high-DPI sizes avoid stretching or clipping.
+ */
+.ym-brand-mark-image {
+  display: block;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  max-width: 100%;
+  height: auto;
+  flex-shrink: 0;
+}
+.site-header .brand-mark {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 43px;
+}
+.site-header .brand-mark::after {
+  content: none !important;
+}
+.site-header .brand-mark > .ym-brand-mark-image {
+  width: 43px;
+  height: 43px;
+}
+.ym-home .ym-brand-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+}
+.ym-home .ym-brand-icon::after {
+  content: none !important;
+  display: none !important;
+}
+.ym-home .ym-brand-icon > .ym-brand-mark-image {
+  width: 44px;
+  height: 44px;
+}
+.ym-home .ym-footer-mark {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  flex: 0 0 64px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.ym-home .ym-footer-mark > .ym-brand-mark-image {
+  width: 64px;
+  height: 64px;
+}
+@media (max-width: 590px) {
+  .site-header .brand-mark,
+  .site-header .brand-mark > .ym-brand-mark-image {
+    width: 35px;
+    height: 35px;
+  }
+  .site-header .brand-mark { flex-basis: 35px; }
+  .ym-home .ym-brand-icon,
+  .ym-home .ym-brand-icon > .ym-brand-mark-image {
+    width: 40px;
+    height: 40px;
+  }
+  .ym-home .ym-brand-icon { flex-basis: 40px; }
+}

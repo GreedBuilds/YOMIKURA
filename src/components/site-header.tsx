@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpenText, Moon, Sun, ArrowUpRight } from "lucide-react";
+import { Moon, Sun, ArrowUpRight } from "lucide-react";
+import { BrandMark } from "@/components/brand-mark";
 import { useTheme } from "@/components/theme-provider";
 
 export function SiteHeader() {
@@ -9,7 +10,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <Link className="brand" href="/" aria-label="YOMIKURA home">
-        <span className="brand-mark"><BookOpenText size={27} strokeWidth={1.75} /></span>
+        <span className="brand-mark"><BrandMark size={43}/></span>
         <span className="brand-wordmark">YOMIKURA <span lang="ja">読み蔵</span></span>
       </Link>
       <nav className="header-links" aria-label="Main navigation">

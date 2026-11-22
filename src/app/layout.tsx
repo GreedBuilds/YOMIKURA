@@ -6,12 +6,14 @@ import "@/app/sakuga-interaction-guard.css";
 import "@/app/sakuga-interaction-layer.css";
 import "@/app/auth-layout-qa.css";
 import "@/app/auth-story-spread.css";
+import "@/app/brand-identity.css";
 import { SakugaInteractionLayer } from "@/components/sakuga-interaction-layer";
 
 export const metadata: Metadata = {
   title: { default: "YOMIKURA 読み蔵", template: "%s | YOMIKURA 読み蔵" },
   description: "A Japanese-inspired manga and light novel reading platform.",
   robots: { index: false, follow: false },
+  icons: { icon: [{ url: "/art/yomikura-mark.webp", type: "image/webp", sizes: "192x192" }], shortcut: "/art/yomikura-mark.webp" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
