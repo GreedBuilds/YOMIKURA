@@ -25,5 +25,20 @@ export function RolePreviewHeader({ role }: { role: "reader" | "admin" }) {
 }
 
 export function RolePreviewFooter() {
-  return <footer className="rp-footer"><span>YOMIKURA 読み蔵 · Interface study</span><span>Fictional sample content · No login, backend, or real user data</span></footer>;
+  return <footer className="rp-footer rp-branded-footer" aria-label="Yomikura role preview footer">
+    <div className="rp-footer-identity">
+      <BrandMark size={39}/>
+      <span><strong>YOMIKURA <i lang="ja">読み蔵</i></strong><small>Where stories find their readers.</small></span>
+    </div>
+    <nav aria-label="Yomikura footer links" className="rp-footer-links">
+      <Link href="/">Home</Link>
+      <Link href="/explore">Explore Stories</Link>
+      <Link href="/library">Library</Link>
+      <Link href="/author/apply">For Authors</Link>
+    </nav>
+    <div className="rp-footer-legal">
+      <span>© 2026 YOMIKURA 読み蔵</span>
+      <small>UI preview · Fictional titles · No sign-in required</small>
+    </div>
+  </footer>;
 }

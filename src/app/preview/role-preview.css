@@ -568,3 +568,63 @@
 @media(prefers-reduced-motion:reduce){
   .ym-role-preview.rp-reader .rp-library-page-controls button{transition:none;}
 }
+
+/* Reader role: correct the underlying sprite strips without distorting art.
+ * Dark strip intrinsic bitmap: 1050×100, five 210×100 landscape slices.
+ * Use native-proportioned background, zoom/crop around the CENTER of each
+ * slice. All size changes are crops, never non-uniform x/y scaling. */
+.ym-role-preview.rp-reader .rp-cover-slice{
+  width:100%;height:100%;aspect-ratio:auto;border-radius:0;
+  box-shadow:none;background-color:var(--ym-panel);
+}
+.ym-role-preview.rp-reader .rp-cover-slice:is(
+  .rp-cover--night,.rp-cover--echo,.rp-cover--school,.rp-cover--craft,.rp-cover--crimson
+){
+  background-size:auto 100%;
+}
+.ym-role-preview.rp-reader .rp-cover-slice.rp-cover--night{background-position:calc(50% + 420cqh) center}
+.ym-role-preview.rp-reader .rp-cover-slice.rp-cover--echo{background-position:calc(50% + 210cqh) center}
+.ym-role-preview.rp-reader .rp-cover-slice.rp-cover--school{background-position:50% center}
+.ym-role-preview.rp-reader .rp-cover-slice.rp-cover--craft{background-position:calc(50% - 210cqh) center}
+.ym-role-preview.rp-reader .rp-cover-slice.rp-cover--crimson{background-position:calc(50% - 420cqh) center}
+/* For the light strip, preserve the original bitmap aspect ratio via width
+ * rather than forcing its height to fill each portrait container. */
+.ym-role-preview.rp-reader .rp-cover-slice:is(
+  .rp-cover--sakura,.rp-cover--vow,.rp-cover--summer,
+  .rp-cover--moonlit,.rp-cover--striker,.rp-cover--snow
+){
+  background-size:600% auto;
+  background-position-y:center;
+}
+
+/* Shared brand language of the landing footer, compact for dashboard
+ * workspaces. The reader sidebar and main scroll still remain independent. */
+.ym-role-preview .rp-branded-footer{
+  gap:12px 28px;align-items:center;
+  padding:12px clamp(20px,3.6vw,58px);
+  border-top:1px solid var(--ym-line);
+  background:radial-gradient(ellipse at 22% 120%,var(--ym-wash),transparent 60%),var(--ym-paper);
+}
+.ym-role-preview.rp-reader .rp-branded-footer{
+  background:radial-gradient(ellipse at 22% 120%,var(--ym-wash),transparent 60%),var(--ym-paper);
+  border-top-color:var(--ym-line);
+}
+.ym-role-preview .rp-footer-identity{display:flex;align-items:center;gap:9px;min-width:0}
+.ym-role-preview .rp-footer-identity img{display:block;width:39px;height:39px;object-fit:contain;flex:0 0 39px}
+.ym-role-preview .rp-footer-identity>span{display:flex;flex-direction:column;gap:2px}
+.ym-role-preview .rp-footer-identity strong{font:800 15px/1.12 var(--ym-serif);color:var(--ym-ink);white-space:nowrap}
+.ym-role-preview .rp-footer-identity strong i{font:650 10px "Yu Mincho","Noto Serif JP",serif}
+.ym-role-preview .rp-footer-identity small{font-size:10px;color:var(--ym-soft);white-space:nowrap}
+.ym-role-preview .rp-footer-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.5vw,24px);flex-wrap:wrap}
+.ym-role-preview .rp-footer-links a{font-size:11px;font-weight:700;color:var(--ym-soft)}
+.ym-role-preview .rp-footer-links a:hover{color:var(--ym-violet)}
+.ym-role-preview .rp-footer-legal{display:flex;flex-direction:column;gap:3px;color:var(--ym-soft);text-align:right;font-size:10px;line-height:1.25;white-space:nowrap}
+.ym-role-preview .rp-footer-legal small{font-size:9px;color:var(--ym-soft)}
+@media(max-width:990px){
+  .ym-role-preview .rp-branded-footer{justify-content:space-between}
+  .ym-role-preview .rp-footer-legal{display:none}
+}
+@media(max-width:630px){
+  .ym-role-preview .rp-branded-footer{gap:11px;padding:13px 16px}
+  .ym-role-preview .rp-footer-links{width:100%;justify-content:flex-start}
+}
