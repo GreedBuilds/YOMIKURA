@@ -3,20 +3,21 @@
 import { useMemo, useRef, useState } from "react";
 import {
   ArrowRight, BookOpenText, Bookmark, Check, ChevronLeft, ChevronRight,
-  Clock3, Compass, Heart, LibraryBig, PanelLeft, Play, Search,
-  Settings2, SlidersHorizontal, Sparkles, Star, TrendingUp, Type,
+  Clock3, Compass, LibraryBig, PanelLeft, Play, Search, Sparkles, Type,
 } from "lucide-react";
 import { RolePreviewHeader, RolePreviewFooter } from "@/components/preview/role-preview-shell";
+import { ReaderSakugaVFX } from "@/components/preview/reader-sakuga-vfx";
 import { books, type Book } from "@/lib/catalog-preview";
 import "../role-preview.css";
 
-type Area = "home" | "library" | "reading" | "history" | "settings";
+type Area = "home" | "library" | "reading" | "history";
 type Format = "manga" | "novel";
 const sampleShelf = [books[5], books[1], books[2], books[0], books[7], books[8]];
 const progressTitles = [books[5], books[2], books[1], books[0]];
+const LIBRARY_PAGE_SIZE = 4;
 
 function Cover({ book, className = "" }: { book: Book; className?: string }) {
-  return <div className={"rp-cover rp-cover--" + book.art + " " + className} role="img" aria-label={"Cover illustration: " + book.title}/>;
+  return <div className={"rp-cover " + className} role="img" aria-label={"Cover illustration: " + book.title}><span className={"rp-cover-slice rp-cover--" + book.art}/></div>;
 }
 
 const readerPages = [
@@ -42,33 +43,38 @@ export default function ReaderPreview() {
   const [format, setFormat] = useState<Format>("manga");
   const [page, setPage] = useState(1);
   const [fontSize, setFontSize] = useState(18);
-  const [filter, setFilter] = useState<"all" | "manga" | "novel">("all");
+  const [filter, setFilter] = useState<"all" | "manga" | "novel" | "favorites">("all");
+  const [libraryPage, setLibraryPage] = useState(1);
   const [query, setQuery] = useState("");
   const [saved, setSaved] = useState<string[]>(["The Sakura Archive", "Echoes of the Last Library"]);
-  const [compact, setCompact] = useState(false);
+  const mainRef = useRef<HTMLElement | null>(null);
   const chapterRef = useRef<HTMLElement | null>(null);
-  const resetScroll = () => window.scrollTo({top:0,behavior:"instant" as ScrollBehavior});
+  const resetScroll = () => {mainRef.current?.scrollTo({top:0,behavior:"instant" as ScrollBehavior});window.scrollTo({top:0,behavior:"instant" as ScrollBehavior});};
   const showArea = (next: Area) => { setArea(next); resetScroll(); };
   const changePage = (next: number) => {
     setPage(Math.min(3,Math.max(1,next)));
     requestAnimationFrame(() => chapterRef.current?.scrollIntoView({block:"start",behavior:"instant" as ScrollBehavior}));
   };
-  const filteredBooks = useMemo(
-    () => sampleShelf.filter(book => (filter === "all" || (filter === "manga" ? book.type === "Manga" : book.type === "Light Novel")) && book.title.toLowerCase().includes(query.toLowerCase())),
-    [filter, query]
-  );
+  const filteredBooks = useMemo(() => sampleShelf.filter(book =>
+    (filter === "all" || (filter === "favorites" ? saved.includes(book.title) : filter === "manga" ? book.type === "Manga" : book.type === "Light Novel"))
+    && book.title.toLowerCase().includes(query.trim().toLowerCase())
+  ), [filter, query, saved]);
+  const libraryPageCount = Math.max(1, Math.ceil(filteredBooks.length / LIBRARY_PAGE_SIZE));
+  const actualLibraryPage = Math.min(libraryPage, libraryPageCount);
+  const currentLibraryBooks = filteredBooks.slice((actualLibraryPage - 1) * LIBRARY_PAGE_SIZE, actualLibraryPage * LIBRARY_PAGE_SIZE);
+  const chooseFilter = (next: typeof filter) => {setFilter(next);setLibraryPage(1);};
   const nav: { id: Area; label: string; Icon: typeof LibraryBig }[] = [
     {id:"home",label:"Overview",Icon:Compass},
     {id:"library",label:"My Library",Icon:LibraryBig},
     {id:"reading",label:"Reading Room",Icon:BookOpenText},
-    {id:"history",label:"Reading History",Icon:Clock3},
-    {id:"settings",label:"Preferences",Icon:Settings2}
+    {id:"history",label:"Reading History",Icon:Clock3}
   ];
   const goRead = (next: Format = "manga") => { setFormat(next); setPage(1); showArea("reading"); };
-  const toggleSaved = (title: string) => setSaved(previous => previous.includes(title) ? previous.filter(item => item !== title) : [...previous,title]);
+  const toggleSaved = (title: string) => {setSaved(previous => previous.includes(title) ? previous.filter(item => item !== title) : [...previous,title]);setLibraryPage(1);};
 
-  return <div className={"ym-home ym-role-preview" + (compact ? " rp-compact" : "")}>
+  return <div className="ym-home ym-role-preview rp-reader">
     <RolePreviewHeader role="reader"/>
+    <ReaderSakugaVFX/>
     <div className="rp-workspace">
       <aside className="rp-sidebar" aria-label="Reader navigation">
         <div className="rp-sidebar-label">READER SPACE <span lang="ja">読書室</span></div>
@@ -84,7 +90,7 @@ export default function ReaderPreview() {
           <span className="rp-preview-annotation">DEMO · NO SIGN-IN</span>
         </div>
       </aside>
-      <main className="rp-main">
+      <main className="rp-main" ref={mainRef}>
         {area === "home" && <>
           <div className="rp-heading"><div><span className="rp-eyebrow">YOUR PERSONAL LIBRARY <span lang="ja">· 私の本棚</span></span><h1>A little more story,<br/><em>every day.</em></h1><p>Pick up where you left off. Your next chapter is waiting.</p></div><span className="rp-heading-stamp">読</span></div>
           <section className="rp-reader-hero">
@@ -119,12 +125,20 @@ export default function ReaderPreview() {
           <div className="rp-heading rp-heading-inline"><div><span className="rp-eyebrow">YOUR COLLECTION · 本棚</span><h1>My Library</h1><p>A quiet place for all your stories. These titles are sample entries.</p></div><span className="rp-heading-stamp">本</span></div>
           <div className="rp-library-toolbar">
             <div className="rp-tabgroup" role="group" aria-label="Filter by format">
-              {(["all","manga","novel"] as const).map(v => <button key={v} type="button" aria-pressed={filter === v} className={filter === v ? "is-selected" : ""} onClick={() => setFilter(v)}>{v === "all" ? "All titles" : v === "manga" ? "Manga" : "Light Novels"}</button>)}
+              {(["all","manga","novel","favorites"] as const).map(v => <button key={v} type="button" aria-pressed={filter === v} className={filter === v ? "is-selected" : ""} onClick={() => chooseFilter(v)}>{v === "all" ? "All titles" : v === "manga" ? "Manga" : v === "novel" ? "Light Novels" : "Favorites (" + saved.length + ")"}</button>)}
             </div>
-            <label className="rp-search"><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search your shelf..." aria-label="Search sample books"/></label>
+            <label className="rp-search"><Search size={16}/><input value={query} onChange={e => {setQuery(e.target.value);setLibraryPage(1);}} placeholder="Search your shelf..." aria-label="Search sample books"/></label>
           </div>
-          <div className="rp-library-grid">{filteredBooks.map(book => <article className="rp-library-card" key={book.title}><Cover book={book}/><div className="rp-library-info"><small>{book.type} · {book.tags.join(" / ")}</small><h3>{book.title}</h3><p lang="ja">{book.jp}</p><div className="rp-library-actions"><button type="button" className="rp-secondary" onClick={() => goRead(book.type === "Manga" ? "manga" : "novel")}>Read preview <ArrowRight size={15}/></button><button className="rp-icon-btn" type="button" aria-label={(saved.includes(book.title) ? "Remove saved " : "Save ") + book.title} aria-pressed={saved.includes(book.title)} onClick={() => toggleSaved(book.title)}>{saved.includes(book.title) ? <Check size={18}/> : <Bookmark size={18}/>}</button></div></div></article>)}</div>
-          {filteredBooks.length === 0 && <div className="rp-empty">No sample titles match your search.</div>}
+          <div className="rp-library-grid">{currentLibraryBooks.map(book => <article className="rp-library-card" key={book.title}><Cover book={book}/><div className="rp-library-info"><small>{book.type} · {book.tags.join(" / ")}</small><h3>{book.title}</h3><p lang="ja">{book.jp}</p><div className="rp-library-actions"><button type="button" className="rp-secondary" onClick={() => goRead(book.type === "Manga" ? "manga" : "novel")}>Read preview <ArrowRight size={15}/></button><button className="rp-icon-btn" type="button" aria-label={(saved.includes(book.title) ? "Remove saved " : "Save ") + book.title} aria-pressed={saved.includes(book.title)} onClick={() => toggleSaved(book.title)}>{saved.includes(book.title) ? <Check size={18}/> : <Bookmark size={18}/>}</button></div></div></article>)}</div>
+          {filteredBooks.length === 0 && <div className="rp-empty">No titles match this filter or search. Save a title to add it to Favorites.</div>}
+          {filteredBooks.length > 0 && <nav className="rp-library-pagination" aria-label="My Library pages">
+            <span>Showing {(actualLibraryPage-1)*LIBRARY_PAGE_SIZE+1}–{Math.min(actualLibraryPage*LIBRARY_PAGE_SIZE,filteredBooks.length)} of {filteredBooks.length} titles</span>
+            <div className="rp-library-page-controls">
+              <button type="button" disabled={actualLibraryPage===1} onClick={()=>setLibraryPage(p=>Math.max(1,p-1))}><ChevronLeft size={15}/> Previous</button>
+              {Array.from({length:libraryPageCount},(_,i)=>i+1).map(n=><button key={n} type="button" className={n===actualLibraryPage?"is-current":""} aria-current={n===actualLibraryPage?"page":undefined} aria-label={"Go to library page "+n} onClick={()=>setLibraryPage(n)}>{n}</button>)}
+              <button type="button" disabled={actualLibraryPage===libraryPageCount} onClick={()=>setLibraryPage(p=>Math.min(libraryPageCount,p+1))}>Next <ChevronRight size={15}/></button>
+            </div>
+          </nav>}
         </>}
 
         {area === "reading" && <>
@@ -152,14 +166,6 @@ export default function ReaderPreview() {
           <div className="rp-history-list">{progressTitles.map(book => <div className="rp-history-card" key={book.title}><Cover book={book}/><div><small>{book.type}</small><h3>{book.title}</h3><p>{book.chapter}</p><div className="rp-progress-rail"><div><span>Sample progress</span><strong>{book.progress}%</strong></div><i><b style={{width:book.progress + "%"}}/></i></div></div><button className="rp-secondary" type="button" onClick={()=>goRead(book.type==="Manga"?"manga":"novel")}>Continue <ArrowRight size={16}/></button></div>)}</div>
         </>}
 
-        {area === "settings" && <>
-          <div className="rp-heading rp-heading-inline"><div><span className="rp-eyebrow">READING PREFERENCES · 設定</span><h1>Make it yours</h1><p>Local preview controls to inspect the reader experience.</p></div><span className="rp-heading-stamp">設</span></div>
-          <div className="rp-settings-grid">
-            <section className="rp-panel"><div className="rp-settings-icon"><Type size={22}/></div><h2>Reading typography</h2><p>Try different sizes in the Light Novel reading view.</p><label className="rp-range-label" htmlFor="rp-reader-font">Text size <strong>{fontSize}px</strong></label><input id="rp-reader-font" type="range" min="15" max="24" value={fontSize} onChange={e=>setFontSize(Number(e.target.value))}/><button className="rp-secondary" type="button" onClick={()=>goRead("novel")}>Preview typography <ArrowRight size={16}/></button></section>
-            <section className="rp-panel"><div className="rp-settings-icon"><SlidersHorizontal size={22}/></div><h2>Layout density</h2><p>Adjust spacing in this demo workspace.</p><div className="rp-tabgroup"><button type="button" aria-pressed={!compact} className={!compact ? "is-selected":""} onClick={()=>setCompact(false)}>Comfortable</button><button type="button" aria-pressed={compact} className={compact?"is-selected":""} onClick={()=>setCompact(true)}>Compact</button></div></section>
-            <section className="rp-panel"><div className="rp-settings-icon"><Heart size={22}/></div><h2>Favorite stories</h2><p>{saved.length} titles saved locally for this preview session.</p><button className="rp-secondary" type="button" onClick={()=>setArea("library")}>Manage sample shelf <ArrowRight size={16}/></button></section>
-          </div>
-        </>}
         <div className="rp-sample-disclaimer"><Sparkles size={14}/> Interactive design preview · Sample stories and progress only · No login required</div>
       </main>
     </div>
