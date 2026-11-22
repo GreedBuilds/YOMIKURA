@@ -15,7 +15,6 @@ export function SiteHeader() {
       <nav className="header-links" aria-label="Main navigation">
         <Link href="/explore">Explore <ArrowUpRight size={14} /></Link>
         <Link href="/login">Log in</Link>
-        <Link href="/register" className="header-join">Join Yomikura</Link>
       </nav>
       <SakugaThemeToggle placement="auth" />
     </header>
