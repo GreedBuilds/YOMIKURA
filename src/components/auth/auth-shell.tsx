@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, Bell, BookOpenText, Feather, Heart, ScrollText, Sparkles } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
-import { StoryMangaScene } from "@/components/auth/story-manga-scene";
 import { CatalogFooter } from "@/components/catalog-navigation";
 import "@/app/home-experience.css";
 import "@/app/qa-readability.css";
@@ -41,11 +41,14 @@ export function AuthShell({
             <span className="sticker">物語を、ここから。</span>
           </div>
           <div className="story-art">
-            <StoryMangaScene />
-            <div className="story-illustration wash" role="img" aria-label="Original manga-style reading illustration in paper tones" />
-            <div className="story-illustration sumi" role="img" aria-label="Original manga-style reading illustration in dark tones" />
-            <span className="art-halo" aria-hidden="true" />
-            <span className="art-caption" lang="ja">一緒に、読もう。</span>
+            <Image
+              src="/art/auth-manga-single-spread.webp"
+              alt="Manga reader beneath cherry blossoms, a full moon and a Japanese castle"
+              fill
+              priority
+              sizes="(max-width: 620px) 46vw, (max-width: 940px) 42vw, (max-width: 1260px) 44vw, 740px"
+              className="story-art-image"
+            />
           </div>
           <div className="story-pane-copy">
             <span className="eyebrow"><Sparkles size={14} /> YOUR STORIES, YOUR SPACE</span>

@@ -13,7 +13,7 @@ const hero = read("src/app/qa-sakuga-hero-nav.css");
 const auth = read("src/components/auth/auth-screen.tsx");
 const authShell = read("src/components/auth/auth-shell.tsx");
 const authLayout = read("src/app/auth-layout-qa.css");
-const authScene = read("src/components/auth/story-manga-scene.tsx");
+const authArtwork = readFileSync(new URL("../public/art/auth-manga-single-spread.webp", import.meta.url));
 const authSceneCss = read("src/app/auth-story-spread.css");
 const experience = read("src/components/sakuga-experiences.tsx");
 const sakugaLayer = read("src/components/sakuga-interaction-layer.tsx");
@@ -90,20 +90,24 @@ const checks = [
     assert.doesNotMatch(authLayout, /border-top:\s*2px solid var\(--ym-line-strong\)/);
 
   }],
-  ["QA-028 auth manga spread is complete, responsive and noninteractive", () => {
-    assert.match(authShell, /<StoryMangaScene\s*\/>/);
-    assert.match(layout, /auth-story-spread\.css/);
-    assert.match(authScene, /story-spread-scene/);
-    assert.doesNotMatch(authScene, /<svg|story-scene-svg|ymSakuraBloom/);
-    assert.match(authSceneCss, /auth-scenery-sakura\.webp/);
-    assert.doesNotMatch(authSceneCss, /background-image:\s*url\(["']?\/art\/yomikura-hero-/);
-    assert.match(authSceneCss, /background-size:\s*cover/);
-    assert.match(authSceneCss, /\.auth-page \.story-spread-scene/);
-    assert.match(authSceneCss, /mask-image: linear-gradient/);
-    assert.match(authSceneCss, /@media \(max-width: 940px\)/);
-    assert.match(authSceneCss, /pointer-events: none/);
-    assert.match(authSceneCss, /\.story-art::after[^{]*\{\s*content: none/);
-    assert.match(authSceneCss, /\.art-caption/);
+  ["QA-028 selected manga spread is one valid, uncropped image", () => {
+    assert.ok(authShell.includes('import Image from "next/image";'));
+    assert.ok(authShell.includes('src="/art/auth-manga-single-spread.webp"'));
+    assert.ok(!authShell.includes('StoryMangaScene'));
+    assert.ok(!authShell.includes('story-illustration'));
+    assert.ok(!authShell.includes('art-halo'));
+    assert.ok(!authShell.includes('art-caption'));
+    assert.ok(layout.includes('auth-story-spread.css'));
+    assert.ok(authSceneCss.includes('aspect-ratio: 627 / 422;'));
+    assert.ok(authSceneCss.includes('object-fit: contain;'));
+    assert.ok(authSceneCss.includes('@media (max-width: 940px)'));
+    assert.ok(authSceneCss.includes('@media (max-width: 620px)'));
+    assert.ok(!authSceneCss.includes('yomikura-hero-'));
+    assert.ok(!authSceneCss.includes('auth-scenery-sakura'));
+    assert.ok(!authSceneCss.includes('background-size: cover'));
+    assert.equal(authArtwork.subarray(0, 4).toString('ascii'), 'RIFF');
+    assert.equal(authArtwork.subarray(8, 12).toString('ascii'), 'WEBP');
+    assert.equal(authArtwork.readUInt32LE(4) + 8, authArtwork.length);
   }],
   ["auth preview remains frontend-only", () => {
     assert.match(auth, /No account or password action has been sent/);

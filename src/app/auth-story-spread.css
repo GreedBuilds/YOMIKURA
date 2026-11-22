@@ -1,99 +1,96 @@
 /*
- * QA-028 final scenery correction: a SCENERY-ONLY raster backdrop.
- * Do not reuse /art/yomikura-hero-*.webp here: those banners include a
- * second manga character, which visibly appeared on the auth illustration.
- * The scene asset is pre-existing generated artwork from the QA design
- * session, optimized to WebP; no new image was generated for this fix.
- * Auth portrait, login form, shared footer and Sakuga remain unchanged.
+ * QA-028 final accepted design direction — ONE continuous manga illustration.
+ *
+ * This optimized crop comes from the user's selected YOMIKURA login mockup
+ * and keeps the original Japanese text, girl, castle, moon and sakura as one
+ * artwork. NEVER layer the old manga portrait or secondary scenery over it:
+ * that duplicated castles, moons, characters, labels and image borders.
+ *
+ * The image is rendered via next/image; its native 627:422 aspect ratio stays
+ * intact at every viewport width without stretching or object-cover cropping.
+ * Login form, header, Sakura/Sakuga effects, theme system, footer unchanged.
  */
 .auth-page .story-art,
 .auth-page--login .story-art {
+  position: relative;
+  display: block;
   isolation: isolate;
-  overflow: visible;
-}
-.auth-page .story-art::before {
-  inset: 2% 1% 4%;
-  transform: none;
-  clip-path: none;
+  width: 100%;
+  max-width: 740px;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 627 / 422;
+  margin: 24px auto 20px;
+  flex: 0 0 auto;
   border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  background: linear-gradient(115deg, var(--paper), var(--page-soft));
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--violet-deep) 12%, transparent);
+  border-radius: 7px;
+  background: var(--page-soft);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--violet-deep) 13%, transparent);
+  overflow: hidden;
+  opacity: 1;
 }
+.auth-page .story-art::before,
 .auth-page .story-art::after {
   content: none !important;
   display: none !important;
 }
-.auth-page .story-spread-scene {
-  position: absolute;
-  z-index: 1;
-  inset: 2.5% 1.5% 4.5% 35%;
-  overflow: hidden;
-  background-color: var(--page-soft);
-  background-image: url("/art/auth-scenery-sakura.webp");
-  background-size: cover;
-  background-position: center 44%;
-  background-repeat: no-repeat;
+.auth-page .story-art > img.story-art-image {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  object-position: center;
   border: 0;
-  border-radius: 0 5px 5px 0;
-  box-shadow: none;
-  opacity: .88;
-  mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.72) 14%, #000 34%, #000 96%, rgba(0,0,0,.96));
-  -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.72) 14%, #000 34%, #000 96%, rgba(0,0,0,.96));
-  pointer-events: none;
+  border-radius: inherit;
+  filter: none;
 }
-:root[data-theme="dark"] .auth-page .story-spread-scene {
-  opacity: .95;
-  filter: brightness(.97) saturate(.92);
-}
-:root[data-theme="light"] .auth-page .story-spread-scene {
-  opacity: .76;
-  filter: brightness(1.29) contrast(.88) saturate(.73);
-}
-.auth-page .story-illustration {
-  position: absolute;
-  z-index: 3;
-  left: 0;
-  top: 0;
-  width: 67%;
-  height: 100%;
-  background-position: left center;
-  background-size: contain;
-  filter: drop-shadow(10px 9px 12px rgba(28,15,37,.19));
-}
-.auth-page .art-halo {
-  display: none;
-}
-.auth-page .art-caption {
-  position: absolute;
-  z-index: 5;
-  top: 23%;
-  right: 1.6%;
-  padding: 12px 7px;
-  font-size: clamp(15px, 1.15vw, 18px);
-  line-height: 1.45;
-  letter-spacing: .1em;
-  background: color-mix(in srgb, var(--paper) 91%, transparent);
-  border: 1px solid var(--line-strong);
-  box-shadow: 3px 4px 0 color-mix(in srgb, var(--wash) 70%, transparent);
-  color: var(--violet-deep);
+/* This is one finished illustration, not a pair of art panels. */
+@media (max-width: 1260px) {
+  .auth-page .story-art,
+  .auth-page--login .story-art {
+    height: auto;
+    margin-bottom: 16px;
+  }
 }
 @media (max-width: 940px) {
-  .auth-page .story-spread-scene { display: none; }
-  .auth-page .story-illustration { width: 94%; }
-  .auth-page .art-caption {
-    top: 16%;
-    right: 1%;
-    font-size: 15px;
-    padding: 10px 6px;
+  .auth-page .story-art,
+  .auth-page--login .story-art {
+    grid-area: art;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    opacity: 1;
   }
 }
 @media (max-width: 620px) {
-  .auth-page .story-spread-scene,
-  .auth-page .art-caption,
-  .auth-page .story-art::before { display: none; }
-  .auth-page .story-illustration { width: 100%; }
+  /* Keep the already-approved small-screen compact story header: the whole
+     artwork becomes a faint background and never overlays tap targets. */
+  .auth-page .story-art,
+  .auth-page--login .story-art {
+    position: absolute;
+    top: 41px;
+    right: -12px;
+    left: auto;
+    width: 46%;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    opacity: .28;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    pointer-events: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .auth-page .story-spread-scene { transition: none !important; }
+  .auth-page .story-art {
+    transition: none !important;
+  }
 }

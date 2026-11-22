@@ -263,3 +263,8 @@ After user review, QA-028's original SVG castle was rejected because it was icon
 ## Entry 022 — Fix Duplicate Character in Auth Spread — 2026-11-22
 
 User screenshot showed an unintended second manga character on the right of Login because the previous background crop used the homepage character-bearing hero banner. Replaced it with a **character-free detailed moonlit Japanese castle and sakura scene** from the existing QA artwork; used an optimized WebP under `public/art/auth-scenery-sakura.webp`. No new generation for this code fix. Maintained the left portrait, masked blending, existing light/dark theming, mobile hiding, auth form, footer and Sakuga VFX. Added an automated guard prohibiting the hero image backgrounds in auth scenery. Frontend `development` only, no `main` merge or backend.
+
+
+## Entry 023 — Commit to One Full Manga Illustration for Auth — 2026-11-22
+
+The user selected a specific full-spread image as the preferred result and rejected the patchwork presentation of manga girl + scenery. **Final UI decision:** one continuous artwork sourced from the selected existing YOMIKURA mockup; never reconstruct it by layering two disparate images. The `AuthShell` now uses Next.js `Image` with a single 627:422 WebP asset, a natural aspect-ratio container and `object-fit: contain`. All duplicate castle/moon/caption/character layers are removed. Compact mobile layout uses the same artwork at reduced prominence. Scope limited to shared frontend auth illustration and its regression guard; no backend, PR or `main` changes. Preview and browser QA pending.
