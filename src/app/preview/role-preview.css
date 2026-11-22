@@ -458,3 +458,113 @@
   .ym-role-preview :is(button,a,.rp-shelf-card){transition:none!important;animation:none!important}
   .ym-role-preview .rp-primary:hover,.ym-role-preview .rp-shelf-card:hover{transform:none!important}
 }
+
+/*
+ * Reader design QA — scoped fixes.
+ * Do not alter Admin preview or the original Sakura artwork.
+ */
+@media(min-width:801px){
+  /* Dashboard scrolling: only the Reader main pane scrolls; navigation remains
+     anchored underneath its fixed-height header. */
+  .ym-role-preview.rp-reader{
+    height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;
+  }
+  .ym-role-preview.rp-reader .rp-topbar{flex:0 0 auto;padding-left:clamp(15px,1.7vw,27px);}
+  .ym-role-preview.rp-reader .rp-workspace{
+    flex:1 1 auto;height:auto;min-height:0;overflow:hidden;
+  }
+  .ym-role-preview.rp-reader .rp-sidebar{
+    position:relative;top:0;align-self:stretch;height:100%;min-height:0;
+    overflow-y:auto;overscroll-behavior:contain;
+  }
+  .ym-role-preview.rp-reader .rp-main{
+    height:100%;min-height:0;overflow-x:clip;overflow-y:auto;
+    overscroll-behavior:contain;scrollbar-gutter:stable;
+  }
+  .ym-role-preview.rp-reader .rp-footer{flex:0 0 auto;}
+}
+/* Use a real portrait image frame at any thumbnail size. The original cover
+   strip is composed of individual portrait panels; only the frame gets the
+   500%/600% sprite scaling, never an arbitrarily wide/tall parent card. */
+.ym-role-preview.rp-reader .rp-cover{
+  container-type:size;display:flex;align-items:center;justify-content:center;
+  isolation:isolate;background:var(--ym-wash);
+}
+.ym-role-preview.rp-reader .rp-cover-slice{
+  display:block;position:relative;flex:0 0 auto;
+  width:min(100%, 75cqh);aspect-ratio:3/4;
+  background-repeat:no-repeat;background-color:var(--ym-panel);
+  border-radius:2px;box-shadow:0 1px 8px rgba(31,16,38,.09);
+}
+.ym-role-preview.rp-reader .rp-cover::after{
+  z-index:2;background:linear-gradient(180deg,transparent 70%,rgba(26,13,36,.08));
+}
+/* Keep the cards compact but make their illustration portrait instead of
+   stretching the original cover across a landscape thumbnail. */
+.ym-role-preview.rp-reader .rp-shelf-card{
+  display:grid;grid-template-columns:38% minmax(0,1fr);min-height:163px;
+}
+.ym-role-preview.rp-reader .rp-shelf-card>.rp-cover{
+  width:100%;height:100%;min-height:163px;flex:auto;border-radius:0;
+}
+.ym-role-preview.rp-reader .rp-shelf-meta{
+  align-self:center;padding:13px 13px 16px;gap:4px;
+}
+.ym-role-preview.rp-reader .rp-shelf-meta strong{min-height:0;line-height:1.22;}
+.ym-role-preview.rp-reader .rp-library-card>.rp-cover{height:100%;min-height:216px;}
+.ym-role-preview.rp-reader .rp-history-card>.rp-cover{height:100px;}
+/* Favorites belongs to My Library; pagination respects filters and search. */
+.ym-role-preview.rp-reader .rp-library-pagination{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;padding:20px 2px 0;margin-top:24px;
+  border-top:1px solid var(--ym-line);
+}
+.ym-role-preview.rp-reader .rp-library-pagination>span{
+  font-size:11px;color:var(--ym-soft);font-weight:600;
+}
+.ym-role-preview.rp-reader .rp-library-page-controls{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.ym-role-preview.rp-reader .rp-library-page-controls button{
+  min-width:35px;min-height:35px;display:inline-flex;
+  align-items:center;justify-content:center;gap:5px;
+  padding:7px 11px;border:1px solid var(--ym-line-strong);border-radius:9px;
+  background:var(--ym-paper);color:var(--ym-ink);
+  font:750 11px/1.2 system-ui,sans-serif;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.ym-role-preview.rp-reader .rp-library-page-controls button:hover:not(:disabled){
+  background:var(--ym-wash);color:var(--ym-violet);border-color:var(--ym-violet);
+}
+.ym-role-preview.rp-reader .rp-library-page-controls button.is-current{
+  background:var(--ym-wash);color:var(--ym-violet);border-color:var(--ym-violet);
+}
+.ym-role-preview.rp-reader .rp-library-page-controls button:disabled{
+  cursor:not-allowed;opacity:.38;
+}
+/* Reader footer retains the full-width finish with Yomikura colors. */
+.ym-role-preview.rp-reader .rp-footer{
+  background:linear-gradient(100deg,var(--ym-paper),var(--ym-panel));
+  border-top-color:var(--ym-line-strong);
+}
+@media(max-width:1300px){
+  .ym-role-preview.rp-reader .rp-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:800px){
+  /* Small screens use the normal page flow with a horizontal role navigation;
+     the compact sidebar cannot obstruct reading on a phone. */
+  .ym-role-preview.rp-reader{height:auto;min-height:100vh;display:block;overflow-x:clip;overflow-y:visible;}
+  .ym-role-preview.rp-reader .rp-workspace{height:auto;min-height:0;overflow:visible;}
+  .ym-role-preview.rp-reader .rp-sidebar{position:relative;top:0;height:auto;min-height:0;overflow-x:auto;overflow-y:visible;}
+  .ym-role-preview.rp-reader .rp-main{height:auto;min-height:0;overflow:visible;}
+  .ym-role-preview.rp-reader .rp-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:630px){
+  .ym-role-preview.rp-reader .rp-shelf-grid{grid-template-columns:1fr;}
+  .ym-role-preview.rp-reader .rp-shelf-card{min-height:150px;}
+  .ym-role-preview.rp-reader .rp-shelf-card>.rp-cover{min-height:150px;}
+  .ym-role-preview.rp-reader .rp-library-pagination{align-items:flex-start;flex-direction:column;}
+}
+@media(prefers-reduced-motion:reduce){
+  .ym-role-preview.rp-reader .rp-library-page-controls button{transition:none;}
+}
