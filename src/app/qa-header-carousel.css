@@ -157,7 +157,7 @@
 .ym-home .ym-brand {
   min-width: 0;
 }
-.ym-home .ym-brand > span:last-child {
+.ym-home .ym-brand > .ym-brand-copy {
   min-width: 0;
 }
 .ym-home .ym-navlinks {
@@ -332,4 +332,22 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .ym-home .ym-theme { transform: none !important; transition-duration: 0ms !important; }
+}
+
+/*
+ * QA-034 — Brand hover must never depend on :last-child.
+ * The Sakuga adapter appends a temporary canvas to .ym-brand while hovered;
+ * .ym-brand-copy keeps its explicit layout class instead of losing styling.
+ * The inline ink canvas remains decorative and does not reflow the wordmark.
+ */
+.ym-home .ym-brand > .ym-brand-copy {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.ym-home .ym-brand > .ym-brand-copy > b,
+.ym-home .ym-brand > .ym-brand-copy > small {
+  display: block;
 }

@@ -23,7 +23,7 @@ export function CatalogHeader({search,onSearchChange}:{search:string;onSearchCha
   return <header className="ym-nav">
     <Link href="/" data-sakuga-ink="compact" className="ym-brand" aria-label="YOMIKURA homepage">
       <span className="ym-brand-icon"><BookOpenText size={30}/></span>
-      <span><b>YOMIKURA <i lang="ja">読み蔵</i></b><small>Manga & Light Novel Platform</small></span>
+      <span className="ym-brand-copy"><b>YOMIKURA <i lang="ja">読み蔵</i></b><small>Manga & Light Novel Platform</small></span>
     </Link>
     <nav id="ym-primary-navigation" className={open?"ym-navlinks is-open":"ym-navlinks"} aria-label="Main navigation">
       {destinations.map(({href,label,Icon})=><Link
