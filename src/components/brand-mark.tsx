@@ -1,13 +1,13 @@
 import Image from "next/image";
 
 /**
- * One restrained, transparent SVG mark for both Washi Light and Sumi Dark.
+ * Approved moon/book/sakura artwork cropped from the original user image.
  * The wordmark and accessible link name are supplied by the parent.
  */
 export function BrandMark({size = 56}: {size?: number}) {
   return (
     <Image
-      src="/art/yomikura-mark-editorial.svg"
+      src="/art/yomikura-approved.webp"
       alt=""
       width={size}
       height={size}
