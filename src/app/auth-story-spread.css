@@ -1,10 +1,10 @@
 /*
- * QA-028 REVISION — Authentic illustrated manga spread, not vector artwork.
- *
- * Right-side scenery uses YOMIKURA's existing detailed hero paintings,
- * specifically cropped to exclude the hero character. The original auth
- * portrait remains the foreground left panel. One blended composition.
- * No external assets, backend calls, animation canvas or new dependencies.
+ * QA-028 final scenery correction: a SCENERY-ONLY raster backdrop.
+ * Do not reuse /art/yomikura-hero-*.webp here: those banners include a
+ * second manga character, which visibly appeared on the auth illustration.
+ * The scene asset is pre-existing generated artwork from the QA design
+ * session, optimized to WebP; no new image was generated for this fix.
+ * Auth portrait, login form, shared footer and Sakuga remain unchanged.
  */
 .auth-page .story-art,
 .auth-page--login .story-art {
@@ -27,26 +27,28 @@
 .auth-page .story-spread-scene {
   position: absolute;
   z-index: 1;
-  top: 2.5%;
-  bottom: 4.5%;
-  left: 37%;
-  right: 1.5%;
-  background-image: url("/art/yomikura-hero-light.webp");
-  background-size: auto 100%;
-  background-position: 30% center;
+  inset: 2.5% 1.5% 4.5% 35%;
+  overflow: hidden;
+  background-color: var(--page-soft);
+  background-image: url("/art/auth-scenery-sakura.webp");
+  background-size: cover;
+  background-position: center 44%;
   background-repeat: no-repeat;
   border: 0;
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 5px 5px 0;
   box-shadow: none;
   opacity: .88;
-  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.75) 18%, #000 35%, #000 94%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.75) 18%, #000 35%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.72) 14%, #000 34%, #000 96%, rgba(0,0,0,.96));
+  -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.72) 14%, #000 34%, #000 96%, rgba(0,0,0,.96));
   pointer-events: none;
 }
 :root[data-theme="dark"] .auth-page .story-spread-scene {
-  background-image: url("/art/yomikura-hero-dark.webp");
-  background-position: 31% center;
-  opacity: .94;
+  opacity: .95;
+  filter: brightness(.97) saturate(.92);
+}
+:root[data-theme="light"] .auth-page .story-spread-scene {
+  opacity: .76;
+  filter: brightness(1.29) contrast(.88) saturate(.73);
 }
 .auth-page .story-illustration {
   position: absolute;
@@ -77,12 +79,8 @@
   color: var(--violet-deep);
 }
 @media (max-width: 940px) {
-  .auth-page .story-spread-scene {
-    display: none;
-  }
-  .auth-page .story-illustration {
-    width: 94%;
-  }
+  .auth-page .story-spread-scene { display: none; }
+  .auth-page .story-illustration { width: 94%; }
   .auth-page .art-caption {
     top: 16%;
     right: 1%;
@@ -93,15 +91,9 @@
 @media (max-width: 620px) {
   .auth-page .story-spread-scene,
   .auth-page .art-caption,
-  .auth-page .story-art::before {
-    display: none;
-  }
-  .auth-page .story-illustration {
-    width: 100%;
-  }
+  .auth-page .story-art::before { display: none; }
+  .auth-page .story-illustration { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .auth-page .story-spread-scene {
-    transition: none !important;
-  }
+  .auth-page .story-spread-scene { transition: none !important; }
 }

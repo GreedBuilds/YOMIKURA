@@ -95,8 +95,9 @@ const checks = [
     assert.match(layout, /auth-story-spread\.css/);
     assert.match(authScene, /story-spread-scene/);
     assert.doesNotMatch(authScene, /<svg|story-scene-svg|ymSakuraBloom/);
-    assert.match(authSceneCss, /yomikura-hero-light\.webp/);
-    assert.match(authSceneCss, /yomikura-hero-dark\.webp/);
+    assert.match(authSceneCss, /auth-scenery-sakura\.webp/);
+    assert.doesNotMatch(authSceneCss, /background-image:\s*url\(["']?\/art\/yomikura-hero-/);
+    assert.match(authSceneCss, /background-size:\s*cover/);
     assert.match(authSceneCss, /\.auth-page \.story-spread-scene/);
     assert.match(authSceneCss, /mask-image: linear-gradient/);
     assert.match(authSceneCss, /@media \(max-width: 940px\)/);

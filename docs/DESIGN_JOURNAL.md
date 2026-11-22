@@ -258,3 +258,8 @@ QA-028: A user screenshot showed the Login illustration's right half as a large 
 ## Entry 021 — Replace Flat Vector Auth Scene With Existing Manga Paintings — 2026-11-22
 
 After user review, QA-028's original SVG castle was rejected because it was icon-like and inconsistent with the highly detailed manga-girl artwork. **Revised design decision:** use the same original painted hero artworks already shipped with YOMIKURA as the right-hand atmospheric scene, cropped to keep other characters out of the frame. The existing manga-girl portrait remains separate in the foreground; the scene blends using a gradual mask, without an added poster border. Theme-specific paintings keep Washi Light and Sumi Dark cohesive. Mobile/tablet show the portrait alone. No changes to login form, footer, auth behavior, backend, GitHub main or production.
+
+
+## Entry 022 — Fix Duplicate Character in Auth Spread — 2026-11-22
+
+User screenshot showed an unintended second manga character on the right of Login because the previous background crop used the homepage character-bearing hero banner. Replaced it with a **character-free detailed moonlit Japanese castle and sakura scene** from the existing QA artwork; used an optimized WebP under `public/art/auth-scenery-sakura.webp`. No new generation for this code fix. Maintained the left portrait, masked blending, existing light/dark theming, mobile hiding, auth form, footer and Sakuga VFX. Added an automated guard prohibiting the hero image backgrounds in auth scenery. Frontend `development` only, no `main` merge or backend.
