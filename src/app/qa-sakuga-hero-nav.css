@@ -232,3 +232,55 @@
     transform: none !important;
   }
 }
+
+
+/*
+ * QA-hero-blend: The illustration occupies the right 74% of the hero.
+ * Without a mask the left edge of that image is a hard vertical seam
+ * (at around 26% of the viewport width). Keep the original artwork,
+ * crop and carousel behavior intact, but dissolve its left boundary
+ * gradually into the existing Sumi/Washi background.
+ */
+.ym-home .ym-hero .ym-hero-scenery .ym-hero-art {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, .12) 8%,
+    rgba(0, 0, 0, .52) 17%,
+    #000 31%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, .12) 8%,
+    rgba(0, 0, 0, .52) 17%,
+    #000 31%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+/*
+ * Preserve a legible editorial text panel while keeping the image
+ * crisp on the right. This blends with --ym-theme-* in both themes,
+ * rather than introducing an unrelated white/black rectangle.
+ */
+:root:not([data-theme="dark"]) .ym-home .ym-hero .ym-hero-scenery::after {
+  background: linear-gradient(
+    90deg,
+    #f3e9ef 0%,
+    rgba(243, 233, 239, .97) 21%,
+    rgba(243, 233, 239, .75) 39%,
+    rgba(243, 233, 239, .15) 66%,
+    transparent 84%
+  ) !important;
+}
+:root[data-theme="dark"] .ym-home .ym-hero .ym-hero-scenery::after {
+  background: linear-gradient(
+    90deg,
+    #1d1725 0%,
+    rgba(29, 23, 37, .96) 22%,
+    rgba(29, 23, 37, .74) 41%,
+    rgba(29, 23, 37, .14) 68%,
+    transparent 85%
+  ) !important;
+}
