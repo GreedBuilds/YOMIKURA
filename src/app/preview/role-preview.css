@@ -56,7 +56,9 @@
 .ym-role-preview .rp-top-actions{display:flex;align-items:center;gap:18px;flex:0 0 auto;margin-left:auto}
 .ym-role-preview .rp-back-site{display:inline-flex;align-items:center;gap:5px;color:var(--ym-soft);font-size:12px;font-weight:650;white-space:nowrap}
 .ym-role-preview .rp-back-site:hover{color:var(--ym-violet)}
-.ym-role-preview .rp-workspace{display:grid;grid-template-columns:244px minmax(0,1fr);max-width:1700px;min-height:calc(100vh - 75px);margin:0 auto;position:relative;z-index:1}
+/* Full-bleed workspace: the side navigation begins at the viewport edge,
+ * rather than inside the former centered 1700px container. */
+.ym-role-preview .rp-workspace{display:grid;grid-template-columns:244px minmax(0,1fr);width:100%;max-width:none;min-height:calc(100vh - 75px);margin:0;position:relative;z-index:1}
 .ym-role-preview .rp-sidebar{
   position:sticky;top:75px;align-self:start;height:calc(100vh - 75px);min-height:590px;
   display:flex;flex-direction:column;gap:18px;overflow-y:auto;
