@@ -179,7 +179,7 @@ export default function Home() {
                 <div className="ym-book-pages"/>
                 <div className="ym-book-spine"><span>桜のアーカイブ</span><i>01</i></div>
                 <div className="ym-book-cover">
-                  <span className="ym-book-volume-number">YOMIKURA · VOL. 01</span>
+                  
                   <span className="ym-book-cover-title"><strong>The Sakura Archive</strong><small lang="ja">桜のアーカイブ</small></span>
                 </div>
               </div>
