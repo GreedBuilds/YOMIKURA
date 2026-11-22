@@ -1,5 +1,14 @@
 /* Sakuga VFX MIT-attributed bounded effects on links, genre tiles, cards, theme and form controls. */
-.ym-sakuga-ink-host{position:relative!important}
+/* The click ink canvas needs a containing block, but forcing relative on
+ * absolutely positioned password buttons moves them into normal document
+ * flow and pulls their icon beneath the input (reported login/register bug). */
+.ym-sakuga-ink-host:not(.password-toggle){position:relative!important}
+.auth-page .field-wrap .password-toggle.ym-sakuga-ink-host{
+  position:absolute!important;
+  top:50%!important;
+  right:11px!important;
+  transform:translateY(-50%)!important;
+}
 .ym-sakuga-local-canvas{
   position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
   max-width:100%!important;display:block!important;pointer-events:none!important;

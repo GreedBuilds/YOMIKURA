@@ -98,7 +98,7 @@ canvas.sakuga-fx {
 .site-page .google-button:hover {
   transform: translateY(-1px);
 }
-.site-page .password-toggle:hover { transform: scale(1.07); }
+.site-page .password-toggle:hover { transform: translateY(-50%) scale(1.03); }
 .site-page .upload-drop {
   transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
 }

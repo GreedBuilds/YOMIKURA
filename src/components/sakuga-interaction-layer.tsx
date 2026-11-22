@@ -11,6 +11,16 @@ import { useEffect } from "react";
  * All particles stay INSIDE their element's canvas (never global over headers).
  */
 type Point={x:number;y:number};
+// Invoke the actual MIT-licensed Sakuga FX primitive effects on native auth
+// inputs. This preserves native password/autocomplete/required validation and
+// avoids a second form control shadow-root for sensitive credential fields.
+type NativeSakugaFX = {
+  at: (element: HTMLElement, fx?: number, fy?: number) => {x: number; y: number; w: number; h: number};
+  puff: (x: number, y: number, options: {n: number; size: number; vx?: number; vy: number; life: number; spread?: number}) => void;
+  shards: (x: number, y: number, options: {n: number; speed: number; size: number; life: number}) => void;
+  kira: (x: number, y: number, options: {r: number; life: number; col: string}) => void;
+};
+
 type State={canvas:HTMLCanvasElement;frame:number};
 const CLICKABLE="a[href],button,label.upload-drop,label.check-line";
 const NATIVE=".sakuga-action-wrap,.sakuga-checkbox-wrap,.ym-sakuga-search,.ym-sakuga-tabs,.ym-sakuga-rating,.ym-sakuga-theme-control,sakuga-button,sakuga-tabs,sakuga-input,sakuga-rating,sakuga-checkbox,sakuga-toggle";
@@ -26,6 +36,7 @@ export function SakugaInteractionLayer(){
   useEffect(()=>{
     const animating=new Map<HTMLElement,State>();
     const played=new WeakMap<HTMLElement,number>();
+    const lastTyped=new WeakMap<HTMLElement,number>();
     const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
     let active=true;
     function discard(item:HTMLElement){
@@ -116,6 +127,25 @@ export function SakugaInteractionLayer(){
       }
       animating.set(item,{canvas,frame:requestAnimationFrame(paint)});
     }
+    function onTyping(event:Event){
+      const field=event.target;
+      if(!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement))return;
+      if(!field.closest(".auth-page .field-wrap"))return;
+      if(field instanceof HTMLInputElement && ["checkbox","radio","file","hidden"].includes(field.type))return;
+      if(!active || preference.matches)return;
+      const fx=(window as Window & {SakugaFX?:NativeSakugaFX}).SakugaFX;
+      if(!fx)return; // Native fields remain fully functional before Sakuga loads.
+      const time=performance.now();
+      if(time-(lastTyped.get(field)??-10000)<55)return;
+      lastTyped.set(field,time);
+      // Fixed source point, including password fields: animation placement
+      // never reveals password characters, length, or caret position.
+      const p=fx.at(field,.15,.55);
+      const x=p.x,y=p.y+7;
+      fx.puff(x,y,{n:2,size:5,vx:0,vy:-22,life:.40,spread:.65});
+      if(Math.random()<.28)fx.shards(x+8,y-3,{n:1,speed:72,size:2,life:.42});
+      fx.kira(x+14,y-11,{r:3.5,life:.35,col:"#e8a2ce"});
+    }
     function onDown(event:PointerEvent){
       if(event.button!==0)return;
       const item=interactive(event.target);
@@ -149,12 +179,14 @@ export function SakugaInteractionLayer(){
     document.addEventListener("pointerdown",onDown,{passive:true});
     document.addEventListener("pointerover",onHover,{passive:true});
     document.addEventListener("keydown",onKey);
+    document.addEventListener("input",onTyping);
     document.addEventListener("focusin",onFocus);
     return ()=>{
       active=false;
       document.removeEventListener("pointerdown",onDown);
       document.removeEventListener("pointerover",onHover);
       document.removeEventListener("keydown",onKey);
+      document.removeEventListener("input",onTyping);
       document.removeEventListener("focusin",onFocus);
       for(const item of animating.keys())discard(item);
     };
