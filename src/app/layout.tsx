@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: { default: "YOMIKURA 読み蔵", template: "%s | YOMIKURA 読み蔵" },
   description: "A Japanese-inspired manga and light novel reading platform.",
   robots: { index: false, follow: false },
-  icons: { icon: [{ url: "/art/yomikura-mark-plum.webp", type: "image/webp", sizes: "256x256" }], shortcut: "/art/yomikura-mark-plum.webp" },
+  icons: { icon: [{ url: "/art/yomikura-mark-editorial.svg", type: "image/svg+xml", sizes: "any" }], shortcut: "/art/yomikura-mark-editorial.svg" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

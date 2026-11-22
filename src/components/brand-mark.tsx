@@ -1,14 +1,13 @@
 import Image from "next/image";
 
 /**
- * The single, universal Yomikura mark. Its violet backdrop is part of the
- * artwork, so the same asset is used in Washi Light and Sumi Dark.
- * Wordmark and link accessible name are supplied by each parent.
+ * One restrained, transparent SVG mark for both Washi Light and Sumi Dark.
+ * The wordmark and accessible link name are supplied by the parent.
  */
 export function BrandMark({size = 56}: {size?: number}) {
   return (
     <Image
-      src="/art/yomikura-mark-plum.webp"
+      src="/art/yomikura-mark-editorial.svg"
       alt=""
       width={size}
       height={size}
