@@ -16,10 +16,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   icons: {
     icon: [
-      { url: "/art/yomikura-favicon-v2-16.png", type: "image/png", sizes: "16x16" },
-      { url: "/art/yomikura-favicon-v2-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/art/yomikura-favicon-zoom-16.png", type: "image/png", sizes: "16x16" },
+      { url: "/art/yomikura-favicon-zoom-32.png", type: "image/png", sizes: "32x32" },
     ],
-    shortcut: "/art/yomikura-favicon-v2-32.png",
+    shortcut: "/art/yomikura-favicon-zoom-32.png",
   },
 };
 
