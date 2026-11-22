@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, Bell, BookOpenText, Feather, Heart, ScrollText, Sparkles } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
+import { StoryMangaScene } from "@/components/auth/story-manga-scene";
 import { CatalogFooter } from "@/components/catalog-navigation";
 import "@/app/home-experience.css";
 import "@/app/qa-readability.css";
@@ -40,6 +41,7 @@ export function AuthShell({
             <span className="sticker">物語を、ここから。</span>
           </div>
           <div className="story-art">
+            <StoryMangaScene />
             <div className="story-illustration wash" role="img" aria-label="Original manga-style reading illustration in paper tones" />
             <div className="story-illustration sumi" role="img" aria-label="Original manga-style reading illustration in dark tones" />
             <span className="art-halo" aria-hidden="true" />

@@ -5,6 +5,7 @@ import "@/app/globals.css";
 import "@/app/sakuga-interaction-guard.css";
 import "@/app/sakuga-interaction-layer.css";
 import "@/app/auth-layout-qa.css";
+import "@/app/auth-story-spread.css";
 import { SakugaInteractionLayer } from "@/components/sakuga-interaction-layer";
 
 export const metadata: Metadata = {

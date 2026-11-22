@@ -248,3 +248,8 @@ The user identified header/main and main/footer transitions as visually cramped 
 User QA showed the previous QA-026 separation as two visible empty bands above and below the login split-screen. This was a layout regression: `padding-block` and extra borders on the outer `auth-body` generated empty decorated stripes and pushed the footer down.
 
 **Decision:** Remove those external bands rather than adding more CSS or overlays. Readable interior spacing already exists in each story/form panel. Preserve full-width layout, the exact shared homepage footer, theme consistency and original Sakuga interactions. Add a regression guard against restoring the rejected padding. No backend work, no `main` changes or production release.
+
+
+## Entry 020 — Original Two-Panel Manga Scene on Auth Pages — 2026-11-22
+
+QA-028: A user screenshot showed the Login illustration's right half as a large decorative empty pane; source confirmed it was a CSS concentric-ring and halo motif rather than a missing asset. We preserve the existing manga-reader illustration in both themes, replace the empty visual with **original inline SVG manga art** (moon, Japanese-style castle, sakura branches, halftone, frame accents) that completes the spread, reduce the ring motif, and retain the Japanese vertical caption. The detailed second panel is hidden on smaller screens for legibility. Existing auth forms, Sakuga controls, full-bleed layout and shared footer are unchanged. No backend, auth, PR or `main` changes.

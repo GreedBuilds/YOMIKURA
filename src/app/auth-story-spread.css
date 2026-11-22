@@ -1,0 +1,147 @@
+/*
+ * QA-028: Complete original manga spread — existing manga portrait plus
+ * moonlit Japanese castle / sakura scene (original inline SVG). No image
+ * replacements and no unlicensed third-party artwork.
+ *
+ * Scoped to auth story panes; retains approved header/form/footer and Sakuga.
+ */
+.auth-page .story-art,
+.auth-page--login .story-art {
+  isolation: isolate;
+  overflow: visible;
+}
+.auth-page .story-art::before {
+  inset: 2% 2% 4% 2%;
+  transform: rotate(-.6deg);
+  clip-path: polygon(2% 0%, 100% 1%, 99% 100%, 0% 99%);
+  border-width: 1px;
+  box-shadow: 0 13px 35px color-mix(in srgb,var(--violet-deep) 16%,transparent);
+}
+.auth-page .story-art::after {
+  content: none !important;
+  display: none !important;
+}
+.auth-page .story-illustration {
+  z-index: 3;
+  width: 64%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  background-size: contain;
+  background-position: left center;
+  filter: drop-shadow(9px 9px 14px rgba(17,7,30,.29));
+}
+.auth-page .art-halo {
+  right: 19%;
+  top: 15%;
+  width: 31%;
+  opacity: .15;
+}
+.auth-page .story-spread-scene {
+  --scene-sky-light: #b99fcb;
+  --scene-sky: #735e8d;
+  --scene-ink-deep: #37273f;
+  --scene-mountain: #533a67;
+  --scene-roof: #342440;
+  --scene-outline: #d2aadc;
+  --scene-windows: #bfa3ca;
+  --scene-moon: #f9dff3;
+  --scene-blossom: #f3bfd8;
+  --scene-branch: #4b3553;
+  position: absolute;
+  z-index: 2;
+  top: 3.5%;
+  bottom: 5%;
+  left: 42%;
+  right: 2%;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb,var(--line-strong) 86%,transparent);
+  border-radius: 4px 8px 6px 5px;
+  background: var(--scene-sky);
+  clip-path: polygon(8% 0%, 100% 0%, 100% 100%, 0% 98%);
+  box-shadow: 11px 13px 22px rgba(25,11,37,.18);
+  pointer-events: none;
+}
+:root[data-theme="dark"] .auth-page .story-spread-scene {
+  --scene-sky-light: #675079;
+  --scene-sky: #33283f;
+  --scene-ink-deep: #161220;
+  --scene-mountain: #453453;
+  --scene-roof: #1a1424;
+  --scene-outline: #b39bc5;
+  --scene-windows: #9c87b0;
+  --scene-moon: #ebd0ee;
+  --scene-blossom: #f1b3d0;
+  --scene-branch: #271a33;
+}
+.auth-page .story-scene-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.auth-page .story-scene-edition {
+  position: absolute;
+  z-index: 1;
+  top: 20px;
+  left: 14%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: "Yu Mincho","Noto Serif JP",serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: #f8e8fa;
+  text-shadow: 0 2px 6px #2c1a38;
+  letter-spacing: .06em;
+}
+.auth-page .story-scene-edition small {
+  font: 800 9px/1.2 Arial,sans-serif;
+  letter-spacing: .14em;
+  color: #f3c9eb;
+}
+.auth-page .story-scene-label {
+  position: absolute;
+  right: 9px;
+  bottom: 15px;
+  z-index: 2;
+  writing-mode: vertical-rl;
+  font: 800 14px/1.2 "Yu Mincho","Noto Serif JP",serif;
+  color: #f6d8ef;
+  padding: 8px 6px;
+  border-left: 1px solid rgba(255,227,246,.45);
+  text-shadow: 0 1px 6px rgba(18,6,29,.85);
+}
+.auth-page .art-caption {
+  z-index: 5;
+  right: 1.8%;
+  top: 22%;
+  font-size: clamp(15px,1.3vw,19px);
+  padding: 15px 9px;
+  color: var(--violet-deep);
+  background: color-mix(in srgb,var(--paper) 91%,transparent);
+  border-color: var(--line-strong);
+  box-shadow: 4px 6px 0 color-mix(in srgb,var(--wash) 78%,transparent);
+  letter-spacing: .12em;
+}
+/* The right-hand narrative inset is intentionally hidden on small split
+ * screens; the familiar portrait and Japanese caption remain legible.
+ * Never cram a two-panel manga spread into a tiny mobile art area.
+ */
+@media (max-width: 940px) {
+  .auth-page .story-spread-scene { display: none; }
+  .auth-page .story-illustration { width: 94%; }
+  .auth-page .art-halo { opacity: .22; right: 1%; width: 44%; }
+  .auth-page .art-caption {
+    top: 16%;
+    right: 2%;
+    font-size: 15px;
+    padding: 10px 6px;
+  }
+}
+@media (max-width: 620px) {
+  .auth-page .story-illustration { width: 100%; }
+  .auth-page .art-halo { display: none; }
+  .auth-page .art-caption { display: none; }
+  .auth-page .story-art::before { display: none; }
+}

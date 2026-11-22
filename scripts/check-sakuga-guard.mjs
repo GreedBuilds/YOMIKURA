@@ -13,6 +13,8 @@ const hero = read("src/app/qa-sakuga-hero-nav.css");
 const auth = read("src/components/auth/auth-screen.tsx");
 const authShell = read("src/components/auth/auth-shell.tsx");
 const authLayout = read("src/app/auth-layout-qa.css");
+const authScene = read("src/components/auth/story-manga-scene.tsx");
+const authSceneCss = read("src/app/auth-story-spread.css");
 const experience = read("src/components/sakuga-experiences.tsx");
 const sakugaLayer = read("src/components/sakuga-interaction-layer.tsx");
 const sakugaSurfaceCss = read("src/app/sakuga-interaction-layer.css");
@@ -87,6 +89,18 @@ const checks = [
     assert.doesNotMatch(authLayout, /padding-block:\s*clamp\(22px/);
     assert.doesNotMatch(authLayout, /border-top:\s*2px solid var\(--ym-line-strong\)/);
 
+  }],
+  ["QA-028 auth manga spread is complete, responsive and noninteractive", () => {
+    assert.match(authShell, /<StoryMangaScene\s*\/>/);
+    assert.match(layout, /auth-story-spread\.css/);
+    assert.match(authScene, /story-spread-scene/);
+    assert.match(authScene, /story-scene-svg/);
+    assert.match(authScene, /ymSakuraBloom/);
+    assert.match(authSceneCss, /\.auth-page \.story-spread-scene/);
+    assert.match(authSceneCss, /@media \(max-width: 940px\)/);
+    assert.match(authSceneCss, /pointer-events: none/);
+    assert.match(authSceneCss, /\.story-art::after[^{]*\{\s*content: none/);
+    assert.match(authSceneCss, /\.art-caption/);
   }],
   ["auth preview remains frontend-only", () => {
     assert.match(auth, /No account or password action has been sent/);
