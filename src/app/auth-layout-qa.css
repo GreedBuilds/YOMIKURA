@@ -538,3 +538,54 @@
     transition:none!important;
   }
 }
+
+/*
+ * QA-024 / QA-025 — Full-bleed authentication stage + shared homepage footer.
+ * Preserve inner-content max-widths so the story illustration and form remain
+ * comfortable to read; do NOT artificially cap the page background itself.
+ */
+.auth-page .auth-body {
+  max-width: none;
+  width: 100%;
+  margin-inline: 0;
+  border-inline: 0;
+  box-sizing: border-box;
+}
+.auth-page .story-pane,
+.auth-page .auth-workspace {
+  box-sizing: border-box;
+}
+/* Auth pages use the SAME CatalogFooter markup and footer CSS as the
+ * landing/catalog pages. The .ym-home wrapper supplies Was(h)i/Sumi tokens.
+ * Undo its normal homepage min-height so it is only the footer surface.
+ */
+.auth-page .ym-home.ym-auth-footer-skin {
+  display: block;
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  min-height: 0 !important;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background: var(--ym-paper);
+  isolation: isolate;
+}
+.auth-page .ym-home.ym-auth-footer-skin::before {
+  content: none;
+  display: none;
+}
+.auth-page .ym-auth-footer-skin .ym-footer {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+@media (min-width: 1741px) {
+  .auth-page .story-art,
+  .auth-page--login .story-art,
+  .auth-page .story-pane-copy,
+  .auth-page .story-pane-top {
+    max-width: 740px;
+  }
+}

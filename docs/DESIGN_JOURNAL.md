@@ -226,3 +226,12 @@ QA screenshots exposed missing click animation on category tiles, primary nav an
 The prior Login view deliberately hid its left-story title and description, used a 3+1 feature grid, placed portrait artwork into a small area surrounded by empty space, squeezed the form into a narrow card, and had a thin low-readability footer. The password-eye control was also subject to conflicting hover transforms. Introduced `src/app/auth-layout-qa.css` as a scoped post-global visual patch restoring the left editorial panel, enlarging art, making features 2×2 with readable descriptions, expanding the form and field controls, stabilizing password-eye placement and Sakuga field clipping, and improving tablet/mobile split-view and footer.
 
 **Invariant:** all sign-in, register, recovery, verification, and author screens remain UI-only previews, with no credential transmission. No PR, `main` merge or production promotion. CI and actual visual QA required.
+
+
+## Entry 017 — Auth Full-Bleed Canvas & Shared Footer — 2026-11-22
+
+**QA IDs:** 024, 025. User identified side gutters on the login page and a mismatch between the Login and landing footers.
+
+The auth stage's `max-width: 1740px` exposed exterior strips on wider screens. Decision: allow full viewport width for its split-screen background while preserving constrained inner editorial content and readable form. The standalone auth `SiteFooter` was replaced by the **same `CatalogFooter` component used on the landing page**, with shared CSS and theme tokens in a height-neutral wrapper. This removes footer duplication, keeps navigation identical and prevents future design drift.
+
+Scope is frontend UI only; no backend, PR, merge, or production promotion. CI and browser comparison required.

@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { ArrowLeft, Bell, BookOpenText, Feather, Heart, ScrollText, Sparkles } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
+import { CatalogFooter } from "@/components/catalog-navigation";
+import "@/app/home-experience.css";
+import "@/app/qa-readability.css";
 import type { ReactNode } from "react";
 
 export type AuthMode = "login" | "register" | "forgot" | "verify" | "reset" | "author";
@@ -74,7 +76,7 @@ export function AuthShell({
           {mode !== "author" && <p className="auth-trust">Preview interface · No credentials are transmitted or saved.</p>}
         </main>
       </div>
-      <SiteFooter />
+      <div className="ym-home ym-auth-footer-skin"><CatalogFooter/></div>
     </div>
   );
 }
