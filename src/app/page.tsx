@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, BookOpen, Bookmark, ChevronLeft, ChevronRight, Flame, Layers, Star, Zap, Users, PlayCircle } from "lucide-react";
@@ -61,6 +61,42 @@ const featuredStories = [
     summary: "A quiet girl, a forgotten library, and a book that can rewrite time. A romantic fantasy about memory, loss, and second chances."
   }
 ] as const;
+/**
+ * The featured slide belongs to the reader's browsing state, not to a theme.
+ * A shared localStorage key keeps existing tabs and refreshes in sync.
+ */
+const featuredStorageKey = "yomikura-featured-story";
+const featuredChangeEvent = "yomikura-featured-change";
+
+function getFeaturedIndex(): number {
+  if (typeof window === "undefined") return 0;
+  try {
+    const saved = window.localStorage.getItem(featuredStorageKey);
+    return saved === "sakura" ? 1 : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function subscribeFeaturedChange(notify: () => void) {
+  window.addEventListener("storage", notify);
+  window.addEventListener(featuredChangeEvent, notify);
+  return () => {
+    window.removeEventListener("storage", notify);
+    window.removeEventListener(featuredChangeEvent, notify);
+  };
+}
+
+function selectFeatured(index: number) {
+  const next = featuredStories[((index % featuredStories.length) + featuredStories.length) % featuredStories.length].key;
+  try {
+    window.localStorage.setItem(featuredStorageKey, next);
+  } catch {
+    // Browsers with storage blocked still retain the default carousel view.
+  }
+  window.dispatchEvent(new Event(featuredChangeEvent));
+}
+
 const trendingSelection = books.slice(0, 5);
 const readingSelection = [books[2], books[1], books[0], books[4]];
 const latestSelection = [books[3], books[4], books[0], books[1], books[2]];
@@ -70,7 +106,7 @@ export default function Home() {
   const [search,setSearch] = useState("");
   const [genre,setGenre] = useState("All");
   const [format,setFormat] = useState<FormatFilter>("all");
-  const [featuredIndex,setFeaturedIndex] = useState(0);
+  const featuredIndex = useSyncExternalStore(subscribeFeaturedChange, getFeaturedIndex, () => 0);
   const filtered = useMemo(()=> trendingSelection.filter(b=>(genre==="All"||b.tags.some(t=>t.toLowerCase()===genre.toLowerCase()))&&(format==="all" || (format==="manga" ? b.type === "Manga" : b.type === "Light Novel"))&&(b.title.toLowerCase().includes(search.toLowerCase())||b.tags.some(t=>t.toLowerCase().includes(search.toLowerCase())))),[genre,search,format]);
   const featuredBook = featuredStories[featuredIndex % featuredStories.length];
   return (
@@ -89,13 +125,13 @@ export default function Home() {
           </div>
           <div className="ym-hero-edge-nav" role="group" aria-label="Featured story navigation">
             <div className="ym-hero-arrow ym-hero-arrow--prev">
-              <SakugaAction type="button" variant="secondary" onClick={()=>setFeaturedIndex(i=>(i+featuredStories.length-1)%featuredStories.length)}>
+              <SakugaAction type="button" variant="secondary" onClick={()=>selectFeatured(featuredIndex - 1)}>
                 <ChevronLeft size={22} aria-hidden="true"/>
                 <span className="ym-visually-hidden">Previous featured story</span>
               </SakugaAction>
             </div>
             <div className="ym-hero-arrow ym-hero-arrow--next">
-              <SakugaAction type="button" variant="secondary" onClick={()=>setFeaturedIndex(i=>(i+1)%featuredStories.length)}>
+              <SakugaAction type="button" variant="secondary" onClick={()=>selectFeatured(featuredIndex + 1)}>
                 <ChevronRight size={22} aria-hidden="true"/>
                 <span className="ym-visually-hidden">Next featured story</span>
               </SakugaAction>
@@ -105,7 +141,7 @@ export default function Home() {
             {featuredStories.map((story,i)=><button
               key={story.title} type="button"
               className={i===featuredIndex?"is-current":""}
-              onClick={()=>setFeaturedIndex(i)}
+              onClick={()=>selectFeatured(i)}
               aria-label={`Show featured story ${i+1}: ${story.title}`}
               aria-current={i===featuredIndex?"true":undefined}
             ><span className="ym-hero-indicator-dot" aria-hidden="true"/></button>)}

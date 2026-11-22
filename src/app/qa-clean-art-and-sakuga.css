@@ -364,3 +364,26 @@
     bottom: max(82px, calc(env(safe-area-inset-bottom) + 66px));
   }
 }
+
+/*
+ * QA: Hero imagery follows the selected story in BOTH themes.
+ * The background can be tinted, but never swapped by the theme toggle.
+ * Theme-aware overlay strength preserves illustration contrast on either
+ * Washi paper or Sumi ink without changing image assets.
+ */
+:root:not([data-theme="dark"]) .ym-home .ym-hero[data-featured="violet"] .ym-hero-art {
+  filter: saturate(.87) contrast(1.07) !important;
+}
+:root:not([data-theme="dark"]) .ym-home .ym-hero[data-featured="violet"] .ym-hero-scenery::after {
+  background: linear-gradient(
+    90deg,
+    #f3e9ef 0%,
+    rgba(243, 233, 239, .98) 21%,
+    rgba(243, 233, 239, .78) 40%,
+    rgba(243, 233, 239, .07) 70%,
+    transparent 85%
+  ) !important;
+}
+:root[data-theme="dark"] .ym-home .ym-hero[data-featured="sakura"] .ym-hero-art {
+  filter: brightness(.76) saturate(.92) !important;
+}
