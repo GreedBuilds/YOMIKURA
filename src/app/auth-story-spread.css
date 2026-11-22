@@ -6,9 +6,9 @@
  * artwork. NEVER layer the old manga portrait or secondary scenery over it:
  * that duplicated castles, moons, characters, labels and image borders.
  *
- * The image is rendered via next/image; its native 627:422 aspect ratio stays
- * intact at every viewport width without stretching or object-cover cropping.
- * Login form, header, Sakura/Sakuga effects, theme system, footer unchanged.
+ * The image is rendered via next/image at its intrinsic proportions, but the
+ * presentation frame trims only the baked-in top/bottom print rules. No artwork
+ * is stretched, regenerated, or replaced. All auth flows and footer unchanged.
  */
 .auth-page .story-art,
 .auth-page--login .story-art {
@@ -21,7 +21,7 @@
   height: auto;
   min-height: 0;
   max-height: none;
-  aspect-ratio: 627 / 422;
+  aspect-ratio: 627 / 392;
   margin: 24px auto 20px;
   flex: 0 0 auto;
   border: 1px solid var(--line-strong);
@@ -40,7 +40,7 @@
   display: block;
   width: 100% !important;
   height: 100% !important;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   border: 0;
   border-radius: inherit;
@@ -92,5 +92,36 @@
 @media (prefers-reduced-motion: reduce) {
   .auth-page .story-art {
     transition: none !important;
+  }
+}
+
+/*
+ * QA-030 — Fix visible double horizontal strokes in the source manga asset.
+ * The WEBP itself has thin printed frame lines near y=0 and y=422.
+ * A 627:392 viewport clips 15 source px at TOP and BOTTOM while preserving
+ * every horizontal pixel. The existing single CSS border is the only frame.
+ * Never use transform: scale(), which unnecessarily cuts Japanese copy.
+ */
+
+/* QA-031 — Prevent long editorial headline from bleeding into the form pane.
+ * Keep a single line only when the desktop split has enough width; scale the
+ * text rather than widening the story column or overlapping its neighbor.
+ */
+@media (min-width: 1261px) {
+  .auth-page .story-pane-copy {
+    min-width: 0;
+    max-width: min(740px, 100%);
+  }
+  .auth-page .story-pane-copy h2 {
+    max-width: 100%;
+    font-size: clamp(21px, 1.5vw, 30px);
+    letter-spacing: -.055em;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 1260px) {
+  .auth-page .story-pane-copy h2 {
+    white-space: normal;
+    text-wrap: balance;
   }
 }
