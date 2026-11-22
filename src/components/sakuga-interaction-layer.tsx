@@ -29,7 +29,10 @@ const ease=(k:number)=>1-Math.pow(1-limit(k,0,1),3);
 function interactive(origin:EventTarget|null):HTMLElement|null{
   if(!(origin instanceof Element))return null;
   const item=origin.closest<HTMLElement>(CLICKABLE);
-  if(!item||item.closest(NATIVE)||item.matches("[disabled],[aria-disabled='true'],[data-sakuga-ink='off']"))return null;
+  // Stateful Reader/Admin workspaces should not have transient canvas nodes
+  // injected into React-controlled buttons. Prevent ghosting on rapid clicks.
+  // Original Sakuga custom-element animations, including theme toggle, remain.
+  if(!item||item.closest(".ym-role-preview")||item.closest(NATIVE)||item.matches("[disabled],[aria-disabled='true'],[data-sakuga-ink='off']"))return null;
   return item;
 }
 export function SakugaInteractionLayer(){

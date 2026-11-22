@@ -50,7 +50,7 @@ export default function AdminPreview() {
     overview:"Overview",catalog:"Titles & Series",chapters:"Chapter Management",
     members:"Members",reviews:"Community Reviews",moderation:"Moderation Queue",settings:"Workspace Settings"
   };
-  function goto(target:Page){setPage(target);setSelected(null);setQuery("");}
+  function goto(target:Page){setPage(target);setSelected(null);setQuery("");window.scrollTo({top:0,behavior:"instant" as ScrollBehavior});}
   const previewNote = <div className="rp-sample-disclaimer"><Sparkles size={14}/> Administrative interface preview · All statistics and entries are fictional · No live management actions</div>;
 
   return <div className={"ym-home ym-role-preview rp-admin" + (dense ? " rp-compact" : "")}>

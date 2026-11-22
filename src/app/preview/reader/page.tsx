@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   ArrowRight, BookOpenText, Bookmark, Check, ChevronLeft, ChevronRight,
   Clock3, Compass, Heart, LibraryBig, PanelLeft, Play, Search,
@@ -46,6 +46,13 @@ export default function ReaderPreview() {
   const [query, setQuery] = useState("");
   const [saved, setSaved] = useState<string[]>(["The Sakura Archive", "Echoes of the Last Library"]);
   const [compact, setCompact] = useState(false);
+  const chapterRef = useRef<HTMLElement | null>(null);
+  const resetScroll = () => window.scrollTo({top:0,behavior:"instant" as ScrollBehavior});
+  const showArea = (next: Area) => { setArea(next); resetScroll(); };
+  const changePage = (next: number) => {
+    setPage(Math.min(3,Math.max(1,next)));
+    requestAnimationFrame(() => chapterRef.current?.scrollIntoView({block:"start",behavior:"instant" as ScrollBehavior}));
+  };
   const filteredBooks = useMemo(
     () => sampleShelf.filter(book => (filter === "all" || (filter === "manga" ? book.type === "Manga" : book.type === "Light Novel")) && book.title.toLowerCase().includes(query.toLowerCase())),
     [filter, query]
@@ -57,7 +64,7 @@ export default function ReaderPreview() {
     {id:"history",label:"Reading History",Icon:Clock3},
     {id:"settings",label:"Preferences",Icon:Settings2}
   ];
-  const goRead = (next: Format = "manga") => { setFormat(next); setArea("reading"); setPage(1); };
+  const goRead = (next: Format = "manga") => { setFormat(next); setPage(1); showArea("reading"); };
   const toggleSaved = (title: string) => setSaved(previous => previous.includes(title) ? previous.filter(item => item !== title) : [...previous,title]);
 
   return <div className={"ym-home ym-role-preview" + (compact ? " rp-compact" : "")}>
@@ -68,7 +75,7 @@ export default function ReaderPreview() {
         <div className="rp-profile"><div className="rp-avatar"><BookOpenText size={22}/></div><div><strong>Guest Reader</strong><small>Design preview profile</small></div><span className="rp-profile-dot"/></div>
         <div className="rp-sidebar-section">YOUR SPACE</div>
         <nav className="rp-side-links">
-          {nav.map(({id,label,Icon}) => <button type="button" key={id} className={area === id ? "is-active" : ""} aria-current={area === id ? "page" : undefined} onClick={() => setArea(id)}><Icon size={18}/><span>{label}</span>{area === id && <span className="rp-active-pip"/>}</button>)}
+          {nav.map(({id,label,Icon}) => <button type="button" key={id} className={area === id ? "is-active" : ""} aria-current={area === id ? "page" : undefined} onClick={() => showArea(id)}><Icon size={18}/><span>{label}</span>{area === id && <span className="rp-active-pip"/>}</button>)}
         </nav>
         <div className="rp-sidebar-bottom">
           <span className="rp-sidebar-mini-art" aria-hidden="true"/>
@@ -96,15 +103,15 @@ export default function ReaderPreview() {
             <div className="rp-stat"><Bookmark size={19}/><div><strong>{String(saved.length).padStart(2,"0")}</strong><span>Saved titles</span></div></div>
             <div className="rp-stat"><Clock3 size={19}/><div><strong>08</strong><span>Chapters explored</span></div></div>
           </div>
-          <div className="rp-section-title"><div><span className="rp-section-icon"><LibraryBig size={21}/></span><h2>From your shelf <small lang="ja">本棚</small></h2></div><button type="button" className="rp-textlink" onClick={() => setArea("library")}>View library <ArrowRight size={16}/></button></div>
+          <div className="rp-section-title"><div><span className="rp-section-icon"><LibraryBig size={21}/></span><h2>From your shelf <small lang="ja">本棚</small></h2></div><button type="button" className="rp-textlink" onClick={() => showArea("library")}>View library <ArrowRight size={16}/></button></div>
           <div className="rp-shelf-grid">
             {sampleShelf.slice(0,4).map(book => <button type="button" className="rp-shelf-card" key={book.title} onClick={() => goRead(book.type === "Manga" ? "manga" : "novel")}><Cover book={book}/><span className="rp-shelf-meta"><small>{book.type}</small><strong>{book.title}</strong><span>{book.chapter}</span></span><ArrowRight size={15} className="rp-shelf-arrow"/></button>)}
           </div>
           <div className="rp-bottom-two">
-            <section className="rp-panel rp-queue"><div className="rp-panel-top"><h3>Currently reading <span lang="ja">続きを読む</span></h3><button className="rp-textlink" type="button" onClick={() => setArea("history")}>History <ArrowRight size={15}/></button></div>
+            <section className="rp-panel rp-queue"><div className="rp-panel-top"><h3>Currently reading <span lang="ja">続きを読む</span></h3><button className="rp-textlink" type="button" onClick={() => showArea("history")}>History <ArrowRight size={15}/></button></div>
               {progressTitles.slice(0,3).map(book => <button className="rp-queue-row" key={book.title} type="button" onClick={() => goRead(book.type === "Manga" ? "manga" : "novel")}><Cover book={book}/><span><strong>{book.title}</strong><small>{book.chapter}</small><i className="rp-mini-progress"><b style={{width:book.progress + "%"}}/></i></span><em>{book.progress}%</em></button>)}
             </section>
-            <section className="rp-panel rp-discovery"><span className="rp-discovery-symbol"><Sparkles size={26}/></span><span className="rp-eyebrow">CURATED FOR YOUR SHELF</span><h3>Find your next<br/><em>favorite world.</em></h3><p>Explore sample manga and light novel titles from the Yomikura collection.</p><button className="rp-secondary" type="button" onClick={() => setArea("library")}>Explore the shelf <ArrowRight size={16}/></button></section>
+            <section className="rp-panel rp-discovery"><span className="rp-discovery-symbol"><Sparkles size={26}/></span><span className="rp-eyebrow">CURATED FOR YOUR SHELF</span><h3>Find your next<br/><em>favorite world.</em></h3><p>Explore sample manga and light novel titles from the Yomikura collection.</p><button className="rp-secondary" type="button" onClick={() => showArea("library")}>Explore the shelf <ArrowRight size={16}/></button></section>
           </div>
         </>}
 
@@ -130,13 +137,13 @@ export default function ReaderPreview() {
             <div className="rp-reader-tools">{format === "novel" && <><button type="button" className="rp-icon-btn" aria-label="Smaller text" disabled={fontSize<=15} onClick={() => setFontSize(x=>Math.max(15,x-1))}><Type size={15}/>−</button><button type="button" className="rp-icon-btn" aria-label="Larger text" disabled={fontSize>=24} onClick={() => setFontSize(x=>Math.min(24,x+1))}><Type size={18}/>+</button></>}<span className="rp-pill">PREVIEW ONLY</span></div>
           </div>
           <div className="rp-reading-layout">
-            <section className="rp-chapter-stage">
+            <section className="rp-chapter-stage" ref={chapterRef}>
               <div className="rp-chapter-head"><div><small>{format === "manga" ? "MANGA · CHAPTER 42" : "LIGHT NOVEL · VOLUME 01"}</small><h2>{format === "manga" ? "The Sakura Archive" : "Echoes of the Last Library"}</h2><p>{readerPages[page-1].name}</p></div><Bookmark size={21}/></div>
               {format === "manga" ? <div className="rp-manga-page"><div className="rp-manga-art" role="img" aria-label="Sample Sakura story illustration"/><div className="rp-manga-bottom"><strong lang="ja">物語を、ここから。</strong><span>Original Yomikura concept art · page {page}</span></div></div>
               : <div className="rp-novel-page" style={{fontSize:fontSize + "px"}}><div className="rp-novel-ornament">✿</div><small>CHAPTER {String(page).padStart(2,"0")}</small><h3>{readerPages[page-1].name}</h3><p className="rp-novel-lead">{readerPages[page-1].lead}</p><p>{readerPages[page-1].body}</p><p>And, somewhere beyond the window, another story was beginning.</p><div className="rp-novel-flourish">＊ ＊ ＊</div></div>}
-              <div className="rp-page-controls"><button type="button" disabled={page<=1} onClick={() => setPage(n=>Math.max(1,n-1))}><ChevronLeft size={17}/> Previous</button><span>Page {page} of 3</span><button type="button" disabled={page>=3} onClick={() => setPage(n=>Math.min(3,n+1))}>Next <ChevronRight size={17}/></button></div>
+              <div className="rp-page-controls"><button type="button" disabled={page<=1} onClick={() => changePage(page-1)}><ChevronLeft size={17}/> Previous</button><span>Page {page} of 3</span><button type="button" disabled={page>=3} onClick={() => changePage(page+1)}>Next <ChevronRight size={17}/></button></div>
             </section>
-            <aside className="rp-panel rp-chapter-aside"><span className="rp-eyebrow">CURRENT STORY</span><Cover book={format === "manga" ? books[5] : books[1]}/><h3>{format === "manga" ? "The Sakura Archive" : "Echoes of the Last Library"}</h3><p>{format === "manga" ? "Romance · Fantasy" : "Fantasy · Adventure"}</p><div className="rp-chapters-list"><strong>Chapter list</strong>{readerPages.map((ch,i)=><button type="button" key={ch.name} className={page===i+1 ? "is-selected" : ""} onClick={() => setPage(i+1)}><span>{String(i+1).padStart(2,"0")}</span>{ch.name}</button>)}</div><small>All reading content is illustrative. Nothing is stored.</small></aside>
+            <aside className="rp-panel rp-chapter-aside"><span className="rp-eyebrow">CURRENT STORY</span><Cover book={format === "manga" ? books[5] : books[1]}/><h3>{format === "manga" ? "The Sakura Archive" : "Echoes of the Last Library"}</h3><p>{format === "manga" ? "Romance · Fantasy" : "Fantasy · Adventure"}</p><div className="rp-chapters-list"><strong>Chapter list</strong>{readerPages.map((ch,i)=><button type="button" key={ch.name} className={page===i+1 ? "is-selected" : ""} onClick={() => changePage(i+1)}><span>{String(i+1).padStart(2,"0")}</span>{ch.name}</button>)}</div><small>All reading content is illustrative. Nothing is stored.</small></aside>
           </div>
         </>}
 
