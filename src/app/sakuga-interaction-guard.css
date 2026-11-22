@@ -65,7 +65,7 @@ canvas.sakuga-fx {
 /* Bounded Sakuga-inspired ink feedback for compact links. These are NOT
  * native Sakuga components: those would create large particles in dense UI.
  * Real canvas effects stay on original Sakuga buttons, tabs, rating, etc. */
-.site-page .header-links a:not(.header-join),
+.site-page .header-links a,
 .site-page .back-link,
 .site-page .auth-switch a,
 .site-page .site-footer a {
@@ -77,8 +77,8 @@ canvas.sakuga-fx {
   background-size: 0 2px;
   transition: color .18s ease, background-size .22s ease;
 }
-.site-page .header-links a:not(.header-join):hover,
-.site-page .header-links a:not(.header-join):focus-visible,
+.site-page .header-links a:hover,
+.site-page .header-links a:focus-visible,
 .site-page .back-link:hover,
 .site-page .back-link:focus-visible,
 .site-page .auth-switch a:hover,
@@ -87,13 +87,11 @@ canvas.sakuga-fx {
 .site-page .site-footer a:focus-visible {
   background-size: 100% 2px;
 }
-.site-page .header-links .header-join,
 .site-page .theme-button,
 .site-page .google-button,
 .site-page .password-toggle {
   transition: transform .15s ease, border-color .2s ease, background-color .2s ease;
 }
-.site-page .header-links .header-join:hover,
 .site-page .theme-button:hover,
 .site-page .google-button:hover {
   transform: translateY(-1px);
