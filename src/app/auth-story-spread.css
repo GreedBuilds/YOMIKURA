@@ -20,7 +20,7 @@
   height: auto;
   min-height: 0;
   max-height: none;
-  aspect-ratio: 580 / 392;
+  aspect-ratio: 564 / 392;
   margin: 24px auto 20px;
   flex: 0 0 auto;
   border: 1px solid var(--line-strong);
@@ -39,14 +39,14 @@
   display: block;
   /*
    * Pixel-accurate viewport into the original 627 × 422 illustration:
-   * source x=0..580 and y=15..407. The image retains its natural aspect ratio;
-   * only the printed horizontal rules and edge-clipped dialogue are excluded.
+   * source x=16..580 and y=15..407. The image retains its natural aspect ratio;
+   * only the embedded outer print strokes and edge-clipped dialogue are excluded.
    */
   position: absolute !important;
   inset: auto !important;
   top: -3.826531% !important;
-  left: 0 !important;
-  width: 108.103448% !important;
+  left: -2.836879% !important;
+  width: 111.170213% !important;
   height: 107.653061% !important;
   max-width: none !important;
   object-fit: fill;
@@ -177,3 +177,11 @@
 @media (max-width: 620px) {
   .auth-page .story-side-dialogue { display: none; }
 }
+
+/*
+ * QA-033 — The original WEBP has a second printed vertical border inside its
+ * left edge. The artwork viewport now starts at source x=16 instead of x=0.
+ * The right cutoff stays at x=580 (so the clipped original dialogue stays
+ * hidden), and y=15..407 remains unchanged (no top/bottom print rules).
+ * No CSS scaling distortion, no new image asset and no form layout changes.
+ */
