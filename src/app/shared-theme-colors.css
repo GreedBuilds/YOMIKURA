@@ -1,0 +1,73 @@
+/*
+ * Shared Yomikura color identity — one source of truth for the
+ * catalog/landing page and the authentication pages.
+ *
+ * Only color tokens and surface tint are unified here.
+ * Auth layout, imagery, Sakuga interactions and approved branding stay intact.
+ */
+:root {
+  --ym-theme-bg: #fcf9fa;
+  --ym-theme-paper: #fffafc;
+  --ym-theme-panel: #fff9fc;
+  --ym-theme-ink: #2d2139;
+  --ym-theme-soft: #786382;
+  --ym-theme-line: #dfc9dc;
+  --ym-theme-line-strong: #bc9cbe;
+  --ym-theme-pink: #eba3c8;
+  --ym-theme-violet: #8e639e;
+  --ym-theme-wash: rgba(236,168,205,.14);
+  --ym-theme-shadow: 0 6px 24px rgba(106,64,116,.07);
+  --ym-theme-nav: #fffafc;
+  --ym-theme-cta: linear-gradient(112deg,#f0a8d0,#e18fbd);
+}
+:root[data-theme="dark"] {
+  --ym-theme-bg: #17141d;
+  --ym-theme-paper: #211c29;
+  --ym-theme-panel: #26212d;
+  --ym-theme-ink: #f8edf5;
+  --ym-theme-soft: #c3b1c5;
+  --ym-theme-line: #625366;
+  --ym-theme-line-strong: #987e98;
+  --ym-theme-pink: #f0a6ce;
+  --ym-theme-violet: #c899de;
+  --ym-theme-wash: rgba(193,140,207,.14);
+  --ym-theme-shadow: 0 6px 24px rgba(9,4,15,.28);
+  --ym-theme-nav: #201b28;
+}
+/*
+ * Auth pages use a different component layout, but the same brand palette.
+ * Map legacy auth token names to the homepage source of truth, without
+ * altering global tokens on other pages.
+ */
+.site-page.auth-page {
+  --page: var(--ym-theme-bg);
+  --page-soft: var(--ym-theme-paper);
+  --paper: var(--ym-theme-paper);
+  --paper-alt: var(--ym-theme-panel);
+  --ink: var(--ym-theme-ink);
+  --ink-soft: var(--ym-theme-soft);
+  --muted: var(--ym-theme-soft);
+  --line: var(--ym-theme-line);
+  --line-strong: var(--ym-theme-line-strong);
+  --wash: var(--ym-theme-wash);
+  --violet: var(--ym-theme-violet);
+  --violet-deep: var(--ym-theme-violet);
+  --sakura: var(--ym-theme-pink);
+  --rose: var(--ym-theme-pink);
+  --accent-text: var(--ym-theme-violet);
+  --gradient-primary: var(--ym-theme-cta);
+  --sk-card: var(--ym-theme-panel);
+  --sk-pri: var(--ym-theme-pink);
+  --sk-acc: var(--ym-theme-pink);
+  --sk-dim: var(--ym-theme-soft);
+  --sk-fill: var(--ym-theme-violet);
+  --sk-track: var(--ym-theme-line);
+  --sk-btn-line: var(--ym-theme-line-strong);
+  --sk-alt-line: var(--ym-theme-line-strong);
+  color: var(--ym-theme-ink);
+  background: var(--ym-theme-bg);
+}
+.site-page.auth-page .site-header {
+  background: var(--ym-theme-nav);
+  border-bottom-color: var(--ym-theme-line);
+}
