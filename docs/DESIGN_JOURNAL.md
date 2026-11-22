@@ -241,3 +241,10 @@ Scope is frontend UI only; no backend, PR, merge, or production promotion. CI an
 
 The user identified header/main and main/footer transitions as visually cramped after the full-width auth repair. **Decision:** Use a small *internal* top and bottom breathing band on the auth stage (desktop ~22–34px top / 30–42px bottom; mobile 14px/22px), with unobtrusive paper-ink texture and borders. Keep the page edge-to-edge, keep the actual shared `CatalogFooter` component, maintain both themes and existing Sakuga controls. No layout redesign, backend, migration or auth integration. See QA-026 in `docs/QA_AUTH_2026-11-22.md`.
 
+
+
+## Entry 019 — Reverse Over-Decorated Auth Boundary Strips — 2026-11-22
+
+User QA showed the previous QA-026 separation as two visible empty bands above and below the login split-screen. This was a layout regression: `padding-block` and extra borders on the outer `auth-body` generated empty decorated stripes and pushed the footer down.
+
+**Decision:** Remove those external bands rather than adding more CSS or overlays. Readable interior spacing already exists in each story/form panel. Preserve full-width layout, the exact shared homepage footer, theme consistency and original Sakuga interactions. Add a regression guard against restoring the rejected padding. No backend work, no `main` changes or production release.

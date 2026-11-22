@@ -82,10 +82,10 @@ const checks = [
     assert.match(authShell, /ym-home ym-auth-footer-skin/);
     assert.match(authLayout, /\.auth-page \.auth-body\s*\{\s*max-width:\s*none/);
     assert.match(authLayout, /\.ym-home\.ym-auth-footer-skin/);
-    assert.match(authLayout, /QA-026 — Intentional editorial transitions/);
-    assert.match(authLayout, /padding-block:\s*clamp\(22px/);
-    assert.match(authLayout, /@media \(max-width: 620px\)/);
-    assert.match(authLayout, /border-top: 2px solid var\(--ym-line-strong\)/);
+    assert.match(authLayout, /QA-027 — Remove the QA-026 decorative empty bands/);
+    assert.match(authLayout, /\.auth-page \.auth-body\s*\{\s*padding-block:\s*0/);
+    assert.doesNotMatch(authLayout, /padding-block:\s*clamp\(22px/);
+    assert.doesNotMatch(authLayout, /border-top:\s*2px solid var\(--ym-line-strong\)/);
 
   }],
   ["auth preview remains frontend-only", () => {
