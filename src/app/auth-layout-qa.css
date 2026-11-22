@@ -612,3 +612,19 @@
   box-shadow: none;
 }
 /* The real homepage footer already has its own border; no second rule. */
+
+/*
+ * QA-029 — One-line editorial heading on sufficiently wide desktops only.
+ * Keep the manga-serif type hierarchy and italic lavender emphasis. At
+ * 1260px and below, natural wrapping remains enabled for tablet/mobile.
+ * Never use nowrap at widths where the available story column is too small.
+ */
+@media (min-width: 1261px) {
+  .auth-page .story-pane-copy h2 {
+    max-width: none;
+    white-space: nowrap;
+    font-size: clamp(24px, 1.78vw, 33px);
+    letter-spacing: -.055em;
+    line-height: 1.18;
+  }
+}

@@ -109,6 +109,13 @@ const checks = [
     assert.equal(authArtwork.subarray(8, 12).toString('ascii'), 'WEBP');
     assert.equal(authArtwork.readUInt32LE(4) + 8, authArtwork.length);
   }],
+  ["QA-029 one-line desktop heading with responsive fallback", () => {
+    assert.ok(authShell.includes("<h2>Find a world <em>between the pages.</em></h2>"));
+    assert.ok(authLayout.includes("QA-029 — One-line editorial heading"));
+    assert.ok(authLayout.includes("@media (min-width: 1261px)"));
+    assert.ok(authLayout.includes("white-space: nowrap;"));
+    assert.ok(authLayout.includes("font-size: clamp(24px, 1.78vw, 33px);"));
+  }],
   ["auth preview remains frontend-only", () => {
     assert.match(auth, /No account or password action has been sent/);
     assert.match(auth, /form onSubmit=\{submit\}/);

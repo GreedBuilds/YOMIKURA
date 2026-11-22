@@ -268,3 +268,7 @@ User screenshot showed an unintended second manga character on the right of Logi
 ## Entry 023 — Commit to One Full Manga Illustration for Auth — 2026-11-22
 
 The user selected a specific full-spread image as the preferred result and rejected the patchwork presentation of manga girl + scenery. **Final UI decision:** one continuous artwork sourced from the selected existing YOMIKURA mockup; never reconstruct it by layering two disparate images. The `AuthShell` now uses Next.js `Image` with a single 627:422 WebP asset, a natural aspect-ratio container and `object-fit: contain`. All duplicate castle/moon/caption/character layers are removed. Compact mobile layout uses the same artwork at reduced prominence. Scope limited to shared frontend auth illustration and its regression guard; no backend, PR or `main` changes. Preview and browser QA pending.
+
+## Entry 024 — Responsive One-Line Auth Heading — 2026-11-22
+
+At user's request, refined only the editorial heading typography: the approved “Find a world between the pages.” text remains unchanged, with italic lavender emphasis; at desktop widths from 1261px it appears on one line via responsive font scaling and no-wrap. Smaller tablet/mobile viewports preserve natural wrapping for readability. No change to selected single artwork, login form, footer, Sakuga, backend, or `main`. CI and Preview browser QA required.
