@@ -10,7 +10,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <Link className="brand" href="/" aria-label="YOMIKURA home">
-        <span className="brand-mark"><BrandMark size={43}/></span>
+        <span className="brand-mark"><BrandMark size={56}/></span>
         <span className="brand-wordmark">YOMIKURA <span lang="ja">読み蔵</span></span>
       </Link>
       <nav className="header-links" aria-label="Main navigation">

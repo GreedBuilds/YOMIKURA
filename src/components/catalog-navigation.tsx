@@ -23,7 +23,7 @@ export function CatalogHeader({search,onSearchChange}:{search:string;onSearchCha
   const dark=theme==="dark";
   return <header className="ym-nav">
     <Link href="/" data-sakuga-ink="compact" className="ym-brand" aria-label="YOMIKURA homepage">
-      <span className="ym-brand-icon"><BrandMark size={44}/></span>
+      <span className="ym-brand-icon"><BrandMark size={56}/></span>
       <span className="ym-brand-copy"><b>YOMIKURA <i lang="ja">読み蔵</i></b><small>Manga & Light Novel Platform</small></span>
     </Link>
     <nav id="ym-primary-navigation" className={open?"ym-navlinks is-open":"ym-navlinks"} aria-label="Main navigation">
@@ -49,7 +49,7 @@ export function CatalogFooter(){
   return <footer className="ym-footer"><div className="ym-footer-inner">
     <div className="ym-footer-top">
       <div className="ym-footer-brand">
-        <div className="ym-footer-mark"><BrandMark size={64}/></div>
+        <div className="ym-footer-mark"><BrandMark size={74}/></div>
         <div><b>YOMIKURA <span lang="ja">読み蔵</span></b><p>Where stories find their readers.</p>
           <small>Discover manga and light novels in a calm, artful reading space.</small></div>
       </div>

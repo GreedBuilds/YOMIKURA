@@ -5,10 +5,10 @@ import Image from "next/image";
  * artwork, so the same asset is used in Washi Light and Sumi Dark.
  * Wordmark and link accessible name are supplied by each parent.
  */
-export function BrandMark({size = 44}: {size?: number}) {
+export function BrandMark({size = 56}: {size?: number}) {
   return (
     <Image
-      src="/art/yomikura-mark.webp"
+      src="/art/yomikura-mark-plum.webp"
       alt=""
       width={size}
       height={size}
