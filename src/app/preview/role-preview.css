@@ -281,7 +281,8 @@
 .ym-role-preview .rp-settings-grid input[type="range"]{display:block;accent-color:var(--ym-violet);width:100%;max-width:350px;margin:14px 0}
 .ym-role-preview .rp-sample-disclaimer{display:flex;align-items:center;gap:8px;margin-top:30px;color:var(--ym-soft);font-size:10px;line-height:1.6}
 .ym-role-preview .rp-sample-disclaimer svg{color:var(--ym-violet);flex:0 0 auto}
-.ym-role-preview .rp-footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;position:relative;z-index:5;max-width:1700px;margin:auto;border-top:1px solid var(--ym-line);background:var(--ym-paper);padding:18px clamp(20px,3.6vw,58px);color:var(--ym-soft);font-size:10px}
+/* Full-bleed shared role-preview footer: Reader, Admin and future role views. */
+.ym-role-preview .rp-footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;position:relative;z-index:5;width:100%;max-width:none;margin:0;border-top:1px solid var(--ym-line);background:var(--ym-paper);padding:18px clamp(20px,3.6vw,58px);color:var(--ym-soft);font-size:10px}
 /* Admin layout, tables, metrics, graphs and review workflow */
 .ym-role-preview .rp-admin-pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 29px}
 .ym-role-preview .rp-admin-pagehead h1{font:800 clamp(33px,3.1vw,47px)/1.1 var(--ym-serif);letter-spacing:-.035em;margin:12px 0 10px}
