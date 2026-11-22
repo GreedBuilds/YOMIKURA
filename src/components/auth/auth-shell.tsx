@@ -49,6 +49,7 @@ export function AuthShell({
               sizes="(max-width: 620px) 46vw, (max-width: 940px) 42vw, (max-width: 1260px) 44vw, 740px"
               className="story-art-image"
             />
+            <span className="story-side-dialogue" lang="ja" aria-label="一緒に、読もう。">一緒に、読もう。</span>
           </div>
           <div className="story-pane-copy">
             <span className="eyebrow"><Sparkles size={14} /> YOUR STORIES, YOUR SPACE</span>

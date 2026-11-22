@@ -1,9 +1,8 @@
 /*
  * QA-028 final accepted design direction — ONE continuous manga illustration.
  *
- * This optimized crop comes from the user's selected YOMIKURA login mockup
- * and keeps the original Japanese text, girl, castle, moon and sakura as one
- * artwork. NEVER layer the old manga portrait or secondary scenery over it:
+ * The approved manga illustration remains one continuous source image.
+ * Only the clipped right-edge label is retypeset as HTML in the safe area. NEVER layer the old manga portrait or secondary scenery over it:
  * that duplicated castles, moons, characters, labels and image borders.
  *
  * The image is rendered via next/image at its intrinsic proportions, but the
@@ -21,7 +20,7 @@
   height: auto;
   min-height: 0;
   max-height: none;
-  aspect-ratio: 627 / 392;
+  aspect-ratio: 580 / 392;
   margin: 24px auto 20px;
   flex: 0 0 auto;
   border: 1px solid var(--line-strong);
@@ -38,12 +37,22 @@
 }
 .auth-page .story-art > img.story-art-image {
   display: block;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover;
-  object-position: center;
+  /*
+   * Pixel-accurate viewport into the original 627 × 422 illustration:
+   * source x=0..580 and y=15..407. The image retains its natural aspect ratio;
+   * only the printed horizontal rules and edge-clipped dialogue are excluded.
+   */
+  position: absolute !important;
+  inset: auto !important;
+  top: -3.826531% !important;
+  left: 0 !important;
+  width: 108.103448% !important;
+  height: 107.653061% !important;
+  max-width: none !important;
+  object-fit: fill;
+  object-position: top left;
   border: 0;
-  border-radius: inherit;
+  border-radius: 0;
   filter: none;
 }
 /* This is one finished illustration, not a pair of art panels. */
@@ -124,4 +133,47 @@
     white-space: normal;
     text-wrap: balance;
   }
+}
+
+/*
+ * QA-032 — The source WEBP clips the Japanese dialogue capsule at the right
+ * boundary. Exclude that source strip WITHOUT zooming or stretching the art;
+ * retypeset the same exact dialogue as an inset capsule with proper margins.
+ * On compact mobile the art is decorative and the capsule is hidden.
+ */
+.auth-page .story-side-dialogue {
+  position: absolute;
+  z-index: 2;
+  top: 22%;
+  right: clamp(9px, 1.8%, 15px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 17px 9px;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  white-space: nowrap;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-weight: 750;
+  font-size: clamp(12px, 1.05vw, 15px);
+  line-height: 1.3;
+  letter-spacing: .1em;
+  color: #d5a6e7;
+  background: rgba(24, 17, 41, .94);
+  border: 1px solid rgba(198, 155, 217, .75);
+  border-radius: 999px;
+  box-shadow: 0 2px 12px rgba(17, 10, 27, .24);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  pointer-events: none;
+}
+@media (max-width: 940px) {
+  .auth-page .story-side-dialogue {
+    font-size: 11px;
+    padding: 12px 6px;
+    right: 7px;
+    top: 19%;
+  }
+}
+@media (max-width: 620px) {
+  .auth-page .story-side-dialogue { display: none; }
 }
