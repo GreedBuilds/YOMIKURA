@@ -1,7 +1,6 @@
 "use client";
 
 import { createElement, useEffect, useRef } from "react";
-import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 
 type NativeSakugaToggle = HTMLElement & { checked: boolean; flip: () => void };
@@ -58,10 +57,6 @@ export function SakugaThemeToggle({ placement }: { placement: "catalog" | "auth"
       className={`${placement === "catalog" ? "ym-theme" : "theme-button"} ym-sakuga-theme-control`}
       title={isDark ? "Switch to Washi Light" : "Switch to Sumi Dark"}
     >
-      <div className="ym-theme-caption" aria-hidden="true">
-        {isDark ? <Moon size={16} /> : <Sun size={16} />}
-        <span>{isDark ? "Sumi Dark" : "Washi Light"}</span>
-      </div>
       <div className="ym-sakuga-toggle-stage">
         {createElement("sakuga-toggle", {
           ref: hostRef,

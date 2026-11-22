@@ -25,7 +25,7 @@ This retains native Sakuga functionality, including the input's normal editable 
 | Header | Logo / Home link | Bounded CSS hover/focus | Navigation remains a real link |
 | Header | Home, Explore, Library, Latest, Genres | Bounded ink underline and active paper highlight | No global particles over adjacent nav labels |
 | Header | Search input | **Native Sakuga input**, bounded parent and header layer guard | Search filters the example title list; pink full-screen particles cannot cover header |
-| Header | Sumi Dark / Washi Light theme switch | **Native MIT-licensed `sakuga-toggle`** with compact scaled stage and accessible fallback | Checked state synchronized with `ThemeProvider`; official 43-frame animation, without expanding or clipping the header |
+| Header | Sumi Dark / Washi Light theme switch | **Native MIT-licensed `sakuga-toggle`** with compact toggle-only stage, theme-matched CSS sprite tint, accessible name and fallback | Checked state synchronized with `ThemeProvider`; official 43-frame animation, without expanding or clipping the header |
 | Header | Log-in avatar | Bounded CSS hover/focus | Real link to existing login route |
 | Header (mobile) | Menu open/close | Native button + subtle CSS hover/focus | Must not obscure navigation dropdown |
 | Featured | Start Reading / Read Now | **Native Sakuga primary button** | Original high-impact control, given dedicated hero space; links to demo title list |
