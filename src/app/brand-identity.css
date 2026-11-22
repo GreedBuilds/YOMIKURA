@@ -12,10 +12,46 @@
   height: auto;
   flex-shrink: 0;
 }
-/* Same image, CSS contrast compensation on Washi Light only.
- * No changes to the artwork's geometry or composition. */
+/*
+ * Washi Light: the approved art is intentionally transparent through the
+ * moonlit sky. On light paper the sky turns pale, erasing the crescent.
+ * Restore the night-sky negative space BEHIND the original art; it is the
+ * exact same WebP in both themes, not a second logo or a glossy app badge.
+ * The backing is restricted to the upper moon, never a full square tile.
+ */
+:root:not([data-theme="dark"]) .site-header .brand-mark,
+:root:not([data-theme="dark"]) .ym-home .ym-brand-icon,
+:root:not([data-theme="dark"]) .ym-home .ym-footer-mark {
+  position: relative;
+  isolation: isolate;
+}
+:root:not([data-theme="dark"]) .site-header .brand-mark::before,
+:root:not([data-theme="dark"]) .ym-home .ym-brand-icon::before,
+:root:not([data-theme="dark"]) .ym-home .ym-footer-mark::before {
+  content: "";
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  top: 6%;
+  left: 16%;
+  width: 68%;
+  height: 62%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    #30233b 0%,
+    #382843 49%,
+    rgba(60, 39, 71, .94) 59%,
+    rgba(60, 39, 71, .55) 68%,
+    transparent 84%
+  );
+}
 :root:not([data-theme="dark"]) .ym-brand-mark-image {
-  filter: brightness(.72) saturate(1.35) contrast(1.14);
+  position: relative;
+  z-index: 1;
+  filter: saturate(1.16) contrast(1.13)
+    drop-shadow(0 1px 1px rgba(70, 39, 81, .39));
 }
 :root[data-theme="dark"] .ym-brand-mark-image {
   filter: drop-shadow(0 1px 2px rgba(230, 180, 234, .08));
