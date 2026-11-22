@@ -25,7 +25,7 @@ This retains native Sakuga functionality, including the input's normal editable 
 | Header | Logo / Home link | Bounded CSS hover/focus | Navigation remains a real link |
 | Header | Home, Explore, Library, Latest, Genres | Bounded ink underline and active paper highlight | No global particles over adjacent nav labels |
 | Header | Search input | **Native Sakuga input**, bounded parent and header layer guard | Search filters the example title list; pink full-screen particles cannot cover header |
-| Header | Sumi Dark / Washi Light theme switch | Native button + restrained CSS feedback | A previous high-impact Sakuga theme button caused clipping; keep accessible |
+| Header | Sumi Dark / Washi Light theme switch | **Native MIT-licensed `sakuga-toggle`** with compact scaled stage and accessible fallback | Checked state synchronized with `ThemeProvider`; official 43-frame animation, without expanding or clipping the header |
 | Header | Log-in avatar | Bounded CSS hover/focus | Real link to existing login route |
 | Header (mobile) | Menu open/close | Native button + subtle CSS hover/focus | Must not obscure navigation dropdown |
 | Featured | Start Reading / Read Now | **Native Sakuga primary button** | Original high-impact control, given dedicated hero space; links to demo title list |
@@ -69,12 +69,13 @@ The `AuthScreen` component powers `/login`, `/register`, `/forgot-password`, `/r
 | --- | --- | --- |
 | `sakuga-button` | Primary CTA, auth submit, two hero arrows (secondary) | Larger motion reserved for open regions, reduced-motion aware |
 | `sakuga-checkbox` | Remember Me | Authentication only |
+| `sakuga-toggle` | Washi/Sumi theme on home and authentication headers | Actual 43-frame native art, browser fallback switch, theme context synchronization |
 | `sakuga-input` | Homepage search | Header protected by global canvas layer guard |
 | `sakuga-tabs` | Content type filters | Trending toolbar |
 | `sakuga-rating` | Community demo rating | Demonstration; not saved |
 | `sakuga-toast` | Rating feedback | Elevated body portal; independently themed |
 
-**Not added solely for decoration:** `sakuga-toggle`, `sakuga-radio`, `sakuga-slider`, `sakuga-progress`, `sakuga-tooltip`. Add these only when a real corresponding function exists. Excessive high-impact particles in every tiny link would harm usability and violate the user's no-overlap requirement.
+**Not added solely for decoration:** `sakuga-radio`, `sakuga-slider`, `sakuga-progress`, `sakuga-tooltip`. Add these only when a real corresponding function exists. Excessive high-impact particles in every tiny link would harm usability and violate the user's no-overlap requirement.
 
 ## Source & QA Guardrails
 

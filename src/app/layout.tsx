@@ -8,6 +8,7 @@ import "@/app/auth-layout-qa.css";
 import "@/app/auth-story-spread.css";
 import "@/app/brand-identity.css";
 import "@/app/shared-theme-colors.css";
+import "@/app/sakuga-theme-toggle.css";
 import { SakugaInteractionLayer } from "@/components/sakuga-interaction-layer";
 
 export const metadata: Metadata = {
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Original MIT-licensed Sakuga VFX controls, vendored locally. */}
         <Script src="/sakuga-vfx/button.js" strategy="afterInteractive" />
         <Script src="/sakuga-vfx/checkbox.js" strategy="afterInteractive" />
+        <Script src="/sakuga-vfx/toggle.js" strategy="afterInteractive" />
         <Script src="/sakuga-vfx/input.js" strategy="afterInteractive" />
         <Script src="/sakuga-vfx/tabs.js" strategy="afterInteractive" />
         <Script src="/sakuga-vfx/rating.js" strategy="afterInteractive" />

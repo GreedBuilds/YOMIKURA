@@ -2,9 +2,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, House, Compass, Layers, Zap, Menu, Moon, Sun, Search } from "lucide-react";
+import { BookOpen, House, Compass, Layers, Zap, Menu, Search } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
-import { useTheme } from "@/components/theme-provider";
+import { SakugaThemeToggle } from "@/components/sakuga-theme-toggle";
 import { SakugaSearch } from "@/components/sakuga-experiences";
 
 const destinations = [
@@ -18,9 +18,7 @@ const destinations = [
 /** Site navigation always routes to pages, never surprise-scrolls. */
 export function CatalogHeader({search,onSearchChange}:{search:string;onSearchChange:(next:string)=>void}) {
   const pathname=usePathname();
-  const {theme,setTheme}=useTheme();
   const [open,setOpen]=useState(false);
-  const dark=theme==="dark";
   return <header className="ym-nav">
     <Link href="/" data-sakuga-ink="compact" className="ym-brand" aria-label="YOMIKURA homepage">
       <span className="ym-brand-icon"><BrandMark size={56}/></span>
@@ -33,12 +31,8 @@ export function CatalogHeader({search,onSearchChange}:{search:string;onSearchCha
         aria-current={pathname===href?"page":undefined}
       ><Icon size={17}/><span>{label}</span></Link>)}
     </nav>
-    <label className="ym-search"><Search size={18}/><SakugaSearch value={search} onChange={onSearchChange}/><kbd>/</kbd></label>
-    <button type="button" data-sakuga-ink="compact" className="ym-theme" onClick={()=>setTheme(dark?"light":"dark")}
-      aria-label={dark?"Switch to Washi Light":"Switch to Sumi Dark"}
-      title={dark?"Switch to Washi Light":"Switch to Sumi Dark"}>
-      {dark?<Moon size={18}/>:<Sun size={18}/>}<span>{dark?"Sumi Dark":"Washi Light"}</span>
-    </button>
+    <label className="ym-search"><Search size={18}/><SakugaSearch value={search} onChange={onSearchChange}/></label>
+    <SakugaThemeToggle placement="catalog" />
     <Link className="ym-user" href="/login" title="Log in to Yomikura" aria-label="Log in"><span>読</span></Link>
     <button data-sakuga-ink="compact" className="ym-mobile-menu" type="button" onClick={()=>setOpen(!open)} aria-label="Toggle navigation"
       aria-controls="ym-primary-navigation" aria-expanded={open}><Menu size={24}/></button>
