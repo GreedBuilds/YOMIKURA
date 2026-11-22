@@ -1,0 +1,53 @@
+/*
+ * Yomikura navigation: a self-describing sign-in action.
+ * The former decorative 読 badge read as a theme toggle and produced
+ * a redundant browser-native title tooltip on hover.
+ * Present a concise login icon + text without interfering with Sakuga.
+ */
+.ym-user.ym-login-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 84px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--ym-line-strong, #aa89b7);
+  border-radius: 999px;
+  background: var(--ym-panel, #27202e);
+  color: var(--ym-ink, #f7edf6) !important;
+  font: 750 12px/1.2 "Segoe UI", system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: border-color .18s ease, background .18s ease;
+}
+.ym-user.ym-login-link svg { flex: 0 0 auto; color: var(--ym-violet, #bd94c8); }
+.ym-user.ym-login-link span { display: inline; white-space: nowrap; }
+.ym-user.ym-login-link:hover {
+  border-color: var(--ym-violet, #bd94c8);
+  background: var(--ym-wash, rgba(194, 151, 204, .15));
+}
+.ym-user.ym-login-link:focus-visible {
+  outline: 2px solid var(--ym-violet, #bd94c8);
+  outline-offset: 3px;
+}
+/* Use an unambiguous login icon on phones rather than squeezing two pills
+ * and a text button into the same cramped row. The accessible label remains. */
+@media (max-width: 780px) {
+  .ym-home .ym-user.ym-login-link,
+  .ym-user.ym-login-link {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0;
+    gap: 0;
+  }
+  .ym-user.ym-login-link span { display: none; }
+}
+/* Preserve existing very-narrow header containment rules. */
+@media (max-width: 370px) {
+  .ym-home .ym-user.ym-login-link { display: none; }
+}

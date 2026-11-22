@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, House, Compass, Layers, Zap, Menu, Search } from "lucide-react";
+import { BookOpen, House, Compass, Layers, Zap, Menu, Search, LogIn } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
 import { SakugaThemeToggle } from "@/components/sakuga-theme-toggle";
 import { SakugaSearch } from "@/components/sakuga-experiences";
@@ -33,7 +33,7 @@ export function CatalogHeader({search,onSearchChange}:{search:string;onSearchCha
     </nav>
     <label className="ym-search"><Search size={18}/><SakugaSearch value={search} onChange={onSearchChange}/></label>
     <SakugaThemeToggle placement="catalog" />
-    <Link className="ym-user" href="/login" title="Log in to Yomikura" aria-label="Log in"><span>読</span></Link>
+    <Link className="ym-user ym-login-link" href="/login" aria-label="Log in to Yomikura"><LogIn size={17} aria-hidden="true"/><span>Log in</span></Link>
     <button data-sakuga-ink="compact" className="ym-mobile-menu" type="button" onClick={()=>setOpen(!open)} aria-label="Toggle navigation"
       aria-controls="ym-primary-navigation" aria-expanded={open}><Menu size={24}/></button>
   </header>;

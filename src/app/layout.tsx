@@ -9,6 +9,7 @@ import "@/app/auth-story-spread.css";
 import "@/app/brand-identity.css";
 import "@/app/shared-theme-colors.css";
 import "@/app/sakuga-theme-toggle.css";
+import "@/app/login-shortcut.css";
 import { SakugaInteractionLayer } from "@/components/sakuga-interaction-layer";
 
 export const metadata: Metadata = {
