@@ -8,7 +8,7 @@
 :root[data-theme="dark"] .ym-home .ym-community .ym-community-image,
 :root:not([data-theme="dark"]) .ym-home .ym-community .ym-community-image {
   position: absolute !important;
-  right: 18px !important;
+  right: 32px !important;
   bottom: 13px !important;
   z-index: 0 !important;
   width: min(32%, 264px) !important;
@@ -149,7 +149,7 @@
   :root:not([data-theme="dark"]) .ym-home .ym-community .ym-community-image {
     width: min(34%, 222px) !important;
     height: 291px !important;
-    right: 12px !important;
+    right: 24px !important;
     bottom: 11px !important;
   }
 }
@@ -162,7 +162,7 @@
   :root:not([data-theme="dark"]) .ym-home .ym-community .ym-community-image {
     width: 180px !important;
     height: 236px !important;
-    right: 20px !important;
+    right: 26px !important;
     bottom: 14px !important;
     opacity: 1 !important;
   }
