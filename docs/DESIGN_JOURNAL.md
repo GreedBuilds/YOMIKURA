@@ -235,3 +235,9 @@ The prior Login view deliberately hid its left-story title and description, used
 The auth stage's `max-width: 1740px` exposed exterior strips on wider screens. Decision: allow full viewport width for its split-screen background while preserving constrained inner editorial content and readable form. The standalone auth `SiteFooter` was replaced by the **same `CatalogFooter` component used on the landing page**, with shared CSS and theme tokens in a height-neutral wrapper. This removes footer duplication, keeps navigation identical and prevents future design drift.
 
 Scope is frontend UI only; no backend, PR, merge, or production promotion. CI and browser comparison required.
+
+
+## Entry 018 — Authentication Section Rhythm and Boundaries — 2026-11-22
+
+The user identified header/main and main/footer transitions as visually cramped after the full-width auth repair. **Decision:** Use a small *internal* top and bottom breathing band on the auth stage (desktop ~22–34px top / 30–42px bottom; mobile 14px/22px), with unobtrusive paper-ink texture and borders. Keep the page edge-to-edge, keep the actual shared `CatalogFooter` component, maintain both themes and existing Sakuga controls. No layout redesign, backend, migration or auth integration. See QA-026 in `docs/QA_AUTH_2026-11-22.md`.
+

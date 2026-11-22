@@ -82,6 +82,11 @@ const checks = [
     assert.match(authShell, /ym-home ym-auth-footer-skin/);
     assert.match(authLayout, /\.auth-page \.auth-body\s*\{\s*max-width:\s*none/);
     assert.match(authLayout, /\.ym-home\.ym-auth-footer-skin/);
+    assert.match(authLayout, /QA-026 — Intentional editorial transitions/);
+    assert.match(authLayout, /padding-block:\s*clamp\(22px/);
+    assert.match(authLayout, /@media \(max-width: 620px\)/);
+    assert.match(authLayout, /border-top: 2px solid var\(--ym-line-strong\)/);
+
   }],
   ["auth preview remains frontend-only", () => {
     assert.match(auth, /No account or password action has been sent/);

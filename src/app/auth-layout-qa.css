@@ -589,3 +589,52 @@
     max-width: 740px;
   }
 }
+
+/*
+ * QA-026 — Intentional editorial transitions at both auth page boundaries.
+ * Header, main split layout, and shared footer remain full-bleed and aligned.
+ * The separation is INTERNAL to the full-width auth stage, never a max-width
+ * body margin, so the previous side gutters cannot return.
+ */
+.auth-page .auth-body {
+  padding-block: clamp(22px, 2.2vw, 34px) clamp(30px, 2.6vw, 42px);
+  background:
+    repeating-linear-gradient(
+      132deg,
+      transparent 0 17px,
+      color-mix(in srgb, var(--violet-deep) 3.5%, transparent) 17px 18px
+    ),
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--wash) 45%, transparent),
+      transparent 55%
+    ),
+    var(--page);
+  background-clip: border-box;
+}
+.auth-page .story-pane,
+.auth-page .auth-workspace {
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+.auth-page .site-header {
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--violet-deep) 8%, transparent);
+}
+.auth-page .ym-auth-footer-skin .ym-footer {
+  border-top: 2px solid var(--ym-line-strong);
+}
+@media (max-width: 940px) {
+  .auth-page .auth-body {
+    padding-block: 22px 30px;
+  }
+}
+@media (max-width: 620px) {
+  .auth-page .auth-body {
+    padding-block: 14px 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-page .auth-body {
+    scroll-behavior: auto;
+  }
+}
