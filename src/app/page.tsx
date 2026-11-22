@@ -15,6 +15,7 @@ import "./qa-header-carousel.css";
 import "./qa-sakuga-hero-nav.css";
 import "./qa-interaction-coverage.css";
 import "./catalog-pages.css";
+import "./light-novel-mockup.css";
 
 function SampleCover({ book, small=false }: {book: Book; small?: boolean}) {
   return <span className={`ym-cover ym-cover--${book.art}${small ? " ym-cover--mini" : ""}`} role="img" aria-label={`Illustrated concept art for ${book.title}`}><span className="ym-cover-glimmer" /></span>;
@@ -172,7 +173,18 @@ export default function Home() {
           <section className="ym-updates" id="updates"><SectionHeading title="Latest Chapters" jp="最新の更新" icon={Zap} extra="New chapter previews from your favorite series." href="/latest"/>
             <div className="ym-update-list">{latestSelection.map((b,i)=><Link href="/login" className="ym-update-item" key={b.title}><SampleCover book={b} small/><span><strong>{b.title}</strong><small>{b.chapter}</small></span><em>NEW</em><time>{[12,26,41,60,120][i]} min ago</time></Link>)}</div>
           </section>
-          <section className="ym-community"><div className="ym-community-image" aria-hidden="true"/><div className="ym-community-content"><SectionHeading title="Community & Ratings" jp="コミュニティ・評価" icon={Users}/><p>Join the discussion. Rate, review, and connect with other manga and light novel readers.</p><div className="ym-community-score"><Star fill="currentColor" size={23}/><strong>4.8<span> / 5</span></strong></div><small>Concept-only sample rating</small><SakugaRatingDemo/><Link href="/register" className="ym-btn ym-btn-primary"><Users size={18}/> Join the Community <ArrowRight size={17}/></Link></div></section>
+          <section className="ym-community">
+            <div className="ym-community-image" aria-hidden="true">
+              <div className="ym-book-volume">
+                <div className="ym-book-pages"/>
+                <div className="ym-book-spine"><span>桜のアーカイブ</span><i>01</i></div>
+                <div className="ym-book-cover">
+                  <span className="ym-book-volume-number">YOMIKURA · VOL. 01</span>
+                  <span className="ym-book-cover-title"><strong>The Sakura Archive</strong><small lang="ja">桜のアーカイブ</small></span>
+                </div>
+              </div>
+            </div>
+            <div className="ym-community-content"><SectionHeading title="Community & Ratings" jp="コミュニティ・評価" icon={Users}/><p>Join the discussion. Rate, review, and connect with other manga and light novel readers.</p><div className="ym-community-score"><Star fill="currentColor" size={23}/><strong>4.8<span> / 5</span></strong></div><small>Concept-only sample rating</small><SakugaRatingDemo/><Link href="/register" className="ym-btn ym-btn-primary"><Users size={18}/> Join the Community <ArrowRight size={17}/></Link></div></section>
         </div>
       </main>
       <CatalogFooter/>
