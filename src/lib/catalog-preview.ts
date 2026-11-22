@@ -15,8 +15,6 @@ export const books: Book[] = [
   {title:"Rising Striker",jp:"ライジング・ストライカー",tags:["Sports","Action"],type:"Manga",rating:"4.7",change:"16%",art:"striker",chapter:"Ch. 92 — Final Whistle",progress:34},
   {title:"Quiet Snowfall",jp:"静かな降雪",tags:["Drama","Romance"],type:"Manga",rating:"4.6",change:"14%",art:"snow",chapter:"Ch. 12 — First Snow",progress:17},
 ];
-export const darkSelection = books.slice(0,5);
-export const lightSelection = books.slice(5,11);
 export const genres = [
   {name:"Action",jp:"アクション",Icon:Sword}, {name:"Fantasy",jp:"ファンタジー",Icon:WandSparkles},
   {name:"Romance",jp:"恋愛",Icon:Heart}, {name:"Slice of Life",jp:"日常",Icon:Coffee},

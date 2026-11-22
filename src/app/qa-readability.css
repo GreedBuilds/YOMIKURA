@@ -48,7 +48,6 @@
   padding-top: clamp(38px, 4.4vw, 76px) !important;
 }
 .ym-home .ym-hero h1 { font-size: clamp(43px, 4vw, 69px) !important; line-height: 1.04; }
-:root:not([data-theme="dark"]) .ym-home .ym-hero h1 { font-size: clamp(40px, 3.6vw, 62px) !important; }
 .ym-home .ym-hero-jp { font-size: 18px; margin-top: 10px; }
 .ym-home .ym-hero-description { font-size: 16px; line-height: 1.6; margin: 15px 0 20px; max-width: 550px; }
 .ym-home .ym-featured-label { font-size: 12px; padding: 6px 12px; }
@@ -199,14 +198,14 @@
   border-radius: 13px; border-width: 1.5px;
   box-shadow: 0 9px 28px rgba(41, 21, 50, .13);
 }
-.ym-home .ym-title-card--dark {
+.ym-home .ym-title-card--poster {
   height: 320px !important; min-height: 320px;
 }
-.ym-home .ym-title-card--dark:after {
+.ym-home .ym-title-card--poster:after {
   inset: 34% 0 0;
   background: linear-gradient(180deg,transparent,rgba(13,9,22,.75) 37%,rgba(13,9,22,.98) 100%);
 }
-.ym-home .ym-title-card--dark .ym-title-info {
+.ym-home .ym-title-card--poster .ym-title-info {
   inset: auto 17px 17px;
   display: flex; flex-direction: column; gap: 6px;
 }
@@ -220,7 +219,7 @@
   display: inline-block !important;
   font-size: 12px; padding: 3px 7px; line-height: 1.35;
 }
-.ym-home .ym-title-card--dark .ym-score {
+.ym-home .ym-title-card--poster .ym-score {
   display: inline-flex; margin-top: 6px;
 }
 .ym-home .ym-score { font-size: 14px; gap: 6px; }
@@ -361,7 +360,7 @@
 
 @media (min-width: 1650px) {
   .ym-home .ym-title-grid, :root:not([data-theme="dark"]) .ym-home .ym-title-grid { grid-template-columns: repeat(5,minmax(0,1fr)) !important; }
-  .ym-home .ym-title-card--dark { height: 315px !important; min-height: 315px; }
+  .ym-home .ym-title-card--poster { height: 315px !important; min-height: 315px; }
   .ym-home .ym-title-info strong { font-size: 20px; }
 }
 @media (max-width: 1340px) {
@@ -392,7 +391,7 @@
   .ym-home .ym-categories, :root:not([data-theme="dark"]) .ym-home .ym-categories { padding: 24px 18px 27px !important; }
   .ym-home .ym-cat-row, :root:not([data-theme="dark"]) .ym-home .ym-cat-row { grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 10px; }
   .ym-home .ym-title-grid, :root:not([data-theme="dark"]) .ym-home .ym-title-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 12px !important; }
-  .ym-home .ym-title-card--dark { height: 280px !important; min-height: 280px; }
+  .ym-home .ym-title-card--poster { height: 280px !important; min-height: 280px; }
   .ym-home .ym-title-info strong { font-size: 18px; }
   .ym-home .ym-reading-list, :root:not([data-theme="dark"]) .ym-home .ym-reading-list { grid-template-columns: 1fr !important; }
   .ym-footer-columns { gap: 20px; }
@@ -414,7 +413,7 @@
   .ym-home .ym-trending { padding-top: 23px; }
   .ym-home .ym-section-heading h2 { font-size: 22px; }
   .ym-home .ym-title-grid, :root:not([data-theme="dark"]) .ym-home .ym-title-grid { grid-template-columns: 1fr !important; }
-  .ym-home .ym-title-card--dark { height: 355px !important; min-height: 355px; }
+  .ym-home .ym-title-card--poster { height: 355px !important; min-height: 355px; }
   .ym-home .ym-title-card--light { height: 255px; min-height: 255px; flex-direction: row; }
   .ym-home .ym-title-card--light .ym-cover { width: 44%; height: auto; }
   .ym-home .ym-title-card--light .ym-title-info { padding: 15px 7px 8px 0; }

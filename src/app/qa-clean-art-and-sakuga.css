@@ -15,9 +15,14 @@
   box-shadow: none !important;
   filter: none !important;
 }
-:root[data-theme="dark"] .ym-home .ym-hero-art {
+.ym-home .ym-hero[data-featured="violet"] .ym-hero-art {
   background-image: url("/art/yomikura-hero-dark.webp") !important;
-  background-position: center 43% !important;
+}
+.ym-home .ym-hero[data-featured="sakura"] .ym-hero-art {
+  background-image: url("/art/yomikura-hero-light.webp") !important;
+}
+:root[data-theme="dark"] .ym-home .ym-hero[data-featured] .ym-hero-art {
+  filter: brightness(.69) saturate(.91) !important;
 }
 .ym-home .ym-hero-scenery::after {
   background: linear-gradient(90deg,#fffbfe 0%,rgba(255,251,254,.95) 24%,rgba(255,251,254,.56) 49%,transparent 82%) !important;
@@ -54,7 +59,7 @@
 .ym-home .ym-cover--striker { background-position-x: 80% !important; }
 .ym-home .ym-cover--snow { background-position-x: 100% !important; }
 .ym-home .ym-cover { background-repeat: no-repeat !important; }
-.ym-home .ym-title-card--dark .ym-cover,
+.ym-home .ym-title-card--poster .ym-cover,
 .ym-home .ym-title-card--light .ym-cover { border: 0 !important; }
 
 /* Community concept art is clean illustrative artwork too, not a mockup image. */
@@ -68,7 +73,7 @@
   box-shadow: -10px 11px 0 var(--ym-wash);
 }
 :root[data-theme="dark"] .ym-home .ym-community-image {
-  background-image: url("/art/yomikura-hero-dark.webp") !important;
+  filter: brightness(.78) saturate(.9) drop-shadow(0 15px 17px rgba(0,0,0,.18));
 }
 
 /* Brand colors shared by genuine Sakuga JS controls (shadow DOM inherits vars). */
