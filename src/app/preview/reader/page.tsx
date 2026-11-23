@@ -23,6 +23,7 @@ const sampleHistoryDates:Record<string,{started:string;lastRead:string;startedIS
   night:{started:"Nov 10, 2026",lastRead:"Nov 22, 2026",startedISO:"2026-11-10",lastReadISO:"2026-11-22"}
 };
 const LIBRARY_PAGE_SIZE = 4;
+const HISTORY_PAGE_SIZE = 2;
 // UI-only blurbs for the fictional Reader catalog; not publisher descriptions.
 const librarySynopses: Record<string,string> = {
   sakura: "A forgotten library beneath falling blossoms holds a promise no one remembers making.",
@@ -80,6 +81,7 @@ export default function ReaderPreview() {
   const [fontSize, setFontSize] = useState(18);
   const [filter, setFilter] = useState<"all" | "manga" | "novel" | "favorites">("all");
   const [libraryPage, setLibraryPage] = useState(1);
+  const [historyPage, setHistoryPage] = useState(1);
   const [query, setQuery] = useState("");
   const [saved, setSaved] = useState<string[]>(["The Sakura Archive", "Echoes of the Last Library"]);
   const mainRef = useRef<HTMLElement | null>(null);
@@ -98,6 +100,10 @@ export default function ReaderPreview() {
   const actualLibraryPage = Math.min(libraryPage, libraryPageCount);
   const currentLibraryBooks = filteredBooks.slice((actualLibraryPage - 1) * LIBRARY_PAGE_SIZE, actualLibraryPage * LIBRARY_PAGE_SIZE);
   const chooseFilter = (next: typeof filter) => {setFilter(next);setLibraryPage(1);};
+  const historyPageCount = Math.max(1,Math.ceil(progressTitles.length / HISTORY_PAGE_SIZE));
+  const actualHistoryPage = Math.min(historyPage,historyPageCount);
+  const visibleHistoryTitles = progressTitles.slice((actualHistoryPage-1)*HISTORY_PAGE_SIZE,actualHistoryPage*HISTORY_PAGE_SIZE);
+  const goHistoryPage = (next: number) => {setHistoryPage(Math.min(historyPageCount,Math.max(1,next)));resetScroll();};
   const nav: { id: Area; label: string; Icon: typeof LibraryBig }[] = [
     {id:"home",label:"Overview",Icon:Compass},
     {id:"library",label:"My Library",Icon:LibraryBig},
@@ -218,7 +224,7 @@ export default function ReaderPreview() {
 
         {area === "history" && <>
           <div className="rp-heading rp-heading-inline"><div><span className="rp-eyebrow">READING HISTORY · 履歴</span><h1>Where you left off</h1><p>Illustrative reading progress for UI review.</p></div><span className="rp-heading-stamp">栞</span></div>
-          <div className="rp-history-list">{progressTitles.map(book => {
+          <div className="rp-history-list">{visibleHistoryTitles.map(book => {
             const dates = sampleHistoryDates[book.art] ?? sampleHistoryDates.sakura;
             return <div className="rp-history-card" key={book.title}>
               <Cover book={book}/>
@@ -239,6 +245,14 @@ export default function ReaderPreview() {
               <button className="rp-secondary" type="button" onClick={()=>goRead(book.type==="Manga"?"manga":"novel")}>Continue <ArrowRight size={16}/></button>
             </div>;
           })}</div>
+          {progressTitles.length > HISTORY_PAGE_SIZE && <nav className="rp-library-pagination" aria-label="Reading History pages">
+            <span>Showing {(actualHistoryPage-1)*HISTORY_PAGE_SIZE+1}–{Math.min(actualHistoryPage*HISTORY_PAGE_SIZE,progressTitles.length)} of {progressTitles.length} reading entries</span>
+            <div className="rp-library-page-controls">
+              <button type="button" disabled={actualHistoryPage===1} onClick={()=>goHistoryPage(actualHistoryPage-1)}><ChevronLeft size={15}/> Previous</button>
+              {Array.from({length:historyPageCount},(_,i)=>i+1).map(n=><button type="button" key={n} className={n===actualHistoryPage?"is-current":""} aria-current={n===actualHistoryPage?"page":undefined} aria-label={"Go to Reading History page "+n} onClick={()=>goHistoryPage(n)}>{n}</button>)}
+              <button type="button" disabled={actualHistoryPage===historyPageCount} onClick={()=>goHistoryPage(actualHistoryPage+1)}>Next <ChevronRight size={15}/></button>
+            </div>
+          </nav>}
         </>}
 
         <div className="rp-sample-disclaimer"><Sparkles size={14}/> Interactive design preview · Sample stories and progress only · No login required</div>
