@@ -51,10 +51,10 @@ function StoryPage({section}:{section:Section}) {
       <div className="ym-info-books-scene">
         <img
           className="ym-info-books-approved"
-          src="/art/our-story-approved-books.webp"
+          src="/art/our-story-approved-books-hq.webp"
           alt="Approved Yomikura illustration: a sakura-decorated storybook resting with other books beneath cherry blossoms."
-          width={414}
-          height={209}
+          width={1242}
+          height={627}
         />
       </div>
       <div className="ym-info-prose">
