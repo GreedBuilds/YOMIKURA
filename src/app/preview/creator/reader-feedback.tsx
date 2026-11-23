@@ -1,7 +1,7 @@
 "use client";
 
-import {useMemo,useState} from "react";
-import {BookOpen,Check,ChevronLeft,ChevronRight,FileText,Filter,MessageSquareText,Search,Star,UsersRound} from "lucide-react";
+import {useEffect,useId,useMemo,useRef,useState,type KeyboardEvent as ReactKeyboardEvent,type ReactNode} from "react";
+import {BookOpen,Check,ChevronDown,ChevronLeft,ChevronRight,FileText,Filter,MessageSquareText,Search,Star,UsersRound} from "lucide-react";
 import "./reader-feedback.css";
 
 type Format="Manga"|"Light Novel";
@@ -36,6 +36,73 @@ function Stars({score}:{score:number}){
 return <span className="rc-feedback-stars" role="img" aria-label={score+" out of 5 stars"}>
 {Array.from({length:5},(_,i)=><Star key={i} size={16} fill={i<score?"currentColor":"none"} className={i<score?"is-filled":""}/>)}
 <strong>{score}.0 / 5</strong></span>;
+}
+
+
+type FeedbackOption={value:string;label:string};
+function FeedbackSelect({
+  label,value,options,onChange,icon
+}:{
+  label:string;value:string;options:FeedbackOption[];onChange:(value:string)=>void;icon:ReactNode;
+}){
+  const [open,setOpen]=useState(false);
+  const id=useId();
+  const host=useRef<HTMLDivElement>(null);
+  const trigger=useRef<HTMLButtonElement>(null);
+  const selected=options.find(option=>option.value===value);
+  useEffect(()=>{
+    if(!open)return;
+    function outside(event:PointerEvent){
+      if(event.target instanceof Node && !host.current?.contains(event.target))setOpen(false);
+    }
+    function escape(event:KeyboardEvent){
+      if(event.key!=="Escape")return;
+      setOpen(false);
+      trigger.current?.focus();
+    }
+    document.addEventListener("pointerdown",outside);
+    document.addEventListener("keydown",escape);
+    host.current?.querySelector<HTMLButtonElement>('[role="option"][aria-selected="true"]')?.focus();
+    return ()=>{
+      document.removeEventListener("pointerdown",outside);
+      document.removeEventListener("keydown",escape);
+    };
+  },[open]);
+  function optionKeys(event:ReactKeyboardEvent<HTMLDivElement>){
+    if(!["ArrowDown","ArrowUp","Home","End"].includes(event.key))return;
+    const options=Array.from(host.current?.querySelectorAll<HTMLButtonElement>('[role="option"]')||[]);
+    if(!options.length)return;
+    const current=options.findIndex(option=>option===document.activeElement);
+    const index=event.key==="Home"?0:event.key==="End"?options.length-1:
+      event.key==="ArrowDown"?(current+1)%options.length:(current+options.length-1)%options.length;
+    event.preventDefault();
+    options[index]?.focus();
+  }
+  return <div className="rc-feedback-select" ref={host}
+    onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setOpen(false);}}>
+    <button type="button" ref={trigger} className={"rc-feedback-select-trigger"+(open?" is-open":"")}
+      aria-label={label} aria-haspopup="listbox" aria-expanded={open}
+      aria-controls={open?id:undefined}
+      onClick={()=>setOpen(value=>!value)}
+      onKeyDown={event=>{if(event.key==="ArrowDown"||event.key==="ArrowUp"){event.preventDefault();setOpen(true);}}}>
+      {icon}<span>{selected?.label||options[0]?.label||"Select"}</span>
+      <ChevronDown size={14} className="rc-feedback-select-chevron" aria-hidden="true"/>
+    </button>
+    {open&&<div id={id} role="listbox" aria-label={label} className="rc-feedback-select-menu"
+      onKeyDown={optionKeys}>
+      {options.map(option=><button key={option.value} type="button" role="option"
+        aria-selected={option.value===value}
+        className={"rc-feedback-select-option"+(option.value===value?" is-selected":"")}
+        onClick={()=>{
+          setOpen(false);
+          if(option.value!==value)onChange(option.value);
+          trigger.current?.focus();
+        }}>
+        <span>{option.label}</span>
+        {option.value===value&&<Check size={14} aria-hidden="true"/>}
+      </button>)}
+    </div>}
+  </div>;
 }
 
 export default function ReaderFeedback(){
@@ -93,14 +160,20 @@ return <section className="rc-reader-feedback" aria-label="Reader ratings and ch
 <label className="rc-feedback-search"><Search size={16}/><input type="search" value={query} placeholder="Search reviews, stories, or readers..."
 aria-label="Search reader feedback" onChange={event=>{setQuery(event.target.value);setPage(1);}}/></label>
 <div className="rc-feedback-selects">
-<label><BookOpen size={15} aria-hidden="true"/><select aria-label="Filter reviews by story" value={story} onChange={event=>{setStory(event.target.value);setPage(1);}}>
-<option value="all">All Stories</option>{storyOptions.map(name=><option key={name} value={name}>{name}</option>)}</select></label>
-{tab==="ratings"&&<label><Star size={15} aria-hidden="true"/><select aria-label="Filter by star rating" value={rating} onChange={event=>{setRating(event.target.value);setPage(1);}}>
-<option value="all">All Ratings</option>{[5,4,3,2,1].map(value=><option key={value} value={value}>{value} Stars</option>)}</select></label>}
-<label><Filter size={15} aria-hidden="true"/><select aria-label="Sort feedback" value={sort} onChange={event=>{setSort(event.target.value);setPage(1);}}>
-<option value="newest">Newest First</option><option value="oldest">Oldest First</option>
-{tab==="ratings"&&<><option value="highest">Highest Rated</option><option value="lowest">Lowest Rated</option></>}</select></label>
-</div></div>
+<FeedbackSelect label="Filter reviews by story" value={story}
+  icon={<BookOpen size={15} aria-hidden="true"/>}
+  options={[{value:"all",label:"All Stories"},...storyOptions.map(name=>({value:name,label:name}))]}
+  onChange={value=>{setStory(value);setPage(1);}}/>
+{tab==="ratings"&&<FeedbackSelect label="Filter by star rating" value={rating}
+  icon={<Star size={15} aria-hidden="true"/>}
+  options={[{value:"all",label:"All Ratings"},...[5,4,3,2,1].map(n=>({value:String(n),label:n+" Stars"}))]}
+  onChange={value=>{setRating(value);setPage(1);}}/>}
+<FeedbackSelect label="Sort feedback" value={sort}
+  icon={<Filter size={15} aria-hidden="true"/>}
+  options={[{value:"newest",label:"Newest First"},{value:"oldest",label:"Oldest First"},
+    ...(tab==="ratings"?[{value:"highest",label:"Highest Rated"},{value:"lowest",label:"Lowest Rated"}]:[])]}
+  onChange={value=>{setSort(value);setPage(1);}}/>
+</div></div></div>
 <div className="rc-feedback-results-heading"><strong>{tab==="ratings"?"Story Reviews":"Chapter Discussions"}</strong>
 <span>{filtered.length} {filtered.length===1?"result":"results"}</span></div>
 <div className="rc-feedback-cards" role="tabpanel">
