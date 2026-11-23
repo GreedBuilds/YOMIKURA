@@ -239,6 +239,5 @@ setReviewed(prev=>prev.includes(item.id)?prev.filter(id=>id!==item.id):[...prev,
 <nav aria-label="Feedback pagination"><button type="button" aria-label="Previous page" disabled={currentPage===1} onClick={()=>setPage(currentPage-1)}><ChevronLeft size={16}/></button>
 {Array.from({length:pageCount},(_,i)=>i+1).map(n=><button type="button" key={n} aria-label={"Go to page "+n} aria-current={n===currentPage?"page":undefined} className={n===currentPage?"is-current":""} onClick={()=>setPage(n)}>{n}</button>)}
 <button type="button" aria-label="Next page" disabled={currentPage===pageCount} onClick={()=>setPage(currentPage+1)}><ChevronRight size={16}/></button></nav></div>
-<p className="rc-feedback-data-note">Illustrative reader activity shown until real reviews are connected.</p>
 </section>;
 }
