@@ -173,7 +173,7 @@ aria-label="Search reader feedback" onChange={event=>{setQuery(event.target.valu
   options={[{value:"newest",label:"Newest First"},{value:"oldest",label:"Oldest First"},
     ...(tab==="ratings"?[{value:"highest",label:"Highest Rated"},{value:"lowest",label:"Lowest Rated"}]:[])]}
   onChange={value=>{setSort(value);setPage(1);}}/>
-</div></div></div>
+</div></div>
 <div className="rc-feedback-results-heading"><strong>{tab==="ratings"?"Story Reviews":"Chapter Discussions"}</strong>
 <span>{filtered.length} {filtered.length===1?"result":"results"}</span></div>
 <div className="rc-feedback-cards" role="tabpanel">
