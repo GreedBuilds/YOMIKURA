@@ -466,3 +466,86 @@
   .ym-role-preview.rp-creator .rcs-studio-toolbar{gap:8px}
   .ym-role-preview.rp-creator .rcs-story-switcher{flex:1 1 100%;width:100%;max-width:none}
 }
+
+/* Full-screen preview: viewport-sized overlay and readable, fitted content.
+   The modal is rendered at the role root so it sits above the sticky site header. */
+.ym-role-preview.rp-creator .rcs-modal-backdrop--fullscreen{
+  inset:0;z-index:2000;padding:0;align-items:stretch;justify-content:stretch;
+  background:var(--ym-paper);backdrop-filter:none;
+}
+.ym-role-preview.rp-creator .rcs-modal-backdrop--fullscreen .rcs-modal{
+  width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;
+  padding:clamp(10px,1.2vw,18px);margin:0;min-height:0;
+  border:0;border-radius:0;box-shadow:none;
+  background:var(--ym-paper);
+}
+.ym-role-preview.rp-creator .rcs-modal-backdrop--fullscreen .rcs-modal-header{
+  flex:0 0 auto;min-height:52px;gap:16px;
+  padding:5px clamp(6px,1.2vw,18px) 13px;margin:0 0 12px;
+  border-bottom:1px solid var(--ym-line);
+}
+.ym-role-preview.rp-creator .rcs-modal-heading{
+  display:flex;flex-direction:column;gap:5px;min-width:0;
+}
+.ym-role-preview.rp-creator .rcs-modal-heading strong{
+  font:800 clamp(14px,1.45vw,20px)/1.2 var(--ym-serif);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.ym-role-preview.rp-creator .rcs-modal-heading span{
+  color:var(--ym-soft);font:500 11px/1.45 system-ui;
+}
+.ym-role-preview.rp-creator .rcs-modal-backdrop--fullscreen .rcs-icon-button{
+  flex:0 0 40px;width:40px;height:40px;border-radius:10px;
+}
+.ym-role-preview.rp-creator .rcs-modal-backdrop--fullscreen .rcs-viewer--expanded{
+  display:flex;flex-direction:column;flex:1 1 auto;
+  min-height:0;max-height:100%;width:100%;overflow:hidden;
+  border-radius:11px;
+}
+.ym-role-preview.rp-creator .rcs-modal-backdrop--fullscreen .rcs-pdf-frame{
+  width:100%;height:100%;min-height:0;flex:1 1 auto;overflow:auto;
+}
+.ym-role-preview.rp-creator .rcs-modal-backdrop--fullscreen .rcs-viewer-empty{
+  width:100%;height:100%;min-height:0;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:12px;padding:12px;overflow:auto;
+}
+.ym-role-preview.rp-creator .rcs-modal-backdrop--fullscreen .rcs-manga-cover{
+  flex:0 1 auto;
+  width:min(84vw,calc(77dvh * .76),650px);
+  height:auto;aspect-ratio:3 / 4;max-height:78dvh;
+  border-radius:9px;background-size:cover;background-repeat:no-repeat;
+  box-shadow:0 16px 38px rgba(13,9,22,.3);
+}
+.ym-role-preview.rp-creator .rcs-modal-backdrop--fullscreen .rcs-novel-sheet{
+  flex:0 1 auto;
+  width:min(84vw,calc(77dvh * .71),610px);height:auto;
+  aspect-ratio: .71;min-height:0;max-height:78dvh;
+  padding:clamp(21px,3vw,48px);gap:clamp(10px,2vh,19px);overflow:auto;
+}
+.ym-role-preview.rp-creator .rcs-modal-backdrop--fullscreen .rcs-novel-sheet strong{
+  font-size:clamp(22px,2.3vw,33px);
+}
+.ym-role-preview.rp-creator .rcs-modal-backdrop--fullscreen .rcs-novel-sheet p{
+  font-size:clamp(12px,1vw,15px);
+}
+.ym-role-preview.rp-creator .rcs-modal-backdrop--fullscreen .rcs-viewer-placeholder{
+  font-size:11px;
+}
+@media(max-width:600px){
+  .ym-role-preview.rp-creator .rcs-modal-backdrop--fullscreen .rcs-modal{
+    padding:8px;
+  }
+  .ym-role-preview.rp-creator .rcs-modal-backdrop--fullscreen .rcs-modal-header{
+    min-height:47px;margin-bottom:8px;padding:4px 3px 10px;
+  }
+  .ym-role-preview.rp-creator .rcs-modal-heading span{
+    font-size:10px;line-height:1.3;
+  }
+  .ym-role-preview.rp-creator .rcs-modal-backdrop--fullscreen .rcs-manga-cover{
+    width:min(89vw,calc(70dvh * .76));max-height:72dvh;
+  }
+  .ym-role-preview.rp-creator .rcs-modal-backdrop--fullscreen .rcs-novel-sheet{
+    width:min(89vw,calc(70dvh * .71));max-height:72dvh;
+  }
+}
