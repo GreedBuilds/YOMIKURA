@@ -426,8 +426,20 @@
   flex:1 1 290px;min-width:0;margin:0 0 8px;
 }
 .ym-role-preview.rp-creator .rcs-story-switcher{
-  display:flex;flex-direction:column;gap:5px;
-  width:clamp(244px,30vw,385px);min-width:0;flex:0 1 385px;
+  display:flex;flex-direction:column;gap:7px;
+  width:min(100%,610px);min-width:0;flex:0 1 610px;
+}
+.ym-role-preview.rp-creator .rcs-switcher-controls{
+  display:flex;align-items:center;gap:9px;min-width:0;width:100%;
+}
+.ym-role-preview.rp-creator .rcs-switcher-controls .rcs-switcher-input{
+  flex:1 1 0;min-width:0;width:auto;
+}
+.ym-role-preview.rp-creator .rcs-switcher-controls .rcs-format-toggle{
+  flex:0 0 auto;min-height:42px;
+}
+.ym-role-preview.rp-creator .rcs-switcher-controls .rcs-format-toggle button{
+  min-height:34px;
 }
 .ym-role-preview.rp-creator .rcs-switcher-heading{
   color:var(--ym-soft);font-size:9px;font-weight:800;
@@ -465,6 +477,9 @@
 @media(max-width:610px){
   .ym-role-preview.rp-creator .rcs-studio-toolbar{gap:8px}
   .ym-role-preview.rp-creator .rcs-story-switcher{flex:1 1 100%;width:100%;max-width:none}
+  .ym-role-preview.rp-creator .rcs-switcher-controls{flex-wrap:wrap;gap:8px}
+  .ym-role-preview.rp-creator .rcs-switcher-controls .rcs-switcher-input{flex:1 1 100%;order:1}
+  .ym-role-preview.rp-creator .rcs-switcher-controls .rcs-format-toggle{order:0}
 }
 
 /* Full-screen preview: viewport-sized overlay and readable, fitted content.
@@ -551,10 +566,6 @@
 }
 
 /* Distinct Manga / Light Novel switch: only stories of the active format appear. */
-.ym-role-preview.rp-creator .rcs-switcher-top{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  flex-wrap:wrap;
-}
 .ym-role-preview.rp-creator .rcs-format-toggle{
   display:flex;align-items:center;gap:3px;
   padding:3px;border:1px solid var(--ym-line-strong);
@@ -576,9 +587,6 @@
 }
 .ym-role-preview.rp-creator .rcs-switcher-input{width:100%;cursor:pointer}
 @media(max-width:480px){
-  .ym-role-preview.rp-creator .rcs-switcher-top{
-    gap:8px;
-  }
   .ym-role-preview.rp-creator .rcs-format-toggle button{
     font-size:10px;padding:5px 8px;
   }
