@@ -344,7 +344,6 @@ export default function CreatorPreview(){
                       aria-expanded={openStoryMenu===story.id} aria-haspopup="menu"
                       onClick={()=>setOpenStoryMenu(current=>current===story.id?null:story.id)}><MoreHorizontal size={18}/></button>
                     {openStoryMenu===story.id&&<div className="rc-story-more-menu" role="menu">
-                      <button type="button" role="menuitem" onClick={()=>{setOpenStoryMenu(null);selectStory(story);}}>Open in Chapter Studio</button>
                       <button type="button" role="menuitem" onClick={()=>{setOpenStoryMenu(null);go(story.status==="Published"?"insights":"drafts");}}>
                         {story.status==="Published"?"View Insights":"View Draft Collection"}
                       </button>
