@@ -5,13 +5,14 @@ import {
   ArrowRight, BarChart3, BookOpenText, Bookmark, CalendarDays, Check, CheckCircle2,
   ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, Feather, FilePlus2,
   FileText, Layers3, LayoutDashboard, LibraryBig, MessageSquareText, MoreHorizontal,
-  PenLine, Plus, RefreshCw, Save, Search, SlidersHorizontal, Sparkles,
+  PenLine, Plus, RefreshCw, Search, SlidersHorizontal, Sparkles,
   TrendingUp, UsersRound
 } from "lucide-react";
 import { RolePreviewHeader, RolePreviewFooter, ReturnToYomikura } from "@/components/preview/role-preview-shell";
 import { ReaderSakugaVFX } from "@/components/preview/reader-sakuga-vfx";
 import "../role-preview.css";
 import "./creator.css";
+import ChapterStudio from "./chapter-studio";
 
 type Area = "overview" | "stories" | "editor" | "drafts" | "feedback" | "insights";
 type StoryStatus = "Published" | "Draft" | "In Progress";
@@ -101,11 +102,6 @@ const sampleFeedback = [
   {id:2,name:"Reader 028",story:"Echoes of the Last Library",chapter:"Volume 2 · Chapter 7",message:"Looking forward to discovering what happens next in the archive.",date:"Nov 19",liked:false},
   {id:3,name:"Reader 009",story:"The Sakura Archive",chapter:"Chapter 41",message:"Beautiful pacing and atmosphere throughout the story.",date:"Nov 17",liked:false}
 ];
-const defaultChapter = [
-  "The lanterns were still glowing when she returned to the library.",
-  "A soft breeze carried the scent of cherry blossoms through the open doorway. Somewhere beyond the shelves, a familiar voice called her name.",
-  "She opened the book to the page she had marked yesterday. There was a new sentence written in the margin, as though the story itself had been waiting."
-].join("\n\n");
 type SectionNav = {id:Area;label:string;Icon:typeof LayoutDashboard};
 const navigation:SectionNav[] = [
   {id:"overview",label:"Overview",Icon:LayoutDashboard},
@@ -151,10 +147,6 @@ export default function CreatorPreview(){
   },[openStoryMenu]);
   const [search,setSearch]=useState("");
   const [activeId,setActiveId]=useState("sakura");
-  const [chapterTitle,setChapterTitle]=useState(initialStories[0].chaptersDescription);
-  const [body,setBody]=useState(defaultChapter);
-  const [editorMode,setEditorMode]=useState<"edit"|"preview">("edit");
-  const [notice,setNotice]=useState("");
   const [acknowledged,setAcknowledged]=useState<number[]>([]);
   const [checklistCompleted,setChecklistCompleted]=useState<boolean[]>([false,false,true]);
   const checklistDone=checklistCompleted.filter(Boolean).length;
@@ -181,9 +173,8 @@ export default function CreatorPreview(){
   const storyRangeStart=filtered.length?(currentStoryPage-1)*pageSize+1:0;
   const storyRangeEnd=Math.min(currentStoryPage*pageSize,filtered.length);
   const selected=stories.find(story=>story.id===activeId)||stories[0];
-  const words=body.trim()?body.trim().split(/\s+/).length:0;
-  const go=(next:Area)=>{setArea(next);setNotice("");window.scrollTo({top:0,behavior:"instant" as ScrollBehavior});};
-  const selectStory=(story:Story)=>{setActiveId(story.id);setChapterTitle(story.chaptersDescription);setBody(defaultChapter);setEditorMode("edit");go("editor");};
+  const go=(next:Area)=>{setArea(next);window.scrollTo({top:0,behavior:"instant" as ScrollBehavior});};
+  const selectStory=(story:Story)=>{setActiveId(story.id);go("editor");};
   const newDraft=()=>{
     const id="new-"+(stories.length+1);
     const draft:Story={id,title:"Untitled Story",japanese:"新しい物語",format:"Light Novel",genres:"Uncategorized",status:"Draft",chapters:0,
@@ -191,9 +182,8 @@ export default function CreatorPreview(){
       views:0,favorites:0,description:"Your next story begins here.",
       image:"/art/yomikura-hero-light.webp",position:"72% 45%",chaptersDescription:"Chapter 1 — Untitled"};
     setStories(previous=>[draft,...previous]);setActiveId(id);
-    setChapterTitle(draft.chaptersDescription);setBody("");setEditorMode("edit");go("editor");
+    go("editor");
   };
-  const save=()=>{setStories(previous=>previous.map(story=>story.id===selected.id?{...story,status:story.status==="Published"?"Published":"Draft",chaptersDescription:chapterTitle,updated:"Just now"}:story));setNotice("Changes applied for this session. They will reset when you refresh.");};
   return <div className="ym-home ym-role-preview rp-creator">
     <RolePreviewHeader role="creator"/>
     <ReaderSakugaVFX role="creator"/>
@@ -215,17 +205,17 @@ export default function CreatorPreview(){
         </nav>
         <div className="rp-sidebar-bottom rc-sidebar-feature">
           <span className="rp-sidebar-mini-art" aria-hidden="true"/>
-          <strong>Write your next chapter.</strong>
+          <strong>Upload your next chapter.</strong>
           <small>Every story deserves a beginning.</small>
         </div>
       </aside>
       <main className="rp-main rc-main">
         <div className={"rc-pageheading"+(area==="stories"?" rc-pageheading--stories":"")}>
           <div><span className="rp-eyebrow">YOMIKURA CREATOR STUDIO <span lang="ja">· 創作室</span></span>
-          <h1>{area==="overview"?<>Where stories <em>begin.</em></>:area==="stories"?"My Stories":area==="editor"?"Chapter Studio":area==="drafts"?"Draft Collection":area==="feedback"?"Reader Feedback":"Story Insights"}</h1>
+          <h1>{area==="overview"?<>Where stories <em>begin.</em></>:area==="stories"?"My Stories":area==="editor"?(selected.format==="Manga"?"Chapter Studio — Manga":"Chapter Studio — Light Novel"):area==="drafts"?"Draft Collection":area==="feedback"?"Reader Feedback":"Story Insights"}</h1>
           <p>{area==="overview"?"A thoughtful space to create, organize, and share the worlds you imagine.":
           area==="stories"?"Manage, continue, and organize your manga and novel projects.":
-          area==="editor"?"Shape the next page of your story, from first draft to final line.":
+          area==="editor"?"Upload PDFs, manage chapters, and submit your work for Admin review.":
           area==="drafts"?"Keep the stories in progress close at hand.":
           area==="feedback"?"See how the community connects with your stories.":
           "Explore example audience activity and publishing trends."}</p></div>
@@ -239,7 +229,7 @@ export default function CreatorPreview(){
               <h2>Every chapter<br/>begins with <em>you.</em></h2>
               <p>Return to your workspace, polish a draft, or explore the stories you are creating.</p>
               <button type="button" className="rp-primary" onClick={()=>selectStory(stories.find(s=>s.id==="sakura")||stories[0])}>
-                <PenLine size={16}/> Continue writing <ArrowRight size={15}/>
+                <PenLine size={16}/> Manage chapters <ArrowRight size={15}/>
               </button>
             </div>
             <div className="rc-spotlight-illustration" role="img" aria-label="Yomikura Sakura-inspired creator workspace illustration"/>
@@ -408,46 +398,10 @@ export default function CreatorPreview(){
           </div>
         </>}
 
-        {area==="editor"&&<>
-          <div className="rc-editor-header">
-            <button className="rp-textlink" type="button" onClick={()=>go("stories")}><ChevronLeft size={16}/> Back to stories</button>
-            <span className="rp-pill">WRITING WORKSPACE</span>
-          </div>
-          <div className="rc-editor-grid">
-            <section className="rp-panel rc-editor-panel">
-              <div className="rc-editor-panel-top"><div><span className="rp-eyebrow">WRITING DESK <span lang="ja">· 執筆</span></span><h2>{selected.title}</h2><p>{selected.japanese}</p></div><Status value={selected.status}/></div>
-              <label className="rc-field-label" htmlFor="rc-chapter-title">Chapter title</label>
-              <input id="rc-chapter-title" className="rc-text-input" value={chapterTitle} onChange={event=>{setChapterTitle(event.target.value);setNotice("");}} placeholder="Name this chapter"/>
-              <div className="rc-editor-tools">
-                <div className="rp-tabgroup" role="group" aria-label="Writing mode">
-                  <button type="button" aria-pressed={editorMode==="edit"} className={editorMode==="edit"?"is-selected":""} onClick={()=>setEditorMode("edit")}><PenLine size={14}/> Write</button>
-                  <button type="button" aria-pressed={editorMode==="preview"} className={editorMode==="preview"?"is-selected":""} onClick={()=>setEditorMode("preview")}><Eye size={14}/> Preview</button>
-                </div><span>{words} words · Session only</span>
-              </div>
-              {editorMode==="edit"?<textarea className="rc-editor-text" aria-label="Chapter body" value={body} onChange={event=>{setBody(event.target.value);setNotice("");}} placeholder="Once upon a time..." rows={14}/>
-              : <div className="rc-reading-proof"><span className="rp-eyebrow">READING PROOF · 閲覧</span><h3>{chapterTitle||"Untitled Chapter"}</h3>
-                  {body.split("\n\n").filter(Boolean).map((paragraph,i)=><p key={i}>{paragraph}</p>)}
-                  {!body.trim()&&<p className="rc-reading-placeholder">Your words will appear here as you write.</p>}
-                </div>}
-              <div className="rc-editor-actions">
-                <span>Changes are temporary until saving is available.</span>
-                <button type="button" className="rp-primary" onClick={save}><Save size={16}/> Apply changes <Check size={15}/></button>
-              </div>
-              {notice&&<div role="status" className="rc-save-notice"><CheckCircle2 size={17}/>{notice}</div>}
-            </section>
-            <aside className="rp-panel rc-editor-aside">
-              <span className="rp-eyebrow">CURRENT PROJECT</span>
-              <StoryArtwork story={selected}/><h3>{selected.title}</h3><p>{selected.format} · {selected.genres}</p>
-              <div className="rc-editor-detail"><span>Series status</span><Status value={selected.status}/></div>
-              <div className="rc-editor-detail"><span>Chapters</span><strong>{selected.chapters}</strong></div>
-              <div className="rc-editor-detail"><span>Last activity</span><strong>{selected.updated}</strong></div>
-              <span className="rc-editor-aside-note">Changes reset on refresh. Publishing is not available yet.</span>
-            </aside>
-          </div>
-        </>}
+        {area==="editor"&&<ChapterStudio key={selected.id} story={selected} onBack={()=>go("stories")}/>}
 
         {area==="drafts"&&<>
-          <div className="rc-section-intro"><span className="rp-eyebrow">WORK IN PROGRESS</span><h2>Ideas worth keeping.</h2><p>Select a draft to continue writing in the Chapter Studio.</p></div>
+          <div className="rc-section-intro"><span className="rp-eyebrow">WORK IN PROGRESS</span><h2>Ideas worth keeping.</h2><p>Select a draft to manage its PDF chapters in the Chapter Studio.</p></div>
           <div className="rc-draft-grid">{stories.filter(story=>story.status!=="Published").map(story=><button type="button" className="rc-draft-card" key={story.id} onClick={()=>selectStory(story)}>
             <span className="rc-draft-icon"><FileText size={24}/></span><Status value={story.status}/><strong>{story.title}</strong>
             <small>{story.chaptersDescription}</small><span>Continue draft <ArrowRight size={15}/></span>
