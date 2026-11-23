@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import {
-  ArrowLeft, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight, CircleAlert,
+  ArrowLeft, BookOpen, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, CircleAlert,
   Clock3, CloudUpload, Eye, FileCheck2, FileText, FileUp, FolderOpen,
   Maximize2, MoreHorizontal, PenLine, Plus, Save, Search, Send, Trash2, Upload,
   X
@@ -71,6 +71,10 @@ export default function ChapterStudio({story,stories,onBack,onStoryChange}:{
   const [fullPreview,setFullPreview] = useState(false);
   const [deleteTarget,setDeleteTarget] = useState<string|null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const [storyMenuOpen,setStoryMenuOpen] = useState(false);
+  const storyMenuRef = useRef<HTMLDivElement>(null);
+  const storyTriggerRef = useRef<HTMLButtonElement>(null);
+  const formatStories = stories.filter(item=>(item.format.toLowerCase()==="manga")===isManga);
   const portalHost = typeof document === "undefined" ? null : document.querySelector(".ym-home.ym-role-preview.rp-creator");
   const current = chapters.find(ch=>ch.id===activeId) || chapters[0];
   const editable = !!current && (current.status==="Draft" || current.status==="Rejected");
@@ -97,6 +101,35 @@ export default function ChapterStudio({story,stories,onBack,onStoryChange}:{
     };
   },[fullPreview]);
 
+  useEffect(() => {
+    if (!storyMenuOpen) return;
+    const onOutside = (event:PointerEvent) => {
+      if (!(event.target instanceof Node) || !storyMenuRef.current?.contains(event.target)) setStoryMenuOpen(false);
+    };
+    const onEscape = (event:KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setStoryMenuOpen(false);
+      storyTriggerRef.current?.focus();
+    };
+    document.addEventListener("pointerdown",onOutside);
+    document.addEventListener("keydown",onEscape);
+    // Keep the selected story available to keyboard and assistive-technology users.
+    storyMenuRef.current?.querySelector<HTMLButtonElement>('[role="option"][aria-selected="true"]')?.focus();
+    return () => {
+      document.removeEventListener("pointerdown",onOutside);
+      document.removeEventListener("keydown",onEscape);
+    };
+  },[storyMenuOpen]);
+  function onStoryOptionsKeyDown(event:React.KeyboardEvent<HTMLDivElement>) {
+    if(!["ArrowDown","ArrowUp","Home","End"].includes(event.key)) return;
+    const options = Array.from(storyMenuRef.current?.querySelectorAll<HTMLButtonElement>('[role="option"]') || []);
+    if(!options.length)return;
+    const activeIndex = options.findIndex(option=>option===document.activeElement);
+    const next = event.key==="Home"?0:event.key==="End"?options.length-1:
+      event.key==="ArrowDown"?(activeIndex+1)%options.length:(activeIndex+options.length-1)%options.length;
+    event.preventDefault();
+    options[next]?.focus();
+  }
   function setChapter(patch:Partial<Chapter>) {
     if (!current) return;
     setChapters(prev => {
@@ -215,14 +248,39 @@ export default function ChapterStudio({story,stories,onBack,onStoryChange}:{
       <div className="rcs-story-switcher">
         <span className="rcs-switcher-heading">SWITCH STORY</span>
         <div className="rcs-switcher-controls">
-        <label className="rcs-switcher-input">
-          {isManga?<BookOpen size={15} aria-hidden="true"/>:<FileText size={15} aria-hidden="true"/>}
-          <select aria-label={isManga?"Select Manga story":"Select Light Novel story"} value={story.id}
-            onChange={event=>onStoryChange(event.target.value)}>
-            {stories.filter(item=>(item.format.toLowerCase()==="manga")===isManga).map(item=>
-              <option key={item.id} value={item.id}>{item.title}</option>)}
-          </select>
-        </label>
+        <div className="rcs-story-selector" ref={storyMenuRef}
+          onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setStoryMenuOpen(false);}}>
+          <button type="button" className={"rcs-story-trigger"+(storyMenuOpen?" is-open":"")}
+            ref={storyTriggerRef} aria-haspopup="listbox" aria-expanded={storyMenuOpen} aria-controls="rcs-story-options"
+            aria-label={"Select "+(isManga?"Manga":"Light Novel")+" story"}
+            onClick={()=>setStoryMenuOpen(open=>!open)}
+            onKeyDown={event=>{
+              if(event.key==="ArrowDown"||event.key==="ArrowUp"){event.preventDefault();setStoryMenuOpen(true);}
+            }}>
+            {isManga?<BookOpen size={15} aria-hidden="true"/>:<FileText size={15} aria-hidden="true"/>}
+            <span>{story.title}</span>
+            <ChevronDown size={15} className="rcs-trigger-chevron" aria-hidden="true"/>
+          </button>
+          {storyMenuOpen&&<div id="rcs-story-options" className="rcs-story-options"
+            role="listbox" aria-label={(isManga?"Manga":"Light Novel")+" stories"}
+            onKeyDown={onStoryOptionsKeyDown}>
+            <div className="rcs-story-options-heading">{isManga?"Manga":"Light Novel"} · {formatStories.length} stories</div>
+            {formatStories.map(item=><button type="button" role="option" key={item.id}
+              className={"rcs-story-option"+(item.id===story.id?" is-selected":"")}
+              aria-selected={item.id===story.id}
+              onClick={()=>{
+                setStoryMenuOpen(false);
+                if(item.id!==story.id)onStoryChange(item.id);
+                else storyTriggerRef.current?.focus();
+              }}>
+              <span className="rcs-story-option-art" aria-hidden="true"
+                style={{backgroundImage:"url('"+item.image+"')",backgroundPosition:item.position}}/>
+              <span className="rcs-story-option-copy"><strong>{item.title}</strong>
+                <small>{item.chapters} published chapters</small></span>
+              {item.id===story.id&&<Check size={15} aria-hidden="true"/>}
+            </button>)}
+          </div>}
+        </div>
           <div className="rcs-format-toggle" role="group" aria-label="Story format">
             <button type="button" aria-pressed={isManga} className={isManga?"is-active":""}
               onClick={()=>{if(!isManga){const nextStory=stories.find(item=>item.format.toLowerCase()==="manga");if(nextStory)onStoryChange(nextStory.id);}}}>
