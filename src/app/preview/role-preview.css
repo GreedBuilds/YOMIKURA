@@ -741,3 +741,43 @@
   .ym-role-preview.rp-reader .rp-history-dates dt{font-size:9px;}
   .ym-role-preview.rp-reader .rp-history-dates dd{font-size:10px;}
 }
+
+/* All role previews: intentional navigation back to the public website.
+ * Placed after role-specific sidebar navigation, before the feature artwork.
+ * Header has the theme switch only; the logo remains a home shortcut. */
+.ym-role-preview .rp-return-wrap{
+  margin-top:9px;padding-top:11px;border-top:1px solid var(--ym-line);
+}
+.ym-role-preview .rp-return-link{
+  display:flex;align-items:center;gap:12px;min-height:46px;
+  padding:10px 12px;border:1px solid transparent;border-radius:10px;
+  background:transparent;color:var(--ym-soft);
+  font:700 12px/1.35 "Segoe UI",Inter,system-ui,sans-serif;
+  white-space:nowrap;text-decoration:none;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.ym-role-preview .rp-return-link svg{flex:0 0 auto;}
+.ym-role-preview .rp-return-link:hover,
+.ym-role-preview .rp-return-link:focus-visible{
+  background:var(--ym-wash);color:var(--ym-violet);
+  border-color:var(--ym-line-strong);
+}
+.ym-role-preview .rp-return-link:focus-visible{outline:2px solid var(--ym-violet);outline-offset:2px;}
+@media(max-width:1080px) and (min-width:801px){
+  .ym-role-preview .rp-return-wrap{width:54px;margin:7px auto 0;padding-top:8px;}
+  .ym-role-preview .rp-return-link{width:54px;min-height:50px;justify-content:center;padding:12px;}
+  .ym-role-preview .rp-return-link span{display:none;}
+}
+@media(max-width:800px){
+  .ym-role-preview .rp-return-wrap{
+    flex:0 0 auto;margin:0;padding:0 0 0 9px;
+    border-top:0;border-left:1px solid var(--ym-line);
+  }
+  .ym-role-preview .rp-return-link{
+    min-height:40px;padding:8px 11px;width:auto;
+  }
+  .ym-role-preview .rp-return-link span{display:inline;}
+}
+@media(prefers-reduced-motion:reduce){
+  .ym-role-preview .rp-return-link{transition:none;}
+}

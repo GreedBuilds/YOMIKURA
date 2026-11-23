@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpenText, LayoutDashboard, ArrowUpRight, PenLine } from "lucide-react";
+import { ArrowLeft, BookOpenText, LayoutDashboard, PenLine } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
 import { SakugaThemeToggle } from "@/components/sakuga-theme-toggle";
 
@@ -18,10 +18,21 @@ export function RolePreviewHeader({ role }: { role: "reader" | "creator" | "admi
         <Link href="/preview/admin" aria-current={role === "admin" ? "page" : undefined} className={role === "admin" ? "is-current" : ""}><LayoutDashboard size={16}/> Admin</Link>
       </nav>
       <div className="rp-top-actions">
-        {role !== "reader" && <Link className="rp-back-site" href="/"><span>Back to website</span><ArrowUpRight size={15}/></Link>}
         <SakugaThemeToggle placement="catalog" />
       </div>
     </header>
+  );
+}
+
+/** A visible exit to the public landing page, shared by every role sidebar. */
+export function ReturnToYomikura() {
+  return (
+    <div className="rp-return-wrap">
+      <Link href="/" className="rp-return-link" aria-label="Return to Yomikura" title="Return to Yomikura">
+        <ArrowLeft size={18} aria-hidden="true"/>
+        <span>Return to Yomikura</span>
+      </Link>
+    </div>
   );
 }
 

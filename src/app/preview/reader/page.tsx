@@ -6,7 +6,7 @@ import {
   ArrowRight, BookOpenText, Bookmark, Check, ChevronLeft, ChevronRight,
   Clock3, Compass, LibraryBig, PanelLeft, Play, Search, Sparkles, Type,
 } from "lucide-react";
-import { RolePreviewHeader, RolePreviewFooter } from "@/components/preview/role-preview-shell";
+import { RolePreviewHeader, RolePreviewFooter, ReturnToYomikura } from "@/components/preview/role-preview-shell";
 import { ReaderSakugaVFX } from "@/components/preview/reader-sakuga-vfx";
 import { books, type Book } from "@/lib/catalog-preview";
 import "../role-preview.css";
@@ -108,6 +108,7 @@ export default function ReaderPreview() {
         <div className="rp-sidebar-section">YOUR SPACE</div>
         <nav className="rp-side-links">
           {nav.map(({id,label,Icon}) => <button type="button" key={id} className={area === id ? "is-active" : ""} aria-current={area === id ? "page" : undefined} onClick={() => showArea(id)}><Icon size={18}/><span>{label}</span>{area === id && <span className="rp-active-pip"/>}</button>)}
+          <ReturnToYomikura/>
         </nav>
         <div className="rp-sidebar-bottom">
           <span className="rp-sidebar-mini-art" aria-hidden="true"/>

@@ -7,7 +7,7 @@ import {
   MoreHorizontal, Plus, Search, Settings2, ShieldCheck,
   SlidersHorizontal, Sparkles, TrendingUp, UsersRound,
 } from "lucide-react";
-import { RolePreviewHeader, RolePreviewFooter } from "@/components/preview/role-preview-shell";
+import { RolePreviewHeader, RolePreviewFooter, ReturnToYomikura } from "@/components/preview/role-preview-shell";
 import { books, type Book } from "@/lib/catalog-preview";
 import "../role-preview.css";
 
@@ -62,6 +62,7 @@ export default function AdminPreview() {
         <div className="rp-sidebar-section">WORKSPACE</div>
         <nav className="rp-side-links">
           {menu.map(({id,title,Icon}) => <button key={id} type="button" aria-current={page===id?"page":undefined} className={page===id?"is-active":""} onClick={()=>goto(id)}><Icon size={18}/><span>{title}</span>{id==="reviews" && <i className="rp-counter">3</i>}{id===page && <span className="rp-active-pip"/>}</button>)}
+          <ReturnToYomikura/>
         </nav>
         <div className="rp-sidebar-bottom rp-admin-sidebar-bottom">
           <span className="rp-sidebar-mini-art" aria-hidden="true"/>

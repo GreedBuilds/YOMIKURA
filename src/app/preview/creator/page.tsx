@@ -7,7 +7,7 @@ import {
   LibraryBig, MessageSquareText, PenLine, Plus, Save, Search, Sparkles,
   TrendingUp, UsersRound
 } from "lucide-react";
-import { RolePreviewHeader, RolePreviewFooter } from "@/components/preview/role-preview-shell";
+import { RolePreviewHeader, RolePreviewFooter, ReturnToYomikura } from "@/components/preview/role-preview-shell";
 import { ReaderSakugaVFX } from "@/components/preview/reader-sakuga-vfx";
 import "../role-preview.css";
 import "./creator.css";
@@ -110,6 +110,7 @@ export default function CreatorPreview(){
             aria-current={area===id?"page":undefined} onClick={()=>go(id)}>
             <Icon size={18}/><span>{label}</span>{area===id&&<span className="rp-active-pip"/>}
           </button>)}
+          <ReturnToYomikura/>
         </nav>
         <div className="rp-sidebar-bottom rc-sidebar-feature">
           <span className="rp-sidebar-mini-art" aria-hidden="true"/>
