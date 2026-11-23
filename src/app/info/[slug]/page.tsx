@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { InfoPreview } from "@/components/info/info-preview";
 import "@/app/home-experience.css";
 import "@/app/qa-readability.css";
+import "@/app/qa-clean-art-and-sakuga.css";
+import "@/app/qa-header-carousel.css";
+import "@/app/qa-interaction-coverage.css";
 import "../info-preview.css";
 
 const sections = [
