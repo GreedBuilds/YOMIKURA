@@ -619,3 +619,15 @@
   hyphens:auto;
   overflow-wrap:break-word;
 }
+
+/* Our Story origin: justify every paragraph; indent the opening paragraph only. */
+.ym-info-page--our-story .ym-info-origin .ym-info-prose > p{
+  text-align:justify !important;
+  text-align-last:left;
+  text-indent:0 !important;
+  hyphens:auto;
+  overflow-wrap:break-word;
+}
+.ym-info-page--our-story .ym-info-origin .ym-info-prose > p:first-of-type{
+  text-indent:2rem !important;
+}
