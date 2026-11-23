@@ -628,3 +628,25 @@
   .ym-role-preview .rp-branded-footer{gap:11px;padding:13px 16px}
   .ym-role-preview .rp-footer-links{width:100%;justify-content:flex-start}
 }
+
+/* Shared Reader/Admin footer navigation: role-specific section actions. */
+.ym-role-preview .rp-footer-links button{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:0;border-radius:6px;background:transparent;padding:7px 5px;
+  color:var(--ym-soft);font:700 11px/1.3 "Segoe UI",Inter,system-ui,sans-serif;
+  white-space:nowrap;cursor:pointer;transition:color .17s ease,background .17s ease;
+}
+.ym-role-preview .rp-footer-links button:hover,
+.ym-role-preview .rp-footer-links button[aria-current="page"]{
+  color:var(--ym-violet);
+}
+.ym-role-preview .rp-footer-links button:hover{background:var(--ym-wash);}
+.ym-role-preview .rp-footer-links button[aria-current="page"]{
+  box-shadow:inset 0 -1px 0 var(--ym-violet);
+}
+.ym-role-preview .rp-footer-links button:focus-visible{
+  outline:2px solid var(--ym-violet);outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  .ym-role-preview .rp-footer-links button{transition:none;}
+}

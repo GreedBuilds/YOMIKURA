@@ -169,6 +169,6 @@ export default function ReaderPreview() {
         <div className="rp-sample-disclaimer"><Sparkles size={14}/> Interactive design preview · Sample stories and progress only · No login required</div>
       </main>
     </div>
-    <RolePreviewFooter/>
+    <RolePreviewFooter role="reader" current={area} onNavigate={showArea}/>
   </div>;
 }
