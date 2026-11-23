@@ -1573,3 +1573,34 @@
   :root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-hero-art,
   :root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-hero-art{opacity:.23}
 }
+
+
+/* Platform Overview light-mode card and CTA parity: all four feature tiles.
+   This block only applies when data-theme is light or unset.
+   The established dark-mode appearance and original art stay intact. */
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-platform-features .ym-info-feature-tile--platform {
+  background:linear-gradient(140deg,#ebe2ed 0%,#ded1e4 100%);
+  color:#30243c;
+  border-color:#aa91b3;
+  box-shadow:0 6px 18px rgba(65,47,79,.065);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-platform-features .ym-info-feature-tile--platform>svg {
+  color:#704b84;
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-platform-features .ym-info-feature-tile--platform h3 {
+  color:#30243c;
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-platform-features .ym-info-feature-tile--platform p {
+  color:#55465e;
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-hero .ym-info-btn--outline {
+  color:#30243c!important;
+  background:rgba(238,227,240,.92);
+  border-color:#aa91b3;
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-hero .ym-info-btn--outline:hover {
+  background:#d8c7df;
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-feature-tile--platform:focus-within {
+  outline-color:#704b84;
+}
