@@ -385,7 +385,7 @@ export default function CreatorPreview(){
 
         {area==="editor"&&<ChapterStudio key={selected.id} story={selected} stories={stories} onBack={()=>go("stories")} onStoryChange={id=>{const target=stories.find(item=>item.id===id);if(target)selectStory(target);}}/>}
 
-        {area==="feedback"&&<ReaderFeedback/>}
+        {area==="feedback"&&<ReaderFeedback stories={stories}/>}
 
         {area==="insights"&&<>
           <div className="rc-metrics rc-insight-metrics">
