@@ -94,7 +94,7 @@ export default function CreatorPreview(){
     setStories(previous=>[draft,...previous]);setActiveId(id);
     setChapterTitle(draft.chaptersDescription);setBody("");setEditorMode("edit");go("editor");
   };
-  const save=()=>{setStories(previous=>previous.map(story=>story.id===selected.id?{...story,status:story.status==="Published"?"Published":"Draft",chaptersDescription:chapterTitle,updated:"Just now"}:story));setNotice("Draft updated in this preview session. No data was uploaded or permanently saved.");};
+  const save=()=>{setStories(previous=>previous.map(story=>story.id===selected.id?{...story,status:story.status==="Published"?"Published":"Draft",chaptersDescription:chapterTitle,updated:"Just now"}:story));setNotice("Changes applied for this session. They will reset when you refresh.");};
   return <div className="ym-home ym-role-preview rp-creator">
     <RolePreviewHeader role="creator"/>
     <ReaderSakugaVFX role="creator"/>
@@ -125,11 +125,11 @@ export default function CreatorPreview(){
           <div><span className="rp-eyebrow">YOMIKURA CREATOR STUDIO <span lang="ja">· 創作室</span></span>
           <h1>{area==="overview"?<>Where stories <em>begin.</em></>:area==="stories"?"My Stories":area==="editor"?"Chapter Studio":area==="drafts"?"Draft Collection":area==="feedback"?"Reader Feedback":"Story Insights"}</h1>
           <p>{area==="overview"?"A thoughtful space to create, organize, and share the worlds you imagine.":
-          area==="stories"?"Explore your sample series and continue their next chapters.":
-          area==="editor"?"Shape the next page of your story. All edits stay in this preview session.":
+          area==="stories"?"Explore your stories and continue writing their next chapters.":
+          area==="editor"?"Shape the next page of your story, from first draft to final line.":
           area==="drafts"?"Keep the stories in progress close at hand.":
           area==="feedback"?"See how the community connects with your stories.":
-          "A look at illustrative audience activity and publishing trends."}</p></div>
+          "Explore example audience activity and publishing trends."}</p></div>
           {area!=="editor"&&<button className="rp-primary rc-new" type="button" onClick={newDraft}><Plus size={16}/> New Draft <ArrowRight size={16}/></button>}
         </div>
 
@@ -147,9 +147,9 @@ export default function CreatorPreview(){
           </section>
           <div className="rc-metrics">
             <div className="rc-metric"><LibraryBig size={19}/><span><strong>{String(stories.length).padStart(2,"0")}</strong><small>Story concepts</small></span></div>
-            <div className="rc-metric"><BookOpenText size={19}/><span><strong>51</strong><small>Sample chapters</small></span></div>
-            <div className="rc-metric"><Eye size={19}/><span><strong>19.2k</strong><small>Illustrative reads</small></span></div>
-            <div className="rc-metric"><MessageSquareText size={19}/><span><strong>{String(sampleFeedback.length).padStart(2,"0")}</strong><small>Sample comments</small></span></div>
+            <div className="rc-metric"><BookOpenText size={19}/><span><strong>{stories.reduce((total,story)=>total+story.chapters,0)}</strong><small>Chapters</small></span></div>
+            <div className="rc-metric"><Eye size={19}/><span><strong>19.2k</strong><small>Example reads</small></span></div>
+            <div className="rc-metric"><MessageSquareText size={19}/><span><strong>{String(sampleFeedback.length).padStart(2,"0")}</strong><small>Example comments</small></span></div>
           </div>
           <div className="rp-section-title rc-section-title"><div><span className="rp-section-icon"><LibraryBig size={21}/></span><h2>Your stories <small lang="ja">作品一覧</small></h2></div><button className="rp-textlink" type="button" onClick={()=>go("stories")}>View stories <ArrowRight size={16}/></button></div>
           <div className="rc-stories-overview">
@@ -183,7 +183,7 @@ export default function CreatorPreview(){
               <div className="rc-checklist-items">
                 {[{label:"Continue your current chapter",info:"The Sakura Archive · Chapter 43",target:"editor" as Area,status:"In Progress"},
                   {label:"Review unpublished drafts",info:"Keep your chapter ideas together",target:"drafts" as Area,status:"Pending"},
-                  {label:"Read community responses",info:"Three sample conversations",target:"feedback" as Area,status:"Pending"}].map((item,i)=>{
+                  {label:"Read community responses",info:"Three reader conversations",target:"feedback" as Area,status:"Pending"}].map((item,i)=>{
                     const done=checklistCompleted[i];
                     return <div className={"rc-todo-row"+(done?" is-complete":"")} key={item.label}>
                       <label className="rc-todo-check">
@@ -200,7 +200,7 @@ export default function CreatorPreview(){
               </div>
             </section>
             <section className="rp-panel rc-note-panel"><span className="rp-eyebrow">A NOTE FOR CREATORS</span><span className="rc-note-symbol"><Feather size={28}/></span>
-              <h3>Stories grow<br/><em>one page at a time.</em></h3><p>Sketch your next idea in the chapter studio. This is a safe visual sandbox—not a publishing backend.</p>
+              <h3>Stories grow<br/><em>one page at a time.</em></h3><p>Bring your next idea to the page and let the story unfold, one chapter at a time.</p>
               <button className="rp-secondary" type="button" onClick={newDraft}>Start a new draft <ArrowRight size={16}/></button>
             </section>
           </div>
@@ -212,20 +212,20 @@ export default function CreatorPreview(){
               {(["all","published","draft"] as const).map(value=><button type="button" key={value} aria-pressed={filter===value} className={filter===value?"is-selected":""}
                 onClick={()=>setFilter(value)}>{value==="all"?"All Stories":value==="published"?"Published":"Drafts & In Progress"}</button>)}
             </div>
-            <label className="rp-search"><Search size={16}/><input value={search} aria-label="Search your sample stories" placeholder="Search your stories..." onChange={event=>setSearch(event.target.value)}/></label>
+            <label className="rp-search"><Search size={16}/><input value={search} aria-label="Search your stories" placeholder="Search your stories..." onChange={event=>setSearch(event.target.value)}/></label>
           </div>
           <div className="rc-story-list">{filtered.map(story=><article className="rc-story-row" key={story.id}>
             <StoryArtwork story={story}/><div className="rc-story-row-info"><div><Status value={story.status}/><small>{story.format} · {story.genres}</small></div>
               <h2>{story.title}</h2><p lang="ja">{story.japanese}</p><span>Updated {story.updated} · {story.chapters} chapters</span></div>
               <button type="button" className="rp-secondary" onClick={()=>selectStory(story)}><PenLine size={15}/> Open studio <ArrowRight size={15}/></button>
           </article>)}</div>
-          {!filtered.length&&<div className="rp-empty">No sample stories match your filter or search.</div>}
+          {!filtered.length&&<div className="rp-empty">No stories match your search or filter.</div>}
         </>}
 
         {area==="editor"&&<>
           <div className="rc-editor-header">
             <button className="rp-textlink" type="button" onClick={()=>go("stories")}><ChevronLeft size={16}/> Back to stories</button>
-            <span className="rp-pill">LOCAL DESIGN PREVIEW</span>
+            <span className="rp-pill">WRITING WORKSPACE</span>
           </div>
           <div className="rc-editor-grid">
             <section className="rp-panel rc-editor-panel">
@@ -244,8 +244,8 @@ export default function CreatorPreview(){
                   {!body.trim()&&<p className="rc-reading-placeholder">Your words will appear here as you write.</p>}
                 </div>}
               <div className="rc-editor-actions">
-                <span>Nothing is saved to a server.</span>
-                <button type="button" className="rp-primary" onClick={save}><Save size={16}/> Save preview draft <Check size={15}/></button>
+                <span>Changes are temporary until saving is available.</span>
+                <button type="button" className="rp-primary" onClick={save}><Save size={16}/> Apply changes <Check size={15}/></button>
               </div>
               {notice&&<div role="status" className="rc-save-notice"><CheckCircle2 size={17}/>{notice}</div>}
             </section>
@@ -253,9 +253,9 @@ export default function CreatorPreview(){
               <span className="rp-eyebrow">CURRENT PROJECT</span>
               <StoryArtwork story={selected}/><h3>{selected.title}</h3><p>{selected.format} · {selected.genres}</p>
               <div className="rc-editor-detail"><span>Series status</span><Status value={selected.status}/></div>
-              <div className="rc-editor-detail"><span>Sample chapters</span><strong>{selected.chapters}</strong></div>
+              <div className="rc-editor-detail"><span>Chapters</span><strong>{selected.chapters}</strong></div>
               <div className="rc-editor-detail"><span>Last activity</span><strong>{selected.updated}</strong></div>
-              <span className="rc-editor-aside-note">Editor changes are temporary and disappear after a page refresh. Publishing is disabled.</span>
+              <span className="rc-editor-aside-note">Changes reset on refresh. Publishing is not available yet.</span>
             </aside>
           </div>
         </>}
@@ -270,11 +270,11 @@ export default function CreatorPreview(){
         </>}
 
         {area==="feedback"&&<>
-          <div className="rp-section-title rc-section-title"><div><span className="rp-section-icon"><MessageSquareText size={22}/></span><h2>From your readers</h2></div><span className="rp-pill">FICTIONAL SAMPLE COMMENTS</span></div>
+          <div className="rp-section-title rc-section-title"><div><span className="rp-section-icon"><MessageSquareText size={22}/></span><h2>From your readers</h2></div><span className="rp-pill">EXAMPLE RESPONSES</span></div>
           <div className="rc-feedback-list">{sampleFeedback.map(entry=><article className="rp-panel rc-feedback-card" key={entry.id}>
             <div className="rc-feedback-head"><span className="rc-feedback-avatar"><UsersRound size={18}/></span><span><strong>{entry.name}</strong><small>{entry.story} · {entry.chapter}</small></span><time>{entry.date}</time></div>
             <p>“{entry.message}”</p>
-            <div className="rc-feedback-foot"><span><MessageSquareText size={14}/> Reader feedback preview</span>
+            <div className="rc-feedback-foot"><span><MessageSquareText size={14}/> Reader response</span>
               <button type="button" className="rp-secondary" onClick={()=>setAcknowledged(current=>current.includes(entry.id)?current.filter(id=>id!==entry.id):[...current,entry.id])}>
                 {acknowledged.includes(entry.id)?<CheckCircle2 size={15}/>:<Check size={15}/>}
                 {acknowledged.includes(entry.id)?"Reviewed":"Mark reviewed"}
@@ -285,23 +285,23 @@ export default function CreatorPreview(){
 
         {area==="insights"&&<>
           <div className="rc-metrics rc-insight-metrics">
-            <div className="rc-metric"><Eye size={19}/><span><strong>19.2k</strong><small>Sample story reads</small></span></div>
-            <div className="rc-metric"><UsersRound size={19}/><span><strong>1.4k</strong><small>Illustrative readers</small></span></div>
-            <div className="rc-metric"><MessageSquareText size={19}/><span><strong>32</strong><small>Sample reactions</small></span></div>
-            <div className="rc-metric"><TrendingUp size={19}/><span><strong>+12%</strong><small>Demo engagement</small></span></div>
+            <div className="rc-metric"><Eye size={19}/><span><strong>19.2k</strong><small>Story reads</small></span></div>
+            <div className="rc-metric"><UsersRound size={19}/><span><strong>1.4k</strong><small>Readers</small></span></div>
+            <div className="rc-metric"><MessageSquareText size={19}/><span><strong>32</strong><small>Reactions</small></span></div>
+            <div className="rc-metric"><TrendingUp size={19}/><span><strong>+12%</strong><small>Engagement</small></span></div>
           </div>
           <section className="rp-panel rc-insight-chart">
             <div className="rp-panel-top"><div><span className="rp-eyebrow">ACTIVITY OVERVIEW</span><h2>How your stories are finding readers</h2></div>
             <div className="rp-tabgroup"><button type="button" className={insightPeriod==="7d"?"is-selected":""} aria-pressed={insightPeriod==="7d"} onClick={()=>setInsightPeriod("7d")}>7 days</button>
             <button type="button" className={insightPeriod==="30d"?"is-selected":""} aria-pressed={insightPeriod==="30d"} onClick={()=>setInsightPeriod("30d")}>30 days</button></div></div>
-            <div className="rc-chart-stats"><strong>{insightPeriod==="7d"?"4,820":"18,430"}</strong><span>Illustrative chapter views</span></div>
-            <div className="rc-chart-bars" role="img" aria-label="Illustrative engagement chart for seven periods">{activity.map((n,i)=><div key={i} className="rc-chart-column">
+            <div className="rc-chart-stats"><strong>{insightPeriod==="7d"?"4,820":"18,430"}</strong><span>Chapter views</span></div>
+            <div className="rc-chart-bars" role="img" aria-label="Example engagement chart for seven periods">{activity.map((n,i)=><div key={i} className="rc-chart-column">
               <div className="rc-chart-column-bar" style={{height:(insightPeriod==="7d"?n:Math.min(95,n+10+(i%3)*4))+"%"}}/><small>{insightPeriod==="7d"?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i]:["W1","W2","W3","W4","W5","W6","W7"][i]}</small>
             </div>)}</div>
           </section>
-          <div className="rc-insight-footnote"><Sparkles size={15}/> All analytics are fictional values for interface review only.</div>
+          <div className="rc-insight-footnote"><Sparkles size={15}/> Example activity shown here is not live analytics.</div>
         </>}
-        <div className="rp-sample-disclaimer"><Sparkles size={14}/> Creator interface study · Fictional stories and activity · No login or publishing backend</div>
+        <div className="rp-sample-disclaimer"><Sparkles size={14}/> A creative space for the stories only you can tell.</div>
       </main>
     </div>
     <RolePreviewFooter role="creator"/>
