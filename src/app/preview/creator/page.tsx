@@ -213,7 +213,7 @@ export default function CreatorPreview(){
           area==="drafts"?"Keep the stories in progress close at hand.":
           area==="feedback"?"See how the community connects with your stories.":
           "Explore example audience activity and publishing trends."}</p></div>
-          {area!=="editor"&&<button className="rp-primary rc-new" type="button" onClick={newDraft}><Plus size={16}/> {area==="stories"?"Create New Story":"New Draft"} {area!=="stories"&&<ArrowRight size={16}/>}</button>
+          {area!=="editor"&&<button className="rp-primary rc-new" type="button" onClick={newDraft}><Plus size={16}/> {area==="stories"?"Create New Story":"New Draft"} {area!=="stories"&&<ArrowRight size={16}/>}</button>}
         </div>
 
         {area==="overview"&&<>
