@@ -6,18 +6,18 @@
  * Auth layout, imagery, Sakuga interactions and approved branding stay intact.
  */
 :root {
-  --ym-theme-bg: #f3ebef;
-  --ym-theme-paper: #f8f1f5;
-  --ym-theme-panel: #f0e5ed;
-  --ym-theme-ink: #302339;
-  --ym-theme-soft: #725e7a;
-  --ym-theme-line: #d8c2d2;
-  --ym-theme-line-strong: #ba9ab7;
-  --ym-theme-pink: #df9fc1;
-  --ym-theme-violet: #855f96;
-  --ym-theme-wash: rgba(187, 128, 175, .17);
-  --ym-theme-shadow: 0 9px 26px rgba(92, 61, 94, .11);
-  --ym-theme-nav: #f5edf2;
+  --ym-theme-bg: #e3dce8;
+  --ym-theme-paper: #ece4ee;
+  --ym-theme-panel: #e3d6e5;
+  --ym-theme-ink: #30243c;
+  --ym-theme-soft: #5b4b66;
+  --ym-theme-line: #cbb9cf;
+  --ym-theme-line-strong: #ae92b5;
+  --ym-theme-pink: #d295b8;
+  --ym-theme-violet: #704b84;
+  --ym-theme-wash: rgba(127, 82, 153, .15);
+  --ym-theme-shadow: 0 9px 26px rgba(75, 51, 84, .11);
+  --ym-theme-nav: #eae2ec;
   --ym-theme-cta: linear-gradient(112deg,#e8afcd,#d998c0);
 }
 :root[data-theme="dark"] {
@@ -159,4 +159,37 @@
   background:
     linear-gradient(135deg, rgba(223, 178, 210, .08), transparent 38%),
     var(--ym-theme-paper);
+}
+
+
+/* Final light-mode comfort pass: muted lavender washi surfaces, no near-white page wash. */
+:root:not([data-theme="dark"]) body {
+  background-color: var(--ym-theme-bg);
+  color: var(--ym-theme-ink);
+}
+:root:not([data-theme="dark"]) .ym-home {
+  background-color: var(--ym-theme-bg) !important;
+  background-image:
+    radial-gradient(ellipse at 8% 12%, rgba(105,80,130,.08), transparent 45%),
+    radial-gradient(ellipse at 94% 76%, rgba(118,83,132,.075), transparent 47%),
+    repeating-linear-gradient(135deg,rgba(89,68,112,.015) 0 1px,transparent 1px 24px) !important;
+}
+:root:not([data-theme="dark"]) .ym-home::before {
+  opacity: .34;
+  background-image:
+    radial-gradient(circle, rgba(98,72,119,.11) .6px, transparent 1.1px),
+    repeating-linear-gradient(133deg, transparent 0 32px, rgba(115,85,132,.018) 33px 34px) !important;
+  background-size: 13px 13px, 76px 76px;
+}
+:root:not([data-theme="dark"]) .ym-home .ym-nav {
+  background-color: var(--ym-theme-nav);
+  border-bottom-color: var(--ym-theme-line-strong);
+}
+:root:not([data-theme="dark"]) .ym-home .ym-search,
+:root:not([data-theme="dark"]) .ym-home .ym-theme {
+  background-color: var(--ym-theme-panel);
+  border-color: var(--ym-theme-line-strong);
+}
+:root:not([data-theme="dark"]) .ym-home .ym-footer {
+  border-top-color: var(--ym-theme-line-strong);
 }

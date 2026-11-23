@@ -1340,3 +1340,46 @@
  .ym-terms-article-count{padding-top:5px}
 }
 @media(prefers-reduced-motion:reduce){.ym-terms-toc nav a{scroll-behavior:auto}}
+
+
+/* Light-mode information pages: low-glare matte surfaces with accessible ink contrast. */
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-info-main {
+  background:
+    radial-gradient(ellipse at 8% 13%, rgba(119,83,138,.045), transparent 51%),
+    radial-gradient(ellipse at 96% 74%, rgba(112,72,133,.04), transparent 50%);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-info-breadcrumb {
+  color: var(--ym-theme-soft);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-info-prose>p,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-info-section-title>p,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-privacy-section-content>p,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-terms-section-body>p,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-terms-intro p,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-privacy-introduction p {
+  color: var(--ym-theme-soft);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-info-step,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-info-feature-tile:not(.ym-info-feature-tile--center):not(.ym-info-feature-tile--landscape),
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-terms-principles>div,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-privacy-principles>div,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-terms-intro,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-privacy-introduction,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-terms-toc,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-privacy-toc,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-terms-article,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-privacy-article {
+  background-color: var(--ym-theme-panel);
+  border-color: var(--ym-theme-line-strong);
+  box-shadow: 0 8px 22px rgba(67,49,81,.055);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-terms-section-body>p,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-privacy-section-content>p {
+  line-height: 1.85;
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-info-breadcrumb a:hover,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-terms-back-top:hover,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-privacy-bottom-links a:hover {
+  color: var(--ym-theme-violet);
+}
+/* Keep approved dark cinematic hero, dark illustrated cards and their light ink unchanged. */
