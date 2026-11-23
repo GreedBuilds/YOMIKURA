@@ -76,6 +76,8 @@ export default function CreatorPreview(){
   const [editorMode,setEditorMode]=useState<"edit"|"preview">("edit");
   const [notice,setNotice]=useState("");
   const [acknowledged,setAcknowledged]=useState<number[]>([]);
+  const [checklistCompleted,setChecklistCompleted]=useState<boolean[]>([false,false,true]);
+  const checklistDone=checklistCompleted.filter(Boolean).length;
   const [insightPeriod,setInsightPeriod]=useState<"7d"|"30d">("7d");
   const filtered=useMemo(()=>stories.filter(story=>
     (filter==="all" || (filter==="published" ? story.status==="Published" : story.status!=="Published"))
@@ -170,12 +172,32 @@ export default function CreatorPreview(){
             </button>)}
           </div>
           <div className="rc-bottom-grid">
-            <section className="rp-panel rc-to-do"><div className="rp-panel-top"><div><span className="rp-eyebrow">YOUR NEXT STEPS</span><h2>Creative checklist</h2></div></div>
-              {[{label:"Continue your current chapter",info:"The Sakura Archive · Chapter 43",target:"editor" as Area,Icon:PenLine},
-                {label:"Review unpublished drafts",info:"Keep your chapter ideas together",target:"drafts" as Area,Icon:FileText},
-                {label:"Read community responses",info:"Three sample conversations",target:"feedback" as Area,Icon:MessageSquareText}].map((item,i)=><button className="rc-todo-row" type="button" key={item.label} onClick={()=>go(item.target)}>
-                <span className="rc-todo-icon"><item.Icon size={18}/></span><span><strong>{item.label}</strong><small>{item.info}</small></span><ArrowRight size={16}/>
-              </button>)}
+            <section className="rp-panel rc-to-do" aria-labelledby="rc-checklist-heading">
+              <div className="rc-checklist-head">
+                <div><span className="rp-eyebrow">YOUR NEXT STEPS</span><h2 id="rc-checklist-heading">Creative checklist</h2></div>
+                <span className="rc-checklist-count"><strong>{checklistDone}</strong> of 3 completed</span>
+              </div>
+              <div className="rc-checklist-track" role="progressbar" aria-label="Creative checklist completion" aria-valuemin={0} aria-valuemax={3} aria-valuenow={checklistDone}>
+                <span className="rc-checklist-fill" style={{width:(checklistDone/3*100)+"%"}}/>
+              </div>
+              <div className="rc-checklist-items">
+                {[{label:"Continue your current chapter",info:"The Sakura Archive · Chapter 43",target:"editor" as Area,status:"In Progress"},
+                  {label:"Review unpublished drafts",info:"Keep your chapter ideas together",target:"drafts" as Area,status:"Pending"},
+                  {label:"Read community responses",info:"Three sample conversations",target:"feedback" as Area,status:"Pending"}].map((item,i)=>{
+                    const done=checklistCompleted[i];
+                    return <div className={"rc-todo-row"+(done?" is-complete":"")} key={item.label}>
+                      <label className="rc-todo-check">
+                        <input type="checkbox" checked={done} aria-label={"Mark "+item.label+" as completed"} onChange={event=>setChecklistCompleted(current=>current.map((value,index)=>index===i?event.target.checked:value))}/>
+                        <span className="rc-todo-check-box" aria-hidden="true"><Check size={15}/></span>
+                      </label>
+                      <button className="rc-todo-target" type="button" onClick={()=>go(item.target)}>
+                        <span className="rc-todo-copy"><strong>{item.label}</strong><small>{item.info}</small></span>
+                        <ArrowRight size={15} className="rc-todo-arrow" aria-hidden="true"/>
+                      </button>
+                      <span className={"rc-todo-status"+(done?" rc-todo-status--done":i===0?" rc-todo-status--active":"")}>{done?"Done":item.status}</span>
+                    </div>;
+                  })}
+              </div>
             </section>
             <section className="rp-panel rc-note-panel"><span className="rp-eyebrow">A NOTE FOR CREATORS</span><span className="rc-note-symbol"><Feather size={28}/></span>
               <h3>Stories grow<br/><em>one page at a time.</em></h3><p>Sketch your next idea in the chapter studio. This is a safe visual sandbox—not a publishing backend.</p>
