@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import {
   ArrowLeft, BookOpen, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, CircleAlert,
   Clock3, CloudUpload, Eye, FileCheck2, FileText, FileUp, FolderOpen,
@@ -120,7 +120,7 @@ export default function ChapterStudio({story,stories,onBack,onStoryChange}:{
       document.removeEventListener("keydown",onEscape);
     };
   },[storyMenuOpen]);
-  function onStoryOptionsKeyDown(event:React.KeyboardEvent<HTMLDivElement>) {
+  function onStoryOptionsKeyDown(event:ReactKeyboardEvent<HTMLDivElement>) {
     if(!["ArrowDown","ArrowUp","Home","End"].includes(event.key)) return;
     const options = Array.from(storyMenuRef.current?.querySelectorAll<HTMLButtonElement>('[role="option"]') || []);
     if(!options.length)return;
