@@ -255,7 +255,7 @@ export default function ReaderPreview() {
           </nav>}
         </>}
 
-        <div className="rp-sample-disclaimer"><Sparkles size={14}/> Interactive design preview · Sample stories and progress only · No login required</div>
+        <div className="rp-reader-endnote"><BookOpenText size={14} aria-hidden="true"/><span>The stories you return to, all in one place.</span></div>
       </main>
     </div>
     <RolePreviewFooter role="reader"/>

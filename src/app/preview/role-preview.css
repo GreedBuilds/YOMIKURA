@@ -862,3 +862,13 @@
     grid-template-columns:116px minmax(0,1fr);
   }
 }
+
+/* Reader section close: clear, reader-facing copy rather than development
+ * disclaimer. Keep it quiet and secondary to the actual content. */
+.ym-role-preview.rp-reader .rp-reader-endnote{
+  display:flex;align-items:center;gap:9px;margin-top:27px;
+  color:var(--ym-soft);font:500 11px/1.6 "Segoe UI",Inter,system-ui,sans-serif;
+}
+.ym-role-preview.rp-reader .rp-reader-endnote svg{
+  flex:0 0 auto;color:var(--ym-violet);opacity:.8;
+}
