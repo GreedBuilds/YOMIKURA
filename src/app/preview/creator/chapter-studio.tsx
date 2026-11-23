@@ -54,7 +54,9 @@ function ChapterTag({status}:{status:ChapterStatus}) {
   return <span className={"rcs-status rcs-status--"+status.toLowerCase().replace(/\s/g,"-")}>{status}</span>;
 }
 
-export default function ChapterStudio({story,onBack}:{story:StudioStory;onBack:()=>void}) {
+export default function ChapterStudio({story,stories,onBack,onStoryChange}:{
+  story:StudioStory;stories:StudioStory[];onBack:()=>void;onStoryChange:(id:string)=>void;
+}) {
   const isManga = story.format.toLowerCase() === "manga";
   const [chapters,setChapters] = useState<Chapter[]>(()=>initialChapters(story));
   const [activeId,setActiveId] = useState<string>(()=>initialChapters(story)[0]?.id || "");
@@ -197,10 +199,29 @@ export default function ChapterStudio({story,onBack}:{story:StudioStory;onBack:(
   );
 
   return <div className={"rcs-studio "+(isManga?"rcs--manga":"rcs--novel")}>
-    <div className="rcs-context">
-      <button type="button" className="rcs-back" onClick={onBack}><ArrowLeft size={15}/> My Stories</button>
-      <span className="rcs-context-slash">/</span><strong>{story.title}</strong>
-      <span className="rcs-context-slash">/</span><span>{isManga?"Manga":"Light Novel"} Studio</span>
+    <div className="rcs-studio-toolbar">
+      <div className="rcs-context">
+        <button type="button" className="rcs-back" onClick={onBack}><ArrowLeft size={15}/> My Stories</button>
+        <span className="rcs-context-slash">/</span><strong>{story.title}</strong>
+        <span className="rcs-context-slash">/</span><span>{isManga?"Manga":"Light Novel"} Studio</span>
+      </div>
+      <label className="rcs-story-switcher">
+        <span className="rcs-switcher-heading">SWITCH STORY</span>
+        <span className="rcs-switcher-input">
+          <BookOpen size={15} aria-hidden="true"/>
+          <select aria-label="Switch Chapter Studio story" value={story.id}
+            onChange={event=>onStoryChange(event.target.value)}>
+            <optgroup label="Manga">
+              {stories.filter(item=>item.format.toLowerCase()==="manga").map(item=>
+                <option key={item.id} value={item.id}>{item.title} — Manga</option>)}
+            </optgroup>
+            <optgroup label="Light Novel">
+              {stories.filter(item=>item.format.toLowerCase()!=="manga").map(item=>
+                <option key={item.id} value={item.id}>{item.title} — Light Novel</option>)}
+            </optgroup>
+          </select>
+        </span>
+      </label>
     </div>
     <section className="rcs-story-banner">
       <div className="rcs-story-art" style={{backgroundImage:"url('"+story.image+"')",backgroundPosition:story.position}} role="img" aria-label={story.title+" artwork"}/>
@@ -262,10 +283,6 @@ export default function ChapterStudio({story,onBack}:{story:StudioStory;onBack:(
           <h3>{current?"Ch. "+current.number+" — "+current.title:"Select a chapter"}</h3></div>
           {current&&<ChapterTag status={current.status}/>}</div>
         {current?<>
-          <div className="rcs-status-flow" aria-label="Review status">
-            {(["Draft","Pending Review","Approved","Published"] as ChapterStatus[]).map((status,i)=><span key={status} className={current.status===status?"is-current":""}>{i>0&&<ChevronRight size={12}/>} {status}</span>)}
-            {current.status==="Rejected"&&<span className="is-rejected">Rejected — revise and resubmit</span>}
-          </div>
           <div className="rcs-field"><label htmlFor="rcs-title">Chapter Title <span>*</span></label>
             <input id="rcs-title" disabled={!editable} value={current.title} onChange={event=>setChapter({title:event.target.value})} placeholder="Chapter title"/></div>
           <div className="rcs-field-pair">
