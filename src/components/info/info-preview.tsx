@@ -48,26 +48,34 @@ function StoryPage({section}:{section:Section}) {
   return <>
     <Hero section={section} subtitle="A reading space shaped by stories." description="Discover the story behind Yomikura, from its Filipino novel roots to a Japanese-inspired reading experience."/>
     <section className="ym-info-story-intro ym-info-split">
-      <div className="ym-info-books-scene" aria-label="Illustration of Yomikura's literary identity" role="img">
-        <div className="ym-info-books-scene__glow"/>
-        <div className="ym-info-cover-book"><BrandMark size={90}/><span>YOMIKURA</span><small>読み蔵</small></div>
-        <div className="ym-info-book-stack"><i/><i/><i/></div>
+      <div className="ym-info-books-scene">
+        <img
+          className="ym-info-books-approved"
+          src="/art/our-story-approved-books.webp"
+          alt="Approved Yomikura illustration: a sakura-decorated storybook resting with other books beneath cherry blossoms."
+          width={414}
+          height={209}
+        />
       </div>
       <div className="ym-info-prose">
         <SectionHeading title="What is Yomikura?"/>
-        <p><strong>Yomikura (読み蔵)</strong> is an evolving digital reading platform centered on manga and light novels, designed to make discovering and exploring stories feel calm, organized, and engaging.</p>
-        <p>Its Japanese-inspired identity combines expressive visual storytelling with readable layouts, thoughtful navigation, and a focused reading experience.</p>
-        <p>The project continues the central idea of its predecessor: bringing stories closer to readers.</p>
+        <p><strong>Yomikura (読み蔵)</strong> is an evolving manga and light novel reading platform designed around discovery, comfortable reading, and keeping stories organized. Its name combines <strong>Yomi</strong> (読み, to read) and <strong>Kura</strong> (蔵, a storehouse or library), expressing the goal of creating a welcoming digital library where stories can be discovered, followed, and appreciated.</p>
       </div>
     </section>
     <section className="ym-info-purpose-grid" aria-label="Purpose and vision">
-      <article className="ym-info-feature-tile ym-info-feature-tile--landscape">
-        <Target size={31}/><div><h3>Our Purpose <small lang="ja">私たちの目的</small></h3>
-        <p>To create an accessible, organized reading space where people can discover manga and light novels, enjoy each chapter, and find their next favorite story.</p></div>
+      <article className="ym-info-feature-tile ym-info-feature-tile--landscape ym-info-purpose-card">
+        <div className="ym-info-landscape-heading">
+          <Target size={35} aria-hidden="true"/>
+          <h3>Our Purpose <small lang="ja">私たちの目的</small></h3>
+        </div>
+        <p>To provide a focused and comfortable reading experience for manga and light novel enthusiasts through a clean, organized, and reader-friendly platform.</p>
       </article>
-      <article className="ym-info-feature-tile ym-info-feature-tile--landscape">
-        <Sprout size={31}/><div><h3>Our Vision <small lang="ja">私たちのビジョン</small></h3>
-        <p>To develop a welcoming digital home that connects readers, creators, genres, and stories through an intuitive, cohesive platform.</p></div>
+      <article className="ym-info-feature-tile ym-info-feature-tile--landscape ym-info-vision-card">
+        <div className="ym-info-landscape-heading">
+          <Sprout size={35} aria-hidden="true"/>
+          <h3>Our Vision <small lang="ja">私たちのビジョン</small></h3>
+        </div>
+        <p>To become a trusted reading hub for the community — a platform where stories, genres, and readers connect and continue to grow together.</p>
       </article>
     </section>
     <section className="ym-info-origin ym-info-split">
