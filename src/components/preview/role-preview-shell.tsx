@@ -9,7 +9,7 @@ export function RolePreviewHeader({ role }: { role: "reader" | "creator" | "admi
   return (
     <header className="rp-topbar">
       <Link href="/" className="rp-logo" aria-label="Yomikura home">
-        <BrandMark size={51}/>
+        <span className="ym-brand-icon rp-logo-mark"><BrandMark size={51}/></span>
         <span className="rp-logo-copy"><strong>YOMIKURA <i lang="ja">読み蔵</i></strong><small>Manga & Light Novel Platform</small></span>
       </Link>
       <nav className="rp-role-switch" aria-label="Switch design preview">

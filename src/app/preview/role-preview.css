@@ -1107,3 +1107,27 @@
   .ym-role-preview.rp-reader .rp-fullscreen-zoom>button,
   .ym-role-preview.rp-reader .rp-chapter-picker-trigger{transition:none !important;transform:none !important;}
 }
+
+/* Role dashboard branding: apply the same approved Yomikura logo backdrop
+ * and placement used by the public catalog header in both themes. */
+.ym-role-preview .rp-logo .rp-logo-mark{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:51px;height:51px;
+  flex:0 0 51px;
+  min-width:51px;
+}
+.ym-role-preview .rp-logo .rp-logo-mark > .ym-brand-mark-image{
+  display:block;
+  width:51px;height:51px;
+  object-fit:contain;
+}
+@media(max-width:800px){
+  .ym-role-preview .rp-logo .rp-logo-mark{
+    width:43px;height:43px;min-width:43px;flex-basis:43px;
+  }
+  .ym-role-preview .rp-logo .rp-logo-mark > .ym-brand-mark-image{
+    width:43px;height:43px;
+  }
+}
