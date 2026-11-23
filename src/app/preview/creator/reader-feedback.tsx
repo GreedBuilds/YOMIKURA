@@ -7,7 +7,8 @@ import "./reader-feedback.css";
 type Format="Manga"|"Light Novel";
 type Rating={id:number;user:string;story:string;format:Format;score:number;date:string;comment:string};
 type Comment={id:number;user:string;story:string;format:Format;chapter:string;date:string;comment:string};
-// Illustrative feedback; not submitted by real Yomikura readers.
+// Local showcase records until feedback integration exists. Keep this development context in code only;
+// do not render temporary preview/demo disclaimers or backend-status placeholders in the Author UI.
 const reviews:Rating[]=[
 {id:1,user:"SakuraReader",story:"The Sakura Archive",format:"Manga",score:5,date:"Nov 22, 2026",comment:"Beautiful artwork and storytelling. The atmosphere of the library scenes really stayed with me."},
 {id:2,user:"MoonlitPages",story:"Echoes of the Last Library",format:"Light Novel",score:4,date:"Nov 21, 2026",comment:"The world-building is engaging, and I love how each chapter reveals a little more of the mystery."},
