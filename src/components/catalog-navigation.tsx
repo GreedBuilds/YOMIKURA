@@ -47,14 +47,26 @@ export function CatalogFooter(){
         <div><b>YOMIKURA <span lang="ja">読み蔵</span></b><p>Where stories find their readers.</p>
           <small>Discover manga and light novels in a calm, artful reading space.</small></div>
       </div>
-      <nav className="ym-footer-columns" aria-label="Footer navigation">
-        <div className="ym-footer-col"><h3>Explore <span lang="ja">探す</span></h3>
-          <Link href="/explore">Browse Titles</Link><Link href="/genres">Genres & Categories</Link><Link href="/latest">Latest Chapters</Link></div>
-        <div className="ym-footer-col"><h3>Readers <span lang="ja">読む</span></h3>
-          <Link href="/library">My Library</Link><Link href="/library">Continue Reading</Link><Link href="/register">Create Account</Link></div>
-        <div className="ym-footer-col"><h3>Creators <span lang="ja">作る</span></h3>
-          <Link href="/author/apply">Become an Author</Link><Link href="/register">Join the Community</Link><Link href="/">Home</Link></div>
-      </nav>
+      <div className="ym-footer-columns">
+        <nav className="ym-footer-col" aria-label="Discover titles">
+          <h3>Explore <span lang="ja">探す</span></h3>
+          <Link href="/explore">Browse Titles</Link>
+          <Link href="/genres">Genres &amp; Categories</Link>
+          <Link href="/latest">Latest Chapters</Link>
+        </nav>
+        <section className="ym-footer-col" aria-label="Yomikura information">
+          <h3>Yomikura <span lang="ja">読み蔵</span></h3>
+          <span className="ym-footer-info-label">Our Story</span>
+          <span className="ym-footer-info-label">Platform Overview</span>
+          <span className="ym-footer-info-label">General Inquiries</span>
+        </section>
+        <section className="ym-footer-col" aria-label="Support information">
+          <h3>Support <span lang="ja">サポート</span></h3>
+          <span className="ym-footer-info-label">Help &amp; FAQ</span>
+          <span className="ym-footer-info-label">Privacy Policy</span>
+          <span className="ym-footer-info-label">Terms of Service</span>
+        </section>
+      </div>
     </div>
     <div className="ym-footer-bottom"><small>© 2026 YOMIKURA 読み蔵. Original YOMIKURA interface.</small>
       <span>UI preview · Fictional showcase titles · Only authorized content will be published.</span>

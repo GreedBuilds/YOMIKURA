@@ -504,3 +504,12 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* Yomikura footer content labels: informative text until their pages are published. */
+.ym-home .ym-footer-col .ym-footer-info-label {
+  font-size: 14px;
+  color: var(--ym-soft);
+  line-height: 1.4;
+  cursor: default;
+  text-decoration: none;
+}
