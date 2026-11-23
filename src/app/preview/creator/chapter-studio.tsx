@@ -212,23 +212,29 @@ export default function ChapterStudio({story,stories,onBack,onStoryChange}:{
         <span className="rcs-context-slash">/</span><strong>{story.title}</strong>
         <span className="rcs-context-slash">/</span><span>{isManga?"Manga":"Light Novel"} Studio</span>
       </div>
-      <label className="rcs-story-switcher">
-        <span className="rcs-switcher-heading">SWITCH STORY</span>
-        <span className="rcs-switcher-input">
-          <BookOpen size={15} aria-hidden="true"/>
-          <select aria-label="Switch Chapter Studio story" value={story.id}
+      <div className="rcs-story-switcher">
+        <div className="rcs-switcher-top">
+          <span className="rcs-switcher-heading">SWITCH STORY</span>
+          <div className="rcs-format-toggle" role="group" aria-label="Story format">
+            <button type="button" aria-pressed={isManga} className={isManga?"is-active":""}
+              onClick={()=>{if(!isManga){const nextStory=stories.find(item=>item.format.toLowerCase()==="manga");if(nextStory)onStoryChange(nextStory.id);}}}>
+              <BookOpen size={13}/> Manga
+            </button>
+            <button type="button" aria-pressed={!isManga} className={!isManga?"is-active":""}
+              onClick={()=>{if(isManga){const nextStory=stories.find(item=>item.format.toLowerCase()!=="manga");if(nextStory)onStoryChange(nextStory.id);}}}>
+              <FileText size={13}/> Light Novel
+            </button>
+          </div>
+        </div>
+        <label className="rcs-switcher-input">
+          {isManga?<BookOpen size={15} aria-hidden="true"/>:<FileText size={15} aria-hidden="true"/>}
+          <select aria-label={isManga?"Select Manga story":"Select Light Novel story"} value={story.id}
             onChange={event=>onStoryChange(event.target.value)}>
-            <optgroup label="Manga">
-              {stories.filter(item=>item.format.toLowerCase()==="manga").map(item=>
-                <option key={item.id} value={item.id}>{item.title} — Manga</option>)}
-            </optgroup>
-            <optgroup label="Light Novel">
-              {stories.filter(item=>item.format.toLowerCase()!=="manga").map(item=>
-                <option key={item.id} value={item.id}>{item.title} — Light Novel</option>)}
-            </optgroup>
+            {stories.filter(item=>(item.format.toLowerCase()==="manga")===isManga).map(item=>
+              <option key={item.id} value={item.id}>{item.title}</option>)}
           </select>
-        </span>
-      </label>
+        </label>
+      </div>
     </div>
     <section className="rcs-story-banner">
       <div className="rcs-story-art" style={{backgroundImage:"url('"+story.image+"')",backgroundPosition:story.position}} role="img" aria-label={story.title+" artwork"}/>
