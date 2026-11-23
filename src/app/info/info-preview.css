@@ -1383,3 +1383,193 @@
   color: var(--ym-theme-violet);
 }
 /* Keep approved dark cinematic hero, dark illustrated cards and their light ink unchanged. */
+
+/* Light-mode components on all 6 Yomikura information pages — Nov 2026.
+   Scope: page surfaces, hero panels, sample reader, inquiry form, FAQs, policy and terms.
+   Dark theme is not touched. Preserves original illustrations and exact section layouts. */
+:root:not([data-theme="dark"]) .ym-home.ym-info-page {
+  --info-light-bg:#e9e0ec;
+  --info-light-panel:#dfd0e4;
+  --info-light-control:#f0e8f1;
+  --info-light-ink:#30243c;
+  --info-light-soft:#55465e;
+  --info-light-accent:#714d82;
+  --info-light-border:#a992b2;
+}
+/* Shared and custom page heroes: same visual structure, light-adaptive surfaces and text. */
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-info-hero,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-hero,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--privacy-policy .ym-privacy-hero,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--terms-of-service .ym-terms-hero {
+  color:var(--info-light-ink);
+  background:linear-gradient(112deg,#ece3ee 0%,#e2d4e7 65%,#d4c2dd 100%);
+  border-color:var(--info-light-border);
+  box-shadow:0 10px 27px rgba(58,41,70,.08);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-hero {box-shadow:none}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-info-hero-ink {
+  background:linear-gradient(93deg,rgba(237,229,240,.98) 0%,rgba(235,225,239,.94) 30%,rgba(227,215,233,.52) 60%,rgba(218,200,226,.22) 100%);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-info-hero-art {
+  opacity:.39;filter:brightness(1.2) saturate(.77);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-info-hero h1,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-info-hero h2 {
+  color:var(--info-light-ink);text-shadow:none;
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-info-hero p,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-help-hero-copy>p,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-privacy-hero-content p,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-terms-hero-copy p {color:var(--info-light-soft)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-info-eyebrow,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-info-jp,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-info-hero-mark,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-help-hero-mark,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-help-hero-eyebrow,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-help-hero-jp,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-privacy-hero-icon,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-privacy-eyebrow,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-privacy-japanese,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-terms-hero-mark,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-terms-eyebrow,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-terms-jp {color:var(--info-light-accent)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-help-hero h1,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-help-hero h2,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-privacy-hero-content h1,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-privacy-hero-content h2,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-terms-hero-copy h1,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page .ym-terms-hero-copy h2 {color:var(--info-light-ink)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-breadcrumb,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-breadcrumb a,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-breadcrumb [aria-current="page"]{
+  color:var(--info-light-ink);text-shadow:none;
+}
+/* Our Story: purpose/vision scenery, design principles and CTA must also respond to theme. */
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-feature-tile--landscape,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-philosophy .ym-info-feature-tile--center{
+  color:var(--info-light-ink);
+  background:linear-gradient(132deg,#e9dfed,#ded0e3);
+  border-color:var(--info-light-border);
+  box-shadow:0 7px 16px rgba(63,40,80,.055);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-feature-tile--landscape::before{
+  opacity:.20;filter:brightness(1.24) saturate(.73);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-landscape-heading h3,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-feature-tile--landscape h3,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-philosophy .ym-info-feature-tile--center h3{color:var(--info-light-ink)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-feature-tile--landscape>p,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-philosophy .ym-info-feature-tile--center p{color:var(--info-light-soft)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-landscape-heading>svg,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-philosophy .ym-info-feature-tile--center>svg,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-landscape-heading small,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-feature-tile--landscape h3 small{color:var(--info-light-accent)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-story-cta {
+  color:var(--info-light-ink);
+  background:linear-gradient(96deg,rgba(234,222,239,.94),rgba(228,214,234,.86)),url("/art/our-story-approved-cta-art.webp") center/cover no-repeat;
+  border-color:var(--info-light-border);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-story-cta h2{color:#704881}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-story-cta p{color:var(--info-light-ink)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-cta-browse{
+  color:var(--info-light-ink)!important;background:#efe5f0;border-color:var(--info-light-border);
+}
+/* Platform Overview: make the mock reader and library interface light, while preserving cover art. */
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-reader-mock,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-library-mock{
+  color:var(--info-light-ink);
+  background:var(--info-light-panel);
+  border-color:var(--info-light-border);
+  box-shadow:0 8px 20px rgba(69,47,83,.08);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-reader-mock__top,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-reader-mock__bottom,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-library-shelf small{color:var(--info-light-soft)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-reader-mock__top svg,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-library-side b{color:var(--info-light-accent)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-reader-mock__bottom b{color:var(--info-light-ink);border-color:var(--info-light-border)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-library-side{background:#d2bfda;border-right:1px solid var(--info-light-border)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--platform-overview .ym-info-library-side span{color:var(--info-light-ink)}
+/* General Inquiries: adapt form controls and inquiry preview. */
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--general-inquiries .ym-info-inquiry-form {
+  color:var(--info-light-ink);
+  background:linear-gradient(136deg,#e7dcea,#ddcee3);
+  border-color:var(--info-light-border);box-shadow:0 10px 24px rgba(69,47,82,.07);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--general-inquiries .ym-info-form-heading h2{color:var(--info-light-ink)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--general-inquiries .ym-info-form-heading>svg,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--general-inquiries .ym-info-inquiry-form label{color:var(--info-light-accent)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--general-inquiries .ym-info-form-heading p,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--general-inquiries .ym-info-form-disclaimer{color:var(--info-light-soft)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--general-inquiries .ym-info-inquiry-form select,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--general-inquiries .ym-info-inquiry-form textarea{
+  background:var(--info-light-control);color:var(--info-light-ink);border-color:var(--info-light-border);color-scheme:light;
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--general-inquiries .ym-info-inquiry-form ::placeholder{color:#74627d;opacity:1}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--general-inquiries .ym-info-inquiry-preview{
+  background:#e3d4e9;border-color:var(--info-light-border);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--general-inquiries .ym-info-inquiry-preview strong,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--general-inquiries .ym-info-inquiry-preview p,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--general-inquiries .ym-info-inquiry-preview small{color:var(--info-light-ink)}
+/* Help & FAQ: integrated search, category filters, accordions, support CTA. */
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-hero-art{opacity:.34;filter:brightness(1.2) saturate(.73)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-hero-shade{
+  background:linear-gradient(95deg,rgba(239,231,241,.98) 0%,rgba(237,226,239,.94) 43%,rgba(230,216,233,.5) 78%,rgba(226,208,233,.26));
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-search-form{
+  color:var(--info-light-accent);background:#efe7f0;border-color:var(--info-light-border);box-shadow:0 6px 17px rgba(72,50,85,.07);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-search-form input{color:var(--info-light-ink)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-search-form input::placeholder{color:#74627d;opacity:1}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-popular{color:var(--info-light-soft)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-popular button{
+  color:var(--info-light-ink);background:#e6d9eb;border-color:var(--info-light-border);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-popular button:hover,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-popular button:focus-visible{background:#d8c6df}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-category-card{
+  color:var(--info-light-ink);background:linear-gradient(153deg,#e9dfec,#dacbdd);border-color:var(--info-light-border);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-category-card span{color:var(--info-light-soft)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-category-card:hover,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-category-card.is-active{
+  color:var(--info-light-ink);background:#d3bfda;border-color:#875b95;
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-group,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-contact{
+  color:var(--info-light-ink);background:linear-gradient(120deg,#e8ddeb,#ddd0e3);border-color:var(--info-light-border);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-group-toggle,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-question>button{
+  color:var(--info-light-ink);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-group.is-expanded .ym-help-group-toggle{
+  background:#d9c8e0;border-bottom-color:var(--info-light-border);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-question{
+  color:var(--info-light-ink);background:var(--info-light-control);border-color:#c6b4cc;
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-question.is-expanded{background:#e0d1e6;border-color:var(--info-light-border)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-group-label small,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-category-card span,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-question>p,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-contact p{color:var(--info-light-soft)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-contact h2{color:var(--info-light-ink)}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-contact>a{
+  color:var(--info-light-ink);background:#eee4f0;border-color:var(--info-light-border);
+}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-contact>a:hover{background:#d9c8e0}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-category-card>svg,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-group-toggle>svg:first-child,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-accordion-chevron,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-contact>svg{color:var(--info-light-accent)}
+/* Policy and Terms: light document hero with dark ink, illustrated paper still purple. */
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--privacy-policy .ym-privacy-hero-glow{opacity:.42}
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--privacy-policy .ym-privacy-hero::after,
+:root:not([data-theme="dark"]) .ym-home.ym-info-page--terms-of-service .ym-terms-hero::before{opacity:.12}
+/* On small screens artworks fade further behind readable ink. */
+@media(max-width:760px){
+  :root:not([data-theme="dark"]) .ym-home.ym-info-page--our-story .ym-info-hero-art,
+  :root:not([data-theme="dark"]) .ym-home.ym-info-page--help-faq .ym-help-hero-art{opacity:.23}
+}
