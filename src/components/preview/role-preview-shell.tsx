@@ -18,7 +18,7 @@ export function RolePreviewHeader({ role }: { role: "reader" | "creator" | "admi
         <Link href="/preview/admin" aria-current={role === "admin" ? "page" : undefined} className={role === "admin" ? "is-current" : ""}><LayoutDashboard size={16}/> Admin</Link>
       </nav>
       <div className="rp-top-actions">
-        <Link className="rp-back-site" href="/"><span>Back to website</span><ArrowUpRight size={15}/></Link>
+        {role !== "reader" && <Link className="rp-back-site" href="/"><span>Back to website</span><ArrowUpRight size={15}/></Link>}
         <SakugaThemeToggle placement="catalog" />
       </div>
     </header>
