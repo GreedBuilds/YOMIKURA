@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, BookOpen, Bookmark, ChevronLeft, ChevronRight, Flame, Layers, Star, Zap, Users, PlayCircle } from "lucide-react";
 import { SakugaAction } from "@/components/sakuga-action";
-import { SakugaFormatTabs, SakugaRatingDemo, type FormatFilter } from "@/components/sakuga-experiences";
+import { SakugaFormatTabs, type FormatFilter } from "@/components/sakuga-experiences";
 import { CatalogHeader, CatalogFooter } from "@/components/catalog-navigation";
 import { books, genres, type Book } from "@/lib/catalog-preview";
 import "./home-experience.css";
@@ -184,7 +184,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="ym-community-content"><SectionHeading title="Community & Ratings" jp="コミュニティ・評価" icon={Users}/><p>Join the discussion. Rate, review, and connect with other manga and light novel readers.</p><div className="ym-community-score"><Star fill="currentColor" size={23}/><strong>4.8<span> / 5</span></strong></div><small>Concept-only sample rating</small><SakugaRatingDemo/><Link href="/register" className="ym-btn ym-btn-primary"><Users size={18}/> Join the Community <ArrowRight size={17}/></Link></div></section>
+            <div className="ym-community-content"><SectionHeading title="Community & Ratings" jp="コミュニティ・評価" icon={Users}/><p>Join the discussion. Rate, review, and connect with other manga and light novel readers.</p><div className="ym-community-score"><Star fill="currentColor" size={23}/><strong>4.8<span> / 5</span></strong></div><small>Concept-only sample rating</small><Link href="/register" className="ym-btn ym-btn-primary"><Users size={18}/> Join the Community <ArrowRight size={17}/></Link></div></section>
         </div>
       </main>
       <CatalogFooter/>
