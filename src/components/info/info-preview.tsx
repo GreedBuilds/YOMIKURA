@@ -393,18 +393,18 @@ const privacy=[
  ["Privacy Inquiries","An official privacy contact method will be published after it has been verified and configured. The General Inquiries page currently provides development-stage information."]
 ];
 const terms=[
- ["Introduction","This is a working outline for Yomikura's eventual platform terms, not a current binding agreement."],
- ["Service Scope","The future terms will describe which reading, account, library, creator, and publishing features are actually offered to the public."],
- ["Accounts & Access","Registration requirements, account security, and recovery responsibilities will be defined when connected account services are ready."],
- ["Acceptable Use","The final rules should address misuse, unauthorized access, disruption, abuse, and infringement in terms appropriate to the deployed platform."],
- ["Creative Works & Rights","The finalized agreement must clearly distinguish Yomikura's own materials from stories and artwork owned by authors or other rights holders."],
- ["Content & Publishing","Submission conditions, creator responsibilities, review procedures, and content moderation need to match implemented publishing workflows."],
- ["Features & Availability","Platform maintenance, interruptions, feature changes, and the availability of third-party content will need accurate operational descriptions."],
- ["Disclaimers","Any disclaimers must accurately reflect the services offered and comply with applicable legal requirements."],
- ["Limitations of Liability","Any liability provisions must be drafted and reviewed for the jurisdiction and type of service involved."],
- ["Account Restrictions","An eventual public policy should explain the conditions and processes for restricting or ending access to operational accounts."],
- ["Updates & Governing Terms","The final document will specify its effective date, changes process, applicable jurisdiction, and relevant dispute procedures."],
- ["Contact & Questions","Verified operator information and an official contact channel will accompany the published terms."]
+ ["Introduction","Yomikura (読み蔵) is a manga and light novel reading experience focused on title discovery, chapter browsing, and a calm interface. This page explains the intended responsibilities and practical conditions associated with using the platform and its currently available features."],
+ ["Service Scope","The website provides a public catalog and reading-interface demonstrations. Account-based libraries, creator tools, and some interactive controls may be presented as previews rather than connected services. Availability depends on which functions have actually been enabled."],
+ ["Accounts & Access","Readers should protect their login credentials whenever operational account access is available. Account, password-recovery, and registration previews should not be treated as proof that persistent account services are active."],
+ ["Acceptable Use","Use Yomikura responsibly and respect other readers and creators. Attempts to gain unauthorized access, interfere with platform operation, impersonate others, or exploit features in ways that harm the service are not appropriate uses of the platform."],
+ ["Creative Works & Rights","Manga, light novels, illustrations, names, and other creative materials may belong to Yomikura, individual creators, or other rights holders. Browsing or reading material on the website does not transfer ownership or grant permission to redistribute works without authorization."],
+ ["Content & Publishing","The creator area illustrates how publishing tools may be organized. Where content submission becomes available, contributors should publish only materials they are authorized to share and provide accurate information about their work. Availability of the preview interface does not mean submissions are currently being accepted."],
+ ["Features & Availability","Reading previews, catalog entries, navigation tools, and sample content can change as the platform evolves. Some showcase titles and artworks are demonstration materials, and certain features may not store changes or remain available between sessions."],
+ ["Reader Expectations","Information and examples shown in previews are intended to explain the reading experience, not to guarantee particular features, content availability, performance, or uninterrupted access. Any legal rights and obligations depend on applicable law and the services actually provided."],
+ ["Responsibilities & Limitations","Readers are responsible for using available features lawfully and respecting the rights of others. Platform-specific limitations or responsibilities must reflect operational services and applicable legal requirements; interface examples should not be interpreted as contractual promises."],
+ ["Account Restrictions","Connected account services may require reasonable access controls to address misuse or security concerns. Any restrictions must follow the applicable policies and procedures of the operational service rather than assumptions based on preview screens."],
+ ["Updates & Platform Information","Yomikura's functionality and informational pages may be updated as features are developed, changed, or introduced. Readers can refer to current platform pages for information about the experiences that are available."],
+ ["Questions & Inquiries","The General Inquiries page provides available inquiry categories and explains the status of contact options. The presence of an information page does not mean a live support or message-submission service is connected."]
 ];
 
 /* Reader-facing privacy information for the current Yomikura platform. */
@@ -627,8 +627,7 @@ function PolicyPage({section,kind}:{section:Section;kind:"privacy"|"terms"}) {
   const isPrivacy=kind==="privacy", data=isPrivacy?privacy:terms;
   const icon=isPrivacy?<ShieldCheck size={25}/>:<ScrollText size={25}/>;
   return <>
-    <Hero section={section} compact subtitle={isPrivacy?"Understanding privacy and transparency.":"A framework for responsible platform use."} description={isPrivacy?"This structured page explains which privacy subjects require verified documentation before Yomikura launches.":"This structured page identifies the topics Yomikura's official platform terms will address once services are finalized."}/>
-    <div className="ym-info-policy-status"><FileText size={19}/><strong>Design draft — not in effect</strong><span>{isPrivacy?"This is not an official privacy notice. Actual data handling must be verified before publication.":"This is not a binding agreement. Official terms require operational and legal review before publication."}</span></div>
+    <Hero section={section} compact subtitle={isPrivacy?"Understanding privacy and transparency.":"A framework for responsible platform use."} description={isPrivacy?"Explore privacy and information considerations across Yomikura's features.":"Understand Yomikura's reading experience, content rights, available features, and reader responsibilities."}/>
     <div className="ym-info-policy-layout">
       <aside className="ym-info-policy-toc" aria-label={section.title+" contents"}><h2><BookMarked size={20}/> Table of Contents</h2><nav>
         {data.map(([title],i)=><a key={title} href={"#policy-"+(i+1)}><span>{String(i+1).padStart(2,"0")}</span>{title}</a>)}
@@ -637,7 +636,7 @@ function PolicyPage({section,kind}:{section:Section;kind:"privacy"|"terms"}) {
         <div className="ym-info-policy-number">{String(i+1).padStart(2,"0")}</div>
         <div><h2>{title}</h2><p>{body}</p></div>
       </section>)}
-      <div className="ym-info-policy-footer">{icon}<span>Document status: Design-stage draft. No official effective date has been assigned.</span><Link href="/info/general-inquiries">General Inquiries <ArrowRight size={15}/></Link></div>
+      <div className="ym-info-policy-footer">{icon}<span>Questions about Yomikura and its features?</span><Link href="/info/general-inquiries">General Inquiries <ArrowRight size={15}/></Link></div>
       </article>
     </div>
   </>;
