@@ -827,3 +827,259 @@
   .ym-info-page--our-story .ym-info-philosophy .ym-info-feature-tile--center h3{font-size:15px;}
   .ym-info-page--our-story .ym-info-philosophy .ym-info-feature-tile--center p{font-size:11px;}
 }
+
+
+/* Help & FAQ — approved Yomikura Help Center composition (scoped to this page). */
+.ym-info-page--help-faq .ym-info-main{padding-bottom:clamp(44px,6vw,82px);}
+.ym-info-page--help-faq .ym-info-inner{max-width:1380px;}
+.ym-info-page--help-faq .ym-help-experience{position:relative;isolation:isolate;}
+.ym-info-page--help-faq .ym-help-experience::before,
+.ym-info-page--help-faq .ym-help-experience::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:248px;height:284px;opacity:.83;
+  background:url("/art/help-faq-approved-blossoms.webp") center / contain no-repeat;
+}
+.ym-info-page--help-faq .ym-help-experience::before{top:225px;left:-150px;}
+.ym-info-page--help-faq .ym-help-experience::after{top:410px;right:-138px;transform:scaleX(-1);}
+.ym-info-page--help-faq .ym-help-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:454px;display:flex;flex-direction:column;justify-content:space-between;
+  border:1px solid #775384;border-radius:17px;
+  color:#fff1fd;
+  background:radial-gradient(ellipse at 73% 32%,#453054 0%,#271b33 57%,#21182b 100%);
+  box-shadow:0 12px 28px rgba(17,8,22,.1);
+}
+.ym-info-page--help-faq .ym-help-hero-art{
+  position:absolute;inset:0 0 0 auto;z-index:-2;
+  width:62%;
+  background:url("/art/help-faq-approved-scene.webp") center center/cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.36) 13%,#000 35%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.36) 13%,#000 35%);
+}
+.ym-info-page--help-faq .ym-help-hero-shade{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(95deg,rgba(29,21,39,.94) 0%,rgba(29,21,39,.92) 30%,rgba(29,21,39,.22) 66%,rgba(29,21,39,.03) 94%);
+}
+.ym-info-page--help-faq .ym-help-hero-copy{
+  padding:34px clamp(26px,5vw,85px) 16px;
+  max-width:min(710px,73%);
+}
+.ym-info-page--help-faq .ym-help-hero-mark{display:flex;align-items:center;gap:9px;color:#db9fe5;margin-bottom:13px;}
+.ym-info-page--help-faq .ym-help-hero-eyebrow{display:block;color:#eab2ec;letter-spacing:.17em;font-size:11px;font-weight:850;margin-bottom:8px;}
+.ym-info-page--help-faq .ym-help-hero h1{
+  font:800 clamp(46px,4.9vw,70px)/1.03 var(--ym-serif);letter-spacing:-.035em;
+  color:#fff0fd;margin:0;
+}
+.ym-info-page--help-faq .ym-help-hero-jp{display:block;margin:7px 0 17px;color:#e29de9;font:700 15px/1.4 "Yu Mincho","Noto Serif JP",serif;}
+.ym-info-page--help-faq .ym-help-hero h2{
+  max-width:610px;margin:0 0 10px;color:#fff0fb;
+  font:750 clamp(20px,2vw,28px)/1.2 var(--ym-serif);
+}
+.ym-info-page--help-faq .ym-help-hero-copy>p{
+  max-width:580px;margin:0;color:#ecdbef;
+  font-size:13px;line-height:1.65;
+}
+.ym-info-page--help-faq .ym-help-search-area{
+  position:relative;z-index:1;
+  width:min(78%,1040px);margin:12px auto 30px;
+}
+.ym-info-page--help-faq .ym-help-search-form{
+  min-height:55px;display:flex;align-items:center;gap:13px;
+  padding:5px 6px 5px 18px;border:1px solid #bf91ca;border-radius:11px;
+  background:rgba(44,32,54,.92);color:#ddace8;
+  box-shadow:0 7px 24px rgba(11,4,18,.23);
+}
+.ym-info-page--help-faq .ym-help-search-form:focus-within{outline:2px solid rgba(228,165,240,.63);outline-offset:2px;}
+.ym-info-page--help-faq .ym-help-search-form svg{flex:none;}
+.ym-info-page--help-faq .ym-help-search-form input{
+  flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;
+  color:#f9edfc;font-size:13px;font-weight:500;
+}
+.ym-info-page--help-faq .ym-help-search-form input::placeholder{color:#dfd1e1;opacity:.87;}
+.ym-info-page--help-faq .ym-help-search-form input::-webkit-search-cancel-button{cursor:pointer;}
+.ym-info-page--help-faq .ym-help-search-form button{
+  flex:none;min-width:110px;min-height:42px;padding:9px 16px;
+  border:1px solid #e6b4ee;border-radius:8px;
+  color:#211529;background:linear-gradient(115deg,#dca7eb,#c58ddb);
+  font-weight:800;font-size:12px;cursor:pointer;
+}
+.ym-info-page--help-faq .ym-help-search-form button:hover{filter:brightness(1.08);}
+.ym-info-page--help-faq .ym-help-popular{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;margin-top:13px;
+  color:#eed7f4;font-size:12px;
+}
+.ym-info-page--help-faq .ym-help-popular span{margin-right:3px;}
+.ym-info-page--help-faq .ym-help-popular button{
+  padding:5px 14px;border:1px solid #795984;border-radius:50px;
+  background:rgba(44,32,55,.77);color:#f8e7f7;font-size:11px;cursor:pointer;
+  transition:border-color .18s,background .18s;
+}
+.ym-info-page--help-faq .ym-help-popular button:hover,
+.ym-info-page--help-faq .ym-help-popular button:focus-visible{border-color:#c992d8;background:#493454;}
+.ym-info-page--help-faq .ym-help-categories{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:clamp(9px,1.3vw,18px);
+  width:min(96%,1300px);margin:26px auto 0;
+}
+.ym-info-page--help-faq .ym-help-category-card{
+  min-width:0;min-height:152px;display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-start;gap:10px;
+  padding:17px 12px 15px;
+  border:1px solid #765680;border-radius:12px;
+  background:linear-gradient(155deg,#32243d,#251b30);
+  text-align:center;color:#fff2fc;cursor:pointer;
+  transition:transform .18s,border-color .18s,background .18s;
+}
+.ym-info-page--help-faq .ym-help-category-card>svg{flex:none;color:#d89be2;margin-bottom:1px;}
+.ym-info-page--help-faq .ym-help-category-card strong{font:750 clamp(13px,1.1vw,16px)/1.2 var(--ym-serif);}
+.ym-info-page--help-faq .ym-help-category-card span{font-size:11px;line-height:1.45;color:#e5d5e9;}
+.ym-info-page--help-faq .ym-help-category-card:hover,
+.ym-info-page--help-faq .ym-help-category-card.is-active{
+  transform:translateY(-2px);border-color:#d0a0d9;
+  background:linear-gradient(145deg,#4a3156,#302138);
+}
+.ym-info-page--help-faq .ym-help-questions{padding:40px 0 0;scroll-margin-top:82px;}
+.ym-info-page--help-faq .ym-help-questions-heading{text-align:center;position:relative;margin:0 auto 27px;max-width:1120px;}
+.ym-info-page--help-faq .ym-help-questions-heading::before,
+.ym-info-page--help-faq .ym-help-questions-heading::after{
+  content:"";position:absolute;top:47px;
+  width:clamp(40px,25%,320px);border-top:1px solid #83528f;
+}
+.ym-info-page--help-faq .ym-help-questions-heading::before{left:0;}
+.ym-info-page--help-faq .ym-help-questions-heading::after{right:0;}
+.ym-info-page--help-faq .ym-help-questions-heading>span{
+  display:block;letter-spacing:.17em;font-size:10px;font-weight:850;color:#e6a4e7;margin-bottom:5px;
+}
+.ym-info-page--help-faq .ym-help-questions-heading h2{
+  font:800 clamp(29px,3vw,41px)/1.15 var(--ym-serif);
+  letter-spacing:-.025em;color:var(--ym-ink);margin:0 0 6px;
+}
+.ym-info-page--help-faq .ym-help-questions-heading>p{margin:0;font-size:12px;color:var(--ym-soft);}
+.ym-info-page--help-faq .ym-help-filter-status{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin-top:14px;color:var(--ym-soft);font-size:12px;
+}
+.ym-info-page--help-faq .ym-help-filter-status button,
+.ym-info-page--help-faq .ym-help-empty button{
+  padding:6px 12px;border:1px solid var(--ym-line-strong);border-radius:8px;
+  color:var(--ym-violet);background:var(--ym-wash);font-weight:700;cursor:pointer;
+}
+.ym-info-page--help-faq .ym-help-groups{width:min(92%,1190px);margin:0 auto;display:grid;gap:12px;}
+.ym-info-page--help-faq .ym-help-group{
+  overflow:hidden;border:1px solid #795981;border-radius:12px;
+  background:linear-gradient(115deg,#34273e,#292031);
+  color:#fff0fa;
+}
+.ym-info-page--help-faq .ym-help-group-toggle{
+  display:flex;align-items:center;gap:18px;width:100%;min-height:67px;
+  padding:13px 22px;border:0;background:transparent;color:#f9eaf8;
+  text-align:left;cursor:pointer;
+}
+.ym-info-page--help-faq .ym-help-group.is-expanded .ym-help-group-toggle{
+  background:linear-gradient(90deg,#493452,#36263f);
+  border-bottom:1px solid #785b84;
+}
+.ym-info-page--help-faq .ym-help-group-toggle>svg:first-child{flex:none;color:#dba1e7;}
+.ym-info-page--help-faq .ym-help-group-label{flex:1;display:flex;min-width:0;flex-direction:column;gap:4px;}
+.ym-info-page--help-faq .ym-help-group-label strong{font:760 17px/1.2 var(--ym-serif);}
+.ym-info-page--help-faq .ym-help-group-label small{font-size:11px;color:#e3d1e7;line-height:1.35;}
+.ym-info-page--help-faq .ym-help-accordion-chevron{flex:none;color:#dfa6ed;transition:transform .16s ease;}
+.ym-info-page--help-faq .is-expanded>.ym-help-group-toggle .ym-help-accordion-chevron,
+.ym-info-page--help-faq .ym-help-question.is-expanded .ym-help-accordion-chevron{transform:rotate(180deg);}
+.ym-info-page--help-faq .ym-help-group-body{padding:9px 16px 13px;display:flex;flex-direction:column;gap:6px;}
+.ym-info-page--help-faq .ym-help-question{
+  border:1px solid #755984;border-radius:9px;
+  background:#2b2034;
+  overflow:hidden;
+}
+.ym-info-page--help-faq .ym-help-question.is-expanded{background:linear-gradient(90deg,#493353,#3a2a44);}
+.ym-info-page--help-faq .ym-help-question>button{
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  width:100%;padding:11px 16px;border:0;background:transparent;
+  color:#fff0fc;text-align:left;cursor:pointer;
+}
+.ym-info-page--help-faq .ym-help-question>button strong{font-size:12px;font-weight:760;line-height:1.45;}
+.ym-info-page--help-faq .ym-help-question>p{
+  margin:0;padding:0 16px 14px;color:#e9d8e9;
+  font-size:12px;line-height:1.66;text-align:left!important;text-indent:0!important;
+}
+.ym-info-page--help-faq .ym-help-empty{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  border:1px solid var(--ym-line-strong);border-radius:12px;
+  color:var(--ym-ink);background:var(--ym-panel);padding:32px;text-align:center;
+}
+.ym-info-page--help-faq .ym-help-empty>svg{color:var(--ym-violet);}
+.ym-info-page--help-faq .ym-help-empty p{color:var(--ym-soft);margin:0 0 8px;font-size:13px;}
+.ym-info-page--help-faq .ym-help-contact{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;gap:20px;
+  width:min(92%,1190px);min-height:93px;
+  margin:24px auto 0;padding:18px 22px;
+  border:1px solid #91659b;border-radius:12px;
+  background:linear-gradient(105deg,#33263d,#2a1e35 80%);
+  color:#f9eafd;
+}
+.ym-info-page--help-faq .ym-help-contact::after{
+  content:"";position:absolute;right:26px;bottom:-32px;
+  width:200px;height:94px;opacity:.23;
+  background:repeating-radial-gradient(ellipse at bottom,transparent 0 12px,#c28cce 13px 14px,transparent 16px 23px);
+  pointer-events:none;
+}
+.ym-info-page--help-faq .ym-help-contact>svg{flex:none;color:#d9a0e2;}
+.ym-info-page--help-faq .ym-help-contact>div{flex:1;min-width:0;position:relative;z-index:1;}
+.ym-info-page--help-faq .ym-help-contact h2{font:750 18px/1.2 var(--ym-serif);margin:0 0 5px;color:#fff1f9;}
+.ym-info-page--help-faq .ym-help-contact p{margin:0;color:#e7d7eb;font-size:12px;line-height:1.55;}
+.ym-info-page--help-faq .ym-help-contact>a{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 15px;min-height:41px;
+  border:1px solid #b98bc5;border-radius:9px;
+  background:#3b2847;color:#ffeaff;font-size:12px;font-weight:780;
+  white-space:nowrap;position:relative;z-index:1;
+}
+.ym-info-page--help-faq .ym-help-contact>a:hover{background:#53365f;}
+@media(max-width:1120px){
+  .ym-info-page--help-faq .ym-help-hero{min-height:445px;}
+  .ym-info-page--help-faq .ym-help-categories{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;}
+  .ym-info-page--help-faq .ym-help-search-area{width:88%;}
+}
+@media(max-width:760px){
+  .ym-info-page--help-faq .ym-help-hero{min-height:0;}
+  .ym-info-page--help-faq .ym-help-hero-copy{max-width:100%;padding:32px 23px 20px;}
+  .ym-info-page--help-faq .ym-help-hero-art{width:100%;opacity:.40;}
+  .ym-info-page--help-faq .ym-help-hero-shade{background:linear-gradient(90deg,rgba(29,21,39,.96),rgba(29,21,39,.72));}
+  .ym-info-page--help-faq .ym-help-hero h1{font-size:clamp(40px,8vw,54px);}
+  .ym-info-page--help-faq .ym-help-hero h2{font-size:clamp(19px,4vw,25px);}
+  .ym-info-page--help-faq .ym-help-break{display:none;}
+  .ym-info-page--help-faq .ym-help-search-area{width:calc(100% - 40px);margin:5px auto 24px;}
+  .ym-info-page--help-faq .ym-help-search-form{min-height:52px;}
+  .ym-info-page--help-faq .ym-help-search-form button{min-width:85px;}
+  .ym-info-page--help-faq .ym-help-categories{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .ym-info-page--help-faq .ym-help-questions-heading::before,
+  .ym-info-page--help-faq .ym-help-questions-heading::after{display:none;}
+  .ym-info-page--help-faq .ym-help-groups,
+  .ym-info-page--help-faq .ym-help-contact{width:100%;}
+}
+@media(max-width:510px){
+  .ym-info-page--help-faq .ym-help-hero-copy{padding:26px 18px 20px;}
+  .ym-info-page--help-faq .ym-help-hero h1{font-size:42px;}
+  .ym-info-page--help-faq .ym-help-search-area{width:calc(100% - 28px);}
+  .ym-info-page--help-faq .ym-help-search-form{gap:7px;padding:5px 5px 5px 10px;}
+  .ym-info-page--help-faq .ym-help-search-form button{min-width:69px;padding:8px;}
+  .ym-info-page--help-faq .ym-help-search-form input{font-size:12px;}
+  .ym-info-page--help-faq .ym-help-popular{gap:7px;}
+  .ym-info-page--help-faq .ym-help-popular button{font-size:10px;padding:5px 9px;}
+  .ym-info-page--help-faq .ym-help-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+  .ym-info-page--help-faq .ym-help-category-card{min-height:143px;padding:15px 11px;}
+  .ym-info-page--help-faq .ym-help-experience::before,
+  .ym-info-page--help-faq .ym-help-experience::after{opacity:.32;}
+  .ym-info-page--help-faq .ym-help-group-toggle{padding:12px 15px;gap:12px;}
+  .ym-info-page--help-faq .ym-help-group-label strong{font-size:15px;}
+  .ym-info-page--help-faq .ym-help-group-body{padding:9px;}
+  .ym-info-page--help-faq .ym-help-contact{flex-wrap:wrap;gap:12px;padding:16px;}
+  .ym-info-page--help-faq .ym-help-contact>a{width:100%;}
+}
+@media(prefers-reduced-motion:reduce){
+  .ym-info-page--help-faq .ym-help-category-card,
+  .ym-info-page--help-faq .ym-help-accordion-chevron{transition:none;}
+  .ym-info-page--help-faq .ym-help-category-card:hover{transform:none;}
+}

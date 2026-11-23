@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft, ArrowRight, BookOpen, BookOpenText, BookMarked, Bookmark,
-  CheckCircle2, Compass, FileText, Heart,
+  CheckCircle2, ChevronDown, Compass, FileText, Heart,
   HelpCircle, Layers3, LibraryBig, LockKeyhole, Mail, MessageCircle,
   PenLine, Search, ShieldCheck, Sparkles, Sprout, Target, Users,
   WandSparkles, Zap, Clock3, SlidersHorizontal, MonitorSmartphone,
@@ -244,27 +244,141 @@ const faqs=[
   ["How do I return to the homepage?","Use the Yomikura logo in the header or the Return to Yomikura link on informational pages."]]},
  {category:"Troubleshooting",Icon:SlidersHorizontal,caption:"Preview limitations and interface feedback.",items:[
   ["Why doesn't a feature save my changes?","Yomikura's current environment is a design preview. Features that require a backend may not persist data."],
+  ["Why can't I load a chapter?","The current reader uses sample chapter previews. Try refreshing the page or checking your connection. If a specific preview still fails, note the chapter and device details for future support."],
   ["Where can I report a design issue?","Visit General Inquiries for the available inquiry categories. An official submission channel has not yet launched."]]}
 ];
+const helpCategoryCards = [
+  {category:"Account Guidance",title:"Account",description:"Manage your account and profile.",Icon:Users},
+  {category:"Reading Guidance",title:"Reading",description:"How to read manga and light novels.",Icon:BookOpen},
+  {category:"Finding Books",title:"Finding Books",description:"Search and discover titles.",Icon:Search},
+  {category:"Library & Saving",title:"Library & Saving",description:"Organize and keep track of your reading.",Icon:Bookmark},
+  {category:"Navigation",title:"Navigation",description:"Learn the platform layout and features.",Icon:Compass},
+  {category:"Troubleshooting",title:"Troubleshooting",description:"Fix common issues and errors.",Icon:SlidersHorizontal}
+];
+const helpPopularTopics = [
+  {label:"Create account",query:"create"},
+  {label:"Start reading",query:"manga chapter"},
+  {label:"Find a title",query:"titles"},
+  {label:"Save to Library",query:"save"},
+  {label:"Can't load chapter",query:"chapter load"}
+];
 function HelpPage({section}:{section:Section}) {
-  const [term,setTerm]=useState("");
-  const filtered=useMemo(()=>faqs.map(g=>({...g,items:g.items.filter(([q,a])=>[q,a,g.category].join(" ").toLowerCase().includes(term.toLowerCase()))})).filter(g=>g.items.length),[term]);
-  return <>
-    <Hero section={section} subtitle="Find answers, get guidance, and explore the platform." description="Browse common questions about the current reading preview and the features Yomikura is developing.">
-      <a href="#questions" className="ym-info-btn ym-info-btn--primary">Browse FAQs <ArrowRight size={16}/></a>
-    </Hero>
-    <div className="ym-info-help-search"><Search size={19}/><input aria-label="Search help questions" type="search" placeholder="Search help topics, questions, or keywords…" value={term} onChange={e=>setTerm(e.target.value)}/><span>{filtered.reduce((n,g)=>n+g.items.length,0)} answers</span></div>
-    <div className="ym-info-help-topics">{faqs.map(g=><a href="#questions" onClick={()=>setTerm(g.category)} key={g.category}><g.Icon size={24}/><strong>{g.category}</strong><small>{g.caption}</small></a>)}</div>
-    <section id="questions" className="ym-info-faq-section">
-      <SectionHeading center label="FREQUENTLY ASKED QUESTIONS" title="Common Questions" subtitle="Straightforward answers based on Yomikura's current preview and planned capabilities."/>
-      <div className="ym-info-faq-groups">{filtered.map(g=><section className="ym-info-faq-group" key={g.category}>
-        <h3><g.Icon size={22}/>{g.category}</h3>
-        {g.items.map(([q,a])=><details key={q}><summary>{q}<span>+</span></summary><p>{a}</p></details>)}
-      </section>)}
-      {filtered.length===0&&<div className="ym-info-empty">No matching questions. Try another keyword.</div>}</div>
+  const [term,setTerm] = useState("");
+  const [activeCategory,setActiveCategory] = useState<string|null>(null);
+  const [expandedGroups,setExpandedGroups] = useState<Record<string,boolean>>({"Account Guidance":true});
+  const [expandedAnswers,setExpandedAnswers] = useState<Record<string,boolean>>({"Can I create a Yomikura account?":true});
+  const filtered = useMemo(()=>{
+    const search = term.trim().toLowerCase();
+    return faqs
+      .filter(group=>!activeCategory||group.category===activeCategory)
+      .map(group=>({
+        ...group,
+        items:group.items.filter(([question,answer])=>
+          !search||[question,answer,group.category].join(" ").toLowerCase().includes(search)
+        )
+      }))
+      .filter(group=>group.items.length>0);
+  },[term,activeCategory]);
+  const answerCount=filtered.reduce((count,group)=>count+group.items.length,0);
+  const revealResults=()=>{
+    document.getElementById("questions")?.scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  const chooseCategory=(category:string)=>{
+    const next=activeCategory===category?null:category;
+    setActiveCategory(next);
+    setTerm("");
+    if(next)setExpandedGroups(prev=>({...prev,[next]:true}));
+    revealResults();
+  };
+  const choosePopular=(query:string)=>{
+    setActiveCategory(null);
+    setTerm(query);
+    setExpandedGroups(Object.fromEntries(faqs.map(group=>[group.category,true])));
+    revealResults();
+  };
+  return <div className="ym-help-experience">
+    <header className="ym-help-hero" aria-labelledby="ym-help-title">
+      <div className="ym-help-hero-art" aria-hidden="true"/>
+      <div className="ym-help-hero-shade" aria-hidden="true"/>
+      <div className="ym-help-hero-copy">
+        <div className="ym-help-hero-mark" aria-hidden="true"><BookOpenText size={24}/><Sparkles size={17}/></div>
+        <span className="ym-help-hero-eyebrow">HELP CENTER</span>
+        <h1 id="ym-help-title">Help &amp; FAQ</h1>
+        <span className="ym-help-hero-jp" lang="ja">サポート</span>
+        <h2>Find answers, get guidance, and make<br className="ym-help-break"/> the most of Yomikura.</h2>
+        <p>Explore common questions, helpful guidance, and information about reading and using the platform preview.</p>
+      </div>
+      <div className="ym-help-search-area">
+        <form className="ym-help-search-form" role="search" onSubmit={(event)=>{event.preventDefault();revealResults();}}>
+          <Search size={22} aria-hidden="true"/>
+          <input type="search" aria-label="Search Yomikura help topics" placeholder="Search for help topics, questions, or keywords..." value={term}
+            onChange={(event)=>{setTerm(event.target.value);setActiveCategory(null);
+              if(event.target.value.trim())setExpandedGroups(Object.fromEntries(faqs.map(group=>[group.category,true])));
+            }}/>
+          <button type="submit">Search</button>
+        </form>
+        <div className="ym-help-popular" aria-label="Popular help searches">
+          <span>Popular:</span>
+          {helpPopularTopics.map(topic=><button key={topic.label} type="button" onClick={()=>choosePopular(topic.query)}>{topic.label}</button>)}
+        </div>
+      </div>
+    </header>
+    <nav className="ym-help-categories" aria-label="Help categories">
+      {helpCategoryCards.map(({category,title,description,Icon})=>
+        <button key={category} type="button" className={"ym-help-category-card"+(activeCategory===category?" is-active":"")}
+          aria-pressed={activeCategory===category} onClick={()=>chooseCategory(category)}>
+          <Icon size={31} strokeWidth={1.8} aria-hidden="true"/>
+          <strong>{title}</strong>
+          <span>{description}</span>
+        </button>
+      )}
+    </nav>
+    <section id="questions" className="ym-help-questions" aria-labelledby="ym-help-questions-title">
+      <div className="ym-help-questions-heading">
+        <span>FREQUENTLY ASKED QUESTIONS</span>
+        <h2 id="ym-help-questions-title">Common Questions</h2>
+        <p>Browse questions by category or search for a specific topic above.</p>
+        {(term||activeCategory)&&<div className="ym-help-filter-status" role="status">
+          Showing {answerCount} {answerCount===1?"answer":"answers"}
+          <button type="button" onClick={()=>{setTerm("");setActiveCategory(null);}}>Clear filters</button>
+        </div>}
+      </div>
+      <div className="ym-help-groups">
+        {filtered.map(group=>{
+          const opened=expandedGroups[group.category]??false;
+          return <section className={"ym-help-group"+(opened?" is-expanded":"")} key={group.category}>
+            <button type="button" className="ym-help-group-toggle" aria-expanded={opened}
+              onClick={()=>setExpandedGroups(prev=>({...prev,[group.category]:!opened}))}>
+              <group.Icon size={29} strokeWidth={1.7} aria-hidden="true"/>
+              <span className="ym-help-group-label"><strong>{group.category}</strong><small>{group.caption}</small></span>
+              <ChevronDown size={21} className="ym-help-accordion-chevron" aria-hidden="true"/>
+            </button>
+            {opened&&<div className="ym-help-group-body">
+              {group.items.map(([question,answer])=>{
+                const answerOpen=expandedAnswers[question]??false;
+                return <div className={"ym-help-question"+(answerOpen?" is-expanded":"")} key={question}>
+                  <button type="button" aria-expanded={answerOpen} onClick={()=>setExpandedAnswers(prev=>({...prev,[question]:!answerOpen}))}>
+                    <strong>{question}</strong><ChevronDown size={18} className="ym-help-accordion-chevron" aria-hidden="true"/>
+                  </button>
+                  {answerOpen&&<p>{answer}</p>}
+                </div>;
+              })}
+            </div>}
+          </section>;
+        })}
+        {!filtered.length&&<div className="ym-help-empty">
+          <HelpCircle size={27}/><strong>No matching questions found</strong>
+          <p>Try a different keyword or browse all help topics.</p>
+          <button type="button" onClick={()=>{setTerm("");setActiveCategory(null);}}>Show all FAQs</button>
+        </div>}
+      </div>
     </section>
-    <div className="ym-info-help-cta"><HelpCircle size={29}/><div><h3>Still need guidance?</h3><p>Browse the inquiry categories and information about future support channels.</p></div><Link href="/info/general-inquiries" className="ym-info-btn ym-info-btn--outline">General Inquiries <ArrowRight size={16}/></Link></div>
-  </>;
+    <aside className="ym-help-contact" aria-label="Additional Yomikura support">
+      <HelpCircle size={31} aria-hidden="true"/>
+      <div><h2>Still need help?</h2><p>Can't find the answer you need? Explore the General Inquiries page for available guidance and future contact options.</p></div>
+      <Link href="/info/general-inquiries">Go to General Inquiries <ArrowRight size={17}/></Link>
+    </aside>
+  </div>;
 }
 const privacy=[
  ["Purpose of This Page","This document outlines the subjects an official Yomikura privacy policy will need to address. The platform is still in development, so this is a design-stage draft rather than an operative notice."],
