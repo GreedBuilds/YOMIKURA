@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight, BarChart3, BookOpenText, Bookmark, CalendarDays, Check, CheckCircle2,
   ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, Feather, FilePlus2,
@@ -133,6 +133,22 @@ export default function CreatorPreview(){
   const [storyPage,setStoryPage]=useState(1);
   const [pageSize,setPageSize]=useState<3|6|9>(3);
   const [openStoryMenu,setOpenStoryMenu]=useState<string|null>(null);
+  useEffect(()=>{
+    if(!openStoryMenu)return;
+    const closeOutside=(event:PointerEvent)=>{
+      const target=event.target;
+      if(!(target instanceof Element)||!target.closest(".rc-story-more-wrap"))setOpenStoryMenu(null);
+    };
+    const closeEscape=(event:KeyboardEvent)=>{
+      if(event.key==="Escape")setOpenStoryMenu(null);
+    };
+    document.addEventListener("pointerdown",closeOutside);
+    document.addEventListener("keydown",closeEscape);
+    return ()=>{
+      document.removeEventListener("pointerdown",closeOutside);
+      document.removeEventListener("keydown",closeEscape);
+    };
+  },[openStoryMenu]);
   const [search,setSearch]=useState("");
   const [activeId,setActiveId]=useState("sakura");
   const [chapterTitle,setChapterTitle]=useState(initialStories[0].chaptersDescription);
@@ -343,10 +359,26 @@ export default function CreatorPreview(){
                     <button type="button" className="rc-story-more" aria-label={"More options for "+story.title}
                       aria-expanded={openStoryMenu===story.id} aria-haspopup="menu"
                       onClick={()=>setOpenStoryMenu(current=>current===story.id?null:story.id)}><MoreHorizontal size={18}/></button>
-                    {openStoryMenu===story.id&&<div className="rc-story-more-menu" role="menu">
-                      <button type="button" role="menuitem" onClick={()=>{setOpenStoryMenu(null);go(story.status==="Published"?"insights":"drafts");}}>
-                        {story.status==="Published"?"View Insights":"View Draft Collection"}
+                    {openStoryMenu===story.id&&<div className="rc-story-more-menu" role="menu" aria-label={"Story options for "+story.title}>
+                      <div className="rc-story-menu-heading">STORY OPTIONS</div>
+                      <button type="button" role="menuitem" onClick={()=>{setOpenStoryMenu(null);go("insights");}}>
+                        <span className="rc-story-menu-icon"><BarChart3 size={16}/></span>
+                        <span className="rc-story-menu-copy"><strong>Insights</strong><small>Audience activity overview</small></span>
+                        <ChevronRight size={15} className="rc-story-menu-chevron"/>
                       </button>
+                      <button type="button" role="menuitem" onClick={()=>{setOpenStoryMenu(null);go("feedback");}}>
+                        <span className="rc-story-menu-icon"><MessageSquareText size={16}/></span>
+                        <span className="rc-story-menu-copy"><strong>Reader Feedback</strong><small>Community responses</small></span>
+                        <ChevronRight size={15} className="rc-story-menu-chevron"/>
+                      </button>
+                      {story.status!=="Published"&&<>
+                        <span className="rc-story-menu-divider" aria-hidden="true"/>
+                        <button type="button" role="menuitem" onClick={()=>{setOpenStoryMenu(null);go("drafts");}}>
+                          <span className="rc-story-menu-icon"><FileText size={16}/></span>
+                          <span className="rc-story-menu-copy"><strong>Draft Collection</strong><small>View your unfinished stories</small></span>
+                          <ChevronRight size={15} className="rc-story-menu-chevron"/>
+                        </button>
+                      </>}
                     </div>}
                   </div>
                 </div>
