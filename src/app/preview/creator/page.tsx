@@ -356,7 +356,7 @@ export default function CreatorPreview(){
           </div>
           {!filtered.length&&<div className="rp-empty">No stories match your search or filter.</div>}
           <div className="rc-story-pagination">
-            <span className="rc-story-range">Showing {storyRangeStart} – {storyRangeEnd} of {filtered.length} stories</span>
+            <span className="rc-story-range" key={"range-"+currentStoryPage+"-"+pageSize+"-"+filter+"-"+search}>Showing {storyRangeStart} – {storyRangeEnd} of {filtered.length} stories</span>
             <nav className="rc-story-page-buttons" aria-label="Story list pagination">
               <button type="button" aria-label="First page" disabled={currentStoryPage===1} onClick={()=>{setStoryPage(1);setOpenStoryMenu(null);}}><ChevronsLeft size={16}/></button>
               <button type="button" aria-label="Previous page" disabled={currentStoryPage===1} onClick={()=>{setStoryPage(p=>Math.max(1,p-1));setOpenStoryMenu(null);}}><ChevronLeft size={16}/></button>
