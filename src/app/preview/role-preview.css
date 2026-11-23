@@ -872,3 +872,118 @@
 .ym-role-preview.rp-reader .rp-reader-endnote svg{
   flex:0 0 auto;color:var(--ym-violet);opacity:.8;
 }
+
+/* Immersive reader: native browser fullscreen with a fixed-position fallback.
+ * The selected chapter remains synchronized with the normal Reading Room. */
+.ym-role-preview.rp-reader .rp-enter-fullscreen{
+  display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:9px 14px;
+}
+.ym-role-preview.rp-reader .rp-fullscreen-toolbar{display:none;}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback){
+  position:fixed;inset:0;z-index:9999;
+  display:flex;flex-direction:column;overflow:hidden;
+  width:100vw;height:100dvh;max-width:none;min-width:0;
+  border:0;border-radius:0;padding:0;margin:0;
+  background:var(--ym-base,#18131e);color:var(--ym-ink);
+  box-sizing:border-box;
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:fullscreen::backdrop{
+  background:var(--ym-base,#18131e);
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-fullscreen-toolbar{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;gap:20px;flex:0 0 auto;
+  min-height:75px;padding:12px clamp(16px,3vw,42px);
+  border-bottom:1px solid var(--ym-line);
+  background:var(--ym-paper);
+}
+.ym-role-preview.rp-reader .rp-fullscreen-story{display:flex;align-items:center;gap:12px;min-width:0;}
+.ym-role-preview.rp-reader .rp-fullscreen-story>svg{color:var(--ym-violet);flex:0 0 auto;}
+.ym-role-preview.rp-reader .rp-fullscreen-story>span{display:flex;flex-direction:column;min-width:0;gap:5px;}
+.ym-role-preview.rp-reader .rp-fullscreen-story strong{
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:800 17px/1.2 var(--ym-serif);
+}
+.ym-role-preview.rp-reader .rp-fullscreen-story small{
+  font-size:10px;color:var(--ym-soft);
+}
+.ym-role-preview.rp-reader .rp-fullscreen-navigation{display:flex;align-items:center;gap:8px;min-width:0;}
+.ym-role-preview.rp-reader .rp-fullscreen-navigation>button,
+.ym-role-preview.rp-reader .rp-fullscreen-exit{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-width:40px;min-height:40px;padding:9px 11px;
+  border:1px solid var(--ym-line-strong);border-radius:9px;
+  color:var(--ym-ink);background:var(--ym-panel);
+  font:750 11px/1.3 "Segoe UI",Inter,system-ui,sans-serif;
+}
+.ym-role-preview.rp-reader .rp-fullscreen-navigation>button:hover:not(:disabled),
+.ym-role-preview.rp-reader .rp-fullscreen-exit:hover{
+  color:var(--ym-violet);background:var(--ym-wash);
+}
+.ym-role-preview.rp-reader .rp-fullscreen-navigation>button:disabled{opacity:.35;cursor:not-allowed;}
+.ym-role-preview.rp-reader .rp-fullscreen-chapter-select{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.ym-role-preview.rp-reader .rp-fullscreen-chapter-select>span{
+  font:650 10px/1.1 "Segoe UI",Inter,system-ui,sans-serif;
+  color:var(--ym-soft);
+}
+.ym-role-preview.rp-reader .rp-fullscreen-chapter-select select{
+  width:min(280px,30vw);min-height:39px;max-width:100%;
+  padding:7px 30px 7px 12px;cursor:pointer;
+  border:1px solid var(--ym-line-strong);border-radius:9px;
+  color:var(--ym-ink);background:var(--ym-panel);
+  font:700 11px/1.25 "Segoe UI",Inter,system-ui,sans-serif;
+}
+.ym-role-preview.rp-reader .rp-fullscreen-chapter-select select:focus-visible,
+.ym-role-preview.rp-reader .rp-fullscreen-navigation button:focus-visible,
+.ym-role-preview.rp-reader .rp-fullscreen-exit:focus-visible{
+  outline:2px solid var(--ym-violet);outline-offset:2px;
+}
+.ym-role-preview.rp-reader .rp-fullscreen-exit{justify-self:end;}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-reader-content-scroll{
+  flex:1;min-height:0;min-width:0;overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:22px clamp(14px,3vw,50px) 32px;
+  scrollbar-gutter:stable;
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-chapter-head{
+  width:min(100%,800px);margin:0 auto 18px;
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-manga-page,
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-novel-page{
+  width:min(100%,780px);max-width:780px;
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-manga-art{
+  min-height:max(440px,calc(100dvh - 310px));
+  background-size:contain;background-color:#2b2032;
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-novel-page{
+  min-height:max(500px,calc(100dvh - 270px));
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-page-controls{
+  width:min(100%,800px);margin:22px auto 0;
+}
+@media(max-width:800px){
+  .ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-fullscreen-toolbar{
+    grid-template-columns:minmax(0,1fr) auto;gap:9px 12px;
+    padding:11px 14px;
+  }
+  .ym-role-preview.rp-reader .rp-fullscreen-navigation{
+    grid-column:1/-1;grid-row:2;justify-content:center;
+  }
+  .ym-role-preview.rp-reader .rp-fullscreen-chapter-select select{width:min(62vw,300px);}
+  .ym-role-preview.rp-reader .rp-fullscreen-exit{grid-column:2;grid-row:1;}
+  .ym-role-preview.rp-reader .rp-fullscreen-story strong{font-size:14px;}
+  .ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-manga-art{
+    min-height:max(340px,calc(100dvh - 340px));
+  }
+}
+@media(max-width:450px){
+  .ym-role-preview.rp-reader .rp-fullscreen-story>svg{display:none;}
+  .ym-role-preview.rp-reader .rp-fullscreen-exit span{display:none;}
+  .ym-role-preview.rp-reader .rp-fullscreen-chapter-select select{width:min(56vw,250px);}
+  .ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-reader-content-scroll{padding:15px 11px 25px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .ym-role-preview.rp-reader .rp-enter-fullscreen,
+  .ym-role-preview.rp-reader .rp-fullscreen-navigation button{transition:none;}
+}

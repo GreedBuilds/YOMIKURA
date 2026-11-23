@@ -1,10 +1,10 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import {
   ArrowRight, BookOpenText, Bookmark, Check, ChevronLeft, ChevronRight,
-  Clock3, Compass, LibraryBig, PanelLeft, Play, Search, Sparkles, Type,
+  Clock3, Compass, LibraryBig, Maximize2, Minimize2, PanelLeft, Play, Search, Sparkles, Type,
 } from "lucide-react";
 import { RolePreviewHeader, RolePreviewFooter, ReturnToYomikura } from "@/components/preview/role-preview-shell";
 import { ReaderSakugaVFX } from "@/components/preview/reader-sakuga-vfx";
@@ -82,15 +82,81 @@ export default function ReaderPreview() {
   const [filter, setFilter] = useState<"all" | "manga" | "novel" | "favorites">("all");
   const [libraryPage, setLibraryPage] = useState(1);
   const [historyPage, setHistoryPage] = useState(1);
+  const [readingFullscreen, setReadingFullscreen] = useState(false);
+  const [fullscreenFallback, setFullscreenFallback] = useState(false);
   const [query, setQuery] = useState("");
   const [saved, setSaved] = useState<string[]>(["The Sakura Archive", "Echoes of the Last Library"]);
   const mainRef = useRef<HTMLElement | null>(null);
   const chapterRef = useRef<HTMLElement | null>(null);
+  const readerContentRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const syncFullscreen = () => {
+      if (document.fullscreenElement === chapterRef.current) {
+        setReadingFullscreen(true);
+        setFullscreenFallback(false);
+      } else if (!fullscreenFallback) {
+        setReadingFullscreen(false);
+      }
+    };
+    document.addEventListener("fullscreenchange",syncFullscreen);
+    return () => document.removeEventListener("fullscreenchange",syncFullscreen);
+  },[fullscreenFallback]);
+  useEffect(() => {
+    if (!fullscreenFallback) return;
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {document.body.style.overflow = oldOverflow;};
+  },[fullscreenFallback]);
+  useEffect(() => {
+    if (!readingFullscreen) return;
+    const handleKeyDown = (event:KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target && ["INPUT","TEXTAREA","SELECT"].includes(target.tagName)) return;
+      if (event.key === "Escape" && fullscreenFallback) {
+        setReadingFullscreen(false);
+        setFullscreenFallback(false);
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        setPage(current => Math.min(readerPages.length,Math.max(1,current+(event.key === "ArrowLeft" ? -1 : 1))));
+        readerContentRef.current?.scrollTo({top:0,behavior:"instant"});
+      }
+    };
+    window.addEventListener("keydown",handleKeyDown);
+    return () => window.removeEventListener("keydown",handleKeyDown);
+  },[readingFullscreen,fullscreenFallback]);
+  const enterReadingFullscreen = async () => {
+    const stage = chapterRef.current;
+    if (!stage) return;
+    if (stage.requestFullscreen) {
+      try {
+        await stage.requestFullscreen();
+        setReadingFullscreen(true);
+        setFullscreenFallback(false);
+        readerContentRef.current?.scrollTo({top:0,behavior:"instant"});
+        return;
+      } catch {
+        // On devices that disallow the native API, use an in-page immersive view.
+      }
+    }
+    setFullscreenFallback(true);
+    setReadingFullscreen(true);
+    readerContentRef.current?.scrollTo({top:0,behavior:"instant"});
+  };
+  const exitReadingFullscreen = async () => {
+    if (document.fullscreenElement === chapterRef.current) {
+      try { await document.exitFullscreen(); } catch { /* Allow closing even if the API fails. */ }
+    }
+    setReadingFullscreen(false);
+    setFullscreenFallback(false);
+  };
   const resetScroll = () => {mainRef.current?.scrollTo({top:0,behavior:"instant" as ScrollBehavior});window.scrollTo({top:0,behavior:"instant" as ScrollBehavior});};
   const showArea = (next: Area) => { setArea(next); resetScroll(); };
   const changePage = (next: number) => {
-    setPage(Math.min(3,Math.max(1,next)));
-    requestAnimationFrame(() => chapterRef.current?.scrollIntoView({block:"start",behavior:"instant" as ScrollBehavior}));
+    setPage(Math.min(readerPages.length,Math.max(1,next)));
+    requestAnimationFrame(() => {
+      if (readingFullscreen) readerContentRef.current?.scrollTo({top:0,behavior:"instant"});
+      else chapterRef.current?.scrollIntoView({block:"start",behavior:"instant" as ScrollBehavior});
+    });
   };
   const filteredBooks = useMemo(() => sampleShelf.filter(book =>
     (filter === "all" || (filter === "favorites" ? saved.includes(book.title) : filter === "manga" ? book.type === "Manga" : book.type === "Light Novel"))
@@ -209,16 +275,35 @@ export default function ReaderPreview() {
               <button type="button" aria-pressed={format === "manga"} className={format === "manga" ? "is-selected" : ""} onClick={() => {setFormat("manga");setPage(1)}}><PanelLeft size={16}/> Manga</button>
               <button type="button" aria-pressed={format === "novel"} className={format === "novel" ? "is-selected" : ""} onClick={() => {setFormat("novel");setPage(1)}}><Type size={16}/> Light Novel</button>
             </div>
-            <div className="rp-reader-tools">{format === "novel" && <><button type="button" className="rp-icon-btn" aria-label="Smaller text" disabled={fontSize<=15} onClick={() => setFontSize(x=>Math.max(15,x-1))}><Type size={15}/>−</button><button type="button" className="rp-icon-btn" aria-label="Larger text" disabled={fontSize>=24} onClick={() => setFontSize(x=>Math.min(24,x+1))}><Type size={18}/>+</button></>}<span className="rp-pill">PREVIEW ONLY</span></div>
+            <div className="rp-reader-tools">{format === "novel" && <><button type="button" className="rp-icon-btn" aria-label="Smaller text" disabled={fontSize<=15} onClick={() => setFontSize(x=>Math.max(15,x-1))}><Type size={15}/>−</button><button type="button" className="rp-icon-btn" aria-label="Larger text" disabled={fontSize>=24} onClick={() => setFontSize(x=>Math.min(24,x+1))}><Type size={18}/>+</button></>}<button type="button" className="rp-secondary rp-enter-fullscreen" onClick={enterReadingFullscreen}><Maximize2 size={16}/> Fullscreen Reader</button></div>
           </div>
           <div className="rp-reading-layout">
-            <section className="rp-chapter-stage" ref={chapterRef}>
-              <div className="rp-chapter-head"><div><small>{format === "manga" ? "MANGA · CHAPTER 42" : "LIGHT NOVEL · VOLUME 01"}</small><h2>{format === "manga" ? "The Sakura Archive" : "Echoes of the Last Library"}</h2><p>{readerPages[page-1].name}</p></div><Bookmark size={21}/></div>
+            <section className={"rp-chapter-stage"+(fullscreenFallback ? " rp-fullscreen-fallback" : "")} ref={chapterRef}>
+              {readingFullscreen && <div className="rp-fullscreen-toolbar" role="toolbar" aria-label="Fullscreen reader controls">
+                <div className="rp-fullscreen-story">
+                  <BookOpenText size={20} aria-hidden="true"/>
+                  <span><strong>{format === "manga" ? "The Sakura Archive" : "Echoes of the Last Library"}</strong><small>{format === "manga" ? "Manga" : "Light Novel"} · Chapter {format === "manga" ? page+41 : page+6}</small></span>
+                </div>
+                <div className="rp-fullscreen-navigation">
+                  <button type="button" aria-label="Previous chapter" title="Previous chapter" disabled={page <= 1} onClick={() => changePage(page-1)}><ChevronLeft size={18}/></button>
+                  <label className="rp-fullscreen-chapter-select">
+                    <span>Choose chapter</span>
+                    <select value={page} aria-label="Choose chapter" onChange={e => changePage(Number(e.target.value))}>
+                      {readerPages.map((chapter,index) => <option value={index+1} key={chapter.name}>{String(format === "manga" ? 42+index : 7+index).padStart(2,"0")} · {chapter.name}</option>)}
+                    </select>
+                  </label>
+                  <button type="button" aria-label="Next chapter" title="Next chapter" disabled={page >= readerPages.length} onClick={() => changePage(page+1)}><ChevronRight size={18}/></button>
+                </div>
+                <button type="button" className="rp-fullscreen-exit" onClick={exitReadingFullscreen} aria-label="Exit fullscreen"><Minimize2 size={17}/><span>Exit Fullscreen</span></button>
+              </div>}
+              <div className="rp-reader-content-scroll" ref={readerContentRef}>
+              <div className="rp-chapter-head"><div><small>{format === "manga" ? "MANGA · CHAPTER "+(41+page) : "LIGHT NOVEL · VOL. 2 · CHAPTER "+(6+page)}</small><h2>{format === "manga" ? "The Sakura Archive" : "Echoes of the Last Library"}</h2><p>{readerPages[page-1].name}</p></div><Bookmark size={21}/></div>
               {format === "manga" ? <div className="rp-manga-page"><div className="rp-manga-art" role="img" aria-label="Sample Sakura story illustration"/><div className="rp-manga-bottom"><strong lang="ja">物語を、ここから。</strong><span>Original Yomikura concept art · page {page}</span></div></div>
               : <div className="rp-novel-page" style={{fontSize:fontSize + "px"}}><div className="rp-novel-ornament">✿</div><small>CHAPTER {String(page).padStart(2,"0")}</small><h3>{readerPages[page-1].name}</h3><p className="rp-novel-lead">{readerPages[page-1].lead}</p><p>{readerPages[page-1].body}</p><p>And, somewhere beyond the window, another story was beginning.</p><div className="rp-novel-flourish">＊ ＊ ＊</div></div>}
-              <div className="rp-page-controls"><button type="button" disabled={page<=1} onClick={() => changePage(page-1)}><ChevronLeft size={17}/> Previous</button><span>Page {page} of 3</span><button type="button" disabled={page>=3} onClick={() => changePage(page+1)}>Next <ChevronRight size={17}/></button></div>
+              <div className="rp-page-controls"><button type="button" disabled={page<=1} onClick={() => changePage(page-1)}><ChevronLeft size={17}/> Previous chapter</button><span>Chapter {page} of {readerPages.length}</span><button type="button" disabled={page>=readerPages.length} onClick={() => changePage(page+1)}>Next chapter <ChevronRight size={17}/></button></div>
+              </div>
             </section>
-            <aside className="rp-panel rp-chapter-aside"><span className="rp-eyebrow">CURRENT STORY</span><Cover book={format === "manga" ? books[5] : books[1]}/><h3>{format === "manga" ? "The Sakura Archive" : "Echoes of the Last Library"}</h3><p>{format === "manga" ? "Romance · Fantasy" : "Fantasy · Adventure"}</p><div className="rp-chapters-list"><strong>Chapter list</strong>{readerPages.map((ch,i)=><button type="button" key={ch.name} className={page===i+1 ? "is-selected" : ""} onClick={() => changePage(i+1)}><span>{String(i+1).padStart(2,"0")}</span>{ch.name}</button>)}</div><small>All reading content is illustrative. Nothing is stored.</small></aside>
+            <aside className="rp-panel rp-chapter-aside"><span className="rp-eyebrow">CURRENT STORY</span><Cover book={format === "manga" ? books[5] : books[1]}/><h3>{format === "manga" ? "The Sakura Archive" : "Echoes of the Last Library"}</h3><p>{format === "manga" ? "Romance · Fantasy" : "Fantasy · Adventure"}</p><div className="rp-chapters-list"><strong>Chapter list</strong>{readerPages.map((ch,i)=><button type="button" key={ch.name} className={page===i+1 ? "is-selected" : ""} onClick={() => changePage(i+1)}><span>{String(format==="manga"?42+i:7+i).padStart(2,"0")}</span>{ch.name}</button>)}</div><small>All reading content is illustrative. Nothing is stored.</small></aside>
           </div>
         </>}
 
