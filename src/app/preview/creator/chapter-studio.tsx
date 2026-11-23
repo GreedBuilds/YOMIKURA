@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import {
   ArrowLeft, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight, CircleAlert,
-  Clock3, CloudUpload, Eye, FileCheck2, FilePlus2, FileText, FileUp, FolderOpen,
+  Clock3, CloudUpload, Eye, FileCheck2, FileText, FileUp, FolderOpen,
   Maximize2, MoreHorizontal, PenLine, Plus, Save, Search, Send, Trash2, Upload,
   X
 } from "lucide-react";
@@ -209,7 +209,7 @@ export default function ChapterStudio({story,onBack}:{story:StudioStory;onBack:(
         <p>{story.description}</p>
       </div>
       <div className="rcs-story-stats">
-        <div><BookOpen size={18}/><strong>{story.chapters}</strong><small>Listed chapters</small></div>
+        <div><BookOpen size={18}/><strong>{story.chapters}</strong><small>Published chapters</small></div>
         <div><Eye size={18}/><strong>{story.views.toLocaleString("en-US")}</strong><small>Example views</small></div>
         <div><FileText size={18}/><strong>{chapters.filter(ch=>ch.status==="Draft").length}</strong><small>Drafts here</small></div>
       </div>
