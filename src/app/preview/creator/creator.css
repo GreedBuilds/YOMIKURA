@@ -152,15 +152,27 @@
   display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
   isolation:isolate;position:relative;overflow:hidden;
   background:
-    radial-gradient(ellipse 58% 95% at 92% 42%,rgba(169,127,195,.15),transparent 76%),
-    linear-gradient(115deg,var(--ym-paper) 8%,var(--ym-panel) 100%);
+    radial-gradient(ellipse at 84% 45%,rgba(180,126,205,.15),transparent 61%),
+    linear-gradient(120deg,var(--ym-paper) 6%,var(--ym-panel) 100%);
 }
 :root[data-theme="dark"] .ym-role-preview.rp-creator .rc-note-panel{
   background:
-    radial-gradient(ellipse 60% 98% at 94% 42%,rgba(191,145,224,.18),transparent 77%),
-    linear-gradient(115deg,#241e2d 8%,#2c2335 100%);
+    radial-gradient(ellipse at 87% 44%,rgba(184,127,206,.17),transparent 64%),
+    linear-gradient(120deg,#241e2d 6%,#2a2134 100%);
 }
-.ym-role-preview.rp-creator .rc-note-panel::before{content:none}
+/* Quiet manga-inspired atmosphere: art lives inside the background only. */
+.ym-role-preview.rp-creator .rc-note-panel::before{
+  content:"";position:absolute;inset:0 0 0 37%;z-index:-1;pointer-events:none;
+  background:url("/art/auth-manga-single-spread.webp") 72% 46%/cover no-repeat;
+  opacity:.17;filter:saturate(.7) contrast(.85);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 38%,#000 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 38%,#000 100%);
+}
+:root[data-theme="dark"] .ym-role-preview.rp-creator .rc-note-panel::before{opacity:.28}
+@media(max-width:650px){
+  .ym-role-preview.rp-creator .rc-note-panel::before{left:43%;opacity:.13}
+  :root[data-theme="dark"] .ym-role-preview.rp-creator .rc-note-panel::before{opacity:.19}
+}
 .ym-role-preview.rp-creator .rc-note-symbol{margin:13px 0 1px;color:var(--ym-violet)}
 .ym-role-preview.rp-creator .rc-note-panel h3{font:800 clamp(24px,2.3vw,31px)/1.12 var(--ym-serif);margin:4px 0 12px}
 .ym-role-preview.rp-creator .rc-note-panel h3 em{color:var(--ym-violet)}
