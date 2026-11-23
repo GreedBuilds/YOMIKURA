@@ -833,14 +833,6 @@
 .ym-info-page--help-faq .ym-info-main{padding-bottom:clamp(44px,6vw,82px);}
 .ym-info-page--help-faq .ym-info-inner{max-width:1380px;}
 .ym-info-page--help-faq .ym-help-experience{position:relative;isolation:isolate;}
-.ym-info-page--help-faq .ym-help-experience::before,
-.ym-info-page--help-faq .ym-help-experience::after{
-  content:"";position:absolute;z-index:-1;pointer-events:none;
-  width:248px;height:284px;opacity:.83;
-  background:url("/art/help-faq-approved-blossoms.webp") center / contain no-repeat;
-}
-.ym-info-page--help-faq .ym-help-experience::before{top:225px;left:-150px;}
-.ym-info-page--help-faq .ym-help-experience::after{top:410px;right:-138px;transform:scaleX(-1);}
 .ym-info-page--help-faq .ym-help-hero{
   position:relative;isolation:isolate;overflow:hidden;
   min-height:454px;display:flex;flex-direction:column;justify-content:space-between;
@@ -1070,8 +1062,6 @@
   .ym-info-page--help-faq .ym-help-popular button{font-size:10px;padding:5px 9px;}
   .ym-info-page--help-faq .ym-help-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
   .ym-info-page--help-faq .ym-help-category-card{min-height:143px;padding:15px 11px;}
-  .ym-info-page--help-faq .ym-help-experience::before,
-  .ym-info-page--help-faq .ym-help-experience::after{opacity:.32;}
   .ym-info-page--help-faq .ym-help-group-toggle{padding:12px 15px;gap:12px;}
   .ym-info-page--help-faq .ym-help-group-label strong{font-size:15px;}
   .ym-info-page--help-faq .ym-help-group-body{padding:9px;}
