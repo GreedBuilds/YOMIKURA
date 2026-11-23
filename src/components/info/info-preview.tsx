@@ -1,51 +1,299 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BookOpenText, Sparkles } from "lucide-react";
+import {
+  ArrowLeft, ArrowRight, BookOpen, BookOpenText, BookMarked, Bookmark,
+  CheckCircle2, ChevronRight, Compass, FileText, Flower2, Heart,
+  HelpCircle, Layers3, LibraryBig, LockKeyhole, Mail, MessageCircle,
+  PenLine, Search, ShieldCheck, Sparkles, Sprout, Target, Users,
+  WandSparkles, Zap, Clock3, SlidersHorizontal, MonitorSmartphone,
+  Send, Star, ScrollText
+} from "lucide-react";
+import { BrandMark } from "@/components/brand-mark";
 import { CatalogHeader, CatalogFooter } from "@/components/catalog-navigation";
 
-type Section = {
-  slug: string;
-  title: string;
-  jp: string;
-  eyebrow: string;
-  heading: string;
-  body: string;
-  note: string;
-};
+type Section = { slug: string; title: string; jp: string; eyebrow: string; heading: string; body: string; note: string; };
 
-export function InfoPreview({ section }: { section: Section }) {
-  const [query, setQuery] = useState("");
-  return (
-    <div className="ym-home ym-info-page">
-      <CatalogHeader search={query} onSearchChange={setQuery}/>
-      <main className="ym-info-main">
-        <div className="ym-info-inner">
-          <nav className="ym-info-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Yomikura</Link><span aria-hidden="true">/</span><span aria-current="page">{section.title}</span>
-          </nav>
-          <section className="ym-info-hero" aria-labelledby="ym-info-title">
-            <div className="ym-info-hero-art" aria-hidden="true"/>
-            <div className="ym-info-copy">
-              <div className="ym-info-symbol"><BookOpenText size={22}/><Sparkles size={16}/></div>
-              <span className="ym-info-eyebrow">{section.eyebrow}</span>
-              <h1 id="ym-info-title">{section.title}<small lang="ja">{section.jp}</small></h1>
-              <h2>{section.heading}</h2>
-              <p>{section.body}</p>
-              <div className="ym-info-status" role="status">
-                <span className="ym-info-status-mark" aria-hidden="true"/>
-                <div><strong>Page in preparation</strong><span>{section.note}</span></div>
-              </div>
-              <div className="ym-info-actions">
-                <Link href="/" className="ym-info-home"><ArrowLeft size={16}/> Return to Yomikura</Link>
-                <Link href="/explore" className="ym-info-explore">Browse Titles <ArrowRight size={16}/></Link>
-              </div>
-            </div>
-          </section>
-        </div>
-      </main>
-      <CatalogFooter/>
+function SectionHeading({ label, title, subtitle, center=false }:{label?:string;title:string;subtitle?:string;center?:boolean}) {
+  return <div className={"ym-info-section-title"+(center?" is-centered":"")}>
+    {label&&<small>{label}</small>}<h2>{title}</h2>{subtitle&&<p>{subtitle}</p>}
+  </div>;
+}
+function Hero({section, subtitle, description, compact=false, children}:{section:Section;subtitle:string;description:string;compact?:boolean;children?:React.ReactNode}) {
+  return <header className={"ym-info-hero"+(compact?" ym-info-hero--compact":"")}>
+    <div className="ym-info-hero-art" aria-hidden="true"/>
+    <div className="ym-info-hero-ink" aria-hidden="true"/>
+    <div className="ym-info-hero-content">
+      <div className="ym-info-hero-mark"><BookOpenText size={21}/><Sparkles size={16}/></div>
+      <span className="ym-info-eyebrow">{section.eyebrow}</span>
+      <h1>{section.title}</h1>
+      <span className="ym-info-jp" lang="ja">{section.jp}</span>
+      <h2>{subtitle}</h2>
+      <p>{description}</p>
+      {children&&<div className="ym-info-hero-actions">{children}</div>}
     </div>
-  );
+  </header>;
+}
+function ExploreLink({children="Browse Titles"}:{children?:React.ReactNode}) {
+  return <Link href="/explore" className="ym-info-btn ym-info-btn--primary">{children}<ArrowRight size={17}/></Link>;
+}
+function StoryPage({section}:{section:Section}) {
+  const principles = [
+    {Icon:Layers3,title:"Clarity & Focus",description:"Organized layouts keep the reading experience simple and distraction-free."},
+    {Icon:Flower2,title:"Japanese Aesthetic",description:"A visual identity inspired by Japanese literature, sakura, and traditional atmospheres."},
+    {Icon:Users,title:"Reader-Centered",description:"Tools and navigation designed around what readers actually need."},
+    {Icon:Sprout,title:"Continuous Growth",description:"An evolving project shaped by testing, thoughtful design, and feedback."}
+  ];
+  return <>
+    <Hero section={section} subtitle="A reading space shaped by stories." description="Discover the story behind Yomikura, from its Filipino novel roots to a Japanese-inspired reading experience."/>
+    <section className="ym-info-story-intro ym-info-split">
+      <div className="ym-info-books-scene" aria-label="Illustration of Yomikura's literary identity" role="img">
+        <div className="ym-info-books-scene__glow"/>
+        <div className="ym-info-cover-book"><BrandMark size={90}/><span>YOMIKURA</span><small>読み蔵</small></div>
+        <div className="ym-info-book-stack"><i/><i/><i/></div>
+      </div>
+      <div className="ym-info-prose">
+        <SectionHeading title="What is Yomikura?"/>
+        <p><strong>Yomikura (読み蔵)</strong> is an evolving digital reading platform centered on manga and light novels, designed to make discovering and exploring stories feel calm, organized, and engaging.</p>
+        <p>Its Japanese-inspired identity combines expressive visual storytelling with readable layouts, thoughtful navigation, and a focused reading experience.</p>
+        <p>The project continues the central idea of its predecessor: bringing stories closer to readers.</p>
+      </div>
+    </section>
+    <section className="ym-info-purpose-grid" aria-label="Purpose and vision">
+      <article className="ym-info-feature-tile ym-info-feature-tile--landscape">
+        <Target size={31}/><div><h3>Our Purpose <small lang="ja">私たちの目的</small></h3>
+        <p>To create an accessible, organized reading space where people can discover manga and light novels, enjoy each chapter, and find their next favorite story.</p></div>
+      </article>
+      <article className="ym-info-feature-tile ym-info-feature-tile--landscape">
+        <Sprout size={31}/><div><h3>Our Vision <small lang="ja">私たちのビジョン</small></h3>
+        <p>To develop a welcoming digital home that connects readers, creators, genres, and stories through an intuitive, cohesive platform.</p></div>
+      </article>
+    </section>
+    <section className="ym-info-origin ym-info-split">
+      <div className="ym-info-origin-art" aria-hidden="true"><span>NovelaArchive</span><i/><strong>Yomikura 読み蔵</strong></div>
+      <div className="ym-info-prose">
+        <SectionHeading label="FROM FILIPINO NOVELS TO JAPANESE STORYTELLING" title="The Origin of Yomikura"/>
+        <p>Yomikura began as <strong>NovelaArchive</strong>, an earlier platform concept focused primarily on Filipino novels. Its goal was to give readers an organized place to discover literary works.</p>
+        <p>As the project evolved, its focus shifted toward <strong>Japanese-inspired manga and light novels</strong>. The transition brought a new name, a distinct visual identity, and a more immersive reading interface.</p>
+        <p>The content focus changed, but the original intention remained: build a space where stories are easy to discover, follow, and enjoy.</p>
+        <div className="ym-info-origin-timeline"><span>NovelaArchive <small>Filipino novels</small></span><ChevronRight size={19}/><span>Yomikura <small>Manga & light novels</small></span></div>
+      </div>
+    </section>
+    <section className="ym-info-philosophy">
+      <SectionHeading center title="Our Design Philosophy" subtitle="The principles that shape Yomikura's reading experience."/>
+      <div className="ym-info-four-grid">{principles.map(({Icon,title,description})=><article className="ym-info-feature-tile ym-info-feature-tile--center" key={title}><Icon size={28}/><h3>{title}</h3><p>{description}</p></article>)}</div>
+    </section>
+    <section className="ym-info-story-cta">
+      <h2>A Home for Readers</h2>
+      <p>From NovelaArchive's beginnings to Yomikura's next chapter, the goal remains the same: to make room for stories worth reading.</p>
+      <div className="ym-info-cta-actions"><ExploreLink/><Link href="/info/platform-overview" className="ym-info-btn ym-info-btn--outline">Explore the Platform <ArrowRight size={16}/></Link></div>
+    </section>
+  </>;
+}
+function PlatformPage({section}:{section:Section}) {
+  const features=[
+    {Icon:BookOpen,title:"Read Manga & Light Novels",body:"Dedicated layouts and chapter navigation support a focused reading experience."},
+    {Icon:Compass,title:"Discover New Titles",body:"Explore sample titles by genre, latest chapters, and curated selections."},
+    {Icon:LibraryBig,title:"Organize Your Library",body:"A planned personal library for saving stories and keeping reading progress in one place."},
+    {Icon:Sparkles,title:"Creator Workspaces",body:"Author and publishing interfaces are being designed to help creators manage works."}
+  ];
+  const steps=[
+    {n:"01",title:"Explore",description:"Browse titles, categories, and featured stories."},
+    {n:"02",title:"Choose",description:"Select a work and view its available chapters."},
+    {n:"03",title:"Read",description:"Enjoy the dedicated manga or novel reader."},
+    {n:"04",title:"Organize",description:"Use future library features to follow your reading."}
+  ];
+  return <>
+    <Hero section={section} subtitle="Discover, read, and organize stories you love." description="Yomikura brings manga and light novels together with thoughtful discovery, comfortable reading layouts, and library tools designed for the next stage of the platform.">
+      <ExploreLink/><a href="#how-it-works" className="ym-info-btn ym-info-btn--outline">How It Works <ArrowRight size={16}/></a>
+    </Hero>
+    <section className="ym-info-platform-features">
+      <SectionHeading center label="PLATFORM FEATURES" title="What Yomikura Offers" subtitle="A clear, cohesive reading experience — from discovery to the final page."/>
+      <div className="ym-info-four-grid">{features.map(({Icon,title,body})=><article className="ym-info-feature-tile ym-info-feature-tile--platform" key={title}><Icon size={27}/><h3>{title}</h3><p>{body}</p></article>)}</div>
+    </section>
+    <section className="ym-info-platform-showcase ym-info-split">
+      <div className="ym-info-prose">
+        <SectionHeading label="THE READING EXPERIENCE" title="A Comfortable Way to Read"/>
+        <p>Reading is at the center of Yomikura's design. The manga reader focuses on artwork, intuitive chapter selection, and viewing controls; the light novel interface emphasizes clear, readable text.</p>
+        <ul className="ym-info-check-list">
+          <li><CheckCircle2 size={17}/> Focused, distraction-conscious interface</li>
+          <li><CheckCircle2 size={17}/> Clear chapter navigation</li>
+          <li><CheckCircle2 size={17}/> Zoom controls for manga previews</li>
+          <li><CheckCircle2 size={17}/> Consistent desktop and mobile layouts</li>
+        </ul>
+      </div>
+      <div className="ym-info-reader-mock">
+        <div className="ym-info-reader-mock__top"><BookOpenText size={14}/><b>The Sakura Archive</b><span>Chapter 42</span><MonitorSmartphone size={15}/></div>
+        <img src="/art/auth-manga-single-spread.webp" alt="Sample Yomikura manga art shown inside a reader interface"/>
+        <div className="ym-info-reader-mock__bottom"><span>Previous chapter</span><b>Chapter 42</b><span>Next chapter</span></div>
+      </div>
+    </section>
+    <section className="ym-info-platform-showcase ym-info-split ym-info-platform-showcase--reverse">
+      <div className="ym-info-library-mock" aria-label="Illustration of the planned personal library">
+        <div className="ym-info-library-side"><b>My Library</b><span>Reading</span><span>Favorites</span><span>Bookmarks</span></div>
+        <div className="ym-info-library-shelf"><strong>Continue Reading</strong><div><i/><i/><i/></div><small>Your stories, organized in one space.</small></div>
+      </div>
+      <div className="ym-info-prose">
+        <SectionHeading label="DISCOVERY & ORGANIZATION" title="Find, Keep, and Continue"/>
+        <p>Genres, search, and the latest chapter feed make it easier to find something new. Library and progress-tracking interfaces are designed to make returning to stories effortless.</p>
+        <ul className="ym-info-check-list">
+          <li><CheckCircle2 size={17}/> Discover stories by category</li>
+          <li><CheckCircle2 size={17}/> Collect favorites in a personal library</li>
+          <li><CheckCircle2 size={17}/> Follow chapter and reading progress</li>
+          <li><CheckCircle2 size={17}/> Continue from where you left off</li>
+        </ul>
+        <small className="ym-info-inline-note">Library persistence and account services are planned, not yet live.</small>
+      </div>
+    </section>
+    <section className="ym-info-platform-steps" id="how-it-works">
+      <SectionHeading center title="How Yomikura Works" subtitle="Four simple stages of the intended reading journey."/>
+      <div className="ym-info-steps-grid">{steps.map(step=><article key={step.n} className="ym-info-step"><span>{step.n}</span><div><h3>{step.title}</h3><p>{step.description}</p></div></article>)}</div>
+    </section>
+    <section className="ym-info-story-cta">
+      <h2>Start Your Yomikura Journey</h2>
+      <p>Explore the current showcase and discover the reading experience taking shape.</p>
+      <div className="ym-info-cta-actions"><ExploreLink/></div>
+    </section>
+  </>;
+}
+const inquiryCategories=[
+  {Icon:BookOpen,title:"Account & Access",body:"Questions about planned accounts, sign-in, and profile features."},
+  {Icon:Layers3,title:"Content & Titles",body:"Questions about manga, light novels, and chapter showcases."},
+  {Icon:Sparkles,title:"Feedback & Suggestions",body:"Ideas for improving discovery, reading, or visual design."},
+  {Icon:SlidersHorizontal,title:"Technical Concerns",body:"Report layout problems, navigation issues, or accessibility concerns."},
+  {Icon:ShieldCheck,title:"Policies & Guidelines",body:"Questions about future platform policies and creator guidelines."},
+  {Icon:MessageCircle,title:"Other Inquiries",body:"General questions that do not fit another category."}
+];
+function InquiriesPage({section}:{section:Section}) {
+  const [kind,setKind]=useState("");
+  const [message,setMessage]=useState("");
+  const [showPreview,setShowPreview]=useState(false);
+  return <>
+    <Hero section={section} subtitle="Questions, suggestions, and platform feedback." description="Find the right inquiry category and prepare feedback about Yomikura's interfaces and planned services." compact/>
+    <div className="ym-info-inquiry-layout">
+      <div>
+        <SectionHeading title="Inquiry Categories" subtitle="Choose the area that best matches your question or suggestion."/>
+        <div className="ym-info-inquiry-categories">{inquiryCategories.map(({Icon,title,body})=><article key={title} className="ym-info-feature-tile"><Icon size={26}/><div><h3>{title}</h3><p>{body}</p></div></article>)}</div>
+        <div className="ym-info-inquiry-extras">
+          <article className="ym-info-feature-tile"><Mail size={27}/><div><h3>Official Contact</h3><p>A verified public email or contact channel has not yet been released. We won't display an unverified address.</p></div></article>
+          <article className="ym-info-feature-tile"><Clock3 size={27}/><div><h3>Response Expectations</h3><p>Response times and support schedules will be announced when a contact service is available.</p></div></article>
+        </div>
+      </div>
+      <section className="ym-info-inquiry-form" aria-labelledby="inquiry-heading">
+        <div className="ym-info-form-heading"><Send size={29}/><div><h2 id="inquiry-heading">Prepare an Inquiry</h2><p>Local preview only — nothing is submitted or stored online.</p></div></div>
+        <label htmlFor="ym-inquiry-category">Inquiry type</label>
+        <select id="ym-inquiry-category" value={kind} onChange={e=>{setKind(e.target.value);setShowPreview(false);}}>
+          <option value="">Select an inquiry category</option>
+          {inquiryCategories.map(x=><option key={x.title}>{x.title}</option>)}
+        </select>
+        <label htmlFor="ym-inquiry-message">Message draft</label>
+        <textarea id="ym-inquiry-message" rows={7} value={message} maxLength={1600} onChange={e=>{setMessage(e.target.value);setShowPreview(false);}} placeholder="Describe your question or feedback without including sensitive information."/>
+        <button type="button" className="ym-info-btn ym-info-btn--primary ym-info-preview-btn" disabled={!kind||!message.trim()} onClick={()=>setShowPreview(true)}>Preview Inquiry <ArrowRight size={16}/></button>
+        {showPreview&&<div className="ym-info-inquiry-preview" role="status"><strong>{kind}</strong><p>{message}</p><small>Preview only. Your message was not sent.</small></div>}
+        <p className="ym-info-form-disclaimer"><LockKeyhole size={16}/> No backend inquiry service is connected. This form is for reviewing the interface and preparing a draft, not contacting Yomikura.</p>
+      </section>
+    </div>
+  </>;
+}
+const faqs=[
+ {category:"Account Guidance",Icon:Users,caption:"Account availability and profile features.",items:[
+  ["Can I create a Yomikura account?","Registration and login interfaces exist as design previews. Fully connected account services are not yet available."],
+  ["How do I reset my password?","Password recovery screens are in the interface preview, but live account recovery is not yet connected to a user database."],
+  ["Will I have a personal library?","The planned library is intended to store favorites and reading progress once account persistence is implemented."]]},
+ {category:"Reading Guidance",Icon:BookOpen,caption:"Reading manga, novels, and changing chapters.",items:[
+  ["How do I open a manga chapter?","Open the Reader preview and use the chapter selector or bottom navigation to move between available sample chapters."],
+  ["Can I adjust the manga view?","The manga reader preview offers a fullscreen layout and zoom controls, within the configured viewing range."],
+  ["Can I read light novels?","Yomikura includes a light novel reading preview with text-first chapter presentation."]]},
+ {category:"Finding Books",Icon:Search,caption:"Explore titles, categories, and recent chapters.",items:[
+  ["Where can I find titles?","Browse the Explore catalog, Genres & Categories, and Latest Chapters pages."],
+  ["Are all showcase titles published books?","No. Some titles and artwork are fictional or original showcase content used to demonstrate the interface."]]},
+ {category:"Library & Saving",Icon:Bookmark,caption:"Organizing titles and reading progress.",items:[
+  ["Can I save favorites today?","The saved-library experience is demonstrated in the UI, but permanent account-based saving is not yet connected."],
+  ["Will my reading progress sync across devices?","Cross-device synchronization is a possible future platform feature; it is not active in the current preview."]]},
+ {category:"Navigation",Icon:Compass,caption:"Using Yomikura on desktop and mobile.",items:[
+  ["Is Yomikura responsive?","The design supports desktop and mobile layouts, with ongoing interface testing and refinement."],
+  ["How do I return to the homepage?","Use the Yomikura logo in the header or the Return to Yomikura link on informational pages."]]},
+ {category:"Troubleshooting",Icon:SlidersHorizontal,caption:"Preview limitations and interface feedback.",items:[
+  ["Why doesn't a feature save my changes?","Yomikura's current environment is a design preview. Features that require a backend may not persist data."],
+  ["Where can I report a design issue?","Visit General Inquiries for the available inquiry categories. An official submission channel has not yet launched."]]}
+];
+function HelpPage({section}:{section:Section}) {
+  const [term,setTerm]=useState("");
+  const filtered=useMemo(()=>faqs.map(g=>({...g,items:g.items.filter(([q,a])=>[q,a,g.category].join(" ").toLowerCase().includes(term.toLowerCase()))})).filter(g=>g.items.length),[term]);
+  return <>
+    <Hero section={section} subtitle="Find answers, get guidance, and explore the platform." description="Browse common questions about the current reading preview and the features Yomikura is developing.">
+      <a href="#questions" className="ym-info-btn ym-info-btn--primary">Browse FAQs <ArrowRight size={16}/></a>
+    </Hero>
+    <div className="ym-info-help-search"><Search size={19}/><input aria-label="Search help questions" type="search" placeholder="Search help topics, questions, or keywords…" value={term} onChange={e=>setTerm(e.target.value)}/><span>{filtered.reduce((n,g)=>n+g.items.length,0)} answers</span></div>
+    <div className="ym-info-help-topics">{faqs.map(g=><a href="#questions" onClick={()=>setTerm(g.category)} key={g.category}><g.Icon size={24}/><strong>{g.category}</strong><small>{g.caption}</small></a>)}</div>
+    <section id="questions" className="ym-info-faq-section">
+      <SectionHeading center label="FREQUENTLY ASKED QUESTIONS" title="Common Questions" subtitle="Straightforward answers based on Yomikura's current preview and planned capabilities."/>
+      <div className="ym-info-faq-groups">{filtered.map(g=><section className="ym-info-faq-group" key={g.category}>
+        <h3><g.Icon size={22}/>{g.category}</h3>
+        {g.items.map(([q,a])=><details key={q}><summary>{q}<span>+</span></summary><p>{a}</p></details>)}
+      </section>)}
+      {filtered.length===0&&<div className="ym-info-empty">No matching questions. Try another keyword.</div>}</div>
+    </section>
+    <div className="ym-info-help-cta"><HelpCircle size={29}/><div><h3>Still need guidance?</h3><p>Browse the inquiry categories and information about future support channels.</p></div><Link href="/info/general-inquiries" className="ym-info-btn ym-info-btn--outline">General Inquiries <ArrowRight size={16}/></Link></div>
+  </>;
+}
+const privacy=[
+ ["Purpose of This Page","This document outlines the subjects an official Yomikura privacy policy will need to address. The platform is still in development, so this is a design-stage draft rather than an operative notice."],
+ ["Information Categories","Future account, reading, inquiry, and technical features may process different information. The final policy must identify each category that the actual system collects; none is confirmed by this draft."],
+ ["Reasons for Processing","An eventual privacy notice will explain the purposes for processing information, such as operating accounts, providing features, responding to inquiries, and maintaining security where those functions exist."],
+ ["Cookies & Analytics","The platform's actual cookie, hosting, and analytics configurations must be audited before any statements about data collection, tracking, or user choices can be published."],
+ ["Service Providers","If third-party providers process information, their roles and any applicable disclosures must be accurately documented when the services are established."],
+ ["Storage & Retention","The official policy should describe retention periods and deletion practices based on actual operational requirements, rather than promising unimplemented controls."],
+ ["Your Rights & Choices","An official privacy notice will explain applicable rights and how visitors can make authorized privacy requests, subject to relevant laws and the platform's real processes."],
+ ["Security Practices","Security explanations must reflect safeguards actually implemented and verified in the deployed system."],
+ ["Policy Updates","When a finalized policy exists, it should carry an effective date and explain how meaningful revisions are communicated."],
+ ["Privacy Inquiries","An official privacy contact method will be published after it has been verified and configured. The General Inquiries page currently provides development-stage information."]
+];
+const terms=[
+ ["Introduction","This is a working outline for Yomikura's eventual platform terms, not a current binding agreement."],
+ ["Service Scope","The future terms will describe which reading, account, library, creator, and publishing features are actually offered to the public."],
+ ["Accounts & Access","Registration requirements, account security, and recovery responsibilities will be defined when connected account services are ready."],
+ ["Acceptable Use","The final rules should address misuse, unauthorized access, disruption, abuse, and infringement in terms appropriate to the deployed platform."],
+ ["Creative Works & Rights","The finalized agreement must clearly distinguish Yomikura's own materials from stories and artwork owned by authors or other rights holders."],
+ ["Content & Publishing","Submission conditions, creator responsibilities, review procedures, and content moderation need to match implemented publishing workflows."],
+ ["Features & Availability","Platform maintenance, interruptions, feature changes, and the availability of third-party content will need accurate operational descriptions."],
+ ["Disclaimers","Any disclaimers must accurately reflect the services offered and comply with applicable legal requirements."],
+ ["Limitations of Liability","Any liability provisions must be drafted and reviewed for the jurisdiction and type of service involved."],
+ ["Account Restrictions","An eventual public policy should explain the conditions and processes for restricting or ending access to operational accounts."],
+ ["Updates & Governing Terms","The final document will specify its effective date, changes process, applicable jurisdiction, and relevant dispute procedures."],
+ ["Contact & Questions","Verified operator information and an official contact channel will accompany the published terms."]
+];
+function PolicyPage({section,kind}:{section:Section;kind:"privacy"|"terms"}) {
+  const isPrivacy=kind==="privacy", data=isPrivacy?privacy:terms;
+  const icon=isPrivacy?<ShieldCheck size={25}/>:<ScrollText size={25}/>;
+  return <>
+    <Hero section={section} compact subtitle={isPrivacy?"Understanding privacy and transparency.":"A framework for responsible platform use."} description={isPrivacy?"This structured page explains which privacy subjects require verified documentation before Yomikura launches.":"This structured page identifies the topics Yomikura's official platform terms will address once services are finalized."}/>
+    <div className="ym-info-policy-status"><FileText size={19}/><strong>Design draft — not in effect</strong><span>{isPrivacy?"This is not an official privacy notice. Actual data handling must be verified before publication.":"This is not a binding agreement. Official terms require operational and legal review before publication."}</span></div>
+    <div className="ym-info-policy-layout">
+      <aside className="ym-info-policy-toc" aria-label={section.title+" contents"}><h2><BookMarked size={20}/> Table of Contents</h2><nav>
+        {data.map(([title],i)=><a key={title} href={"#policy-"+(i+1)}><span>{String(i+1).padStart(2,"0")}</span>{title}</a>)}
+      </nav><div className="ym-info-toc-art" aria-hidden="true"/></aside>
+      <article className="ym-info-policy-article">{data.map(([title,body],i)=><section className="ym-info-policy-item" id={"policy-"+(i+1)} key={title}>
+        <div className="ym-info-policy-number">{String(i+1).padStart(2,"0")}</div>
+        <div><h2>{title}</h2><p>{body}</p></div>
+      </section>)}
+      <div className="ym-info-policy-footer">{icon}<span>Document status: Design-stage draft. No official effective date has been assigned.</span><Link href="/info/general-inquiries">General Inquiries <ArrowRight size={15}/></Link></div>
+      </article>
+    </div>
+  </>;
+}
+export function InfoPreview({section}:{section:Section}) {
+  const [query,setQuery]=useState("");
+  return <div className="ym-home ym-info-page"><CatalogHeader search={query} onSearchChange={setQuery}/>
+    <main className="ym-info-main"><div className="ym-info-inner">
+      <nav className="ym-info-breadcrumb" aria-label="Breadcrumb"><Link href="/">Yomikura</Link><span>/</span><span aria-current="page">{section.title}</span></nav>
+      {section.slug==="our-story"?<StoryPage section={section}/>:
+       section.slug==="platform-overview"?<PlatformPage section={section}/>:
+       section.slug==="general-inquiries"?<InquiriesPage section={section}/>:
+       section.slug==="help-faq"?<HelpPage section={section}/>:
+       section.slug==="privacy-policy"?<PolicyPage section={section} kind="privacy"/>:
+       section.slug==="terms-of-service"?<PolicyPage section={section} kind="terms"/>:null}
+    </div></main><CatalogFooter/>
+  </div>;
 }
