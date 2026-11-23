@@ -1,0 +1,26 @@
+{
+  "name": "YOMIKURA QA — Next.js",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postCreateCommand": "npm install --no-audit --no-fund && (bash scripts/setup-graphify.sh || echo '[YOMIKURA] Optional Graphify setup was incomplete. The Next.js preview is still available; rerun the script when needed.')",
+  "postAttachCommand": {
+    "yomikura-dev-server": "bash scripts/ensure-dev-server.sh"
+  },
+  "forwardPorts": [
+    3000
+  ],
+  "portsAttributes": {
+    "3000": {
+      "label": "YOMIKURA — UI QA",
+      "onAutoForward": "openPreview",
+      "visibility": "private"
+    }
+  },
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "src/app/page.tsx",
+        "docs/QA_PREVIEW.md"
+      ]
+    }
+  }
+}

@@ -1,0 +1,191 @@
+/*
+ * YOMIKURA clickable-element audit — QA-018
+ * Homepage links/cards receive restrained, local manga ink hover/focus.
+ * Real upstream Sakuga VFX elements remain where physically appropriate:
+ * main CTA, featured arrows, search input, format tabs, rating and toast.
+ *
+ * DO NOT replace links with <sakuga-button>: nested links/buttons are invalid
+ * and the full-canvas particles would collide in the compact navigation.
+ */
+
+/* A calm, readable response on every existing interactive surface. */
+.ym-home :is(a, button, sakuga-button, sakuga-input, sakuga-tabs, sakuga-rating) {
+  -webkit-tap-highlight-color: transparent;
+}
+.ym-home :is(a,button):focus-visible {
+  outline: 2px solid var(--ym-violet) !important;
+  outline-offset: 3px !important;
+}
+.ym-home .ym-navlinks > a:not(.ym-nav-selected),
+.ym-home .ym-footer-col a,
+.ym-home .ym-section-more {
+  background-image: linear-gradient(90deg, var(--ym-violet), var(--ym-pink));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 2px;
+  transition: color .18s ease, background-size .23s ease, transform .18s ease;
+}
+.ym-home .ym-navlinks > a:not(.ym-nav-selected):hover,
+.ym-home .ym-navlinks > a:not(.ym-nav-selected):focus-visible,
+.ym-home .ym-footer-col a:hover,
+.ym-home .ym-footer-col a:focus-visible,
+.ym-home .ym-section-more:hover,
+.ym-home .ym-section-more:focus-visible { background-size: 100% 2px; }
+
+/* Active state is a quiet ink panel; no duplicate heavy underline. */
+.ym-home .ym-navlinks > a.ym-nav-selected {
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ym-violet) 32%, transparent);
+}
+.ym-home .ym-brand,
+.ym-home .ym-user,
+.ym-home .ym-theme,
+.ym-home .ym-mobile-menu {
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease, transform .18s ease;
+}
+.ym-home .ym-brand:hover { color: var(--ym-violet); }
+.ym-home .ym-user:hover { background: var(--ym-panel); border-color: var(--ym-pink); }
+.ym-home .ym-mobile-menu:hover { background: var(--ym-wash); color: var(--ym-violet); }
+
+/* Hero: native Sakuga primary and secondary buttons remain distinct.
+   Link-styled secondary CTA must not inherit a full-screen impact effect. */
+.ym-home .ym-hero-actions .ym-btn-secondary {
+  transition: background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.ym-home .ym-hero-actions .ym-btn-secondary:hover,
+.ym-home .ym-hero-actions .ym-btn-secondary:focus-visible {
+  border-color: var(--ym-violet);
+  background: var(--ym-wash);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--ym-violet) 15%, transparent);
+}
+.ym-home .ym-hero-indicators button {
+  transition: background .18s ease;
+}
+.ym-home .ym-hero-indicators button:hover,
+.ym-home .ym-hero-indicators button:focus-visible {
+  background: var(--ym-wash);
+}
+
+/* Genres: brush-stroke glimmer remains inside the category card, never on top
+   of another button or outside its layout boundary. */
+.ym-home .ym-category {
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.ym-home .ym-category::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-28%);
+  background: repeating-linear-gradient(151deg,
+    transparent 0 18px,
+    color-mix(in srgb, var(--ym-violet) 14%, transparent) 19px 20px,
+    transparent 21px 37px);
+  transition: opacity .2s ease, transform .25s ease;
+}
+.ym-home .ym-category:hover::before,
+.ym-home .ym-category:focus-visible::before,
+.ym-home .ym-category.is-active::before {
+  opacity: .65;
+  transform: translateX(0);
+}
+.ym-home .ym-category::after { pointer-events: none; }
+.ym-home .ym-category:hover,
+.ym-home .ym-category:focus-visible {
+  border-color: var(--ym-violet);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--ym-violet) 15%, transparent);
+}
+.ym-home .ym-category.is-active {
+  background: color-mix(in srgb, var(--ym-panel) 73%, var(--ym-pink));
+}
+
+/* Story cards and chapter links are navigation; avoid nested animated buttons.
+   Only their own card border and artwork respond — not neighboring cards. */
+.ym-home .ym-title-card {
+  isolation: isolate;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.ym-home .ym-title-card:hover,
+.ym-home .ym-title-card:focus-visible {
+  border-color: var(--ym-violet);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--ym-ink) 17%, transparent);
+  transform: translateY(-3px);
+}
+.ym-home .ym-title-card .ym-cover {
+  transition: filter .2s ease;
+}
+.ym-home .ym-title-card:hover .ym-cover,
+.ym-home .ym-title-card:focus-visible .ym-cover { filter: saturate(1.08) brightness(1.04); }
+.ym-home .ym-reading-item,
+.ym-home .ym-update-item {
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .18s ease;
+}
+.ym-home .ym-reading-item:hover,
+.ym-home .ym-reading-item:focus-visible {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--ym-panel) 87%, var(--ym-pink));
+  border-color: var(--ym-violet);
+}
+.ym-home .ym-update-item:hover,
+.ym-home .ym-update-item:focus-visible {
+  background: var(--ym-wash);
+  border-radius: 8px;
+}
+.ym-home .ym-update-item:hover strong { color: var(--ym-violet); }
+
+/* Small actions: no huge impact text near chapter metadata or search. */
+.ym-home .ym-filter-summary button {
+  cursor: pointer;
+  border: 1px solid var(--ym-line-strong);
+  border-radius: 7px;
+  padding: 4px 9px;
+  background: var(--ym-panel);
+  color: var(--ym-violet);
+  font-size: 12px;
+  font-weight: 750;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.ym-home .ym-filter-summary button:hover,
+.ym-home .ym-filter-summary button:focus-visible {
+  border-color: var(--ym-violet);
+  background: var(--ym-wash);
+}
+.ym-home .ym-format-fallback button:hover,
+.ym-home .ym-rating-fallback button:hover {
+  background: var(--ym-wash);
+  border-color: var(--ym-violet);
+}
+.ym-home .ym-community .ym-btn {
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.ym-home .ym-community .ym-btn:hover,
+.ym-home .ym-community .ym-btn:focus-visible {
+  background: color-mix(in srgb, var(--ym-pink) 85%, var(--ym-panel));
+  box-shadow: 0 4px 0 var(--ym-wash);
+}
+
+/* Footer links and buttons have visible keyboard feedback without spilling
+   animated particles over other columns or below the viewport. */
+.ym-home .ym-footer-col a {
+  display: inline-block;
+  max-width: 100%;
+  background-position: 0 calc(100% - 1px);
+  padding-bottom: 2px;
+  text-decoration: none !important;
+}
+.ym-home .ym-footer-col a:hover,
+.ym-home .ym-footer-col a:focus-visible { color: var(--ym-violet); }
+
+/* Reduced motion is a requirement, not optional decoration. */
+@media (prefers-reduced-motion: reduce) {
+  .ym-home :is(a,button),
+  .ym-home .ym-category::before,
+  .ym-home .ym-title-card .ym-cover {
+    transition: none !important;
+    transform: none !important;
+  }
+}

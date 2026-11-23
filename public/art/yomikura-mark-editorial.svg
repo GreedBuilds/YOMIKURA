@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Yomikura open book and sakura mark">
+  <defs>
+    <linearGradient id="leftPage" x1="8" y1="48" x2="57" y2="101" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F9EAF1"/>
+      <stop offset="1" stop-color="#CAA8D0"/>
+    </linearGradient>
+    <linearGradient id="rightPage" x1="72" y1="53" x2="114" y2="105" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4DCEB"/>
+      <stop offset="1" stop-color="#BA94C7"/>
+    </linearGradient>
+    <linearGradient id="sakura" x1="80" y1="9" x2="103" y2="47" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1C6DA"/>
+      <stop offset="1" stop-color="#C88EAF"/>
+    </linearGradient>
+  </defs>
+  <path d="M20 37 C33 29 47 27 64 34" stroke="#AE83B8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M24 36 C37 31 49 31 57 33" stroke="#E3B9DA" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M10 53 Q30 47 63 63 Q92 47 117 53 L115 111 Q89 104 63 118 Q36 104 11 111 Z" fill="#9272A2" stroke="#563957" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M12 51 Q35 45 63 61 Q90 46 116 51 L115 106 Q89 98 63 112 Q38 99 12 106 Z" fill="#E8C6E0" stroke="#674A72" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M16 48 Q38 42 63 57 L63 108 Q38 95 16 102 Z" fill="url(#leftPage)" stroke="#634765" stroke-width="3.8" stroke-linejoin="round"/>
+  <path d="M63 57 Q89 42 112 48 L112 102 Q87 95 63 108 Z" fill="url(#rightPage)" stroke="#634765" stroke-width="3.8" stroke-linejoin="round"/>
+  <path d="M63 58 V108" stroke="#644A73" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M28 64 Q41 64 51 71 M28 78 Q41 78 51 85" stroke="#A47CB0" stroke-width="4.3" stroke-linecap="round"/>
+  <path d="M76 71 Q88 64 100 64 M76 85 Q88 78 100 78" stroke="#A47CB0" stroke-width="4.3" stroke-linecap="round"/>
+  <path d="M15 110 Q65 124 112 107" stroke="#D69ABB" stroke-width="4" stroke-linecap="round"/>
+  <g fill="url(#sakura)" stroke="#654563" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M88 28 C80 22 79 13 87 6 Q93 12 92 21 Z"/>
+    <path d="M88 28 C83 18 73 17 68 23 Q72 32 82 34 Z"/>
+    <path d="M88 28 C77 30 75 39 81 45 Q90 44 93 34 Z"/>
+    <path d="M88 28 C89 39 98 45 105 39 Q105 29 96 26 Z"/>
+    <path d="M88 28 C99 32 108 25 107 17 Q98 14 91 21 Z"/>
+  </g>
+  <circle cx="88" cy="28" r="5.3" fill="#6D4A70"/>
+  <circle cx="88" cy="28" r="2.4" fill="#FAE8EF"/>
+</svg>

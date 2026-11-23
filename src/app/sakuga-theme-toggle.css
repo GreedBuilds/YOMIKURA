@@ -1,0 +1,157 @@
+/*
+ * YOMIKURA x official Sakuga VFX toggle.
+ * The upstream switch is 108x54 and its painted frame rises 89px above it.
+ * Render the real original custom element scaled inside a bounded header slot
+ * to prevent its canvas from covering adjacent search/navigation controls.
+ */
+.ym-sakuga-theme-control {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  flex: 0 0 90px;
+  width: 90px !important;
+  min-width: 90px !important;
+  max-width: 90px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 4px !important;
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  cursor: default !important;
+  transform: none !important;
+  overflow: visible !important;
+  border-radius: 999px;
+}
+.ym-sakuga-theme-control:hover {
+  transform: none !important;
+}
+/* Compact, mode-aware icon: moon = active Sumi Dark; sun = active Washi Light.
+ * The original Sakuga switch still provides the accessible role and label. */
+.ym-sakuga-theme-control .ym-theme-state-icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 20px;
+  pointer-events: none;
+  color: var(--ym-violet, var(--violet-deep, #8e639e));
+}
+:root[data-theme="dark"] .ym-sakuga-theme-control .ym-theme-state-icon {
+  color: #dab1e6;
+}
+.ym-sakuga-theme-control .ym-sakuga-toggle-stage {
+  position: relative;
+  display: block;
+  width: 57px;
+  height: 38px;
+  flex: 0 0 57px;
+  align-self: center;
+  clip-path: inset(-10px -10px -9px -10px);
+}
+.ym-sakuga-theme-control .ym-sakuga-toggle-native {
+  display: block;
+  position: absolute;
+  top: 5px;
+  left: 2px;
+  width: 108px;
+  height: 54px;
+  margin: 0 !important;
+  transform: scale(.49);
+  transform-origin: top left;
+  --sk-ink: var(--ym-ink, var(--ink));
+  --sk-acc: var(--ym-pink, var(--rose));
+  -webkit-tap-highlight-color: transparent;
+  /*
+   * The painted sprite is blue by design and does not honor --sk-*.
+   * Filter the actual native element so the ORIGINAL 43-frame animation
+   * shifts into Yomikura's plum/lavender palette in both themes.
+   */
+  filter: hue-rotate(68deg) saturate(.72) contrast(1.04);
+}
+.ym-sakuga-theme-control .ym-sakuga-toggle-native:not(:defined) {
+  display: none;
+}
+:root[data-theme="dark"] .ym-sakuga-theme-control .ym-sakuga-toggle-native {
+  filter: hue-rotate(68deg) saturate(.86) brightness(1.07) contrast(1.04);
+}
+:root:not([data-theme="dark"]) .ym-sakuga-theme-control .ym-sakuga-toggle-native {
+  filter: hue-rotate(68deg) saturate(.64) brightness(.99) contrast(1.03);
+}
+.ym-sakuga-theme-control .ym-sakuga-toggle-fallback {
+  position: absolute;
+  left: 2px;
+  top: 5px;
+  width: 53px;
+  height: 27px;
+  border: 2px solid #9d73a7;
+  border-radius: 999px;
+  padding: 0;
+  background: #eddaed;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(150, 130, 167, .16);
+  transition: background .2s ease;
+}
+.ym-sakuga-theme-control .ym-sakuga-toggle-fallback::before {
+  content: "";
+  display: block;
+  width: 21px;
+  height: 21px;
+  margin: 1px;
+  border: 1px solid #755a86;
+  border-radius: 50%;
+  background: #fffafc;
+  box-shadow: 1px 1px 2px rgba(71, 40, 100, .25);
+  transition: transform .2s ease;
+}
+.ym-sakuga-theme-control .ym-sakuga-toggle-fallback[aria-checked="true"] {
+  background: #b58ac0;
+}
+.ym-sakuga-theme-control .ym-sakuga-toggle-fallback[aria-checked="true"]::before {
+  transform: translateX(25px);
+}
+.ym-sakuga-theme-control .ym-sakuga-toggle-native:defined + .ym-sakuga-toggle-fallback {
+  display: none;
+}
+.ym-sakuga-theme-control .ym-sakuga-toggle-fallback:focus-visible,
+.ym-sakuga-theme-control .ym-sakuga-toggle-native:focus-visible {
+  outline: 2px solid var(--ym-violet, var(--violet-deep));
+  outline-offset: 3px;
+}
+.ym-home .ym-theme.ym-sakuga-theme-control {
+  color: var(--ym-violet) !important;
+  background: var(--ym-panel) !important;
+  border: 1px solid var(--ym-line-strong) !important;
+}
+.site-page .theme-button.ym-sakuga-theme-control {
+  color: var(--violet-deep) !important;
+  background: var(--paper-alt) !important;
+  border: 1px solid var(--line-strong) !important;
+  box-shadow: none !important;
+}
+@media (max-width: 780px) {
+  .ym-home .ym-theme.ym-sakuga-theme-control {
+    width: 90px !important;
+    min-width: 90px !important;
+    max-width: 90px !important;
+    padding: 0 4px !important;
+  }
+}
+@media (max-width: 700px) {
+  .site-page .theme-button.ym-sakuga-theme-control {
+    width: 90px !important;
+    min-width: 90px !important;
+    max-width: 90px !important;
+    padding: 0 4px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ym-sakuga-theme-control,
+  .ym-sakuga-theme-control .ym-sakuga-toggle-fallback {
+    transition: none !important;
+  }
+}

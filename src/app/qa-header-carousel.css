@@ -1,0 +1,353 @@
+/*
+ * QA-013–015: strict layout containment for hero controls, accessible active
+ * navigation, and responsive header slots. Loaded after all earlier home CSS.
+ */
+
+/* Give the real Sakuga CTA enough vertical room, independent of carousel UI. */
+.ym-home .ym-hero,
+:root:not([data-theme="dark"]) .ym-home .ym-hero {
+  height: auto !important;
+  min-height: clamp(410px, 31vw, 490px) !important;
+  padding-bottom: 34px;
+}
+.ym-home .ym-hero-copy,
+:root:not([data-theme="dark"]) .ym-home .ym-hero-copy {
+  padding-bottom: 14px;
+}
+.ym-home .ym-hero-actions {
+  position: relative;
+  z-index: 5;
+  margin-bottom: 8px;
+  align-items: center;
+}
+.ym-home .ym-hero-actions .sakuga-action-wrap {
+  flex: 0 0 auto;
+}
+
+/* The carousel now sits in a true sibling strip BELOW the hero.
+ * Never anchor navigation absolutely over Start Reading / Browse Collection.
+ */
+.ym-home .ym-featured-pagination {
+  position: relative;
+  z-index: 3;
+  min-height: 71px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px clamp(20px, 5vw, 80px);
+  background:
+    radial-gradient(ellipse at 90% 100%, var(--ym-wash), transparent 54%),
+    var(--ym-paper);
+  border-bottom: 1px solid var(--ym-line-strong);
+}
+.ym-home .ym-featured-pagination-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  color: var(--ym-violet);
+}
+.ym-home .ym-featured-pagination-label span[lang="ja"] {
+  margin-left: 5px;
+  font-size: 11px;
+  letter-spacing: 0;
+  color: var(--ym-soft);
+}
+.ym-home .ym-featured-pagination-label strong {
+  color: var(--ym-ink);
+  font: 700 15px/1 var(--ym-serif);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ym-home .ym-featured-pagination .ym-hero-controls {
+  position: static !important;
+  inset: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  transform: none !important;
+  margin: 0;
+  padding: 5px 9px;
+  flex: 0 0 auto;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid var(--ym-line-strong);
+  border-radius: 999px;
+  background: var(--ym-panel);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ym-ink) 10%, transparent);
+  backdrop-filter: none;
+}
+.ym-home .ym-featured-pagination .ym-hero-nav {
+  position: static !important;
+  inset: auto !important;
+  width: 37px;
+  height: 37px;
+  min-width: 37px;
+  min-height: 37px;
+  flex: 0 0 auto;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ym-home .ym-featured-pagination .ym-hero-dots {
+  position: static !important;
+  inset: auto !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.ym-home .ym-featured-pagination .ym-hero-dots button {
+  min-width: 10px; min-height: 10px;
+  padding: 0;
+  border: 0;
+  background: var(--ym-line-strong);
+  box-shadow: none;
+}
+.ym-home .ym-featured-pagination .ym-hero-dots button.is-selected {
+  min-width: 13px; min-height: 13px;
+  background: var(--ym-pink);
+  box-shadow: 0 0 0 3px var(--ym-wash);
+}
+.ym-home .ym-featured-pagination button:focus-visible {
+  outline: 2px solid var(--ym-violet);
+  outline-offset: 3px;
+}
+
+/* QA-014: the active nav state is an intentional soft manga-paper tab,
+ * not a glowing underline that fights the Sakuga visual hierarchy.
+ */
+.ym-home .ym-navlinks > a.ym-nav-selected::after {
+  content: none !important;
+  display: none !important;
+}
+.ym-home .ym-navlinks > a.ym-nav-selected {
+  padding: 0 12px;
+  height: 40px;
+  color: var(--ym-violet);
+  border-radius: 10px;
+  background: var(--ym-wash);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ym-violet) 33%, transparent);
+  text-decoration: none !important;
+  opacity: 1;
+}
+.ym-home .ym-navlinks > a.ym-nav-selected span {
+  text-decoration: none !important;
+  border: 0 !important;
+}
+
+/* QA-015: no animated global impact particles directly adjacent to the
+ * search/profile slots. Theme stays keyboard operable with a gentle CSS motion.
+ */
+.ym-home .ym-nav {
+  align-items: center;
+  column-gap: clamp(10px, 1.35vw, 22px);
+  overflow: visible;
+}
+.ym-home .ym-brand {
+  min-width: 0;
+}
+.ym-home .ym-brand > .ym-brand-copy {
+  min-width: 0;
+}
+.ym-home .ym-navlinks {
+  flex: 0 1 auto;
+  min-width: 0;
+  gap: clamp(8px, 1.1vw, 20px);
+}
+.ym-home .ym-navlinks > a {
+  flex-shrink: 0;
+}
+.ym-home .ym-search {
+  flex: 1 1 240px;
+  min-width: 140px;
+  max-width: 320px;
+  width: 100%;
+  overflow: hidden;
+}
+.ym-home .ym-search > .ym-sakuga-search {
+  min-width: 0;
+  max-width: 100%;
+}
+.ym-home .ym-search > .ym-search-fallback {
+  min-width: 0;
+}
+.ym-home .ym-theme {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 8px 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--ym-line-strong);
+  border-radius: 999px;
+  background: var(--ym-panel);
+  color: var(--ym-violet) !important;
+  font: 750 12px/1.3 "Segoe UI", system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.ym-home .ym-theme:hover {
+  border-color: var(--ym-violet);
+  background: var(--ym-wash);
+  transform: translateY(-1px);
+}
+.ym-home .ym-theme:focus-visible {
+  outline: 2px solid var(--ym-violet);
+  outline-offset: 3px;
+}
+.ym-home .ym-user {
+  flex: 0 0 auto;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+.ym-home .ym-mobile-menu {
+  flex: 0 0 auto;
+  min-width: 38px; min-height: 38px;
+  border-radius: 8px;
+}
+
+/* Wide-but-not-full-desktop: split header into two intentional rows.
+ * This avoids squeezing nav + search + theme + avatar into one row.
+ */
+@media (min-width: 781px) and (max-width: 1279px) {
+  .ym-home .ym-nav {
+    display: grid;
+    grid-template-areas: "brand search theme account" "menu menu menu menu";
+    grid-template-columns: minmax(185px, 1fr) minmax(180px, 330px) auto auto;
+    grid-template-rows: auto 48px;
+    gap: 7px 16px;
+    padding: 11px 25px 0;
+  }
+  .ym-home .ym-brand { grid-area: brand; }
+  .ym-home .ym-search {
+    grid-area: search;
+    width: 100%; max-width: none; min-width: 0;
+    flex: none;
+  }
+  .ym-home .ym-theme { grid-area: theme; }
+  .ym-home .ym-user { grid-area: account; }
+  .ym-home .ym-navlinks {
+    grid-area: menu;
+    height: 48px;
+    margin: 0;
+    justify-self: stretch;
+    justify-content: center;
+    gap: clamp(15px, 4vw, 45px);
+  }
+  .ym-home .ym-navlinks > a span {
+    display: inline !important;
+  }
+  .ym-home .ym-navlinks > a {
+    height: 40px;
+    font-size: 13px;
+  }
+  .ym-home .ym-mobile-menu { display: none; }
+}
+@media (max-width: 780px) {
+  .ym-home .ym-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 11px;
+    padding: 10px 15px;
+    min-height: 0;
+  }
+  .ym-home .ym-brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .ym-home .ym-navlinks {
+    position: absolute;
+    display: none;
+    top: 100%; left: 0; right: 0;
+    z-index: 25;
+    height: auto;
+    max-height: min(72vh, 420px);
+    overflow-y: auto;
+    margin: 0;
+    padding: 15px 18px;
+    background: var(--ym-paper);
+    border-bottom: 1px solid var(--ym-line-strong);
+    box-shadow: 0 14px 23px color-mix(in srgb, var(--ym-ink) 12%, transparent);
+  }
+  .ym-home .ym-navlinks.is-open {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px 18px;
+  }
+  .ym-home .ym-navlinks > a span { display: inline; }
+  .ym-home .ym-search {
+    order: 5;
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 2px 0 0;
+  }
+  .ym-home .ym-theme { padding: 8px 11px; min-width: 40px; }
+  .ym-home .ym-theme span { display: none; }
+  .ym-home .ym-user { flex-shrink: 0; }
+  .ym-home .ym-mobile-menu { display: inline-flex; align-items: center; justify-content: center; }
+  .ym-home .ym-featured-pagination { padding: 10px 20px; }
+}
+@media (max-width: 540px) {
+  .ym-home .ym-hero,
+  :root:not([data-theme="dark"]) .ym-home .ym-hero {
+    min-height: 480px !important;
+    padding-bottom: 28px;
+  }
+  .ym-home .ym-featured-pagination {
+    gap: 8px;
+    padding: 8px 15px;
+    min-height: 62px;
+  }
+  .ym-home .ym-featured-pagination-label { font-size: 11px; letter-spacing: .03em; }
+  .ym-home .ym-featured-pagination-label > span { display: none; }
+  .ym-home .ym-featured-pagination .ym-hero-controls { padding: 4px 7px; gap: 10px; }
+  .ym-home .ym-featured-pagination .ym-hero-nav {
+    width: 34px; height: 34px; min-height: 34px; min-width: 34px;
+  }
+  .ym-home .ym-brand b { font-size: 17px; }
+  .ym-home .ym-brand small { font-size: 9px; }
+  .ym-home .ym-user { width: 32px; height: 32px; }
+  .ym-home .ym-nav { column-gap: 6px; }
+}
+@media (max-width: 370px) {
+  .ym-home .ym-user { display: none; }
+  .ym-home .ym-featured-pagination-label strong { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ym-home .ym-theme { transform: none !important; transition-duration: 0ms !important; }
+}
+
+/*
+ * QA-034 — Brand hover must never depend on :last-child.
+ * The Sakuga adapter appends a temporary canvas to .ym-brand while hovered;
+ * .ym-brand-copy keeps its explicit layout class instead of losing styling.
+ * The inline ink canvas remains decorative and does not reflow the wordmark.
+ */
+.ym-home .ym-brand > .ym-brand-copy {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.ym-home .ym-brand > .ym-brand-copy > b,
+.ym-home .ym-brand > .ym-brand-copy > small {
+  display: block;
+}

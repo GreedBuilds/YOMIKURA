@@ -1,0 +1,162 @@
+/*
+ * Shared Yomikura color identity — one source of truth for the
+ * catalog/landing page and the authentication pages.
+ *
+ * Only color tokens and surface tint are unified here.
+ * Auth layout, imagery, Sakuga interactions and approved branding stay intact.
+ */
+:root {
+  --ym-theme-bg: #f3ebef;
+  --ym-theme-paper: #f8f1f5;
+  --ym-theme-panel: #f0e5ed;
+  --ym-theme-ink: #302339;
+  --ym-theme-soft: #725e7a;
+  --ym-theme-line: #d8c2d2;
+  --ym-theme-line-strong: #ba9ab7;
+  --ym-theme-pink: #df9fc1;
+  --ym-theme-violet: #855f96;
+  --ym-theme-wash: rgba(187, 128, 175, .17);
+  --ym-theme-shadow: 0 9px 26px rgba(92, 61, 94, .11);
+  --ym-theme-nav: #f5edf2;
+  --ym-theme-cta: linear-gradient(112deg,#e8afcd,#d998c0);
+}
+:root[data-theme="dark"] {
+  --ym-theme-bg: #17141d;
+  --ym-theme-paper: #211c29;
+  --ym-theme-panel: #26212d;
+  --ym-theme-ink: #f8edf5;
+  --ym-theme-soft: #c3b1c5;
+  --ym-theme-line: #625366;
+  --ym-theme-line-strong: #987e98;
+  --ym-theme-pink: #f0a6ce;
+  --ym-theme-violet: #c899de;
+  --ym-theme-wash: rgba(193,140,207,.14);
+  --ym-theme-shadow: 0 6px 24px rgba(9,4,15,.28);
+  --ym-theme-nav: #201b28;
+}
+/*
+ * Auth pages use a different component layout, but the same brand palette.
+ * Map legacy auth token names to the homepage source of truth, without
+ * altering global tokens on other pages.
+ */
+.site-page.auth-page {
+  --page: var(--ym-theme-bg);
+  --page-soft: var(--ym-theme-paper);
+  --paper: var(--ym-theme-paper);
+  --paper-alt: var(--ym-theme-panel);
+  --ink: var(--ym-theme-ink);
+  --ink-soft: var(--ym-theme-soft);
+  --muted: var(--ym-theme-soft);
+  --line: var(--ym-theme-line);
+  --line-strong: var(--ym-theme-line-strong);
+  --wash: var(--ym-theme-wash);
+  --violet: var(--ym-theme-violet);
+  --violet-deep: var(--ym-theme-violet);
+  --sakura: var(--ym-theme-pink);
+  --rose: var(--ym-theme-pink);
+  --accent-text: var(--ym-theme-violet);
+  --gradient-primary: var(--ym-theme-cta);
+  --sk-card: var(--ym-theme-panel);
+  --sk-pri: var(--ym-theme-pink);
+  --sk-acc: var(--ym-theme-pink);
+  --sk-dim: var(--ym-theme-soft);
+  --sk-fill: var(--ym-theme-violet);
+  --sk-track: var(--ym-theme-line);
+  --sk-btn-line: var(--ym-theme-line-strong);
+  --sk-alt-line: var(--ym-theme-line-strong);
+  color: var(--ym-theme-ink);
+  background: var(--ym-theme-bg);
+}
+.site-page.auth-page .site-header {
+  background: var(--ym-theme-nav);
+  border-bottom-color: var(--ym-theme-line);
+}
+
+
+/*
+ * Washi Light surface finish
+ *
+ * Unlike Sumi Dark, this aesthetic uses low-glare blush paper, subtle grain,
+ * and separated paper/panel surfaces. These rules are intentionally scoped
+ * to light mode and to classes that exist in the live Yomikura pages.
+ * Neither the layout nor the approved logo or Sakuga controls are changed.
+ */
+:root:not([data-theme="dark"]) .ym-home {
+  background-color: var(--ym-theme-bg);
+  background-image:
+    radial-gradient(ellipse at 8% 8%, rgba(177, 131, 163, .12), transparent 43%),
+    radial-gradient(ellipse at 90% 79%, rgba(165, 143, 185, .10), transparent 41%),
+    repeating-linear-gradient(134deg, rgba(109, 82, 120, .025) 0 1px, transparent 1px 19px);
+}
+:root:not([data-theme="dark"]) .ym-home::before {
+  opacity: .65;
+  background-image:
+    radial-gradient(circle, rgba(119, 80, 129, .16) .65px, transparent 1px),
+    repeating-linear-gradient(32deg, transparent 0 23px, rgba(132, 91, 137, .028) 24px 25px),
+    repeating-linear-gradient(134deg, transparent 0 37px, rgba(137, 99, 146, .023) 38px 39px);
+  background-size: 11px 11px, 55px 55px, 72px 72px;
+}
+:root:not([data-theme="dark"]) .ym-home .ym-nav {
+  background: var(--ym-theme-nav);
+  border-bottom-color: var(--ym-theme-line);
+  backdrop-filter: blur(12px);
+}
+:root:not([data-theme="dark"]) .ym-home .ym-categories {
+  background:
+    radial-gradient(ellipse at 88% 6%, rgba(216, 169, 202, .17), transparent 48%),
+    repeating-linear-gradient(135deg, transparent 0 21px, rgba(121, 86, 127, .048) 22px 23px),
+    repeating-linear-gradient(30deg, transparent 0 43px, rgba(149, 106, 140, .025) 44px 45px),
+    var(--ym-theme-paper);
+}
+:root:not([data-theme="dark"]) .ym-home .ym-featured-pagination {
+  background:
+    repeating-linear-gradient(130deg, transparent 0 20px, rgba(127, 94, 130, .025) 21px 22px),
+    var(--ym-theme-paper);
+}
+:root:not([data-theme="dark"]) .ym-home .ym-category {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(212, 153, 190, .20), transparent 71%),
+    var(--ym-theme-panel);
+  box-shadow: 0 4px 0 rgba(128, 86, 128, .07);
+}
+/* Replace the near-white hero wash that previously made the illustration
+ * look overexposed; keep the feature art and its contrast with dark text. */
+:root:not([data-theme="dark"]) .ym-home .ym-hero {
+  background: linear-gradient(110deg, #f2e8ee 0%, #f0e2eb 53%, #dcc2d6 100%);
+}
+:root:not([data-theme="dark"]) .ym-home .ym-hero-scenery {
+  filter: brightness(.94) saturate(.93);
+}
+:root:not([data-theme="dark"]) .ym-home .ym-hero-scenery::after {
+  background: linear-gradient(
+    90deg,
+    #f3e9ef 0%,
+    rgba(243, 233, 239, .97) 23%,
+    rgba(243, 233, 239, .70) 47%,
+    rgba(243, 233, 239, .16) 73%,
+    transparent 87%
+  ) !important;
+}
+:root:not([data-theme="dark"]) .ym-home .ym-footer {
+  background:
+    radial-gradient(ellipse at 22% 98%, rgba(206, 162, 190, .17), transparent 55%),
+    repeating-linear-gradient(133deg, transparent 0 26px, rgba(116, 87, 128, .022) 27px 28px),
+    var(--ym-theme-paper);
+}
+:root:not([data-theme="dark"]) .site-page.auth-page .story-pane {
+  background:
+    radial-gradient(ellipse at 14% 9%, rgba(199, 143, 180, .18), transparent 48%),
+    repeating-linear-gradient(139deg, transparent 0 21px, rgba(123, 88, 137, .038) 22px 23px),
+    var(--ym-theme-paper);
+}
+:root:not([data-theme="dark"]) .site-page.auth-page .auth-workspace {
+  background:
+    radial-gradient(ellipse at 95% 15%, rgba(185, 127, 178, .16), transparent 37%),
+    repeating-linear-gradient(135deg, transparent 0 35px, rgba(124, 88, 132, .020) 36px 37px),
+    var(--ym-theme-bg);
+}
+:root:not([data-theme="dark"]) .site-page.auth-page .paper-card {
+  background:
+    linear-gradient(135deg, rgba(223, 178, 210, .08), transparent 38%),
+    var(--ym-theme-paper);
+}

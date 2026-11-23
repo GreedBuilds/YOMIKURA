@@ -1,0 +1,1130 @@
+/*
+ * YOMIKURA — Reader / Admin role preview
+ * Standalone UI-only exploration routes, no auth, no backend, no privileged actions.
+ * Uses the same Washi Light / Sumi Dark tokens, approved mascot and manga cover
+ * imagery as the public catalog. No separate theme-specific content.
+ */
+.ym-home.ym-role-preview {
+  --ym-bg:var(--ym-theme-bg);
+  --ym-paper:var(--ym-theme-paper);
+  --ym-panel:var(--ym-theme-panel);
+  --ym-ink:var(--ym-theme-ink);
+  --ym-soft:var(--ym-theme-soft);
+  --ym-line:var(--ym-theme-line);
+  --ym-line-strong:var(--ym-theme-line-strong);
+  --ym-pink:var(--ym-theme-pink);
+  --ym-violet:var(--ym-theme-violet);
+  --ym-wash:var(--ym-theme-wash);
+  --ym-shadow:var(--ym-theme-shadow);
+  --ym-serif:Georgia,"Times New Roman",serif;
+  min-height:100vh;
+  color:var(--ym-ink);
+  background:var(--ym-bg);
+  overflow-x:clip;
+}
+.ym-role-preview *{box-sizing:border-box}
+.ym-role-preview :is(h1,h2,h3,p){margin-top:0}
+.ym-role-preview :is(button,a):focus-visible {outline:2px solid var(--ym-pink);outline-offset:3px}
+.ym-role-preview button{cursor:pointer}
+.ym-role-preview .rp-topbar{
+  position:sticky;top:0;z-index:60;isolation:isolate;
+  min-height:75px;
+  display:flex;align-items:center;gap:24px;
+  padding:10px clamp(20px,3.6vw,58px);
+  border-bottom:1px solid var(--ym-line);
+  background:var(--ym-theme-nav);
+  box-shadow:0 3px 18px rgba(40,22,47,.04);
+  backdrop-filter:blur(16px);
+}
+.ym-role-preview .rp-logo{display:flex;align-items:center;gap:10px;min-width:244px;flex:0 1 300px}
+.ym-role-preview .rp-logo img{display:block;width:51px;height:51px;object-fit:contain}
+.ym-role-preview .rp-logo-copy{display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+.ym-role-preview .rp-logo-copy strong{font:800 21px/1.05 var(--ym-serif);letter-spacing:-.025em}
+.ym-role-preview .rp-logo-copy i{font:700 13px "Yu Mincho","Noto Serif JP",serif;letter-spacing:0}
+.ym-role-preview .rp-logo-copy small{color:var(--ym-soft);font-size:10px}
+.ym-role-preview .rp-role-switch{
+  display:flex;align-items:center;gap:3px;
+  padding:4px;
+  border:1px solid var(--ym-line);
+  border-radius:12px;
+  background:var(--ym-panel);
+  margin-inline:auto;
+}
+.ym-role-preview .rp-role-switch a{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:9px;font-size:12px;font-weight:750;color:var(--ym-soft);white-space:nowrap;transition:background .2s,color .2s}
+.ym-role-preview .rp-role-switch a.is-current{background:var(--ym-wash);color:var(--ym-violet);box-shadow:inset 0 0 0 1px var(--ym-line-strong)}
+.ym-role-preview .rp-role-switch a:hover:not(.is-current){color:var(--ym-violet)}
+.ym-role-preview .rp-top-actions{display:flex;align-items:center;gap:18px;flex:0 0 auto;margin-left:auto}
+.ym-role-preview .rp-back-site{display:inline-flex;align-items:center;gap:5px;color:var(--ym-soft);font-size:12px;font-weight:650;white-space:nowrap}
+.ym-role-preview .rp-back-site:hover{color:var(--ym-violet)}
+/* Full-bleed workspace: the side navigation begins at the viewport edge,
+ * rather than inside the former centered 1700px container. */
+/* Prevent native full-viewport Sakuga canvas (z-index:4) from blanketing role previews. */
+.ym-role-preview .rp-workspace{display:grid;grid-template-columns:244px minmax(0,1fr);width:100%;max-width:none;min-height:calc(100vh - 75px);margin:0;position:relative;z-index:5}
+.ym-role-preview .rp-sidebar{
+  position:sticky;top:75px;align-self:start;height:calc(100vh - 75px);min-height:590px;
+  display:flex;flex-direction:column;gap:18px;overflow-y:auto;
+  padding:34px 18px 28px 23px;
+  border-right:1px solid var(--ym-line);
+  background:linear-gradient(145deg,rgba(189,134,181,.055),transparent 37%),var(--ym-paper);
+}
+.ym-role-preview .rp-sidebar-label{color:var(--ym-violet);font-size:10px;letter-spacing:.14em;font-weight:800;padding-left:12px}
+.ym-role-preview .rp-sidebar-label span{letter-spacing:0;font-size:10px}
+.ym-role-preview .rp-profile{display:flex;align-items:center;gap:11px;padding:15px 10px 20px;border-bottom:1px solid var(--ym-line)}
+.ym-role-preview .rp-avatar{display:grid;place-items:center;width:43px;height:43px;flex:0 0 43px;border-radius:13px;background:var(--ym-wash);color:var(--ym-violet);border:1px solid var(--ym-line-strong)}
+.ym-role-preview .rp-avatar-admin{background:linear-gradient(140deg,var(--ym-wash),var(--ym-panel))}
+.ym-role-preview .rp-profile>div:nth-child(2){min-width:0;display:flex;flex-direction:column;gap:4px}
+.ym-role-preview .rp-profile strong{font-size:13px;white-space:nowrap}
+.ym-role-preview .rp-profile small{font-size:10px;color:var(--ym-soft);white-space:nowrap}
+.ym-role-preview .rp-profile-dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--ym-pink);box-shadow:0 0 0 4px var(--ym-wash)}
+.ym-role-preview .rp-sidebar-section{margin:4px 0 -8px;padding:0 12px;color:var(--ym-soft);font-size:10px;font-weight:850;letter-spacing:.11em}
+.ym-role-preview .rp-side-links{display:flex;flex-direction:column;gap:5px}
+.ym-role-preview .rp-side-links button{
+  position:relative;display:flex;align-items:center;gap:12px;
+  border:1px solid transparent;background:transparent;color:var(--ym-soft);
+  min-height:46px;padding:10px 12px;border-radius:10px;text-align:left;
+  font-weight:650;font-size:12px;white-space:nowrap;transition:background .18s,color .18s;
+}
+.ym-role-preview .rp-side-links button>svg{flex:0 0 auto}
+.ym-role-preview .rp-side-links button:hover,.ym-role-preview .rp-side-links button.is-active{background:var(--ym-wash);color:var(--ym-violet)}
+.ym-role-preview .rp-side-links button.is-active{border-color:var(--ym-line-strong)}
+.ym-role-preview .rp-active-pip{margin-left:auto;flex:0 0 5px;height:5px;border-radius:50%;background:var(--ym-pink)}
+.ym-role-preview .rp-counter{margin-left:auto;font-style:normal;font-size:10px;border-radius:6px;padding:2px 5px;background:var(--ym-panel);color:var(--ym-violet)}
+.ym-role-preview .rp-side-links button.is-active .rp-counter{margin-left:0}
+.ym-role-preview .rp-sidebar-bottom{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  margin-top:auto;padding:72px 17px 17px;border:1px solid var(--ym-line-strong);border-radius:13px;
+  background:linear-gradient(145deg,var(--ym-panel),var(--ym-paper));
+}
+.ym-role-preview .rp-sidebar-mini-art{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(0deg,var(--ym-paper),transparent 95%),url("/art/yomikura-hero-light.webp") center 20%/cover no-repeat;
+  opacity:.3;
+}
+.ym-role-preview .rp-sidebar-bottom strong{font:750 17px/1.12 var(--ym-serif)}
+.ym-role-preview .rp-sidebar-bottom small{font-size:11px;line-height:1.45;color:var(--ym-soft)}
+.ym-role-preview .rp-preview-annotation{display:inline-flex;font-size:9px;font-weight:850;color:var(--ym-violet);letter-spacing:.07em;margin-top:4px}
+.ym-role-preview .rp-main{min-width:0;padding:42px clamp(24px,3.5vw,62px) 62px}
+.ym-role-preview .rp-heading{display:flex;align-items:center;justify-content:space-between;position:relative;gap:18px;margin:0 0 25px}
+.ym-role-preview .rp-eyebrow{display:inline-flex;gap:5px;align-items:center;font-size:10px;font-weight:850;letter-spacing:.12em;color:var(--ym-violet)}
+.ym-role-preview .rp-eyebrow span{letter-spacing:0}
+.ym-role-preview .rp-heading h1{font:800 clamp(34px,3.25vw,49px)/1.08 var(--ym-serif);letter-spacing:-.04em;margin:12px 0 9px}
+.ym-role-preview .rp-heading h1 em{font-style:italic;color:var(--ym-violet)}
+.ym-role-preview .rp-heading p{font-size:13px;line-height:1.55;color:var(--ym-soft);margin:0}
+.ym-role-preview .rp-heading-stamp{font:900 95px/1 "Yu Mincho",serif;color:var(--ym-violet);opacity:.10;user-select:none;pointer-events:none}
+.ym-role-preview .rp-heading-inline{margin-bottom:30px}
+.ym-role-preview .rp-reader-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:318px;display:flex;
+  border:1px solid var(--ym-line-strong);border-radius:18px;
+  background:#241b2e;box-shadow:var(--ym-shadow);
+}
+.ym-role-preview .rp-reader-hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#271d32 0%,rgba(39,29,50,.96) 32%,rgba(39,29,50,.68) 52%,rgba(39,29,50,.07) 88%);
+}
+.ym-role-preview .rp-reader-hero-copy{
+  width:58%;min-width:340px;position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:center;padding:30px 0 32px clamp(27px,3vw,46px);color:#fff1fa;
+}
+.ym-role-preview .rp-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ym-line-strong);border-radius:20px;padding:6px 10px;font-size:10px;font-weight:850;letter-spacing:.05em;color:var(--ym-violet);white-space:nowrap;background:var(--ym-wash)}
+.ym-role-preview .rp-pill-rose{color:#ffd5eb;border-color:rgba(248,185,218,.36);background:rgba(238,158,201,.12)}
+.ym-role-preview .rp-hero-jp{font-size:12px;letter-spacing:.12em;color:#e9badb;margin-top:15px}
+.ym-role-preview .rp-reader-hero h2{font:italic 850 clamp(33px,3vw,47px)/1 var(--ym-serif);letter-spacing:-.045em;margin:9px 0 14px}
+.ym-role-preview .rp-reader-hero-copy>p{font-size:12px;line-height:1.4;color:#e0c8e2;margin:0}
+.ym-role-preview .rp-reader-hero-art{
+  position:absolute;inset:0;z-index:-2;
+  background: url("/art/yomikura-hero-light.webp") 82% 39%/cover no-repeat;
+}
+.ym-role-preview .rp-progress-rail{display:flex;flex-direction:column;gap:7px;width:100%;min-width:0}
+.ym-role-preview .rp-reader-hero .rp-progress-rail{max-width:265px;margin-top:23px}
+.ym-role-preview .rp-progress-rail>div{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;color:var(--ym-soft)}
+.ym-role-preview .rp-progress-rail>div strong{color:var(--ym-violet)}
+.ym-role-preview .rp-reader-hero .rp-progress-rail>div{color:#ddc5dd}
+.ym-role-preview .rp-reader-hero .rp-progress-rail>div strong{color:#f2add5}
+.ym-role-preview .rp-progress-rail>i,.ym-role-preview .rp-mini-progress{display:block;height:6px;overflow:hidden;border-radius:8px;background:var(--ym-line)}
+.ym-role-preview .rp-reader-hero .rp-progress-rail>i{background:rgba(255,235,247,.25)}
+.ym-role-preview .rp-progress-rail b,.ym-role-preview .rp-mini-progress b{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#bf8dc8,#f0acd2)}
+.ym-role-preview .rp-primary,.ym-role-preview .rp-secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;border-radius:9px;font-weight:800;transition:filter .18s ease,transform .18s ease}
+.ym-role-preview .rp-primary{border:1px solid #d997be;background:#e3a1c8;color:#2b2032!important;padding:12px 17px;font-size:12px}
+.ym-role-preview .rp-reader-hero .rp-primary{margin-top:20px}
+.ym-role-preview .rp-primary:hover{filter:brightness(1.07);transform:translateY(-2px)}
+.ym-role-preview .rp-secondary{border:1px solid var(--ym-line-strong);background:var(--ym-panel);color:var(--ym-ink);padding:10px 13px;font-size:11px}
+.ym-role-preview .rp-secondary:hover{border-color:var(--ym-violet);color:var(--ym-violet)}
+.ym-role-preview .rp-stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 28px}
+.ym-role-preview .rp-stat{display:flex;align-items:center;gap:15px;min-width:0;border:1px solid var(--ym-line);border-radius:12px;padding:18px 19px;background:var(--ym-paper)}
+.ym-role-preview .rp-stat>svg{color:var(--ym-violet)}
+.ym-role-preview .rp-stat>div{display:flex;flex-direction:column;gap:2px}
+.ym-role-preview .rp-stat strong{font:800 24px/1.1 var(--ym-serif)}
+.ym-role-preview .rp-stat span{font-size:11px;color:var(--ym-soft)}
+.ym-role-preview .rp-section-title,.ym-role-preview .rp-panel-top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.ym-role-preview .rp-section-title{margin:0 0 16px}
+.ym-role-preview .rp-section-title>div{display:flex;align-items:center;gap:10px}
+.ym-role-preview .rp-section-icon{display:grid;place-items:center;color:var(--ym-violet)}
+.ym-role-preview .rp-section-title h2{font:800 clamp(21px,2.2vw,29px)/1.1 var(--ym-serif);margin:0}
+.ym-role-preview .rp-section-title h2 small{font:600 12px "Yu Mincho",serif;color:var(--ym-violet);margin-left:7px}
+.ym-role-preview .rp-textlink{border:0;background:transparent;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--ym-violet);padding:6px 0}
+.ym-role-preview .rp-textlink:hover{color:var(--ym-pink)}
+.ym-role-preview .rp-shelf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.ym-role-preview .rp-shelf-card{position:relative;text-align:left;min-width:0;display:flex;flex-direction:column;gap:0;padding:0;border:1px solid var(--ym-line);border-radius:12px;background:var(--ym-paper);overflow:hidden;transition:transform .2s,border-color .2s}
+.ym-role-preview .rp-shelf-card:hover{transform:translateY(-3px);border-color:var(--ym-violet)}
+.ym-role-preview .rp-shelf-card .rp-cover{width:100%;height:142px;border-radius:0;flex:0 0 142px}
+.ym-role-preview .rp-shelf-meta{display:flex;flex-direction:column;padding:12px 13px 16px;min-width:0}
+.ym-role-preview .rp-shelf-meta small{font-size:9px;color:var(--ym-violet);font-weight:800;text-transform:uppercase}
+.ym-role-preview .rp-shelf-meta strong{font:800 16px/1.2 var(--ym-serif);margin-top:5px;min-height:39px}
+.ym-role-preview .rp-shelf-meta>span{font-size:10px;color:var(--ym-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:7px}
+.ym-role-preview .rp-shelf-arrow{position:absolute;right:12px;bottom:14px;color:var(--ym-violet);opacity:0;transition:opacity .2s}
+.ym-role-preview .rp-shelf-card:hover .rp-shelf-arrow{opacity:1}
+.ym-role-preview .rp-cover{display:block;flex-shrink:0;overflow:hidden;position:relative;background-color:var(--ym-panel);background-repeat:no-repeat;background-size:cover;border-radius:8px}
+.ym-role-preview .rp-cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(26,14,34,.06),rgba(27,13,37,.23));}
+.ym-role-preview .rp-cover--night,.ym-role-preview .rp-cover--echo,.ym-role-preview .rp-cover--school,.ym-role-preview .rp-cover--craft,.ym-role-preview .rp-cover--crimson{background-image:url("/art/home-covers-dark.webp");background-size:500% 100%}
+.ym-role-preview .rp-cover--night{background-position:0% 50%}
+.ym-role-preview .rp-cover--echo{background-position:25% 50%}
+.ym-role-preview .rp-cover--school{background-position:50% 50%}
+.ym-role-preview .rp-cover--craft{background-position:75% 50%}
+.ym-role-preview .rp-cover--crimson{background-position:100% 50%}
+.ym-role-preview .rp-cover--sakura,.ym-role-preview .rp-cover--vow,.ym-role-preview .rp-cover--summer,.ym-role-preview .rp-cover--moonlit,.ym-role-preview .rp-cover--striker,.ym-role-preview .rp-cover--snow{background-image:url("/art/home-covers-light.webp");background-size:600% 100%}
+.ym-role-preview .rp-cover--sakura{background-position:0% 50%}
+.ym-role-preview .rp-cover--vow{background-position:20% 50%}
+.ym-role-preview .rp-cover--summer{background-position:40% 50%}
+.ym-role-preview .rp-cover--moonlit{background-position:60% 50%}
+.ym-role-preview .rp-cover--striker{background-position:80% 50%}
+.ym-role-preview .rp-cover--snow{background-position:100% 50%}
+.ym-role-preview .rp-bottom-two{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-top:23px}
+.ym-role-preview .rp-panel{min-width:0;border:1px solid var(--ym-line);border-radius:14px;background:var(--ym-paper);padding:22px;box-shadow:0 5px 15px rgba(43,25,49,.025)}
+.ym-role-preview .rp-panel h3{font:800 20px/1.23 var(--ym-serif)}
+.ym-role-preview .rp-panel-top{margin-bottom:17px}
+.ym-role-preview .rp-panel-top h3{margin:0}
+.ym-role-preview .rp-panel-top h3 span{font:600 11px "Yu Mincho",serif;color:var(--ym-violet);margin-left:4px}
+.ym-role-preview .rp-queue-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 0;border:0;border-top:1px solid var(--ym-line);background:transparent}
+.ym-role-preview .rp-queue-row .rp-cover{width:58px;height:62px}
+.ym-role-preview .rp-queue-row>span:nth-child(2){min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.ym-role-preview .rp-queue-row strong{font:750 14px/1.15 var(--ym-serif);text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.ym-role-preview .rp-queue-row small{color:var(--ym-soft);font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ym-role-preview .rp-queue-row .rp-mini-progress{height:4px;margin-top:4px}
+.ym-role-preview .rp-queue-row em{font:700 11px/1 system-ui;color:var(--ym-violet);font-style:normal}
+.ym-role-preview .rp-discovery{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:radial-gradient(circle at 100% 0%,var(--ym-wash),transparent 55%),var(--ym-paper)}
+.ym-role-preview .rp-discovery::after{content:"";position:absolute;z-index:-1;right:-35px;bottom:-75px;width:200px;height:200px;border:1px solid var(--ym-line-strong);border-radius:50%;box-shadow:0 0 0 32px var(--ym-wash);opacity:.45}
+.ym-role-preview .rp-discovery-symbol{color:var(--ym-violet);margin-bottom:13px}
+.ym-role-preview .rp-discovery h3{margin:10px 0;font:800 clamp(23px,2.2vw,30px)/1.09 var(--ym-serif)}
+.ym-role-preview .rp-discovery h3 em{color:var(--ym-violet)}
+.ym-role-preview .rp-discovery p{max-width:320px;font-size:12px;line-height:1.6;color:var(--ym-soft);margin-bottom:17px}
+.ym-role-preview .rp-library-toolbar,.ym-role-preview .rp-reading-toolbar,.ym-role-preview .rp-admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.ym-role-preview .rp-tabgroup{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--ym-line-strong);border-radius:10px;padding:4px;background:var(--ym-panel);max-width:100%;overflow-x:auto}
+.ym-role-preview .rp-tabgroup button{display:inline-flex;align-items:center;gap:7px;justify-content:center;padding:9px 12px;border:1px solid transparent;border-radius:7px;background:transparent;font-size:11px;font-weight:700;color:var(--ym-soft);white-space:nowrap}
+.ym-role-preview .rp-tabgroup button.is-selected{border-color:var(--ym-line-strong);background:var(--ym-paper);color:var(--ym-violet)}
+.ym-role-preview .rp-search{display:flex;align-items:center;gap:9px;min-width:225px;min-height:39px;padding:0 12px;border:1px solid var(--ym-line-strong);border-radius:9px;color:var(--ym-violet);background:var(--ym-paper)}
+.ym-role-preview .rp-search input{border:0;outline:0;background:transparent;min-width:0;width:100%;font-size:12px;color:var(--ym-ink)}
+.ym-role-preview .rp-search input::placeholder{color:var(--ym-soft)}
+.ym-role-preview .rp-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ym-role-preview .rp-library-card{display:grid;grid-template-columns:126px minmax(0,1fr);min-height:216px;border:1px solid var(--ym-line);border-radius:13px;background:var(--ym-paper);overflow:hidden}
+.ym-role-preview .rp-library-card>.rp-cover{width:100%;height:100%;border-radius:0;min-height:216px}
+.ym-role-preview .rp-library-info{display:flex;flex-direction:column;padding:19px 15px;min-width:0}
+.ym-role-preview .rp-library-info>small{font-size:10px;color:var(--ym-violet)}
+.ym-role-preview .rp-library-info h3{font:800 19px/1.13 var(--ym-serif);margin:10px 0 7px}
+.ym-role-preview .rp-library-info>p{color:var(--ym-soft);font-size:11px;margin:0}
+.ym-role-preview .rp-library-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:18px}
+.ym-role-preview .rp-icon-btn{min-height:36px;min-width:36px;display:inline-flex;align-items:center;justify-content:center;gap:2px;border:1px solid var(--ym-line-strong);border-radius:9px;background:var(--ym-panel);color:var(--ym-violet)}
+.ym-role-preview .rp-icon-btn:hover{background:var(--ym-wash)}
+.ym-role-preview .rp-icon-btn[aria-pressed="true"]{background:var(--ym-wash)}
+.ym-role-preview .rp-empty{padding:35px;border:1px dashed var(--ym-line-strong);border-radius:10px;color:var(--ym-soft);text-align:center}
+.ym-role-preview .rp-reader-tools{display:flex;align-items:center;gap:8px}
+.ym-role-preview .rp-reading-layout{display:grid;grid-template-columns:minmax(0,1fr) 235px;align-items:start;gap:20px}
+.ym-role-preview .rp-chapter-stage{scroll-margin-top:93px;isolation:isolate;min-width:0;border:1px solid var(--ym-line);border-radius:15px;background:var(--ym-panel);padding:23px clamp(15px,2.5vw,34px)}
+.ym-role-preview .rp-chapter-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;color:var(--ym-soft)}
+.ym-role-preview .rp-chapter-head small{font-size:10px;font-weight:800;letter-spacing:.10em;color:var(--ym-violet)}
+.ym-role-preview .rp-chapter-head h2{font:800 25px/1.1 var(--ym-serif);margin:5px 0}
+.ym-role-preview .rp-chapter-head p{font-size:12px;margin:0}
+.ym-role-preview .rp-chapter-head>svg{color:var(--ym-violet)}
+.ym-role-preview .rp-manga-page,.ym-role-preview .rp-novel-page{max-width:560px;margin:0 auto;min-height:500px;box-shadow:var(--ym-shadow);border-radius:3px;background:#fcf7f5;color:#2d2432;border:1px solid #e4d3db}
+.ym-role-preview .rp-manga-page{display:flex;flex-direction:column;overflow:hidden;padding:12px}
+.ym-role-preview .rp-manga-art{flex:1;min-height:420px;border:1px solid #d8bbc9;background:url("/art/auth-manga-single-spread.webp") center 42%/cover no-repeat}
+.ym-role-preview .rp-manga-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 3px 2px;font-size:11px;color:#6a586c}
+.ym-role-preview .rp-manga-bottom strong{font-family:"Yu Mincho",serif;font-size:12px}
+.ym-role-preview .rp-novel-page{padding:clamp(28px,5vw,55px);font-family:Georgia,"Times New Roman",serif;line-height:1.8}
+.ym-role-preview .rp-novel-ornament{color:#bd83aa;text-align:center;font-size:26px;margin:2px 0 24px}
+.ym-role-preview .rp-novel-page>small{font:800 10px/1.2 system-ui;letter-spacing:.17em;color:#a36b97}
+.ym-role-preview .rp-novel-page h3{font:italic 800 1.65em/1.15 Georgia,serif;margin:10px 0 28px}
+.ym-role-preview .rp-novel-page p{text-indent:1.4em;margin:0 0 20px}
+.ym-role-preview .rp-novel-page .rp-novel-lead{font-weight:700;text-indent:0}
+.ym-role-preview .rp-novel-flourish{text-align:center;color:#b184a8;margin-top:45px}
+.ym-role-preview .rp-page-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px}
+.ym-role-preview .rp-page-controls button{display:flex;align-items:center;gap:5px;border:1px solid var(--ym-line-strong);border-radius:8px;background:var(--ym-paper);padding:9px 12px;font-size:11px;font-weight:750}
+.ym-role-preview .rp-page-controls>span{font-size:11px;color:var(--ym-soft)}
+.ym-role-preview .rp-page-controls button:disabled{cursor:not-allowed;opacity:.42}
+.ym-role-preview .rp-chapter-aside{display:flex;flex-direction:column;gap:10px}
+.ym-role-preview .rp-chapter-aside>.rp-cover{width:100%;height:150px}
+.ym-role-preview .rp-chapter-aside h3{font:800 19px/1.18 var(--ym-serif);margin:2px 0 0}
+.ym-role-preview .rp-chapter-aside>p{font-size:11px;color:var(--ym-soft);margin:0 0 10px}
+.ym-role-preview .rp-chapters-list{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--ym-line);padding-top:13px}
+.ym-role-preview .rp-chapters-list>strong{font-size:11px;margin-bottom:4px}
+.ym-role-preview .rp-chapters-list button{display:flex;gap:7px;text-align:left;align-items:center;border:1px solid transparent;background:transparent;border-radius:7px;padding:9px 7px;font-size:11px;color:var(--ym-soft)}
+.ym-role-preview .rp-chapters-list button span{color:var(--ym-violet);font-weight:850}
+.ym-role-preview .rp-chapters-list button.is-selected{background:var(--ym-wash);border-color:var(--ym-line);color:var(--ym-ink)}
+.ym-role-preview .rp-chapter-aside>small{font-size:10px;color:var(--ym-soft);line-height:1.4;margin-top:12px}
+.ym-role-preview .rp-history-list{display:grid;gap:14px}
+.ym-role-preview .rp-history-card{display:grid;align-items:center;grid-template-columns:87px minmax(0,1fr) auto;gap:18px;padding:14px;border:1px solid var(--ym-line);border-radius:13px;background:var(--ym-paper)}
+.ym-role-preview .rp-history-card>.rp-cover{width:87px;height:100px}
+.ym-role-preview .rp-history-card>div{min-width:0}
+.ym-role-preview .rp-history-card small{font-size:10px;color:var(--ym-violet)}
+.ym-role-preview .rp-history-card h3{font:800 19px/1.1 var(--ym-serif);margin:6px 0}
+.ym-role-preview .rp-history-card p{font-size:11px;color:var(--ym-soft);margin-bottom:12px}
+.ym-role-preview .rp-history-card .rp-progress-rail{max-width:400px}
+.ym-role-preview .rp-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ym-role-preview .rp-settings-grid .rp-panel{min-height:235px}
+.ym-role-preview .rp-settings-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid var(--ym-line);border-radius:12px;background:var(--ym-wash);color:var(--ym-violet);margin-bottom:16px}
+.ym-role-preview .rp-settings-grid h2{font:800 23px/1.1 var(--ym-serif);margin:0 0 10px}
+.ym-role-preview .rp-settings-grid p{max-width:420px;font-size:12px;line-height:1.6;color:var(--ym-soft);margin-bottom:19px}
+.ym-role-preview .rp-range-label{display:flex;align-items:center;justify-content:space-between;max-width:350px;gap:12px;font-size:12px;font-weight:750}
+.ym-role-preview .rp-range-label strong{color:var(--ym-violet)}
+.ym-role-preview .rp-settings-grid input[type="range"]{display:block;accent-color:var(--ym-violet);width:100%;max-width:350px;margin:14px 0}
+.ym-role-preview .rp-sample-disclaimer{display:flex;align-items:center;gap:8px;margin-top:30px;color:var(--ym-soft);font-size:10px;line-height:1.6}
+.ym-role-preview .rp-sample-disclaimer svg{color:var(--ym-violet);flex:0 0 auto}
+/* Full-bleed shared role-preview footer: Reader, Admin and future role views. */
+.ym-role-preview .rp-footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;position:relative;z-index:5;width:100%;max-width:none;margin:0;border-top:1px solid var(--ym-line);background:var(--ym-paper);padding:18px clamp(20px,3.6vw,58px);color:var(--ym-soft);font-size:10px}
+/* Admin layout, tables, metrics, graphs and review workflow */
+.ym-role-preview .rp-admin-pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 29px}
+.ym-role-preview .rp-admin-pagehead h1{font:800 clamp(33px,3.1vw,47px)/1.1 var(--ym-serif);letter-spacing:-.035em;margin:12px 0 10px}
+.ym-role-preview .rp-admin-pagehead p{font-size:13px;color:var(--ym-soft);margin:0}
+.ym-role-preview .rp-admin-head-actions{display:flex;gap:13px;align-items:center;flex-shrink:0;padding-bottom:6px}
+.ym-role-preview .rp-head-date{font-size:11px;color:var(--ym-soft);letter-spacing:.08em;font-weight:700}
+.ym-role-preview .rp-live-dot{height:7px;width:7px;border-radius:50%;background:var(--ym-pink)}
+.ym-role-preview .rp-pill-small{font-size:10px;padding:7px 10px}
+.ym-role-preview .rp-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.ym-role-preview .rp-metric{min-width:0;padding:20px 22px;border:1px solid var(--ym-line);border-radius:13px;background:var(--ym-paper);box-shadow:0 6px 20px rgba(57,31,63,.025)}
+.ym-role-preview .rp-metric-top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ym-soft);font-size:11px;font-weight:700}
+.ym-role-preview .rp-metric-top svg{color:var(--ym-violet);flex-shrink:0}
+.ym-role-preview .rp-metric>strong{display:block;font:800 clamp(26px,2.4vw,36px)/1.2 var(--ym-serif);margin:16px 0 7px}
+.ym-role-preview .rp-metric>small{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--ym-violet)}
+.ym-role-preview .rp-admin-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:19px;margin-bottom:20px}
+.ym-role-preview .rp-panel-top h2{font:800 23px/1.1 var(--ym-serif);margin:8px 0 0}
+.ym-role-preview .rp-panel-top h2 small{font:600 11px/1.2 system-ui;color:var(--ym-soft)}
+.ym-role-preview .rp-chart-panel{min-height:345px}
+.ym-role-preview .rp-smalltabs{padding:2px;border-radius:8px}
+.ym-role-preview .rp-smalltabs button{padding:6px 9px}
+.ym-role-preview .rp-chart-summary{display:flex;align-items:baseline;gap:12px;margin:25px 0 6px}
+.ym-role-preview .rp-chart-summary>strong{font:800 30px/1 var(--ym-serif)}
+.ym-role-preview .rp-chart-summary>span{color:var(--ym-soft);font-size:11px}
+.ym-role-preview .rp-tag{display:inline-flex;align-items:center;padding:5px 8px;font-size:10px;font-weight:800;color:var(--ym-soft);border:1px solid var(--ym-line);border-radius:6px;background:var(--ym-panel);white-space:nowrap}
+.ym-role-preview .rp-tag--pink{color:#a76391;background:rgba(225,155,195,.12);border-color:rgba(225,155,195,.26)}
+.ym-role-preview .rp-tag--green{color:#6e9e83;background:rgba(91,155,124,.10);border-color:rgba(91,155,124,.22)}
+.ym-role-preview .rp-tag--amber{color:#b28b5a;background:rgba(180,142,93,.11);border-color:rgba(180,142,93,.28)}
+:root[data-theme="dark"] .ym-role-preview .rp-tag--green{color:#a5d9ba}
+:root[data-theme="dark"] .ym-role-preview .rp-tag--amber{color:#e7bd83}
+.ym-role-preview .rp-bars{display:flex;align-items:flex-end;justify-content:space-between;gap:11px;height:174px;padding:11px 2px 0;background:repeating-linear-gradient(to top,transparent 0 44px,var(--ym-line) 45px 46px);margin-top:12px}
+.ym-role-preview .rp-bar-item{flex:1;max-width:54px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:9px}
+.ym-role-preview .rp-bar-item i{display:block;width:min(100%,42px);min-height:15px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--ym-pink),var(--ym-violet));opacity:.88}
+.ym-role-preview .rp-bar-item span{font-size:10px;color:var(--ym-soft);height:12px}
+.ym-role-preview .rp-admin-queue{min-height:345px}
+.ym-role-preview .rp-review-mini{display:flex;align-items:center;gap:10px;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--ym-line);background:transparent;text-align:left}
+.ym-role-preview .rp-review-bubble{display:grid;place-items:center;flex:0 0 35px;height:35px;border:1px solid var(--ym-line);border-radius:10px;color:var(--ym-violet);background:var(--ym-wash)}
+.ym-role-preview .rp-review-mini>span:nth-child(2){display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.ym-role-preview .rp-review-mini strong{font:750 12px/1.2 var(--ym-serif);text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.ym-role-preview .rp-review-mini small{font-size:10px;color:var(--ym-soft)}
+.ym-role-preview .rp-review-mini>svg{color:var(--ym-violet)}
+.ym-role-preview .rp-admin-queue-link{margin-top:13px}
+.ym-role-preview .rp-admin-recent .rp-panel-top{margin-bottom:18px}
+.ym-role-preview .rp-table-scroll{overflow-x:auto;max-width:100%}
+.ym-role-preview .rp-table{border-collapse:collapse;width:100%;min-width:645px;text-align:left}
+.ym-role-preview .rp-table th{font-size:10px;letter-spacing:.04em;font-weight:850;color:var(--ym-soft);padding:12px;border-bottom:1px solid var(--ym-line);white-space:nowrap}
+.ym-role-preview .rp-table td{padding:12px;font-size:11px;color:var(--ym-soft);border-bottom:1px solid var(--ym-line)}
+.ym-role-preview .rp-table tbody tr:last-child td{border-bottom:0}
+.ym-role-preview .rp-table-title{display:flex;align-items:center;gap:11px;min-width:175px}
+.ym-role-preview .rp-table-title .rp-cover{width:45px;height:54px;border-radius:5px}
+.ym-role-preview .rp-table-title>span{display:flex;flex-direction:column;gap:4px}
+.ym-role-preview .rp-table-title strong{font:750 13px/1.2 var(--ym-serif);color:var(--ym-ink)}
+.ym-role-preview .rp-table-title small{font-size:10px;color:var(--ym-soft)}
+.ym-role-preview .rp-table-rating{color:var(--ym-violet);font-weight:800}
+.ym-role-preview .rp-table-action{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:var(--ym-violet);font-size:11px;font-weight:750}
+.ym-role-preview .rp-table-action:hover{color:var(--ym-pink)}
+.ym-role-preview .rp-admin-toolbar{margin:4px 0 20px}
+.ym-role-preview .rp-member-name{display:flex;align-items:center;gap:11px;color:var(--ym-ink)}
+.ym-role-preview .rp-member-avatar{display:grid;place-items:center;width:37px;height:37px;border:1px solid var(--ym-line);border-radius:11px;background:var(--ym-wash);color:var(--ym-violet)}
+.ym-role-preview .rp-inspector{display:flex;align-items:center;gap:12px;margin-top:17px;padding:15px 17px;border:1px solid var(--ym-line-strong);border-radius:10px;background:var(--ym-wash)}
+.ym-role-preview .rp-inspector>svg{color:var(--ym-violet)}
+.ym-role-preview .rp-inspector>span{display:flex;flex-direction:column;gap:3px;flex:1}
+.ym-role-preview .rp-inspector strong{font-size:12px}
+.ym-role-preview .rp-inspector small{font-size:11px;color:var(--ym-soft)}
+.ym-role-preview .rp-inspector button{border:1px solid var(--ym-line-strong);border-radius:7px;background:var(--ym-paper);padding:7px 10px;font-size:11px;font-weight:750}
+.ym-role-preview .rp-moderation-list{display:grid;gap:16px}
+.ym-role-preview .rp-review-card{display:block}
+.ym-role-preview .rp-review-head,.ym-role-preview .rp-review-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.ym-role-preview .rp-review-head>span{display:flex;gap:9px;align-items:center;font:800 17px/1.2 var(--ym-serif)}
+.ym-role-preview .rp-review-head>span svg{color:var(--ym-violet)}
+.ym-role-preview .rp-review-card>p{font:italic 17px/1.5 var(--ym-serif);margin:20px 0 18px;padding:0 6px}
+.ym-role-preview .rp-review-foot{color:var(--ym-soft);font-size:11px;border-top:1px solid var(--ym-line);padding-top:13px}
+.ym-role-preview .rp-moderation-item{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.ym-role-preview .rp-moderation-item .rp-settings-icon{margin:0}
+.ym-role-preview .rp-moderation-item>div:nth-child(2){flex:1;min-width:170px}
+.ym-role-preview .rp-moderation-item>div strong{font:800 17px/1.2 var(--ym-serif)}
+.ym-role-preview .rp-moderation-item>div p{font-size:12px;color:var(--ym-soft);margin:6px 0}
+.ym-role-preview .rp-moderation-item>div small{color:var(--ym-violet);font-size:10px}
+.ym-role-preview .rp-moderation-inspector{flex:0 0 100%;margin-top:0}
+.ym-role-preview .rp-admin-settings{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ym-role-preview.rp-compact .rp-main{padding-top:26px}
+.ym-role-preview.rp-compact .rp-panel{padding:15px}
+.ym-role-preview.rp-compact .rp-metric{padding:14px}
+.ym-role-preview.rp-compact .rp-sidebar{gap:10px}
+@media(max-width:1300px){
+  .ym-role-preview .rp-workspace{grid-template-columns:220px minmax(0,1fr)}
+  .ym-role-preview .rp-sidebar{padding-inline:14px}
+  .ym-role-preview .rp-main{padding:34px 27px 50px}
+  .ym-role-preview .rp-shelf-grid{gap:11px}
+  .ym-role-preview .rp-shelf-meta strong{font-size:15px}
+  .ym-role-preview .rp-metrics{gap:11px}
+  .ym-role-preview .rp-metric{padding:15px}
+}
+@media(max-width:1080px){
+  .ym-role-preview .rp-back-site span{display:none}
+  .ym-role-preview .rp-workspace{grid-template-columns:76px minmax(0,1fr)}
+  .ym-role-preview .rp-sidebar{padding:25px 9px}
+  .ym-role-preview .rp-sidebar-label,.ym-role-preview .rp-sidebar-section,.ym-role-preview .rp-sidebar-bottom,.ym-role-preview .rp-profile{display:none}
+  .ym-role-preview .rp-side-links button{justify-content:center;width:54px;min-height:50px;padding:12px;margin:auto}
+  .ym-role-preview .rp-side-links button span:not(.rp-active-pip),.ym-role-preview .rp-side-links button .rp-counter{display:none}
+  .ym-role-preview .rp-active-pip{position:absolute;right:3px;top:3px;width:5px;height:5px}
+  .ym-role-preview .rp-main{padding:32px 22px 45px}
+  .ym-role-preview .rp-admin-grid{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+  .ym-role-preview .rp-workspace{display:block;min-height:auto}
+  .ym-role-preview .rp-sidebar{position:relative;top:0;width:100%;height:auto;min-height:0;padding:8px 12px;border-right:0;border-bottom:1px solid var(--ym-line);overflow:auto}
+  .ym-role-preview .rp-side-links{flex-direction:row;gap:6px;overflow-x:auto}
+  .ym-role-preview .rp-side-links button{width:auto;min-width:49px;min-height:40px;padding:8px 11px;margin:0}
+  .ym-role-preview .rp-main{padding:27px 19px 42px}
+  .ym-role-preview .rp-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ym-role-preview .rp-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ym-role-preview .rp-reading-layout{grid-template-columns:1fr}
+  .ym-role-preview .rp-chapter-aside{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:start}
+  .ym-role-preview .rp-chapter-aside>.rp-cover{width:100px;height:125px;grid-row:span 3}
+  .ym-role-preview .rp-chapters-list{grid-column:1/-1}
+  .ym-role-preview .rp-chapter-aside>small{grid-column:1/-1}
+  .ym-role-preview .rp-library-grid{grid-template-columns:1fr}
+  .ym-role-preview .rp-reader-hero-copy{min-width:0;width:70%}
+}
+@media(max-width:630px){
+  .ym-role-preview .rp-topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px;padding:10px 13px}
+  .ym-role-preview .rp-logo{min-width:0;flex:auto;grid-column:1;grid-row:1}
+  .ym-role-preview .rp-logo img{width:43px;height:43px}
+  .ym-role-preview .rp-logo-copy strong{font-size:18px}
+  .ym-role-preview .rp-logo-copy small{font-size:8px}
+  .ym-role-preview .rp-top-actions{grid-column:2;grid-row:1;gap:6px}
+  .ym-role-preview .rp-back-site{display:none}
+  .ym-role-preview .rp-role-switch{grid-row:2;grid-column:1/-1;margin:0;justify-self:stretch;justify-content:center}
+  .ym-role-preview .rp-role-switch a{flex:1;padding:8px 12px}
+  .ym-role-preview .rp-heading-stamp{font-size:55px}
+  .ym-role-preview .rp-heading h1{font-size:34px}
+  .ym-role-preview .rp-reader-hero{min-height:330px}
+  .ym-role-preview .rp-reader-hero-copy{width:100%;padding:23px 18px;justify-content:flex-end}
+  .ym-role-preview .rp-reader-hero-art{background-position:70% center}
+  .ym-role-preview .rp-reader-hero::after{background:linear-gradient(0deg,rgba(39,29,50,.99),rgba(39,29,50,.82) 46%,rgba(39,29,50,.24))}
+  .ym-role-preview .rp-reader-hero h2{font-size:35px}
+  .ym-role-preview .rp-reader-hero .rp-progress-rail{margin-top:15px}
+  .ym-role-preview .rp-stat-row{gap:7px}
+  .ym-role-preview .rp-stat{padding:13px 10px;gap:7px}
+  .ym-role-preview .rp-stat>svg{width:15px}
+  .ym-role-preview .rp-stat strong{font-size:20px}
+  .ym-role-preview .rp-stat span{font-size:9px}
+  .ym-role-preview .rp-bottom-two{grid-template-columns:1fr}
+  .ym-role-preview .rp-reading-toolbar,.ym-role-preview .rp-library-toolbar,.ym-role-preview .rp-admin-toolbar{align-items:stretch;flex-direction:column}
+  .ym-role-preview .rp-search{min-width:0;width:100%}
+  .ym-role-preview .rp-metrics{gap:9px}
+  .ym-role-preview .rp-metric>strong{font-size:28px}
+  .ym-role-preview .rp-metric-top{font-size:10px}
+  .ym-role-preview .rp-admin-pagehead{align-items:flex-start;flex-direction:column}
+  .ym-role-preview .rp-admin-grid{gap:13px}
+  .ym-role-preview .rp-bars{height:146px;gap:5px}
+  .ym-role-preview .rp-chart-summary>strong{font-size:24px}
+  .ym-role-preview .rp-panel{padding:16px}
+  .ym-role-preview .rp-settings-grid,.ym-role-preview .rp-admin-settings{grid-template-columns:1fr}
+  .ym-role-preview .rp-novel-page{padding:25px}
+  .ym-role-preview .rp-manga-art{min-height:330px}
+  .ym-role-preview .rp-history-card{grid-template-columns:67px minmax(0,1fr);gap:12px}
+  .ym-role-preview .rp-history-card>.rp-cover{width:67px;height:91px}
+  .ym-role-preview .rp-history-card>.rp-secondary{grid-column:1/-1;justify-self:start}
+  .ym-role-preview .rp-chapter-stage{padding:16px 11px}
+  .ym-role-preview .rp-footer{padding:19px}
+}
+@media(max-width:375px){
+  .ym-role-preview .rp-logo-copy small{display:none}
+  .ym-role-preview .rp-logo-copy strong{font-size:16px}
+  .ym-role-preview .rp-reader-hero h2{font-size:30px}
+  .ym-role-preview .rp-shelf-grid{gap:8px}
+  .ym-role-preview .rp-shelf-card .rp-cover{height:115px;flex-basis:115px}
+  .ym-role-preview .rp-shelf-meta{padding:11px 8px}
+  .ym-role-preview .rp-shelf-meta strong{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ym-role-preview :is(button,a,.rp-shelf-card){transition:none!important;animation:none!important}
+  .ym-role-preview .rp-primary:hover,.ym-role-preview .rp-shelf-card:hover{transform:none!important}
+}
+
+/*
+ * Reader design QA — scoped fixes.
+ * Do not alter Admin preview or the original Sakura artwork.
+ */
+@media(min-width:801px){
+  /* Dashboard scrolling: only the Reader main pane scrolls; navigation remains
+     anchored underneath its fixed-height header. */
+  .ym-role-preview.rp-reader{
+    height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;
+  }
+  .ym-role-preview.rp-reader .rp-topbar{flex:0 0 auto;padding-left:clamp(15px,1.7vw,27px);}
+  .ym-role-preview.rp-reader .rp-workspace{
+    flex:1 1 auto;height:auto;min-height:0;overflow:hidden;
+  }
+  .ym-role-preview.rp-reader .rp-sidebar{
+    position:relative;top:0;align-self:stretch;height:100%;min-height:0;
+    overflow-y:auto;overscroll-behavior:contain;
+  }
+  .ym-role-preview.rp-reader .rp-main{
+    height:100%;min-height:0;overflow-x:clip;overflow-y:auto;
+    overscroll-behavior:contain;scrollbar-gutter:stable;
+  }
+  .ym-role-preview.rp-reader .rp-footer{flex:0 0 auto;}
+}
+/* Use a real portrait image frame at any thumbnail size. The original cover
+   strip is composed of individual portrait panels; only the frame gets the
+   500%/600% sprite scaling, never an arbitrarily wide/tall parent card. */
+.ym-role-preview.rp-reader .rp-cover{
+  container-type:size;display:flex;align-items:center;justify-content:center;
+  isolation:isolate;background:var(--ym-wash);
+}
+.ym-role-preview.rp-reader .rp-cover-slice{
+  display:block;position:relative;flex:0 0 auto;
+  width:min(100%, 75cqh);aspect-ratio:3/4;
+  background-repeat:no-repeat;background-color:var(--ym-panel);
+  border-radius:2px;box-shadow:0 1px 8px rgba(31,16,38,.09);
+}
+.ym-role-preview.rp-reader .rp-cover::after{
+  z-index:2;background:linear-gradient(180deg,transparent 70%,rgba(26,13,36,.08));
+}
+/* Keep the cards compact but make their illustration portrait instead of
+   stretching the original cover across a landscape thumbnail. */
+.ym-role-preview.rp-reader .rp-shelf-card{
+  display:grid;grid-template-columns:38% minmax(0,1fr);min-height:163px;
+}
+.ym-role-preview.rp-reader .rp-shelf-card>.rp-cover{
+  width:100%;height:100%;min-height:163px;flex:auto;border-radius:0;
+}
+.ym-role-preview.rp-reader .rp-shelf-meta{
+  align-self:center;padding:13px 13px 16px;gap:4px;
+}
+.ym-role-preview.rp-reader .rp-shelf-meta strong{min-height:0;line-height:1.22;}
+.ym-role-preview.rp-reader .rp-library-card>.rp-cover{height:100%;min-height:216px;}
+.ym-role-preview.rp-reader .rp-history-card>.rp-cover{height:100px;}
+/* Favorites belongs to My Library; pagination respects filters and search. */
+.ym-role-preview.rp-reader .rp-library-pagination{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;padding:20px 2px 0;margin-top:24px;
+  border-top:1px solid var(--ym-line);
+}
+.ym-role-preview.rp-reader .rp-library-pagination>span{
+  font-size:11px;color:var(--ym-soft);font-weight:600;
+}
+.ym-role-preview.rp-reader .rp-library-page-controls{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.ym-role-preview.rp-reader .rp-library-page-controls button{
+  min-width:35px;min-height:35px;display:inline-flex;
+  align-items:center;justify-content:center;gap:5px;
+  padding:7px 11px;border:1px solid var(--ym-line-strong);border-radius:9px;
+  background:var(--ym-paper);color:var(--ym-ink);
+  font:750 11px/1.2 system-ui,sans-serif;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.ym-role-preview.rp-reader .rp-library-page-controls button:hover:not(:disabled){
+  background:var(--ym-wash);color:var(--ym-violet);border-color:var(--ym-violet);
+}
+.ym-role-preview.rp-reader .rp-library-page-controls button.is-current{
+  background:var(--ym-wash);color:var(--ym-violet);border-color:var(--ym-violet);
+}
+.ym-role-preview.rp-reader .rp-library-page-controls button:disabled{
+  cursor:not-allowed;opacity:.38;
+}
+/* Reader footer retains the full-width finish with Yomikura colors. */
+.ym-role-preview.rp-reader .rp-footer{
+  background:linear-gradient(100deg,var(--ym-paper),var(--ym-panel));
+  border-top-color:var(--ym-line-strong);
+}
+@media(max-width:1300px){
+  .ym-role-preview.rp-reader .rp-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:800px){
+  /* Small screens use the normal page flow with a horizontal role navigation;
+     the compact sidebar cannot obstruct reading on a phone. */
+  .ym-role-preview.rp-reader{height:auto;min-height:100vh;display:block;overflow-x:clip;overflow-y:visible;}
+  .ym-role-preview.rp-reader .rp-workspace{height:auto;min-height:0;overflow:visible;}
+  .ym-role-preview.rp-reader .rp-sidebar{position:relative;top:0;height:auto;min-height:0;overflow-x:auto;overflow-y:visible;}
+  .ym-role-preview.rp-reader .rp-main{height:auto;min-height:0;overflow:visible;}
+  .ym-role-preview.rp-reader .rp-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:630px){
+  .ym-role-preview.rp-reader .rp-shelf-grid{grid-template-columns:1fr;}
+  .ym-role-preview.rp-reader .rp-shelf-card{min-height:150px;}
+  .ym-role-preview.rp-reader .rp-shelf-card>.rp-cover{min-height:150px;}
+  .ym-role-preview.rp-reader .rp-library-pagination{align-items:flex-start;flex-direction:column;}
+}
+@media(prefers-reduced-motion:reduce){
+  .ym-role-preview.rp-reader .rp-library-page-controls button{transition:none;}
+}
+
+/* Reader role: correct the underlying sprite strips without distorting art.
+ * Dark strip intrinsic bitmap: 1050×100, five 210×100 landscape slices.
+ * Use native-proportioned background, zoom/crop around the CENTER of each
+ * slice. All size changes are crops, never non-uniform x/y scaling. */
+.ym-role-preview.rp-reader .rp-cover-slice{
+  width:100%;height:100%;aspect-ratio:auto;border-radius:0;
+  box-shadow:none;background-color:var(--ym-panel);
+}
+.ym-role-preview.rp-reader .rp-cover-slice:is(
+  .rp-cover--night,.rp-cover--echo,.rp-cover--school,.rp-cover--craft,.rp-cover--crimson
+){
+  background-size:auto 100%;
+}
+.ym-role-preview.rp-reader .rp-cover-slice.rp-cover--night{background-position:calc(50% + 420cqh) center}
+.ym-role-preview.rp-reader .rp-cover-slice.rp-cover--echo{background-position:calc(50% + 210cqh) center}
+.ym-role-preview.rp-reader .rp-cover-slice.rp-cover--school{background-position:50% center}
+.ym-role-preview.rp-reader .rp-cover-slice.rp-cover--craft{background-position:calc(50% - 210cqh) center}
+.ym-role-preview.rp-reader .rp-cover-slice.rp-cover--crimson{background-position:calc(50% - 420cqh) center}
+/* For the light strip, preserve the original bitmap aspect ratio via width
+ * rather than forcing its height to fill each portrait container. */
+.ym-role-preview.rp-reader .rp-cover-slice:is(
+  .rp-cover--sakura,.rp-cover--vow,.rp-cover--summer,
+  .rp-cover--moonlit,.rp-cover--striker,.rp-cover--snow
+){
+  background-size:600% auto;
+  background-position-y:center;
+}
+
+/* Shared brand language of the landing footer, compact for dashboard
+ * workspaces. The reader sidebar and main scroll still remain independent. */
+.ym-role-preview .rp-branded-footer{
+  gap:12px 28px;align-items:center;
+  padding:12px clamp(20px,3.6vw,58px);
+  border-top:1px solid var(--ym-line);
+  background:radial-gradient(ellipse at 22% 120%,var(--ym-wash),transparent 60%),var(--ym-paper);
+}
+.ym-role-preview.rp-reader .rp-branded-footer{
+  background:radial-gradient(ellipse at 22% 120%,var(--ym-wash),transparent 60%),var(--ym-paper);
+  border-top-color:var(--ym-line);
+}
+.ym-role-preview .rp-footer-identity{display:flex;align-items:center;gap:9px;min-width:0}
+.ym-role-preview .rp-footer-identity img{display:block;width:39px;height:39px;object-fit:contain;flex:0 0 39px}
+.ym-role-preview .rp-footer-identity>span{display:flex;flex-direction:column;gap:2px}
+.ym-role-preview .rp-footer-identity strong{font:800 15px/1.12 var(--ym-serif);color:var(--ym-ink);white-space:nowrap}
+.ym-role-preview .rp-footer-identity strong i{font:650 10px "Yu Mincho","Noto Serif JP",serif}
+.ym-role-preview .rp-footer-identity small{font-size:10px;color:var(--ym-soft);white-space:nowrap}
+.ym-role-preview .rp-footer-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.5vw,24px);flex-wrap:wrap}
+.ym-role-preview .rp-footer-links a{font-size:11px;font-weight:700;color:var(--ym-soft)}
+.ym-role-preview .rp-footer-links a:hover{color:var(--ym-violet)}
+.ym-role-preview .rp-footer-legal{display:flex;flex-direction:column;gap:3px;color:var(--ym-soft);text-align:right;font-size:10px;line-height:1.25;white-space:nowrap}
+.ym-role-preview .rp-footer-legal small{font-size:9px;color:var(--ym-soft)}
+@media(max-width:990px){
+  .ym-role-preview .rp-branded-footer{justify-content:space-between}
+  .ym-role-preview .rp-footer-legal{display:none}
+}
+@media(max-width:630px){
+  .ym-role-preview .rp-branded-footer{gap:11px;padding:13px 16px}
+  .ym-role-preview .rp-footer-links{width:100%;justify-content:flex-start}
+}
+
+/* Shared Reader/Admin footer navigation: role-specific section actions. */
+.ym-role-preview .rp-footer-links button{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:0;border-radius:6px;background:transparent;padding:7px 5px;
+  color:var(--ym-soft);font:700 11px/1.3 "Segoe UI",Inter,system-ui,sans-serif;
+  white-space:nowrap;cursor:pointer;transition:color .17s ease,background .17s ease;
+}
+.ym-role-preview .rp-footer-links button:hover,
+.ym-role-preview .rp-footer-links button[aria-current="page"]{
+  color:var(--ym-violet);
+}
+.ym-role-preview .rp-footer-links button:hover{background:var(--ym-wash);}
+.ym-role-preview .rp-footer-links button[aria-current="page"]{
+  box-shadow:inset 0 -1px 0 var(--ym-violet);
+}
+.ym-role-preview .rp-footer-links button:focus-visible{
+  outline:2px solid var(--ym-violet);outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  .ym-role-preview .rp-footer-links button{transition:none;}
+}
+
+/*
+ * Final shared dashboard footer: Reader / Admin / future Creator.
+ * No logo (already in header), no repeated navigation (already in sidebar).
+ * The full public landing-page CatalogFooter remains untouched.
+ */
+.ym-role-preview .rp-footer.rp-minimal-footer,
+.ym-role-preview.rp-reader .rp-footer.rp-minimal-footer{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px 24px;
+  position:relative;z-index:5;
+  width:100%;max-width:none;min-height:48px;
+  margin:0;padding:12px clamp(20px,3.6vw,58px);
+  border-top:1px solid var(--ym-line);
+  background:var(--ym-paper);
+  box-shadow:none;
+}
+.ym-role-preview .rp-minimal-footer-copy,
+.ym-role-preview .rp-minimal-footer-tagline{
+  color:var(--ym-soft);font-size:11px;line-height:1.45;
+  font-weight:500;letter-spacing:.005em;
+}
+.ym-role-preview .rp-minimal-footer-tagline{font-style:italic;text-align:right;}
+@media(max-width:630px){
+  .ym-role-preview .rp-footer.rp-minimal-footer,
+  .ym-role-preview.rp-reader .rp-footer.rp-minimal-footer{
+    padding:13px 16px;gap:6px 12px;align-items:flex-start;
+  }
+  .ym-role-preview .rp-minimal-footer-tagline{text-align:left;}
+}
+
+/* Reader-only clean cover assets.
+ * Rank numbers and black bars live inside the old sprite strips. The shared
+ * Reader Cover component now uses full-size original art with object-fit cover.
+ * Image dimensions never affect the cards or stretch the illustration.
+ */
+.ym-role-preview.rp-reader .rp-cover.rp-clean-cover{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:var(--ym-panel);container-type:normal;
+  display:block;min-width:0;
+}
+.ym-role-preview.rp-reader .rp-cover.rp-clean-cover img{
+  display:block;position:absolute;inset:0;
+  width:100%;height:100%;object-fit:cover;
+  max-width:none;transform:none;
+}
+.ym-role-preview.rp-reader .rp-cover.rp-clean-cover::after{
+  z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,transparent 72%,rgba(26,14,34,.1));
+}
+
+/* Reading History: subtle sample dates in the empty part of the existing
+ * wide cards. Preserve cover, chapter, progress rail and Continue action. */
+.ym-role-preview.rp-reader .rp-history-body{
+  display:grid;grid-template-columns:minmax(230px,400px) minmax(0,1fr);
+  align-items:center;gap:clamp(20px,3.2vw,52px);min-width:0;
+}
+.ym-role-preview.rp-reader .rp-history-primary{min-width:0;}
+.ym-role-preview.rp-reader .rp-history-dates{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:center;gap:12px 20px;
+  margin:0;padding:0;min-width:0;
+}
+.ym-role-preview.rp-reader .rp-history-dates>div{min-width:0;}
+.ym-role-preview.rp-reader .rp-history-dates dt{
+  font:600 10px/1.35 "Segoe UI",Inter,system-ui,sans-serif;
+  color:var(--ym-soft);letter-spacing:.015em;margin-bottom:5px;
+}
+.ym-role-preview.rp-reader .rp-history-dates dd{
+  margin:0;font:700 11px/1.35 "Segoe UI",Inter,system-ui,sans-serif;
+  color:var(--ym-ink);white-space:normal;
+}
+.ym-role-preview.rp-reader .rp-history-status{
+  display:inline-flex;align-items:center;padding:3px 9px;
+  border-radius:999px;background:var(--ym-wash);color:var(--ym-violet);
+  border:1px solid var(--ym-line-strong);
+  font:750 10px/1.3 "Segoe UI",Inter,system-ui,sans-serif;
+}
+@media(max-width:1150px){
+  .ym-role-preview.rp-reader .rp-history-body{
+    grid-template-columns:minmax(0,1fr);gap:14px;
+  }
+  .ym-role-preview.rp-reader .rp-history-dates{
+    border-top:1px solid var(--ym-line);padding-top:12px;
+  }
+}
+@media(max-width:630px){
+  .ym-role-preview.rp-reader .rp-history-dates{gap:11px 12px;}
+  .ym-role-preview.rp-reader .rp-history-dates dt{font-size:9px;}
+  .ym-role-preview.rp-reader .rp-history-dates dd{font-size:10px;}
+}
+
+/* All role previews: intentional navigation back to the public website.
+ * Placed after role-specific sidebar navigation, before the feature artwork.
+ * Header has the theme switch only; the logo remains a home shortcut. */
+.ym-role-preview .rp-return-wrap{
+  margin-top:9px;padding-top:11px;border-top:1px solid var(--ym-line);
+}
+.ym-role-preview .rp-return-link{
+  display:flex;align-items:center;gap:12px;min-height:46px;
+  padding:10px 12px;border:1px solid transparent;border-radius:10px;
+  background:transparent;color:var(--ym-soft);
+  font:700 12px/1.35 "Segoe UI",Inter,system-ui,sans-serif;
+  white-space:nowrap;text-decoration:none;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.ym-role-preview .rp-return-link svg{flex:0 0 auto;}
+.ym-role-preview .rp-return-link:hover,
+.ym-role-preview .rp-return-link:focus-visible{
+  background:var(--ym-wash);color:var(--ym-violet);
+  border-color:var(--ym-line-strong);
+}
+.ym-role-preview .rp-return-link:focus-visible{outline:2px solid var(--ym-violet);outline-offset:2px;}
+@media(max-width:1080px) and (min-width:801px){
+  .ym-role-preview .rp-return-wrap{width:54px;margin:7px auto 0;padding-top:8px;}
+  .ym-role-preview .rp-return-link{width:54px;min-height:50px;justify-content:center;padding:12px;}
+  .ym-role-preview .rp-return-link span{display:none;}
+}
+@media(max-width:800px){
+  .ym-role-preview .rp-return-wrap{
+    flex:0 0 auto;margin:0;padding:0 0 0 9px;
+    border-top:0;border-left:1px solid var(--ym-line);
+  }
+  .ym-role-preview .rp-return-link{
+    min-height:40px;padding:8px 11px;width:auto;
+  }
+  .ym-role-preview .rp-return-link span{display:inline;}
+}
+@media(prefers-reduced-motion:reduce){
+  .ym-role-preview .rp-return-link{transition:none;}
+}
+
+/* Reader My Library: keep the approved two-column horizontal card composition
+ * while providing a compact synopsis and progress context for ongoing titles. */
+.ym-role-preview.rp-reader .rp-library-card{
+  min-height:252px;
+  transition:border-color .2s ease,background-color .2s ease;
+}
+.ym-role-preview.rp-reader .rp-library-card:hover{border-color:var(--ym-line-strong);}
+.ym-role-preview.rp-reader .rp-library-card>.rp-cover{min-height:252px;}
+.ym-role-preview.rp-reader .rp-library-info{
+  padding:18px 16px 16px;gap:0;min-width:0;
+}
+.ym-role-preview.rp-reader .rp-library-info h3{
+  margin:6px 0 5px;line-height:1.17;
+}
+.ym-role-preview.rp-reader .rp-library-info>.rp-library-jp{
+  font-size:10px;line-height:1.35;
+}
+.ym-role-preview.rp-reader .rp-library-info>.rp-library-synopsis{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  line-clamp:2;overflow:hidden;
+  font:400 11px/1.55 "Segoe UI",Inter,system-ui,sans-serif;
+  color:var(--ym-soft);margin:11px 0 0;
+  max-width:48ch;
+}
+.ym-role-preview.rp-reader .rp-library-progress{
+  margin-top:auto;padding-top:13px;gap:6px;
+}
+.ym-role-preview.rp-reader .rp-library-progress>div{
+  font-size:10px;gap:8px;
+}
+.ym-role-preview.rp-reader .rp-library-progress>i{height:5px;}
+.ym-role-preview.rp-reader .rp-library-actions{
+  margin-top:auto;padding-top:15px;
+}
+.ym-role-preview.rp-reader .rp-library-progress+.rp-library-actions{
+  margin-top:0;padding-top:13px;
+}
+.ym-role-preview.rp-reader .rp-library-actions>.rp-secondary{
+  min-height:36px;padding:8px 12px;
+}
+@media(max-width:1150px) and (min-width:801px){
+  .ym-role-preview.rp-reader .rp-library-card{grid-template-columns:108px minmax(0,1fr);}
+  .ym-role-preview.rp-reader .rp-library-info{padding:15px 12px;}
+  .ym-role-preview.rp-reader .rp-library-info h3{font-size:17px;}
+  .ym-role-preview.rp-reader .rp-library-info>.rp-library-synopsis{font-size:10px;}
+}
+@media(max-width:630px){
+  .ym-role-preview.rp-reader .rp-library-card{grid-template-columns:100px minmax(0,1fr);min-height:235px;}
+  .ym-role-preview.rp-reader .rp-library-card>.rp-cover{min-height:235px;}
+  .ym-role-preview.rp-reader .rp-library-info{padding:13px 11px;}
+  .ym-role-preview.rp-reader .rp-library-info h3{font-size:16px;}
+  .ym-role-preview.rp-reader .rp-library-info>.rp-library-synopsis{margin-top:8px;font-size:10px;}
+  .ym-role-preview.rp-reader .rp-library-actions{padding-top:11px;}
+  .ym-role-preview.rp-reader .rp-library-actions>.rp-secondary{font-size:10px;padding:7px 9px;}
+  .ym-role-preview.rp-reader .rp-library-progress{padding-top:9px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .ym-role-preview.rp-reader .rp-library-card{transition:none;}
+}
+
+/* My Library book-cover proportions: avoid the narrow half-width strips.
+ * Use a near-3:4 portrait at desktop while preserving the existing cards. */
+.ym-role-preview.rp-reader .rp-library-card{
+  grid-template-columns:clamp(170px,27%,190px) minmax(0,1fr);
+}
+@media(max-width:1150px) and (min-width:801px){
+  .ym-role-preview.rp-reader .rp-library-card{
+    grid-template-columns:145px minmax(0,1fr);
+  }
+}
+@media(max-width:630px){
+  .ym-role-preview.rp-reader .rp-library-card{
+    grid-template-columns:130px minmax(0,1fr);
+  }
+}
+@media(max-width:380px){
+  .ym-role-preview.rp-reader .rp-library-card{
+    grid-template-columns:116px minmax(0,1fr);
+  }
+}
+
+/* Reader section close: clear, reader-facing copy rather than development
+ * disclaimer. Keep it quiet and secondary to the actual content. */
+.ym-role-preview.rp-reader .rp-reader-endnote{
+  display:flex;align-items:center;gap:9px;margin-top:27px;
+  color:var(--ym-soft);font:500 11px/1.6 "Segoe UI",Inter,system-ui,sans-serif;
+}
+.ym-role-preview.rp-reader .rp-reader-endnote svg{
+  flex:0 0 auto;color:var(--ym-violet);opacity:.8;
+}
+
+/* Immersive reader: native browser fullscreen with a fixed-position fallback.
+ * The selected chapter remains synchronized with the normal Reading Room. */
+.ym-role-preview.rp-reader .rp-enter-fullscreen{
+  display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:9px 14px;
+}
+.ym-role-preview.rp-reader .rp-fullscreen-toolbar{display:none;}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback){
+  position:fixed;inset:0;z-index:9999;
+  display:flex;flex-direction:column;overflow:hidden;
+  width:100vw;height:100dvh;max-width:none;min-width:0;
+  border:0;border-radius:0;padding:0;margin:0;
+  background:var(--ym-base,#18131e);color:var(--ym-ink);
+  box-sizing:border-box;
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:fullscreen::backdrop{
+  background:var(--ym-base,#18131e);
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-fullscreen-toolbar{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;gap:20px;flex:0 0 auto;
+  min-height:75px;padding:12px clamp(16px,3vw,42px);
+  border-bottom:1px solid var(--ym-line);
+  background:var(--ym-paper);
+}
+.ym-role-preview.rp-reader .rp-fullscreen-story{display:flex;align-items:center;gap:12px;min-width:0;}
+.ym-role-preview.rp-reader .rp-fullscreen-story>svg{color:var(--ym-violet);flex:0 0 auto;}
+.ym-role-preview.rp-reader .rp-fullscreen-story>span{display:flex;flex-direction:column;min-width:0;gap:5px;}
+.ym-role-preview.rp-reader .rp-fullscreen-story strong{
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:800 17px/1.2 var(--ym-serif);
+}
+.ym-role-preview.rp-reader .rp-fullscreen-story small{
+  font-size:10px;color:var(--ym-soft);
+}
+.ym-role-preview.rp-reader .rp-fullscreen-navigation{display:flex;align-items:center;gap:8px;min-width:0;}
+.ym-role-preview.rp-reader .rp-fullscreen-navigation>button,
+.ym-role-preview.rp-reader .rp-fullscreen-exit{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-width:40px;min-height:40px;padding:9px 11px;
+  border:1px solid var(--ym-line-strong);border-radius:9px;
+  color:var(--ym-ink);background:var(--ym-panel);
+  font:750 11px/1.3 "Segoe UI",Inter,system-ui,sans-serif;
+}
+.ym-role-preview.rp-reader .rp-fullscreen-navigation>button:hover:not(:disabled),
+.ym-role-preview.rp-reader .rp-fullscreen-exit:hover{
+  color:var(--ym-violet);background:var(--ym-wash);
+}
+.ym-role-preview.rp-reader .rp-fullscreen-navigation>button:disabled{opacity:.35;cursor:not-allowed;}
+.ym-role-preview.rp-reader .rp-fullscreen-chapter-select{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.ym-role-preview.rp-reader .rp-fullscreen-chapter-select>span{
+  font:650 10px/1.1 "Segoe UI",Inter,system-ui,sans-serif;
+  color:var(--ym-soft);
+}
+.ym-role-preview.rp-reader .rp-fullscreen-chapter-select select{
+  width:min(280px,30vw);min-height:39px;max-width:100%;
+  padding:7px 30px 7px 12px;cursor:pointer;
+  border:1px solid var(--ym-line-strong);border-radius:9px;
+  color:var(--ym-ink);background:var(--ym-panel);
+  font:700 11px/1.25 "Segoe UI",Inter,system-ui,sans-serif;
+}
+.ym-role-preview.rp-reader .rp-fullscreen-chapter-select select:focus-visible,
+.ym-role-preview.rp-reader .rp-fullscreen-navigation button:focus-visible,
+.ym-role-preview.rp-reader .rp-fullscreen-exit:focus-visible{
+  outline:2px solid var(--ym-violet);outline-offset:2px;
+}
+.ym-role-preview.rp-reader .rp-fullscreen-exit{justify-self:end;}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-reader-content-scroll{
+  flex:1;min-height:0;min-width:0;overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:22px clamp(14px,3vw,50px) 32px;
+  scrollbar-gutter:stable;
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-chapter-head{
+  width:min(100%,800px);margin:0 auto 18px;
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-manga-page,
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-novel-page{
+  width:min(100%,780px);max-width:780px;
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-manga-art{
+  min-height:max(440px,calc(100dvh - 310px));
+  background-size:contain;background-color:#2b2032;
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-novel-page{
+  min-height:max(500px,calc(100dvh - 270px));
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-page-controls{
+  width:min(100%,800px);margin:22px auto 0;
+}
+@media(max-width:800px){
+  .ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-fullscreen-toolbar{
+    grid-template-columns:minmax(0,1fr) auto;gap:9px 12px;
+    padding:11px 14px;
+  }
+  .ym-role-preview.rp-reader .rp-fullscreen-navigation{
+    grid-column:1/-1;grid-row:2;justify-content:center;
+  }
+  .ym-role-preview.rp-reader .rp-fullscreen-chapter-select select{width:min(62vw,300px);}
+  .ym-role-preview.rp-reader .rp-fullscreen-exit{grid-column:2;grid-row:1;}
+  .ym-role-preview.rp-reader .rp-fullscreen-story strong{font-size:14px;}
+  .ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-manga-art{
+    min-height:max(340px,calc(100dvh - 340px));
+  }
+}
+@media(max-width:450px){
+  .ym-role-preview.rp-reader .rp-fullscreen-story>svg{display:none;}
+  .ym-role-preview.rp-reader .rp-fullscreen-exit span{display:none;}
+  .ym-role-preview.rp-reader .rp-fullscreen-chapter-select select{width:min(56vw,250px);}
+  .ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-reader-content-scroll{padding:15px 11px 25px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .ym-role-preview.rp-reader .rp-enter-fullscreen,
+  .ym-role-preview.rp-reader .rp-fullscreen-navigation button{transition:none;}
+}
+
+/* Reader fullscreen QA batch: readable navigation, connected dropdown, and content-first image sizing. */
+.ym-role-preview.rp-reader .rp-manga-page{min-height:0;}
+.ym-role-preview.rp-reader .rp-manga-viewport{width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;}
+.ym-role-preview.rp-reader .rp-manga-art{
+  position:relative;flex:none;width:100%;min-height:0;
+  border:0;background:none;overflow:hidden;margin-inline:auto;
+}
+.ym-role-preview.rp-reader .rp-manga-art img{display:block;width:100%;height:auto;}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback){
+  background:var(--ym-bg,#18131e);
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-fullscreen-toolbar{
+  position:relative;z-index:20;
+  grid-template-columns:minmax(150px,1fr) minmax(0,auto) auto auto;
+  gap:12px 18px;min-height:78px;
+  overflow:visible;
+  box-shadow:0 7px 30px rgba(13,8,21,.10);
+}
+.ym-role-preview.rp-reader .rp-fullscreen-navigation{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;}
+.ym-role-preview.rp-reader .rp-fullscreen-navigation>button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:40px;min-width:86px;white-space:nowrap;
+  transition:color .18s ease,background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.ym-role-preview.rp-reader .rp-fullscreen-navigation>button:enabled:hover{transform:translateY(-1px);}
+.ym-role-preview.rp-reader .rp-fullscreen-chapter-picker{position:relative;display:flex;flex-direction:column;gap:5px;min-width:210px;width:clamp(210px,21vw,290px);}
+.ym-role-preview.rp-reader .rp-chapter-picker-label{color:var(--ym-soft);font:650 10px/1.1 "Segoe UI",Inter,system-ui,sans-serif;}
+.ym-role-preview.rp-reader .rp-chapter-picker-trigger{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  width:100%;min-height:40px;padding:9px 15px 9px 13px;
+  border:1px solid var(--ym-line-strong);border-radius:10px;
+  color:var(--ym-ink);background:var(--ym-panel);
+  font:750 11px/1.25 "Segoe UI",Inter,system-ui,sans-serif;
+  text-align:left;transition:border-color .18s,background .18s;
+}
+.ym-role-preview.rp-reader .rp-chapter-picker-trigger>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ym-role-preview.rp-reader .rp-chapter-picker-trigger svg{flex:0 0 auto;color:var(--ym-violet);transition:transform .18s ease;}
+.ym-role-preview.rp-reader .rp-chapter-picker-trigger[aria-expanded="true"] svg{transform:rotate(180deg);}
+.ym-role-preview.rp-reader .rp-chapter-picker-trigger:hover{border-color:var(--ym-violet);}
+.ym-role-preview.rp-reader .rp-chapter-options{
+  position:absolute;top:calc(100% + 7px);left:0;right:0;z-index:30;
+  display:flex;flex-direction:column;gap:3px;padding:6px;
+  max-height:min(280px,45dvh);overflow-y:auto;
+  border:1px solid var(--ym-line-strong);border-radius:11px;
+  background:var(--ym-paper);box-shadow:0 16px 40px rgba(12,7,19,.27);
+  animation:rp-reader-menu-enter .16s ease-out both;
+}
+.ym-role-preview.rp-reader .rp-chapter-options button{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;min-height:39px;padding:9px 11px;border:0;border-radius:7px;
+  text-align:left;color:var(--ym-ink);background:transparent;
+  font:650 11px/1.3 "Segoe UI",Inter,system-ui,sans-serif;
+}
+.ym-role-preview.rp-reader .rp-chapter-options button:hover,
+.ym-role-preview.rp-reader .rp-chapter-options button.is-current{
+  background:var(--ym-wash);color:var(--ym-violet);
+}
+.ym-role-preview.rp-reader .rp-chapter-options button svg{flex:0 0 auto;}
+.ym-role-preview.rp-reader .rp-fullscreen-zoom{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  white-space:nowrap;font:700 11px/1 "Segoe UI",Inter,system-ui,sans-serif;
+}
+.ym-role-preview.rp-reader .rp-fullscreen-zoom>span{margin-right:2px;color:var(--ym-soft);}
+.ym-role-preview.rp-reader .rp-fullscreen-zoom>button{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border:1px solid var(--ym-line-strong);border-radius:9px;
+  color:var(--ym-ink);background:var(--ym-panel);
+  transition:background .18s,color .18s,transform .18s;
+}
+.ym-role-preview.rp-reader .rp-fullscreen-zoom>button:hover:not(:disabled){background:var(--ym-wash);color:var(--ym-violet);transform:translateY(-1px);}
+.ym-role-preview.rp-reader .rp-fullscreen-zoom>button:disabled{opacity:.38;cursor:not-allowed;}
+.ym-role-preview.rp-reader .rp-fullscreen-zoom>button.rp-zoom-percent{width:45px;border:0;background:transparent;font-size:11px;font-weight:800;}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-reader-content-scroll{
+  position:relative;z-index:1;
+  padding:16px clamp(14px,2.5vw,46px) 78px;
+  overflow-x:hidden;
+  scroll-padding-bottom:60px;
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-chapter-head{display:none;}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-manga-page{
+  width:min(100%,1280px);max-width:1280px;min-height:0;
+  padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-manga-art{
+  min-height:0;background:none;border:0;flex:none;max-width:none;
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-manga-bottom{display:none;}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-page-controls{
+  width:min(100%,1280px);max-width:1280px;
+  margin:26px auto 0;padding:10px 0 24px;
+  flex-wrap:wrap;min-height:58px;position:relative;
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-page-controls button{
+  min-height:42px;transition:background .18s,color .18s;
+}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-page-controls button:hover:enabled{color:var(--ym-violet);background:var(--ym-wash);}
+.ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-manga-art img{
+  animation:rp-reader-ink-reveal .42s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes rp-reader-ink-reveal{
+  from{opacity:.45;filter:saturate(.8);transform:translateY(7px) scale(.992);}
+  to{opacity:1;filter:saturate(1);transform:translateY(0) scale(1);}
+}
+@keyframes rp-reader-menu-enter{
+  from{opacity:0;transform:translateY(-5px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@media(max-width:1100px){
+  .ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-fullscreen-toolbar{
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:10px 12px;padding:12px 16px;
+  }
+  .ym-role-preview.rp-reader .rp-fullscreen-navigation{grid-column:1/-1;grid-row:2;justify-content:center;}
+  .ym-role-preview.rp-reader .rp-fullscreen-zoom{grid-column:1/-1;grid-row:3;}
+  .ym-role-preview.rp-reader .rp-fullscreen-exit{grid-column:2;grid-row:1;}
+}
+@media(max-width:540px){
+  .ym-role-preview.rp-reader .rp-fullscreen-navigation{gap:5px;}
+  .ym-role-preview.rp-reader .rp-fullscreen-navigation>button{
+    min-width:40px;padding:8px 7px;gap:4px;font-size:10px;
+  }
+  .ym-role-preview.rp-reader .rp-fullscreen-chapter-picker{min-width:0;width:min(55vw,270px);}
+  .ym-role-preview.rp-reader .rp-fullscreen-story strong{font-size:13px;}
+  .ym-role-preview.rp-reader .rp-chapter-stage:is(:fullscreen,.rp-fullscreen-fallback) .rp-page-controls{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  }
+  .ym-role-preview.rp-reader .rp-page-controls>span{grid-column:1/-1;grid-row:1;text-align:center;}
+  .ym-role-preview.rp-reader .rp-page-controls button{justify-content:center;min-width:0;}
+}
+@media(max-width:370px){
+  .ym-role-preview.rp-reader .rp-fullscreen-navigation>button span{display:none;}
+  .ym-role-preview.rp-reader .rp-fullscreen-chapter-picker{width:calc(100vw - 110px);}
+}
+@media(prefers-reduced-motion:reduce){
+  .ym-role-preview.rp-reader .rp-manga-art img,
+  .ym-role-preview.rp-reader .rp-chapter-options{animation:none !important;}
+  .ym-role-preview.rp-reader .rp-fullscreen-navigation>button,
+  .ym-role-preview.rp-reader .rp-fullscreen-zoom>button,
+  .ym-role-preview.rp-reader .rp-chapter-picker-trigger{transition:none !important;transform:none !important;}
+}

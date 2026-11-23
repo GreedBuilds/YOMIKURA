@@ -2,7 +2,7 @@
 
 **A Japanese-inspired manga and light novel reading and publishing platform.**
 
-> **Status:** Planning / pre-alpha. Repository initialized; application implementation and deployment have not started.
+> **Status:** Pre-alpha UI implementation on the `development` branch. Authentication screens are interactive design previews; no account backend or deployment is connected.
 
 YOMIKURA is an independently developed reimagining of the academic project **NovelaArchives**, with a manga-first user experience, accessible reading, a unified Sakuga-inspired design language, and a maintainable modern architecture.
 
@@ -77,6 +77,21 @@ We are studying these projects for patterns, not automatically importing their c
 
 Third-party licenses, art/content rights, and attribution must be individually reviewed before incorporating source or media. Only content with appropriate publishing rights may be hosted.
 
+## Developer Knowledge Graph — Graphify
+
+YOMIKURA uses the official [Graphify](https://github.com/Graphify-Labs/graphify) tool to map code relationships during development. It is a **local developer tool**, not an application feature or an external hosted data service.
+
+New GitHub Codespaces install Graphify automatically after the npm setup. For an **existing Codespace** on `development`, run:
+
+```bash
+git pull --ff-only origin development
+bash scripts/setup-graphify.sh
+```
+
+Then open `graphify-out/graph.html`, or query the graph with `graphify query "authentication components"`. This initial setup scans code locally without sending the project to an LLM or cloud service. Generated `graphify-out/` is not committed.
+
+See [Graphify developer guide](docs/GRAPHIFY.md) for commands, refresh rules, and privacy notes.
+
 ## Security
 
 See [SECURITY.md](SECURITY.md) for vulnerability reporting and the early-stage security policy. Do not disclose potential security issues or sensitive credentials in public issues.
@@ -84,3 +99,30 @@ See [SECURITY.md](SECURITY.md) for vulnerability reporting and the early-stage s
 ## License
 
 YOMIKURA's **original source code** is licensed under the [MIT License](LICENSE), subject to third-party licenses and rights for incorporated materials. The MIT license does not grant rights to third-party manga, artwork, or original NovelaArchives code.
+
+## Preview the Authentication UI
+
+The first live-code UI phase has been implemented on `development`.
+
+```bash
+git switch development
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000` and navigate to Login, Register, Forgot Password, Email Verification, Reset Password or Author Application.
+
+`npm run typecheck`, `npm run lint`, and `npm run build` are available for verification. GitHub Actions successfully verified dependency installation, TypeScript, ESLint, and the Next.js production build on 2026-11-21. Local browser and accessibility review remain pending.
+
+### Current Interactive Design
+
+- Responsive, illustrated manga-panel authentication pages
+- Washi Light / Sumi Dark theme toggle with stored preference
+- Official MIT-licensed Sakuga VFX buttons and checkbox, plus homepage input, tab filters, demo rating and toast feedback
+- Clean independent hero artwork and re-cropped sample covers (no screenshot buttons, page dots or rank labels)
+- Homepage visual QA documented in [QA-001 through QA-012](docs/QA_HOMEPAGE_2026-11-21.md)
+- Basic form validation, password reveal, visible UI-preview feedback
+- Original generated YOMIKURA artwork, resized for the auth experience
+
+**Auth is not connected.** Form submissions do not create or authenticate accounts, send emails or upload files. Google sign-in is intentionally disabled until proper OAuth configuration and verified callbacks are implemented. See [Authentication UI Notes](docs/AUTH_UI_IMPLEMENTATION.md), [Third-party Notices](docs/THIRD_PARTY_NOTICES.md), and [Security Policy](SECURITY.md).
+
