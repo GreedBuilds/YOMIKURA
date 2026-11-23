@@ -469,6 +469,8 @@
     height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;
   }
   .ym-role-preview.rp-reader .rp-topbar{flex:0 0 auto;padding-left:clamp(15px,1.7vw,27px);}
+  /* Match the approved Reader / Creator wordmark position on desktop. */
+  .ym-role-preview.rp-admin .rp-topbar{padding-left:clamp(15px,1.7vw,27px);}
   .ym-role-preview.rp-reader .rp-workspace{
     flex:1 1 auto;height:auto;min-height:0;overflow:hidden;
   }
