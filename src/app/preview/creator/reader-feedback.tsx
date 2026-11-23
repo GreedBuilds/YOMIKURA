@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect,useId,useMemo,useRef,useState,type KeyboardEvent as ReactKeyboardEvent,type ReactNode} from "react";
+import {Fragment,useEffect,useId,useMemo,useRef,useState,type KeyboardEvent as ReactKeyboardEvent,type ReactNode} from "react";
 import {BookOpen,Check,ChevronDown,ChevronLeft,ChevronRight,FileText,Filter,MessageSquareText,Search,Star,UsersRound} from "lucide-react";
 import "./reader-feedback.css";
 
@@ -39,11 +39,16 @@ return <span className="rc-feedback-stars" role="img" aria-label={score+" out of
 }
 
 
-type FeedbackOption={value:string;label:string};
+type FeedbackStory={title:string;format:string;image:string;position:string;chapters:number};
+type FeedbackOption={
+  value:string;label:string;detail?:string;group?:Format;image?:string;position?:string;
+};
+type FeedbackSelectKind="story"|"rating"|"sort";
 function FeedbackSelect({
-  label,value,options,onChange,icon
+  label,value,options,onChange,icon,kind
 }:{
-  label:string;value:string;options:FeedbackOption[];onChange:(value:string)=>void;icon:ReactNode;
+  label:string;value:string;options:FeedbackOption[];onChange:(value:string)=>void;
+  icon:ReactNode;kind:FeedbackSelectKind;
 }){
   const [open,setOpen]=useState(false);
   const id=useId();
@@ -78,7 +83,13 @@ function FeedbackSelect({
     event.preventDefault();
     options[index]?.focus();
   }
-  return <div className="rc-feedback-select" ref={host}
+  const grouped=options.filter(option=>option.group);
+  const menuHeading=kind==="story"?
+    (grouped.length && grouped.every(option=>option.group===grouped[0].group)?
+      grouped[0].group!.toUpperCase()+" · "+grouped.length+" STORIES":
+      "YOUR STORIES · "+grouped.length+" TITLES"):
+    kind==="rating"?"STAR RATINGS":"SORT ORDER";
+  return <div className={"rc-feedback-select rc-feedback-select--"+kind} ref={host}
     onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setOpen(false);}}>
     <button type="button" ref={trigger} className={"rc-feedback-select-trigger"+(open?" is-open":"")}
       aria-label={label} aria-haspopup="listbox" aria-expanded={open}
@@ -90,22 +101,38 @@ function FeedbackSelect({
     </button>
     {open&&<div id={id} role="listbox" aria-label={label} className="rc-feedback-select-menu"
       onKeyDown={optionKeys}>
-      {options.map(option=><button key={option.value} type="button" role="option"
-        aria-selected={option.value===value}
-        className={"rc-feedback-select-option"+(option.value===value?" is-selected":"")}
-        onClick={()=>{
-          setOpen(false);
-          if(option.value!==value)onChange(option.value);
-          trigger.current?.focus();
-        }}>
-        <span>{option.label}</span>
-        {option.value===value&&<Check size={14} aria-hidden="true"/>}
-      </button>)}
+      <div className="rc-feedback-select-heading" role="presentation">{menuHeading}</div>
+      {options.map((option,index)=><Fragment key={option.value}>
+        {kind==="story"&&option.group&&
+          (index===0||options[index-1].group!==option.group)&&
+          grouped.some(item=>item.group!==option.group)&&
+          <div className="rc-feedback-select-group" role="presentation">
+            {option.group} · {grouped.filter(item=>item.group===option.group).length} stories
+          </div>}
+        <button type="button" role="option" aria-selected={option.value===value}
+          className={"rc-feedback-select-option"+(option.value===value?" is-selected":"")}
+          onClick={()=>{
+            setOpen(false);
+            if(option.value!==value)onChange(option.value);
+            trigger.current?.focus();
+          }}>
+          {kind==="story"&&
+            <span className="rc-feedback-option-art" aria-hidden="true"
+              style={option.image?{backgroundImage:"url('"+option.image+"')",backgroundPosition:option.position}:undefined}>
+              {!option.image&&<BookOpen size={16}/>}
+            </span>}
+          <span className="rc-feedback-option-copy">
+            <strong>{option.label}</strong>
+            {option.detail&&<small>{option.detail}</small>}
+          </span>
+          {option.value===value&&<Check size={15} aria-hidden="true"/>}
+        </button>
+      </Fragment>)}
     </div>}
   </div>;
 }
 
-export default function ReaderFeedback(){
+export default function ReaderFeedback({stories}:{stories:FeedbackStory[]}){
 const [tab,setTab]=useState<"ratings"|"comments">("ratings");
 const [format,setFormat]=useState<"all"|Format>("all");
 const [story,setStory]=useState("all");
@@ -116,9 +143,20 @@ const [page,setPage]=useState(1);
 const [reviewed,setReviewed]=useState<number[]>([]);
 const average=reviews.reduce((total,r)=>total+r.score,0)/reviews.length;
 const storyOptions=useMemo(()=>{
- const entries=tab==="ratings"?reviews:comments;
- return Array.from(new Set(entries.filter(item=>format==="all"||item.format===format).map(item=>item.story))).sort();
-},[tab,format]);
+  const entries=tab==="ratings"?reviews:comments;
+  return Array.from(new Set(entries.filter(item=>format==="all"||item.format===format).map(item=>item.story)))
+    .map((name):FeedbackOption=>{
+      const source=stories.find(item=>item.title===name);
+      const entry=entries.find(item=>item.story===name);
+      return {
+        value:name,label:name,
+        group:entry?.format,
+        detail:source?source.chapters+" published chapters":"Story reviews",
+        image:source?.image,position:source?.position
+      };
+    }).sort((a,b)=>
+      (a.group==="Manga"?0:1)-(b.group==="Manga"?0:1)||a.label.localeCompare(b.label));
+},[tab,format,stories]);
 const filtered=useMemo(()=>{
  const entries=tab==="ratings"?reviews:comments;
  const word=query.trim().toLowerCase();
@@ -160,18 +198,22 @@ return <section className="rc-reader-feedback" aria-label="Reader ratings and ch
 <label className="rc-feedback-search"><Search size={16}/><input type="search" value={query} placeholder="Search reviews, stories, or readers..."
 aria-label="Search reader feedback" onChange={event=>{setQuery(event.target.value);setPage(1);}}/></label>
 <div className="rc-feedback-selects">
-<FeedbackSelect label="Filter reviews by story" value={story}
+<FeedbackSelect label="Filter reviews by story" kind="story" value={story}
   icon={<BookOpen size={15} aria-hidden="true"/>}
-  options={[{value:"all",label:"All Stories"},...storyOptions.map(name=>({value:name,label:name}))]}
+  options={[{value:"all",label:"All Stories",detail:"Reviews across all titles"},...storyOptions]}
   onChange={value=>{setStory(value);setPage(1);}}/>
-{tab==="ratings"&&<FeedbackSelect label="Filter by star rating" value={rating}
+{tab==="ratings"&&<FeedbackSelect label="Filter by star rating" kind="rating" value={rating}
   icon={<Star size={15} aria-hidden="true"/>}
-  options={[{value:"all",label:"All Ratings"},...[5,4,3,2,1].map(n=>({value:String(n),label:n+" Stars"}))]}
+  options={[{value:"all",label:"All Ratings",detail:"Show every star rating"},
+    ...[5,4,3,2,1].map(n=>({value:String(n),label:n+" Stars",detail:"Show "+n+"-star reviews"}))]}
   onChange={value=>{setRating(value);setPage(1);}}/>}
-<FeedbackSelect label="Sort feedback" value={sort}
+<FeedbackSelect label="Sort feedback" kind="sort" value={sort}
   icon={<Filter size={15} aria-hidden="true"/>}
-  options={[{value:"newest",label:"Newest First"},{value:"oldest",label:"Oldest First"},
-    ...(tab==="ratings"?[{value:"highest",label:"Highest Rated"},{value:"lowest",label:"Lowest Rated"}]:[])]}
+  options={[{value:"newest",label:"Newest First",detail:"Most recent feedback"},
+    {value:"oldest",label:"Oldest First",detail:"Earliest feedback"},
+    ...(tab==="ratings"?[
+      {value:"highest",label:"Highest Rated",detail:"Five-star reviews first"},
+      {value:"lowest",label:"Lowest Rated",detail:"Lowest ratings first"}]:[])]}
   onChange={value=>{setSort(value);setPage(1);}}/>
 </div></div>
 <div className="rc-feedback-results-heading"><strong>{tab==="ratings"?"Story Reviews":"Chapter Discussions"}</strong>
