@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  ArrowRight, BarChart3, BookOpenText, Bookmark, CalendarDays, Check, CheckCircle2,
+  ArrowRight, BarChart3, BookOpenText, Bookmark, CalendarDays, Check,
   ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, Feather,
   FileText, Layers3, LayoutDashboard, LibraryBig, MessageSquareText, MoreHorizontal,
   PenLine, Plus, RefreshCw, Search, SlidersHorizontal, Sparkles,
@@ -13,6 +13,7 @@ import { ReaderSakugaVFX } from "@/components/preview/reader-sakuga-vfx";
 import "../role-preview.css";
 import "./creator.css";
 import ChapterStudio from "./chapter-studio";
+import ReaderFeedback, { feedbackCommentCount } from "./reader-feedback";
 
 type Area = "overview" | "stories" | "editor" | "feedback" | "insights";
 type StoryStatus = "Published" | "Draft" | "In Progress";
@@ -97,11 +98,6 @@ const initialStories:Story[] = [
     description:"An old notebook carries unsent messages across the seasons.",image:"/art/auth-scenery-sakura.webp",position:"50% 44%",
     chaptersDescription:"Vol. 1 · Ch. 2 — The Last Envelope"}
 ];
-const sampleFeedback = [
-  {id:1,name:"Reader 014",story:"The Sakura Archive",chapter:"Chapter 42",message:"The quiet library scene was my favorite part of this chapter.",date:"Nov 21",liked:true},
-  {id:2,name:"Reader 028",story:"Echoes of the Last Library",chapter:"Volume 2 · Chapter 7",message:"Looking forward to discovering what happens next in the archive.",date:"Nov 19",liked:false},
-  {id:3,name:"Reader 009",story:"The Sakura Archive",chapter:"Chapter 41",message:"Beautiful pacing and atmosphere throughout the story.",date:"Nov 17",liked:false}
-];
 type SectionNav = {id:Area;label:string;Icon:typeof LayoutDashboard};
 const navigation:SectionNav[] = [
   {id:"overview",label:"Overview",Icon:LayoutDashboard},
@@ -146,7 +142,6 @@ export default function CreatorPreview(){
   },[openStoryMenu]);
   const [search,setSearch]=useState("");
   const [activeId,setActiveId]=useState("sakura");
-  const [acknowledged,setAcknowledged]=useState<number[]>([]);
   const [checklistCompleted,setChecklistCompleted]=useState<boolean[]>([false,false,true]);
   const checklistDone=checklistCompleted.filter(Boolean).length;
   const [insightPeriod,setInsightPeriod]=useState<"7d"|"30d">("7d");
@@ -215,9 +210,9 @@ export default function CreatorPreview(){
           <p>{area==="overview"?"A thoughtful space to create, organize, and share the worlds you imagine.":
           area==="stories"?"Manage, continue, and organize your manga and novel projects.":
           area==="editor"?"Upload PDFs, manage chapters, and submit your work for Admin review.":
-          area==="feedback"?"See how the community connects with your stories.":
+          area==="feedback"?"Read story ratings, reader reviews, and chapter discussions.":
           "Explore example audience activity and publishing trends."}</p></div>
-          {area!=="editor"&&<button className="rp-primary rc-new" type="button" onClick={newDraft}><Plus size={16}/> Create New Story {area!=="stories"&&<ArrowRight size={16}/>}</button>}
+          {(area==="overview"||area==="stories")&&<button className="rp-primary rc-new" type="button" onClick={newDraft}><Plus size={16}/> Create New Story {area!=="stories"&&<ArrowRight size={16}/>}</button>}
         </div>
 
         {area==="overview"&&<>
@@ -236,7 +231,7 @@ export default function CreatorPreview(){
             <div className="rc-metric"><LibraryBig size={19}/><span><strong>{String(stories.length).padStart(2,"0")}</strong><small>Story concepts</small></span></div>
             <div className="rc-metric"><BookOpenText size={19}/><span><strong>{stories.reduce((total,story)=>total+story.chapters,0)}</strong><small>Chapters</small></span></div>
             <div className="rc-metric"><Eye size={19}/><span><strong>19.2k</strong><small>Example reads</small></span></div>
-            <div className="rc-metric"><MessageSquareText size={19}/><span><strong>{String(sampleFeedback.length).padStart(2,"0")}</strong><small>Example comments</small></span></div>
+            <div className="rc-metric"><MessageSquareText size={19}/><span><strong>{String(feedbackCommentCount).padStart(2,"0")}</strong><small>Chapter comments</small></span></div>
           </div>
           <div className="rp-section-title rc-section-title"><div><span className="rp-section-icon"><LibraryBig size={21}/></span><h2>Your stories <small lang="ja">作品一覧</small></h2></div><button className="rp-textlink" type="button" onClick={()=>go("stories")}>View stories <ArrowRight size={16}/></button></div>
           <div className="rc-stories-overview">
@@ -390,19 +385,7 @@ export default function CreatorPreview(){
 
         {area==="editor"&&<ChapterStudio key={selected.id} story={selected} stories={stories} onBack={()=>go("stories")} onStoryChange={id=>{const target=stories.find(item=>item.id===id);if(target)selectStory(target);}}/>}
 
-        {area==="feedback"&&<>
-          <div className="rp-section-title rc-section-title"><div><span className="rp-section-icon"><MessageSquareText size={22}/></span><h2>From your readers</h2></div><span className="rp-pill">EXAMPLE RESPONSES</span></div>
-          <div className="rc-feedback-list">{sampleFeedback.map(entry=><article className="rp-panel rc-feedback-card" key={entry.id}>
-            <div className="rc-feedback-head"><span className="rc-feedback-avatar"><UsersRound size={18}/></span><span><strong>{entry.name}</strong><small>{entry.story} · {entry.chapter}</small></span><time>{entry.date}</time></div>
-            <p>“{entry.message}”</p>
-            <div className="rc-feedback-foot"><span><MessageSquareText size={14}/> Reader response</span>
-              <button type="button" className="rp-secondary" onClick={()=>setAcknowledged(current=>current.includes(entry.id)?current.filter(id=>id!==entry.id):[...current,entry.id])}>
-                {acknowledged.includes(entry.id)?<CheckCircle2 size={15}/>:<Check size={15}/>}
-                {acknowledged.includes(entry.id)?"Reviewed":"Mark reviewed"}
-              </button>
-            </div>
-          </article>)}</div>
-        </>}
+        {area==="feedback"&&<ReaderFeedback/>}
 
         {area==="insights"&&<>
           <div className="rc-metrics rc-insight-metrics">
