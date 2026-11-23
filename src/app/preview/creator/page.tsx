@@ -354,7 +354,7 @@ export default function CreatorPreview(){
                   <div className="rc-story-stat"><span><Bookmark size={14}/> Favorites</span><strong>{story.favorites.toLocaleString("en-US")}</strong></div>
                 </div>
                 <div className="rc-story-row-actions">
-                  <button type="button" className="rp-secondary rc-story-open" onClick={()=>selectStory(story)}><PenLine size={15}/> Open Studio <ArrowRight size={16}/></button>
+                  <button type="button" className="rp-secondary rc-story-open" onClick={()=>selectStory(story)}><PenLine size={15}/> Open Studio</button>
                   <div className="rc-story-more-wrap">
                     <button type="button" className="rc-story-more" aria-label={"More options for "+story.title}
                       aria-expanded={openStoryMenu===story.id} aria-haspopup="menu"
