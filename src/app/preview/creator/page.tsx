@@ -290,19 +290,91 @@ export default function CreatorPreview(){
         </>}
 
         {area==="stories"&&<>
-          <div className="rc-toolbar">
-            <div className="rp-tabgroup" role="group" aria-label="Filter creator stories">
-              {(["all","published","draft"] as const).map(value=><button type="button" key={value} aria-pressed={filter===value} className={filter===value?"is-selected":""}
-                onClick={()=>setFilter(value)}>{value==="all"?"All Stories":value==="published"?"Published":"Drafts & In Progress"}</button>)}
+          <div className="rc-toolbar rc-stories-toolbar">
+            <div className="rc-story-filters" role="group" aria-label="Filter stories by status">
+              {([
+                {value:"all",label:"All Stories",Icon:LibraryBig},
+                {value:"published",label:"Published",Icon:BookOpenText},
+                {value:"in-progress",label:"In Progress",Icon:PenLine},
+                {value:"draft",label:"Draft",Icon:FileText}
+              ] as const).map(item=><button type="button" key={item.value}
+                aria-pressed={filter===item.value} className={filter===item.value?"is-selected":""}
+                onClick={()=>{setFilter(item.value);setStoryPage(1);setOpenStoryMenu(null);}}>
+                <item.Icon size={15}/>{item.label}<span className="rc-filter-count">{storyFilterCounts[item.value]}</span>
+              </button>)}
             </div>
-            <label className="rp-search"><Search size={16}/><input value={search} aria-label="Search your stories" placeholder="Search your stories..." onChange={event=>setSearch(event.target.value)}/></label>
+            <div className="rc-stories-tools">
+              <label className="rp-search rc-story-search"><Search size={17}/><input value={search}
+                aria-label="Search your stories" placeholder="Search your stories..."
+                onChange={event=>{setSearch(event.target.value);setStoryPage(1);setOpenStoryMenu(null);}}/></label>
+              <label className="rc-story-sort"><SlidersHorizontal size={16}/>
+                <select value={sortBy} aria-label="Sort stories" onChange={event=>{
+                  setSortBy(event.target.value as typeof sortBy);setStoryPage(1);setOpenStoryMenu(null);
+                }}>
+                  <option value="updated">Last Updated</option>
+                  <option value="started">Date Started</option>
+                  <option value="title">Title A–Z</option>
+                </select>
+              </label>
+            </div>
           </div>
-          <div className="rc-story-list">{filtered.map(story=><article className="rc-story-row" key={story.id}>
-            <StoryArtwork story={story}/><div className="rc-story-row-info"><div><Status value={story.status}/><small>{story.format} · {story.genres}</small></div>
-              <h2>{story.title}</h2><p lang="ja">{story.japanese}</p><span>Updated {story.updated} · {story.chapters} chapters</span></div>
-              <button type="button" className="rp-secondary" onClick={()=>selectStory(story)}><PenLine size={15}/> Open studio <ArrowRight size={15}/></button>
-          </article>)}</div>
+          <div className="rc-story-list">
+            {visibleStories.map(story=><article className="rc-story-row" key={story.id}>
+              <div className="rc-story-row-main">
+                <StoryArtwork story={story}/>
+                <div className="rc-story-row-info">
+                  <div className="rc-story-row-heading"><Status value={story.status}/><small>{story.format} · {story.genres}</small></div>
+                  <h2>{story.title}</h2>
+                  <p lang="ja">{story.japanese}</p>
+                  <span className="rc-story-description">{story.description}</span>
+                </div>
+              </div>
+              <div className="rc-story-row-details">
+                <div className="rc-story-stats">
+                  <div className="rc-story-stat"><span><CalendarDays size={14}/> Date Started</span><strong>{story.startDate}</strong></div>
+                  <div className="rc-story-stat"><span><CalendarDays size={14}/> Date Ended</span><strong>{story.endDate||"—"}</strong></div>
+                  <div className="rc-story-stat"><span><BookOpenText size={14}/> Chapters</span><strong>{story.chapters}</strong></div>
+                  <div className="rc-story-stat"><span><Eye size={14}/> Views</span><strong>{story.views.toLocaleString("en-US")}</strong></div>
+                  <div className="rc-story-stat"><span><Bookmark size={14}/> Favorites</span><strong>{story.favorites.toLocaleString("en-US")}</strong></div>
+                </div>
+                <div className="rc-story-row-actions">
+                  <button type="button" className="rp-secondary rc-story-open" onClick={()=>selectStory(story)}><PenLine size={15}/> Open Studio <ArrowRight size={16}/></button>
+                  <div className="rc-story-more-wrap">
+                    <button type="button" className="rc-story-more" aria-label={"More options for "+story.title}
+                      aria-expanded={openStoryMenu===story.id} aria-haspopup="menu"
+                      onClick={()=>setOpenStoryMenu(current=>current===story.id?null:story.id)}><MoreHorizontal size={18}/></button>
+                    {openStoryMenu===story.id&&<div className="rc-story-more-menu" role="menu">
+                      <button type="button" role="menuitem" onClick={()=>{setOpenStoryMenu(null);selectStory(story);}}>Open in Chapter Studio</button>
+                      <button type="button" role="menuitem" onClick={()=>{setOpenStoryMenu(null);go(story.status==="Published"?"insights":"drafts");}}>
+                        {story.status==="Published"?"View Insights":"View Draft Collection"}
+                      </button>
+                    </div>}
+                  </div>
+                </div>
+              </div>
+            </article>)}
+          </div>
           {!filtered.length&&<div className="rp-empty">No stories match your search or filter.</div>}
+          <div className="rc-story-pagination">
+            <span className="rc-story-range">Showing {storyRangeStart} – {storyRangeEnd} of {filtered.length} stories</span>
+            <nav className="rc-story-page-buttons" aria-label="Story list pagination">
+              <button type="button" aria-label="First page" disabled={currentStoryPage===1} onClick={()=>{setStoryPage(1);setOpenStoryMenu(null);}}><ChevronsLeft size={16}/></button>
+              <button type="button" aria-label="Previous page" disabled={currentStoryPage===1} onClick={()=>{setStoryPage(p=>Math.max(1,p-1));setOpenStoryMenu(null);}}><ChevronLeft size={16}/></button>
+              {Array.from({length:storyPages},(_,i)=>i+1).map(page=><button type="button" key={page}
+                aria-label={"Page "+page} aria-current={currentStoryPage===page?"page":undefined}
+                className={currentStoryPage===page?"is-current":""}
+                onClick={()=>{setStoryPage(page);setOpenStoryMenu(null);}}>{page}</button>)}
+              <button type="button" aria-label="Next page" disabled={currentStoryPage===storyPages} onClick={()=>{setStoryPage(p=>Math.min(storyPages,p+1));setOpenStoryMenu(null);}}><ChevronRight size={16}/></button>
+              <button type="button" aria-label="Last page" disabled={currentStoryPage===storyPages} onClick={()=>{setStoryPage(storyPages);setOpenStoryMenu(null);}}><ChevronsRight size={16}/></button>
+            </nav>
+            <label className="rc-story-page-size">Items per page
+              <select aria-label="Stories per page" value={pageSize} onChange={event=>{
+                setPageSize(Number(event.target.value) as 3|6|9);setStoryPage(1);setOpenStoryMenu(null);
+              }}>
+                <option value={3}>3</option><option value={6}>6</option><option value={9}>9</option>
+              </select>
+            </label>
+          </div>
         </>}
 
         {area==="editor"&&<>
