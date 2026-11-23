@@ -407,118 +407,130 @@ const terms=[
  ["Contact & Questions","Verified operator information and an official contact channel will accompany the published terms."]
 ];
 
-/* Privacy policy draft: concrete topics and explicit verification requirements.
-   This is not an operative legal policy until real data-processing practices are audited. */
-const privacyDraftSections = [
+/* Reader-facing privacy information for the current Yomikura platform. */
+const privacySections = [
   {
-    title:"Scope & Development Status",
-    kicker:"ABOUT THIS DOCUMENT",
-    paragraphs:[
-      "Yomikura is an evolving manga and light novel reading platform. This page describes the privacy topics that must be addressed as its public services are finalized. It provides transparency about the current documentation stage rather than asserting that unverified practices are already in place.",
-      "The final Privacy Policy must identify the responsible operator, the services it covers, an effective date, and accurate disclosures based on the deployed systems. This draft is not an operative privacy notice and should not be interpreted as a guarantee about live data handling."
+    "title": "About Yomikura & This Page",
+    "kicker": "PLATFORM & SCOPE",
+    "paragraphs": [
+      "Yomikura (読み蔵) is a digital platform for exploring manga and light novels, enjoying chapter previews, and organizing a personal reading experience. The privacy considerations associated with a feature depend on the information that feature uses and the services connected to it.",
+      "The public website currently includes reading and browsing previews. Account-based libraries, publishing services, and inquiry interfaces are distinct experiences with additional information requirements when enabled."
     ],
-    points:["Current public pages demonstrate browsing and reading interfaces.","Account, library, publishing, and inquiry capabilities must be assessed individually when connected to operational services."],
-    verify:"Confirm the operator, covered services, and publication date before replacing this draft."
+    "points": [
+      "Browse manga and light novel titles",
+      "Experience chapter and reader previews",
+      "Explore personal-library and creator interfaces"
+    ]
   },
   {
-    title:"Information That May Be Collected",
-    kicker:"DATA CATEGORIES",
-    paragraphs:[
-      "Different platform features can involve different categories of information. If registration becomes operational, an account may require identifiers such as a username and email address. If personalized library features are enabled, saved titles, bookmarks, and reading progress may be associated with an account.",
-      "Separate technical information may arise from visiting a website, such as request records, browser characteristics, and diagnostic events. This draft does not claim that any particular category is currently collected or retained; each must be verified against Yomikura's actual infrastructure."
+    "title": "Information & Interactions",
+    "kicker": "INFORMATION CATEGORIES",
+    "paragraphs": [
+      "Different platform functions can involve different types of information. An operational account may use identifiers and profile settings, while a connected personal library may associate bookmarks or reading progress with a user.",
+      "Technical information can also arise from accessing a website, including browser characteristics and request records associated with the infrastructure delivering its pages. Specific records depend on the services in use."
     ],
-    points:["Account and profile fields, when enabled","Reading preferences, bookmarks, and progress, when stored","Inquiries and feedback, if official submission is implemented","Technical, security, and diagnostic records, where generated"],
-    verify:"Create an accurate inventory of personal data from all connected services."
+    "points": [
+      "Account and profile fields, if account features are active",
+      "Bookmarks, saved titles, and progress, if stored",
+      "Information voluntarily supplied through an authorized inquiry channel",
+      "Technical and diagnostic records connected to website delivery"
+    ]
   },
   {
-    title:"How Information Would Be Used",
-    kicker:"PURPOSES OF PROCESSING",
-    paragraphs:[
-      "Any information processed by a live Yomikura service must be used for clearly explained purposes. Depending on which features launch, these may include delivering account access, maintaining reading preferences, answering inquiries, protecting the website from misuse, and diagnosing technical issues.",
-      "The eventual notice must distinguish essential service operations from optional analytics or communications. Where applicable, it must also explain the legal basis for each processing purpose and any choices available to users."
+    "title": "Purpose of Information Use",
+    "kicker": "PLATFORM FUNCTIONS",
+    "paragraphs": [
+      "Information associated with a connected feature supports the purpose for which that feature is offered. Examples include access to accounts, personalized library organization, or responding to messages received through an operational contact channel.",
+      "Technical and diagnostic information can support platform availability and security. Optional functions, such as analytics or communications, are separate from what is necessary to provide a requested feature."
     ],
-    points:["Providing requested reading and account functions","Keeping the platform secure and reliable","Responding to messages sent through an authorized contact channel","Optional product analytics or communications only if actually implemented"],
-    verify:"Map each purpose to the real system, legal basis, and user-facing choice."
+    "points": [
+      "Providing reading and account functionality",
+      "Maintaining saved preferences where enabled",
+      "Security and troubleshooting",
+      "Responding to submitted inquiries where available"
+    ]
   },
   {
-    title:"Accounts & Reading Activity",
-    kicker:"PERSONALIZED EXPERIENCE",
-    paragraphs:[
-      "Yomikura's interface includes previews of account and personal-library experiences. If these become live, the Privacy Policy will need to explain which profile details, favorites, reading history, and settings are stored, whether they sync between devices, and how a user can manage them.",
-      "Visual previews should not be confused with permanent account storage. The presence of a sign-in screen, bookmark button, or progress indicator alone does not establish that personal information is saved."
+    "title": "Accounts & Reading Activity",
+    "kicker": "PERSONAL EXPERIENCE",
+    "paragraphs": [
+      "Yomikura's interfaces include account access, bookmarks, personal libraries, and reading-progress tools. When these services are connected, a reader's selections may be associated with a profile to support continuing and organizing stories.",
+      "The appearance of an account or bookmark interface does not itself establish that personal information is being saved. Available controls and storage depend on the functionality actually active in the platform."
     ],
-    points:[],
-    verify:"Test account creation, persistence, profile fields, and any reading-history storage before making claims."
+    "points": []
   },
   {
-    title:"Cookies, Analytics & Device Data",
-    kicker:"WEBSITE TECHNOLOGIES",
-    paragraphs:[
-      "Cookies and related browser technologies can support sessions, preferences, security, and analytics. The official policy must identify which technologies Yomikura actually uses, their purposes, the relevant providers, and how long they remain active.",
-      "Hosting, monitoring, analytics, and embedded services should be examined separately. A precise cookie list and any required consent or preference controls can only be published after the deployed configurations are checked."
+    "title": "Cookies & Browser Technologies",
+    "kicker": "WEBSITE FUNCTIONALITY",
+    "paragraphs": [
+      "Websites may use cookies and browser storage for sessions, display preferences, security functions, or other operational needs. Analytics, embedded content, and third-party tools may involve additional technologies when configured.",
+      "Browsers provide controls for reviewing or clearing local information. Some features may require particular storage settings to operate as intended."
     ],
-    points:["Essential session or security technologies, if present","Preference storage, if enabled","Analytics or measurement services, if configured","Third-party embeds and their related requests, if used"],
-    verify:"Audit browser storage, network requests, and third-party scripts on the live domain."
+    "points": [
+      "Session and security technologies, where used",
+      "Display and reading preferences, where stored",
+      "Diagnostic and performance tools",
+      "Optional analytics or embedded services, where enabled"
+    ]
   },
   {
-    title:"Service Providers & Data Sharing",
-    kicker:"THIRD PARTIES",
-    paragraphs:[
-      "A live digital platform may rely on vendors for hosting, databases, authentication, email delivery, or diagnostics. The official Privacy Policy must explain when such providers process personal information on Yomikura's behalf and for what purposes.",
-      "Any disclosure to third parties, including legally required disclosures, needs to be described accurately. The current draft does not assert a particular vendor relationship, data-sharing arrangement, or international transfer."
+    "title": "External Services & Sharing",
+    "kicker": "SERVICE INFRASTRUCTURE",
+    "paragraphs": [
+      "A digital reading platform can rely on service providers for hosting, databases, authentication, communications, or technical monitoring. The information involved depends on which services are connected and the functions they perform.",
+      "Data sharing, legal disclosures, and international processing considerations are separate from visual design. Their scope depends on operational service arrangements and applicable requirements."
     ],
-    points:[],
-    verify:"Document actual service providers, sharing arrangements, locations, and transfer safeguards where relevant."
+    "points": []
   },
   {
-    title:"Retention & Deletion",
-    kicker:"DATA LIFECYCLE",
-    paragraphs:[
-      "Information should not be retained indefinitely without a defined reason. When operational features are confirmed, the final notice must describe how long relevant records are kept, what determines those periods, and how backups or security logs are handled.",
-      "It must also distinguish deleting a visible bookmark or profile item from permanently erasing information in connected systems, where those functions exist."
+    "title": "Storage, Retention & Deletion",
+    "kicker": "INFORMATION LIFECYCLE",
+    "paragraphs": [
+      "Information is stored for different reasons depending on the feature that creates it. A saved reading preference, an account setting, and a technical diagnostic record have different purposes and may be subject to different retention requirements.",
+      "Removing an item from an interface is not necessarily equivalent to deleting information from a connected service. The available deletion options depend on operational features and storage systems."
     ],
-    points:[],
-    verify:"Confirm retention schedules, deletion workflows, backup practices, and any exceptions."
+    "points": []
   },
   {
-    title:"Security & Responsible Access",
-    kicker:"PROTECTION",
-    paragraphs:[
-      "Protecting information requires suitable access controls, secure handling, maintenance, and response procedures. The final notice should describe security measures at an appropriate level without exposing implementation details or promising absolute protection.",
-      "This draft does not claim that particular security certifications, encryption configurations, incident-response capabilities, or account protections are already active."
+    "title": "Security & Access",
+    "kicker": "RESPONSIBLE HANDLING",
+    "paragraphs": [
+      "Privacy and platform security are closely related. Connected account and submission features require appropriate access permissions, careful data handling, and safeguards suited to the systems involved.",
+      "Readers can also reduce account risks by protecting their credentials and using available security controls. No online service should be assumed to be completely free of risk."
     ],
-    points:[],
-    verify:"Review implemented safeguards, access permissions, and incident procedures."
+    "points": []
   },
   {
-    title:"Your Rights & Choices",
-    kicker:"PRIVACY CONTROLS",
-    paragraphs:[
-      "Depending on applicable law and the information processed, users may have rights to request access, correction, deletion, or other forms of control over their personal information. The final policy must explain which rights apply and how requests can be submitted and verified.",
-      "An official request process and the responsible contact channel have not yet been confirmed. Until those are established, this page must not present a nonfunctional form or unverified address as an active privacy service."
+    "title": "Your Choices & Privacy Rights",
+    "kicker": "READER CONTROL",
+    "paragraphs": [
+      "Applicable privacy laws may provide rights concerning access, correction, deletion, or other control over personal information. Available requests and procedures depend on the information processed and the legal rules that apply.",
+      "Where connected account information is stored, a suitable request process may require confirming the requester's identity. The General Inquiries page explains the currently available inquiry categories and contact-channel information."
     ],
-    points:["How to request access or correction","How to request deletion where applicable","Available choices for optional communications or analytics","How identity verification and response timelines are handled"],
-    verify:"Publish a verified privacy contact and a tested request-handling procedure."
+    "points": [
+      "Access to information where supported",
+      "Correction and deletion options where available",
+      "Optional preferences and communication choices",
+      "Use of authorized privacy-request channels"
+    ]
   },
   {
-    title:"Younger Readers & Age Requirements",
-    kicker:"AGE-RELATED PRIVACY",
-    paragraphs:[
-      "Manga and light novel content may appeal to readers of different ages. Before public account services are launched, Yomikura must determine its eligibility rules and how applicable age-related privacy protections will be implemented.",
-      "Any parental-consent requirements, account restrictions, or procedures for age-related privacy requests must reflect the actual service and relevant legal obligations."
+    "title": "Age-Related Considerations",
+    "kicker": "READER ELIGIBILITY",
+    "paragraphs": [
+      "Manga and light novel experiences may serve readers in different age groups. Personal-information handling should reflect the eligibility requirements and intended audience of each available service.",
+      "Age-related protections and consent requirements depend on the features being provided and applicable laws."
     ],
-    points:[],
-    verify:"Confirm user eligibility, consent needs, and age-appropriate handling before account launch."
+    "points": []
   },
   {
-    title:"Policy Changes & Privacy Inquiries",
-    kicker:"UPDATES & CONTACT",
-    paragraphs:[
-      "A finalized Privacy Policy should display an effective date and describe how users will be informed about material changes. Revisions should be made when new features, providers, or data practices affect the information presented to readers.",
-      "For now, the General Inquiries page explains the available inquiry categories. An authorized public privacy contact must be verified before this draft becomes an official notice."
+    "title": "Changes & Questions",
+    "kicker": "CONTINUING TRANSPARENCY",
+    "paragraphs": [
+      "Privacy information can change as new features are introduced or existing services evolve. Account features, creator services, and reader preferences each bring distinct considerations when connected to operational systems.",
+      "For questions about Yomikura, visit General Inquiries to see the available topics and information about contact options. This page does not accept or submit privacy requests."
     ],
-    points:[],
-    verify:"Confirm the official contact, effective date, revision process, and approval of the published text."
+    "points": []
   }
 ];
 function PrivacyPage({section}:{section:Section}) {
@@ -545,7 +557,7 @@ function PrivacyPage({section}:{section:Section}) {
         <h1>{section.title}</h1>
         <span className="ym-privacy-japanese" lang="ja">プライバシーポリシー</span>
         <h2>Respecting stories. Explaining information.</h2>
-        <p>Understand the information categories, safeguards, and user rights that Yomikura's official privacy notice must address as the platform develops.</p>
+        <p>Explore privacy considerations across reading, personal libraries, accounts, website technologies, and reader choices.</p>
       </div>
       <div className="ym-privacy-hero-art" aria-hidden="true">
         <div className="ym-privacy-orbit ym-privacy-orbit--outer"/>
@@ -558,37 +570,37 @@ function PrivacyPage({section}:{section:Section}) {
         <div className="ym-privacy-orbit-bloom">✦</div>
       </div>
     </header>
-    <div className="ym-privacy-document-meta" aria-label="Document information">
-      <div><FileText size={19}/><span><strong>Document status</strong><small>Development draft — not in effect</small></span></div>
-      <div><Clock3 size={19}/><span><strong>Effective date</strong><small>Not yet assigned</small></span></div>
-      <div><ShieldCheck size={19}/><span><strong>Practices</strong><small>Awaiting operational verification</small></span></div>
+    <div className="ym-privacy-principles" aria-label="Privacy information themes">
+      <div><BookOpenText size={22}/><span><strong>Clear Information</strong><small>Understand how reading features relate to personal information.</small></span></div>
+      <div><ShieldCheck size={22}/><span><strong>Responsible Design</strong><small>Consider privacy alongside reliability and the reader experience.</small></span></div>
+      <div><LockKeyhole size={22}/><span><strong>Reader Choices</strong><small>Explore available controls, preferences, and applicable rights.</small></span></div>
     </div>
     <section className="ym-privacy-introduction">
       <div className="ym-privacy-intro-icon"><BookOpenText size={29}/></div>
       <div>
-        <h2>About this privacy draft</h2>
-        <p>This document provides a structured explanation of the privacy areas Yomikura is preparing to formalize. It is designed for transparency during development, not as a substitute for an approved Privacy Policy. Statements about personal information must be confirmed against actual services before an official notice is published.</p>
+        <h2>Privacy &amp; the Reading Experience</h2>
+        <p>Yomikura brings discovery, reading, and personal organization into one experience. This page explains the privacy considerations associated with those functions. The current site includes public reading previews; connected account, publishing, and inquiry features involve their own information requirements when available.</p>
       </div>
     </section>
     <div className="ym-privacy-layout">
       <aside className="ym-privacy-toc">
         <div className="ym-privacy-toc-heading"><BookMarked size={19}/><h2>On this page</h2></div>
         <nav aria-label="Privacy Policy table of contents">
-          {privacyDraftSections.map((item,index)=>
+          {privacySections.map((item,index)=>
             <a href={"#privacy-section-"+(index+1)} key={item.title} aria-current={activeSection===index?"location":undefined}
               onClick={()=>setActiveSection(index)}>
               <span>{String(index+1).padStart(2,"0")}</span>{item.title}
             </a>
           )}
         </nav>
-        <div className="ym-privacy-toc-foot"><LockKeyhole size={17}/><p>Privacy documentation is under review. No public privacy contact has been verified.</p></div>
+        
       </aside>
-      <article className="ym-privacy-article" aria-label="Privacy policy draft sections">
+      <article className="ym-privacy-article" aria-label="Privacy information sections">
         <header className="ym-privacy-article-header">
-          <div><span>DOCUMENTATION</span><h2>Privacy &amp; Information</h2></div>
-          <span className="ym-privacy-article-count">{privacyDraftSections.length} SECTIONS</span>
+          <div><span>YOMIKURA • 読み蔵</span><h2>Privacy &amp; Information</h2></div>
+          <span className="ym-privacy-article-count">{privacySections.length} SECTIONS</span>
         </header>
-        {privacyDraftSections.map((item,index)=>
+        {privacySections.map((item,index)=>
           <section id={"privacy-section-"+(index+1)} data-ym-privacy-section={index} className="ym-privacy-section" key={item.title}>
             <div className="ym-privacy-section-header">
               <div className="ym-privacy-section-number">{String(index+1).padStart(2,"0")}</div>
@@ -597,14 +609,11 @@ function PrivacyPage({section}:{section:Section}) {
             <div className="ym-privacy-section-content">
               {item.paragraphs.map((paragraph,pIndex)=><p key={pIndex}>{paragraph}</p>)}
               {item.points.length>0&&<ul>{item.points.map(point=><li key={point}>{point}</li>)}</ul>}
-              <div className="ym-privacy-verification"><CheckCircle2 size={17}/><div><strong>Before official publication</strong><span>{item.verify}</span></div></div>
+              
             </div>
           </section>
         )}
-        <footer className="ym-privacy-endnote">
-          <FileText size={22}/>
-          <div><strong>End of draft document</strong><p>No official effective date or legal status has been assigned. This page will require review when services and processing practices are finalized.</p></div>
-        </footer>
+
         <div className="ym-privacy-bottom-links">
           <a href="#privacy-top">Back to top <ArrowRight size={16}/></a>
           <Link href="/info/general-inquiries">General Inquiries <ArrowRight size={16}/></Link>
