@@ -260,7 +260,7 @@ const helpPopularTopics = [
   {label:"Start reading",query:"manga chapter"},
   {label:"Find a title",query:"titles"},
   {label:"Save to Library",query:"save"},
-  {label:"Can't load chapter",query:"chapter load"}
+  {label:"Can't load chapter",query:"load a chapter"}
 ];
 function HelpPage({section}:{section:Section}) {
   const [term,setTerm] = useState("");
