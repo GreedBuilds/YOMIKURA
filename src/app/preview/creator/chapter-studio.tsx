@@ -213,8 +213,16 @@ export default function ChapterStudio({story,stories,onBack,onStoryChange}:{
         <span className="rcs-context-slash">/</span><span>{isManga?"Manga":"Light Novel"} Studio</span>
       </div>
       <div className="rcs-story-switcher">
-        <div className="rcs-switcher-top">
-          <span className="rcs-switcher-heading">SWITCH STORY</span>
+        <span className="rcs-switcher-heading">SWITCH STORY</span>
+        <div className="rcs-switcher-controls">
+        <label className="rcs-switcher-input">
+          {isManga?<BookOpen size={15} aria-hidden="true"/>:<FileText size={15} aria-hidden="true"/>}
+          <select aria-label={isManga?"Select Manga story":"Select Light Novel story"} value={story.id}
+            onChange={event=>onStoryChange(event.target.value)}>
+            {stories.filter(item=>(item.format.toLowerCase()==="manga")===isManga).map(item=>
+              <option key={item.id} value={item.id}>{item.title}</option>)}
+          </select>
+        </label>
           <div className="rcs-format-toggle" role="group" aria-label="Story format">
             <button type="button" aria-pressed={isManga} className={isManga?"is-active":""}
               onClick={()=>{if(!isManga){const nextStory=stories.find(item=>item.format.toLowerCase()==="manga");if(nextStory)onStoryChange(nextStory.id);}}}>
@@ -226,14 +234,6 @@ export default function ChapterStudio({story,stories,onBack,onStoryChange}:{
             </button>
           </div>
         </div>
-        <label className="rcs-switcher-input">
-          {isManga?<BookOpen size={15} aria-hidden="true"/>:<FileText size={15} aria-hidden="true"/>}
-          <select aria-label={isManga?"Select Manga story":"Select Light Novel story"} value={story.id}
-            onChange={event=>onStoryChange(event.target.value)}>
-            {stories.filter(item=>(item.format.toLowerCase()==="manga")===isManga).map(item=>
-              <option key={item.id} value={item.id}>{item.title}</option>)}
-          </select>
-        </label>
       </div>
     </div>
     <section className="rcs-story-banner">
