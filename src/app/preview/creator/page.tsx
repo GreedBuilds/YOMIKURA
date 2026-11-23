@@ -398,7 +398,7 @@ export default function CreatorPreview(){
           </div>
         </>}
 
-        {area==="editor"&&<ChapterStudio key={selected.id} story={selected} onBack={()=>go("stories")}/>}
+        {area==="editor"&&<ChapterStudio key={selected.id} story={selected} stories={stories} onBack={()=>go("stories")} onStoryChange={id=>{const target=stories.find(item=>item.id===id);if(target)selectStory(target);}}/>}
 
         {area==="drafts"&&<>
           <div className="rc-section-intro"><span className="rp-eyebrow">WORK IN PROGRESS</span><h2>Ideas worth keeping.</h2><p>Select a draft to manage its PDF chapters in the Chapter Studio.</p></div>
