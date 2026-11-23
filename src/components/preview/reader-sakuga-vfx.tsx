@@ -11,9 +11,9 @@ type Burst = {x:number;y:number;time:number;kind:"hover"|"click"|"type"|"switch"
 const clamp=(n:number,a:number,b:number)=>Math.max(a,Math.min(b,n));
 const lifetime={hover:270,click:430,type:310,switch:450};
 
-export function ReaderSakugaVFX(){
+export function ReaderSakugaVFX({role="reader"}:{role?:"reader"|"creator"}){
   useEffect(()=>{
-    const root=document.querySelector<HTMLElement>(".ym-role-preview.rp-reader");
+    const root=document.querySelector<HTMLElement>(role==="creator"?".ym-role-preview.rp-creator":".ym-role-preview.rp-reader");
     if(!root)return;
     const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
     const canvas=document.createElement("canvas");
@@ -149,6 +149,6 @@ export function ReaderSakugaVFX(){
       bursts=[];
       canvas.remove();
     };
-  },[]);
+  },[role]);
   return null;
 }
