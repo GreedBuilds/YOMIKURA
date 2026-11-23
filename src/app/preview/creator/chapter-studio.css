@@ -549,3 +549,37 @@
     width:min(89vw,calc(70dvh * .71));max-height:72dvh;
   }
 }
+
+/* Distinct Manga / Light Novel switch: only stories of the active format appear. */
+.ym-role-preview.rp-creator .rcs-switcher-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;
+}
+.ym-role-preview.rp-creator .rcs-format-toggle{
+  display:flex;align-items:center;gap:3px;
+  padding:3px;border:1px solid var(--ym-line-strong);
+  border-radius:10px;background:var(--ym-panel);
+}
+.ym-role-preview.rp-creator .rcs-format-toggle button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:30px;padding:6px 10px;border:1px solid transparent;
+  border-radius:7px;background:transparent;color:var(--ym-soft);
+  font-size:10px;font-weight:750;white-space:nowrap;
+  transition:background .16s,color .16s,border-color .16s;
+}
+.ym-role-preview.rp-creator .rcs-format-toggle button:hover{
+  color:var(--ym-ink);background:var(--ym-wash);
+}
+.ym-role-preview.rp-creator .rcs-format-toggle button.is-active{
+  border-color:var(--ym-line-strong);background:var(--ym-wash);
+  color:var(--ym-violet);box-shadow:0 2px 8px rgba(145,91,166,.1);
+}
+.ym-role-preview.rp-creator .rcs-switcher-input{width:100%;cursor:pointer}
+@media(max-width:480px){
+  .ym-role-preview.rp-creator .rcs-switcher-top{
+    gap:8px;
+  }
+  .ym-role-preview.rp-creator .rcs-format-toggle button{
+    font-size:10px;padding:5px 8px;
+  }
+}
