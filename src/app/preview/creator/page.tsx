@@ -2,9 +2,10 @@
 
 import { useMemo, useState } from "react";
 import {
-  ArrowRight, BarChart3, BookOpenText, Check, CheckCircle2, ChevronLeft,
-  Eye, Feather, FilePlus2, FileText, Layers3, LayoutDashboard,
-  LibraryBig, MessageSquareText, PenLine, Plus, RefreshCw, Save, Search, Sparkles,
+  ArrowRight, BarChart3, BookOpenText, Bookmark, CalendarDays, Check, CheckCircle2,
+  ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, Feather, FilePlus2,
+  FileText, Layers3, LayoutDashboard, LibraryBig, MessageSquareText, MoreHorizontal,
+  PenLine, Plus, RefreshCw, Save, Search, SlidersHorizontal, Sparkles,
   TrendingUp, UsersRound
 } from "lucide-react";
 import { RolePreviewHeader, RolePreviewFooter, ReturnToYomikura } from "@/components/preview/role-preview-shell";
@@ -18,23 +19,82 @@ type Story = {
   id: string; title: string; japanese: string; format: string; genres: string;
   status: StoryStatus; chapters: number; reads: string; updated: string;
   image: string; position: string; chaptersDescription: string;
+  description: string; startDate: string; endDate?: string; views: number; favorites: number;
 };
+// Fictional story data for the Author Studio design preview; no connected publishing database.
 const initialStories:Story[] = [
-  { id:"sakura", title:"The Sakura Archive", japanese:"桜のアーカイブ",
+  {id:"sakura",title:"The Sakura Archive",japanese:"桜のアーカイブ",
     format:"Manga",genres:"Romance / Fantasy",status:"Published",chapters:42,
-    reads:"12.8k",updated:"Nov 20, 2026",
-    image:"/art/yomikura-hero-light.webp",position:"78% 42%",
-    chaptersDescription:"Ch. 43 — The Lantern Path" },
-  { id:"echo", title:"Echoes of the Last Library", japanese:"最後の図書館の残響",
+    reads:"12.8k",updated:"Nov 20, 2026",startDate:"Oct 05, 2026",
+    endDate:"Nov 20, 2026",views:12480,favorites:1204,
+    description:"A tale of memory, loss, and the letters left behind beneath the sakura.",image:"/art/yomikura-hero-light.webp",position:"78% 42%",
+    chaptersDescription:"Ch. 43 — The Lantern Path"},
+  {id:"echo",title:"Echoes of the Last Library",japanese:"最後の図書館の残響",
     format:"Light Novel",genres:"Fantasy / Adventure",status:"In Progress",chapters:7,
-    reads:"6.4k",updated:"Nov 18, 2026",
-    image:"/art/auth-manga-single-spread.webp",position:"43% 48%",
-    chaptersDescription:"Vol. 2 · Ch. 8 — A Quiet Oath" },
-  { id:"summer", title:"Blue Summer Letters", japanese:"青い夏の手紙",
+    reads:"6.4k",updated:"Nov 18, 2026",startDate:"Oct 28, 2026",
+    views:3912,favorites:428,
+    description:"When the last library awakens, forgotten stories begin to return—and so do the people who wrote them.",image:"/art/auth-manga-single-spread.webp",position:"43% 48%",
+    chaptersDescription:"Vol. 2 · Ch. 8 — A Quiet Oath"},
+  {id:"summer",title:"Blue Summer Letters",japanese:"青い夏の手紙",
     format:"Manga",genres:"Slice of Life / Romance",status:"Draft",chapters:2,
-    reads:"—",updated:"Nov 15, 2026",
-    image:"/art/home-hero-light.webp",position:"78% 48%",
-    chaptersDescription:"Ch. 3 — Unsent Words" }
+    reads:"—",updated:"Nov 15, 2026",startDate:"Nov 15, 2026",
+    views:0,favorites:0,
+    description:"A quiet summer, a stack of letters, and feelings that were never sent.",image:"/art/home-hero-light.webp",position:"78% 48%",
+    chaptersDescription:"Ch. 3 — Unsent Words"},
+  {id:"school",title:"After School, Still You",japanese:"放課後、また君と",
+    format:"Manga",genres:"Romance / School",status:"Published",chapters:24,
+    reads:"8.1k",updated:"Nov 14, 2026",startDate:"Sep 02, 2026",
+    endDate:"Nov 14, 2026",views:8160,favorites:710,
+    description:"One school festival brings two unfinished conversations back into the light.",image:"/art/home-hero-light.webp",position:"78% 48%",
+    chaptersDescription:"Ch. 25 — After the Festival"},
+  {id:"night",title:"Nightbound Contract",japanese:"夜奏のレイヴン",
+    format:"Manga",genres:"Action / Supernatural",status:"Published",chapters:56,
+    reads:"11.2k",updated:"Nov 12, 2026",startDate:"Aug 03, 2026",
+    endDate:"Nov 12, 2026",views:11200,favorites:956,
+    description:"An oath beneath the moon draws a reluctant guardian into an unseen conflict.",image:"/art/yomikura-hero-dark.webp",position:"82% 44%",
+    chaptersDescription:"Ch. 57 — The Final Oath"},
+  {id:"craft",title:"Re:World Craftsman",japanese:"リ・ワールドの職人",
+    format:"Light Novel",genres:"Isekai / Slice of Life",status:"In Progress",chapters:41,
+    reads:"7.3k",updated:"Nov 10, 2026",startDate:"Jul 20, 2026",
+    views:7280,favorites:604,
+    description:"A young artisan builds a future with the things they make.",image:"/art/auth-washi.webp",position:"55% 49%",
+    chaptersDescription:"Vol. 4 · Ch. 42 — The Workshop"},
+  {id:"moonlit",title:"Moonlit Contract",japanese:"月の契約",
+    format:"Manga",genres:"Fantasy / Mystery",status:"Published",chapters:67,
+    reads:"10.4k",updated:"Nov 07, 2026",startDate:"Jun 05, 2026",
+    endDate:"Nov 07, 2026",views:10430,favorites:880,
+    description:"A mysterious pact unravels as secrets surface beneath the moon.",image:"/art/home-hero-dark.webp",position:"80% 44%",
+    chaptersDescription:"Ch. 68 — Under the Same Moon"},
+  {id:"crimson",title:"Crimson Vow",japanese:"紅の誓い",
+    format:"Manga",genres:"Action / Drama",status:"Published",chapters:18,
+    reads:"5.5k",updated:"Nov 04, 2026",startDate:"Aug 21, 2026",
+    endDate:"Nov 04, 2026",views:5520,favorites:360,
+    description:"Two friends discover the price of a promise kept too long.",image:"/art/yomikura-hero-dark.webp",position:"82% 44%",
+    chaptersDescription:"Ch. 19 — What I Left Behind"},
+  {id:"striker",title:"Rising Striker",japanese:"ライジング・ストライカー",
+    format:"Manga",genres:"Sports / Action",status:"In Progress",chapters:92,
+    reads:"9.2k",updated:"Oct 29, 2026",startDate:"Feb 18, 2026",
+    views:9230,favorites:725,
+    description:"One last tournament stands between a rookie team and their dream.",image:"/art/auth-scenery-sakura.webp",position:"50% 44%",
+    chaptersDescription:"Ch. 93 — Final Whistle"},
+  {id:"snow",title:"Quiet Snowfall",japanese:"静かな降雪",
+    format:"Manga",genres:"Drama / Romance",status:"Published",chapters:12,
+    reads:"4.6k",updated:"Oct 21, 2026",startDate:"Sep 10, 2026",
+    endDate:"Oct 21, 2026",views:4640,favorites:290,
+    description:"An unexpected snowfall changes two lives in a mountain town.",image:"/art/auth-washi.webp",position:"55% 49%",
+    chaptersDescription:"Ch. 13 — First Snow"},
+  {id:"clan",title:"The Daughter of the Crimson Clan",japanese:"紅蓮の娘",
+    format:"Manga",genres:"Historical / Drama",status:"Draft",chapters:3,
+    reads:"—",updated:"Oct 17, 2026",startDate:"Oct 17, 2026",
+    views:0,favorites:0,
+    description:"A young heir struggles between family duty and her future.",image:"/art/yomikura-hero-light.webp",position:"78% 42%",
+    chaptersDescription:"Ch. 4 — A Choice in the Rain"},
+  {id:"rain",title:"Letters in the Rain",japanese:"雨の手紙",
+    format:"Light Novel",genres:"Drama / Slice of Life",status:"Draft",chapters:1,
+    reads:"—",updated:"Oct 08, 2026",startDate:"Oct 08, 2026",
+    views:0,favorites:0,
+    description:"An old notebook carries unsent messages across the seasons.",image:"/art/auth-scenery-sakura.webp",position:"50% 44%",
+    chaptersDescription:"Vol. 1 · Ch. 2 — The Last Envelope"}
 ];
 const sampleFeedback = [
   {id:1,name:"Reader 014",story:"The Sakura Archive",chapter:"Chapter 42",message:"The quiet library scene was my favorite part of this chapter.",date:"Nov 21",liked:true},
@@ -68,7 +128,11 @@ function Status({value}:{value:StoryStatus}){
 export default function CreatorPreview(){
   const [area,setArea]=useState<Area>("overview");
   const [stories,setStories]=useState<Story[]>(initialStories);
-  const [filter,setFilter]=useState<"all"|"published"|"draft">("all");
+  const [filter,setFilter]=useState<"all"|"published"|"in-progress"|"draft">("all");
+  const [sortBy,setSortBy]=useState<"updated"|"started"|"title">("updated");
+  const [storyPage,setStoryPage]=useState(1);
+  const [pageSize,setPageSize]=useState<3|6|9>(3);
+  const [openStoryMenu,setOpenStoryMenu]=useState<string|null>(null);
   const [search,setSearch]=useState("");
   const [activeId,setActiveId]=useState("sakura");
   const [chapterTitle,setChapterTitle]=useState(initialStories[0].chaptersDescription);
@@ -79,10 +143,27 @@ export default function CreatorPreview(){
   const [checklistCompleted,setChecklistCompleted]=useState<boolean[]>([false,false,true]);
   const checklistDone=checklistCompleted.filter(Boolean).length;
   const [insightPeriod,setInsightPeriod]=useState<"7d"|"30d">("7d");
-  const filtered=useMemo(()=>stories.filter(story=>
-    (filter==="all" || (filter==="published" ? story.status==="Published" : story.status!=="Published"))
-    && (story.title+" "+story.japanese).toLowerCase().includes(search.toLowerCase().trim())
-  ),[stories,filter,search]);
+  const filtered=useMemo(()=>{
+    const keyword=search.trim().toLowerCase();
+    return stories.filter(story=>
+      (filter==="all" || story.status.toLowerCase().replace(/\s+/g,"-")===filter) &&
+      (story.title+" "+story.japanese+" "+story.genres+" "+story.format).toLowerCase().includes(keyword)
+    ).sort((a,b)=>sortBy==="title"?a.title.localeCompare(b.title):
+      sortBy==="started"?Date.parse(b.startDate)-Date.parse(a.startDate):
+      (b.updated==="Just now"?Number.POSITIVE_INFINITY:Date.parse(b.updated))-
+      (a.updated==="Just now"?Number.POSITIVE_INFINITY:Date.parse(a.updated)));
+  },[stories,filter,search,sortBy]);
+  const storyPages=Math.max(1,Math.ceil(filtered.length/pageSize));
+  const currentStoryPage=Math.min(storyPage,storyPages);
+  const visibleStories=filtered.slice((currentStoryPage-1)*pageSize,currentStoryPage*pageSize);
+  const storyFilterCounts={
+    all:stories.length,
+    published:stories.filter(story=>story.status==="Published").length,
+    "in-progress":stories.filter(story=>story.status==="In Progress").length,
+    draft:stories.filter(story=>story.status==="Draft").length,
+  };
+  const storyRangeStart=filtered.length?(currentStoryPage-1)*pageSize+1:0;
+  const storyRangeEnd=Math.min(currentStoryPage*pageSize,filtered.length);
   const selected=stories.find(story=>story.id===activeId)||stories[0];
   const words=body.trim()?body.trim().split(/\s+/).length:0;
   const go=(next:Area)=>{setArea(next);setNotice("");window.scrollTo({top:0,behavior:"instant" as ScrollBehavior});};
@@ -90,7 +171,9 @@ export default function CreatorPreview(){
   const newDraft=()=>{
     const id="new-"+(stories.length+1);
     const draft:Story={id,title:"Untitled Story",japanese:"新しい物語",format:"Light Novel",genres:"Uncategorized",status:"Draft",chapters:0,
-      reads:"—",updated:"Just now",image:"/art/yomikura-hero-light.webp",position:"72% 45%",chaptersDescription:"Chapter 1 — Untitled"};
+      reads:"—",updated:"Just now",startDate:new Date().toLocaleDateString("en-US",{month:"short",day:"2-digit",year:"numeric"}),
+      views:0,favorites:0,description:"Your next story begins here.",
+      image:"/art/yomikura-hero-light.webp",position:"72% 45%",chaptersDescription:"Chapter 1 — Untitled"};
     setStories(previous=>[draft,...previous]);setActiveId(id);
     setChapterTitle(draft.chaptersDescription);setBody("");setEditorMode("edit");go("editor");
   };
@@ -121,16 +204,16 @@ export default function CreatorPreview(){
         </div>
       </aside>
       <main className="rp-main rc-main">
-        <div className="rc-pageheading">
+        <div className={"rc-pageheading"+(area==="stories"?" rc-pageheading--stories":"")}>
           <div><span className="rp-eyebrow">YOMIKURA CREATOR STUDIO <span lang="ja">· 創作室</span></span>
           <h1>{area==="overview"?<>Where stories <em>begin.</em></>:area==="stories"?"My Stories":area==="editor"?"Chapter Studio":area==="drafts"?"Draft Collection":area==="feedback"?"Reader Feedback":"Story Insights"}</h1>
           <p>{area==="overview"?"A thoughtful space to create, organize, and share the worlds you imagine.":
-          area==="stories"?"Explore your stories and continue writing their next chapters.":
+          area==="stories"?"Manage, continue, and organize your manga and novel projects.":
           area==="editor"?"Shape the next page of your story, from first draft to final line.":
           area==="drafts"?"Keep the stories in progress close at hand.":
           area==="feedback"?"See how the community connects with your stories.":
           "Explore example audience activity and publishing trends."}</p></div>
-          {area!=="editor"&&<button className="rp-primary rc-new" type="button" onClick={newDraft}><Plus size={16}/> New Draft <ArrowRight size={16}/></button>}
+          {area!=="editor"&&<button className="rp-primary rc-new" type="button" onClick={newDraft}><Plus size={16}/> {area==="stories"?"Create New Story":"New Draft"} {area!=="stories"&&<ArrowRight size={16}/>}</button>
         </div>
 
         {area==="overview"&&<>
