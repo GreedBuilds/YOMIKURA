@@ -3,8 +3,8 @@
 import { useMemo, useState } from "react";
 import {
   ArrowRight, BarChart3, BookOpenText, Check, CheckCircle2, ChevronLeft,
-  Eye, Feather, FilePlus2, FileText, LayoutDashboard,
-  LibraryBig, MessageSquareText, PenLine, Plus, Save, Search, Sparkles,
+  Eye, Feather, FilePlus2, FileText, Layers3, LayoutDashboard,
+  LibraryBig, MessageSquareText, PenLine, Plus, RefreshCw, Save, Search, Sparkles,
   TrendingUp, UsersRound
 } from "lucide-react";
 import { RolePreviewHeader, RolePreviewFooter, ReturnToYomikura } from "@/components/preview/role-preview-shell";
@@ -153,7 +153,21 @@ export default function CreatorPreview(){
           <div className="rp-section-title rc-section-title"><div><span className="rp-section-icon"><LibraryBig size={21}/></span><h2>Your stories <small lang="ja">作品一覧</small></h2></div><button className="rp-textlink" type="button" onClick={()=>go("stories")}>View stories <ArrowRight size={16}/></button></div>
           <div className="rc-stories-overview">
             {stories.slice(0,3).map(story=><button className="rc-overview-story" key={story.id} type="button" onClick={()=>selectStory(story)}>
-              <StoryArtwork story={story}/><div className="rc-overview-story-copy"><Status value={story.status}/><strong>{story.title}</strong><small>{story.format} · {story.genres}</small><span>{story.chapters} chapters <ArrowRight size={14}/></span></div>
+              <span className="rc-overview-cover">
+                <StoryArtwork story={story}/>
+                <span className={"rc-overview-badge rc-overview-badge--"+story.status.toLowerCase().replace(/\s+/g,"-")}>
+                  {story.status==="Published"?<Check size={13} aria-hidden="true"/>:story.status==="In Progress"?<RefreshCw size={13} aria-hidden="true"/>:<FileText size={13} aria-hidden="true"/>}
+                  {story.status}
+                </span>
+              </span>
+              <span className="rc-overview-story-copy">
+                <strong>{story.title}</strong>
+                <small className="rc-overview-meta"><BookOpenText size={14} aria-hidden="true"/>{story.format}<span className="rc-overview-meta-separator" aria-hidden="true"/>{story.genres}</small>
+                <span className="rc-overview-story-foot">
+                  <span className="rc-overview-chapters"><Layers3 size={17} aria-hidden="true"/>{story.chapters} chapters</span>
+                  <span className="rc-overview-open" aria-hidden="true"><ArrowRight size={18}/></span>
+                </span>
+              </span>
             </button>)}
           </div>
           <div className="rc-bottom-grid">
