@@ -30,6 +30,7 @@ const comments:Comment[]=[
 {id:107,user:"BookLantern",story:"Rising Striker",format:"Manga",chapter:"Chapter 92 — One Final Play",date:"Nov 10, 2026",comment:"That last play had me on the edge of my seat."},
 {id:108,user:"SnowPetal",story:"Quiet Snowfall",format:"Manga",chapter:"Chapter 12 — First Snow",date:"Nov 07, 2026",comment:"Such a peaceful conclusion to a memorable story."}
 ];
+export const feedbackCommentCount=comments.length;
 const PAGE_SIZE=4;
 function Stars({score}:{score:number}){
 return <span className="rc-feedback-stars" role="img" aria-label={score+" out of 5 stars"}>
