@@ -309,7 +309,7 @@ export default function ReaderPreview() {
                   <span><strong>{format === "manga" ? "The Sakura Archive" : "Echoes of the Last Library"}</strong><small>{format === "manga" ? "Manga" : "Light Novel"} · Chapter {format === "manga" ? page+41 : page+6}</small></span>
                 </div>
                 <nav className="rp-fullscreen-navigation" aria-label="Chapter navigation">
-                  <button type="button" aria-label="Previous chapter" disabled={page <= 1} onClick={() => changePage(page-1)}><ChevronLeft size={17}/><span>Previous</span></button>
+                  <button type="button" aria-label="Previous chapter" disabled={page <= 1} onClick={() => changePage(page-1)}><ChevronLeft size={17}/><span className="rp-nav-label-full">Previous</span><span className="rp-nav-label-short">Prev</span></button>
                   <div className="rp-fullscreen-chapter-picker" ref={chapterPickerRef}>
                     <span className="rp-chapter-picker-label">Choose chapter</span>
                     <button type="button" className="rp-chapter-picker-trigger" aria-label="Choose chapter" aria-haspopup="listbox" aria-expanded={chapterMenuOpen} aria-controls="rp-chapter-options" onClick={() => setChapterMenuOpen(open => !open)}>
@@ -325,6 +325,7 @@ export default function ReaderPreview() {
                   </div>
                   <button type="button" aria-label="Next chapter" disabled={page >= readerPages.length} onClick={() => changePage(page+1)}><span>Next</span><ChevronRight size={17}/></button>
                 </nav>
+                <div className="rp-fullscreen-actions">
                 {format === "manga" && <div className="rp-fullscreen-zoom" role="group" aria-label="Manga zoom controls">
                   <span>Zoom</span>
                   <button type="button" aria-label="Zoom out" disabled={zoom <= 70} onClick={() => setZoom(value => Math.max(70,value-10))}><Minus size={15}/></button>
@@ -332,16 +333,19 @@ export default function ReaderPreview() {
                   <button type="button" aria-label="Zoom in" disabled={zoom >= 200} onClick={() => setZoom(value => Math.min(200,value+10))}><Plus size={15}/></button>
                 </div>}
                 <button type="button" className="rp-fullscreen-exit" onClick={exitReadingFullscreen} aria-label="Exit fullscreen"><Minimize2 size={17}/><span>Exit Fullscreen</span></button>
+                </div>
               </div>}
               <div className="rp-reader-content-scroll" ref={readerContentRef}>
               <div className="rp-chapter-head"><div><small>{format === "manga" ? "MANGA · CHAPTER "+(41+page) : "LIGHT NOVEL · VOL. 2 · CHAPTER "+(6+page)}</small><h2>{format === "manga" ? "The Sakura Archive" : "Echoes of the Last Library"}</h2><p>{readerPages[page-1].name}</p></div><Bookmark size={21}/></div>
-              {format === "manga" ? <div className="rp-manga-page">
+              {format === "manga" ? <div className="rp-manga-zoom-stage">
+              <div className="rp-manga-page" style={readingFullscreen ? {width:zoom+"%"} : undefined}>
                 <div className="rp-manga-viewport" aria-label="Manga page; scroll horizontally when zoomed">
-                  <div key={"manga-"+page} className="rp-manga-art" style={readingFullscreen ? {width:zoom+"%"} : undefined}>
+                  <div key={"manga-"+page} className="rp-manga-art">
                     <Image src="/art/auth-manga-single-spread.webp" alt="Yomikura Sakura Archive manga concept art" width={1200} height={800} sizes="(max-width: 800px) 100vw, 80vw" style={{display:"block",width:"100%",height:"auto"}}/>
                   </div>
                 </div>
                 <div className="rp-manga-bottom"><strong lang="ja">物語を、ここから。</strong><span>Original Yomikura concept art · page {page}</span></div>
+              </div>
               </div>
               : <div className="rp-novel-page" style={{fontSize:fontSize + "px"}}><div className="rp-novel-ornament">✿</div><small>CHAPTER {String(page).padStart(2,"0")}</small><h3>{readerPages[page-1].name}</h3><p className="rp-novel-lead">{readerPages[page-1].lead}</p><p>{readerPages[page-1].body}</p><p>And, somewhere beyond the window, another story was beginning.</p><div className="rp-novel-flourish">＊ ＊ ＊</div></div>}
               <div className="rp-page-controls"><button type="button" disabled={page<=1} onClick={() => changePage(page-1)}><ChevronLeft size={17}/> Previous chapter</button><span>Chapter {page} of {readerPages.length}</span><button type="button" disabled={page>=readerPages.length} onClick={() => changePage(page+1)}>Next chapter <ChevronRight size={17}/></button></div>
