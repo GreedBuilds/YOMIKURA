@@ -7,6 +7,7 @@ import {
   Maximize2, MoreHorizontal, PenLine, Plus, Save, Search, Send, Trash2, Upload,
   X
 } from "lucide-react";
+import { createPortal } from "react-dom";
 import "./chapter-studio.css";
 
 type ChapterStatus = "Draft" | "Pending Review" | "Approved" | "Rejected" | "Published";
@@ -70,6 +71,7 @@ export default function ChapterStudio({story,stories,onBack,onStoryChange}:{
   const [fullPreview,setFullPreview] = useState(false);
   const [deleteTarget,setDeleteTarget] = useState<string|null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const portalHost = typeof document === "undefined" ? null : document.querySelector(".ym-home.ym-role-preview.rp-creator");
   const current = chapters.find(ch=>ch.id===activeId) || chapters[0];
   const editable = !!current && (current.status==="Draft" || current.status==="Rejected");
   const activeFile = current ? pdfSessions.get(current.id) : undefined;
@@ -85,9 +87,14 @@ export default function ChapterStudio({story,stories,onBack,onStoryChange}:{
 
   useEffect(() => {
     if (!fullPreview) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (event:KeyboardEvent)=>{if(event.key==="Escape")setFullPreview(false);};
     document.addEventListener("keydown",onKey);
-    return ()=>document.removeEventListener("keydown",onKey);
+    return ()=>{
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown",onKey);
+    };
   },[fullPreview]);
 
   function setChapter(patch:Partial<Chapter>) {
@@ -182,7 +189,7 @@ export default function ChapterStudio({story,stories,onBack,onStoryChange}:{
   const preview = (expanded:boolean) => (
     <div className={"rcs-viewer "+(isManga?"rcs-viewer--manga":"rcs-viewer--novel")+(expanded?" rcs-viewer--expanded":"")}>
       {activeFile?
-        <iframe key={activeFile.url} src={activeFile.url+"#toolbar=1&navpanes=0"} title={"PDF preview of "+current.title}
+        <iframe key={activeFile.url} src={activeFile.url+(expanded?"#toolbar=1&navpanes=0&view=FitH":"#toolbar=1&navpanes=0&view=Fit")} title={"PDF preview of "+current.title}
           className="rcs-pdf-frame"/>
         :<div className="rcs-viewer-empty">
           {isManga?
@@ -323,12 +330,21 @@ export default function ChapterStudio({story,stories,onBack,onStoryChange}:{
     </div>
     <div className="rcs-session-note"><Clock3 size={15}/> This is a frontend preview. Uploads and chapter changes last only while this tab stays open and are cleared on refresh.</div>
 
-    {fullPreview&&<div className="rcs-modal-backdrop" role="dialog" aria-modal="true" aria-label="Full-screen PDF preview">
-      <div className="rcs-modal"><div className="rcs-modal-header"><strong>{story.title} · {current?"Chapter "+current.number:"Preview"}</strong>
-        <button type="button" className="rcs-icon-button" onClick={()=>setFullPreview(false)} aria-label="Close full-screen preview"><X size={22}/></button></div>
-        {preview(true)}
-      </div>
-    </div>}
+    {fullPreview&&portalHost&&createPortal(
+      <div className="rcs-modal-backdrop rcs-modal-backdrop--fullscreen" role="dialog" aria-modal="true" aria-label="Full-screen chapter PDF preview">
+        <div className="rcs-modal">
+          <div className="rcs-modal-header">
+            <div className="rcs-modal-heading">
+              <strong>{story.title} · {current?"Chapter "+current.number:"Preview"}</strong>
+              <span>{activeFile?"PDF preview — use the viewer controls to zoom and navigate":isManga?"Illustrative cover — upload a PDF to preview the manga pages":"Illustrative document — upload a PDF to preview the novel"}</span>
+            </div>
+            <button type="button" className="rcs-icon-button" onClick={()=>setFullPreview(false)} aria-label="Close full-screen preview"><X size={22}/></button>
+          </div>
+          {preview(true)}
+        </div>
+      </div>,
+      portalHost
+    )}
     {deleteTarget&&<div className="rcs-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rcs-delete-title">
       <div className="rcs-confirm"><CircleAlert size={26}/><h3 id="rcs-delete-title">Delete this chapter?</h3>
         <p>This removes its chapter details and uploaded PDF from the current preview session. This cannot be undone here.</p>
