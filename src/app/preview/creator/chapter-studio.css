@@ -425,6 +425,9 @@
 .ym-role-preview.rp-creator .rcs-studio-toolbar .rcs-context{
   flex:1 1 290px;min-width:0;margin:0 0 8px;
 }
+.ym-role-preview.rp-creator .rcs-studio-toolbar{
+  position:relative;z-index:15;
+}
 .ym-role-preview.rp-creator .rcs-story-switcher{
   display:flex;flex-direction:column;gap:7px;
   width:min(100%,610px);min-width:0;flex:0 1 610px;
@@ -432,8 +435,8 @@
 .ym-role-preview.rp-creator .rcs-switcher-controls{
   display:flex;align-items:center;gap:9px;min-width:0;width:100%;
 }
-.ym-role-preview.rp-creator .rcs-switcher-controls .rcs-switcher-input{
-  flex:1 1 0;min-width:0;width:auto;
+.ym-role-preview.rp-creator .rcs-switcher-controls .rcs-story-selector{
+  flex:1 1 0;min-width:0;
 }
 .ym-role-preview.rp-creator .rcs-switcher-controls .rcs-format-toggle{
   flex:0 0 auto;min-height:42px;
@@ -445,31 +448,86 @@
   color:var(--ym-soft);font-size:9px;font-weight:800;
   letter-spacing:.1em;padding-left:3px;
 }
-.ym-role-preview.rp-creator .rcs-switcher-input{
-  display:flex;align-items:center;gap:9px;height:42px;padding:0 11px;
-  border:1px solid var(--ym-line-strong);border-radius:10px;
-  background:var(--ym-panel);color:var(--ym-violet);
-  transition:border-color .16s,box-shadow .16s;
+.ym-role-preview.rp-creator .rcs-story-selector{
+  position:relative;min-width:0;
 }
-.ym-role-preview.rp-creator .rcs-story-switcher:hover .rcs-switcher-input,
-.ym-role-preview.rp-creator .rcs-story-switcher:focus-within .rcs-switcher-input{
-  border-color:var(--ym-violet);box-shadow:0 0 0 2px rgba(198,139,218,.11);
+.ym-role-preview.rp-creator .rcs-story-trigger{
+  display:flex;align-items:center;gap:10px;width:100%;min-width:0;height:42px;
+  padding:0 12px;border:1px solid var(--ym-line-strong);border-radius:10px;
+  background:var(--ym-panel);color:var(--ym-ink);text-align:left;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
 }
-.ym-role-preview.rp-creator .rcs-switcher-input>svg{flex:0 0 auto}
-.ym-role-preview.rp-creator .rcs-switcher-input select{
-  flex:1;min-width:0;width:100%;height:100%;
-  padding:6px 28px 6px 0;border:0;outline:none;
-  appearance:none;-webkit-appearance:none;cursor:pointer;
-  background:transparent;color:var(--ym-ink);font-size:11px;font-weight:750;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b98bce' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 3px center;background-size:14px;
+.ym-role-preview.rp-creator .rcs-story-trigger>svg:first-child{
+  color:var(--ym-violet);flex-shrink:0;
 }
-.ym-role-preview.rp-creator .rcs-switcher-input select:focus-visible{
+.ym-role-preview.rp-creator .rcs-story-trigger>span{
+  flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:11px;font-weight:750;
+}
+.ym-role-preview.rp-creator .rcs-trigger-chevron{
+  color:var(--ym-violet);flex:0 0 auto;transition:transform .2s ease;
+}
+.ym-role-preview.rp-creator .rcs-story-trigger:hover,
+.ym-role-preview.rp-creator .rcs-story-trigger:focus-visible,
+.ym-role-preview.rp-creator .rcs-story-trigger.is-open{
+  background:var(--ym-wash);border-color:var(--ym-violet);
+  box-shadow:0 0 0 2px rgba(198,139,218,.11);
+}
+.ym-role-preview.rp-creator .rcs-story-trigger.is-open .rcs-trigger-chevron{
+  transform:rotate(180deg);
+}
+.ym-role-preview.rp-creator .rcs-story-options{
+  position:absolute;z-index:90;top:calc(100% + 7px);left:0;
+  width:100%;max-height:min(340px,53vh);overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;padding:6px;
+  background:var(--ym-paper);color:var(--ym-ink);
+  border:1px solid var(--ym-line-strong);border-radius:12px;
+  box-shadow:0 18px 44px rgba(14,9,25,.35),0 0 0 1px rgba(195,139,207,.06);
+  scrollbar-width:thin;scrollbar-color:var(--ym-line-strong) transparent;
+  animation:rcs-story-menu-enter .18s ease-out both;
+}
+.ym-role-preview.rp-creator .rcs-story-options-heading{
+  position:sticky;top:-6px;z-index:1;
+  padding:9px 10px 10px;
+  background:var(--ym-paper);color:var(--ym-violet);
+  font-size:9px;font-weight:850;text-transform:uppercase;letter-spacing:.09em;
+  border-bottom:1px solid var(--ym-line);margin-bottom:4px;
+}
+.ym-role-preview.rp-creator .rcs-story-option{
+  width:100%;min-width:0;display:flex;align-items:center;gap:10px;
+  padding:8px 9px;min-height:53px;border:1px solid transparent;
+  background:transparent;border-radius:8px;text-align:left;color:var(--ym-ink);
+  transition:background .16s,border-color .16s,transform .16s;
+}
+.ym-role-preview.rp-creator .rcs-story-option:hover,
+.ym-role-preview.rp-creator .rcs-story-option:focus-visible{
+  background:var(--ym-wash);border-color:var(--ym-line-strong);
   outline:none;
 }
-.ym-role-preview.rp-creator .rcs-switcher-input select option,
-.ym-role-preview.rp-creator .rcs-switcher-input select optgroup{
-  background:var(--ym-paper);color:var(--ym-ink);
+.ym-role-preview.rp-creator .rcs-story-option.is-selected{
+  background:var(--ym-wash);border-color:var(--ym-violet);
+}
+.ym-role-preview.rp-creator .rcs-story-option-art{
+  display:block;width:33px;height:37px;flex:0 0 33px;
+  border-radius:6px;background-size:cover;background-repeat:no-repeat;
+  background-color:var(--ym-panel);border:1px solid var(--ym-line);
+}
+.ym-role-preview.rp-creator .rcs-story-option-copy{
+  display:flex;flex:1;flex-direction:column;gap:4px;min-width:0;
+}
+.ym-role-preview.rp-creator .rcs-story-option-copy strong{
+  font-size:11px;font-weight:750;line-height:1.25;
+  white-space:nowrap;text-overflow:ellipsis;overflow:hidden;
+}
+.ym-role-preview.rp-creator .rcs-story-option-copy small{
+  color:var(--ym-soft);font-size:9px;
+}
+.ym-role-preview.rp-creator .rcs-story-option>svg{
+  color:var(--ym-violet);flex:0 0 auto;
+}
+@keyframes rcs-story-menu-enter{
+  from{opacity:0;transform:translateY(-5px) scale(.985);}
+  to{opacity:1;transform:translateY(0) scale(1);}
 }
 @media(max-width:1050px){
   .ym-role-preview.rp-creator .rcs-story-switcher{flex:1 1 280px;max-width:100%}
@@ -478,8 +536,15 @@
   .ym-role-preview.rp-creator .rcs-studio-toolbar{gap:8px}
   .ym-role-preview.rp-creator .rcs-story-switcher{flex:1 1 100%;width:100%;max-width:none}
   .ym-role-preview.rp-creator .rcs-switcher-controls{flex-wrap:wrap;gap:8px}
-  .ym-role-preview.rp-creator .rcs-switcher-controls .rcs-switcher-input{flex:1 1 100%;order:1}
+  .ym-role-preview.rp-creator .rcs-switcher-controls .rcs-story-selector{flex:1 1 100%;order:1}
   .ym-role-preview.rp-creator .rcs-switcher-controls .rcs-format-toggle{order:0}
+  .ym-role-preview.rp-creator .rcs-story-options{max-height:min(300px,45vh)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ym-role-preview.rp-creator .rcs-story-options{animation:none}
+  .ym-role-preview.rp-creator .rcs-story-trigger,
+  .ym-role-preview.rp-creator .rcs-story-option,
+  .ym-role-preview.rp-creator .rcs-trigger-chevron{transition:none}
 }
 
 /* Full-screen preview: viewport-sized overlay and readable, fitted content.
@@ -585,7 +650,6 @@
   border-color:var(--ym-line-strong);background:var(--ym-wash);
   color:var(--ym-violet);box-shadow:0 2px 8px rgba(145,91,166,.1);
 }
-.ym-role-preview.rp-creator .rcs-switcher-input{width:100%;cursor:pointer}
 @media(max-width:480px){
   .ym-role-preview.rp-creator .rcs-format-toggle button{
     font-size:10px;padding:5px 8px;
