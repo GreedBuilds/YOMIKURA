@@ -249,7 +249,17 @@ export default function ReaderPreview() {
             <section className="rp-panel rp-queue"><div className="rp-panel-top"><h3>Currently reading <span lang="ja">続きを読む</span></h3><button className="rp-textlink" type="button" onClick={() => showArea("history")}>History <ArrowRight size={15}/></button></div>
               {progressTitles.slice(0,3).map(book => <button className="rp-queue-row" key={book.title} type="button" onClick={() => goRead(book.type === "Manga" ? "manga" : "novel")}><Cover book={book}/><span><strong>{book.title}</strong><small>{book.chapter}</small><i className="rp-mini-progress"><b style={{width:book.progress + "%"}}/></i></span><em>{book.progress}%</em></button>)}
             </section>
-            <section className="rp-panel rp-discovery"><span className="rp-discovery-symbol"><Sparkles size={26}/></span><span className="rp-eyebrow">CURATED FOR YOUR SHELF</span><h3>Find your next<br/><em>favorite world.</em></h3><p>Explore sample manga and light novel titles from the Yomikura collection.</p><button className="rp-secondary" type="button" onClick={() => showArea("library")}>Explore the shelf <ArrowRight size={16}/></button></section>
+            <section className="rp-panel rp-discovery" aria-label="Discover more stories">
+              <span className="rp-discovery-scene" aria-hidden="true"/>
+              <span className="rp-discovery-wave" aria-hidden="true"/>
+              <div className="rp-discovery-content">
+                <span className="rp-discovery-symbol"><Sparkles size={26}/></span>
+                <span className="rp-eyebrow">CURATED FOR YOUR SHELF</span>
+                <h3>Find your next<br/><em>favorite world.</em></h3>
+                <p>Explore sample manga and light novel titles from the Yomikura collection.</p>
+                <button className="rp-secondary" type="button" onClick={() => showArea("library")}>Explore the shelf <ArrowRight size={16}/></button>
+              </div>
+            </section>
           </div>
         </>}
 

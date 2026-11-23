@@ -1172,3 +1172,119 @@
   white-space:nowrap;
   max-width:100%;
 }
+
+/* YOMIKURA READER — approved Discovery Card (23 Nov 2026).
+ * Uses the artwork cropped directly from the approved moonlit Sakuga mockup.
+ * Text and CTA remain actual HTML, not image-embedded labels. */
+.ym-role-preview.rp-reader .rp-discovery{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:stretch;justify-content:flex-start;
+  min-height:348px;padding:clamp(21px,2vw,31px);
+  border:1px solid rgba(206,148,223,.66);
+  border-radius:15px;
+  color:#fff6fd;
+  background:
+    radial-gradient(ellipse at 80% 45%,rgba(136,77,164,.22),transparent 63%),
+    linear-gradient(110deg,#23192c 0%,#271c33 57%,#2c203b 100%);
+  box-shadow:0 12px 26px rgba(14,8,23,.14),inset 0 0 0 1px rgba(231,178,239,.05);
+}
+.ym-role-preview.rp-reader .rp-discovery::after{
+  content:none;display:none;
+}
+.ym-role-preview.rp-reader .rp-discovery-scene{
+  position:absolute;z-index:-1;pointer-events:none;
+  inset:0 0 0 auto;width:61%;
+  background-image:url("/art/yomikura-approved-discovery-scene.webp");
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-position:52% 44%;
+  opacity:.94;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.40) 18%,#000 43%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.40) 18%,#000 43%);
+}
+.ym-role-preview.rp-reader .rp-discovery-wave{
+  position:absolute;z-index:-1;pointer-events:none;
+  left:-11%;bottom:-76%;width:115%;height:92%;
+  border-top:1px solid rgba(211,157,235,.28);
+  border-radius:48% 50% 0 0;
+  transform:rotate(-8deg);
+  box-shadow:0 -16px 65px -26px rgba(193,128,226,.28);
+}
+.ym-role-preview.rp-reader .rp-discovery-content{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:center;
+  width:100%;max-width:330px;min-width:0;
+}
+.ym-role-preview.rp-reader .rp-discovery-symbol{
+  color:#e7a4f1;margin-bottom:13px;
+  filter:drop-shadow(0 0 10px rgba(198,113,218,.22));
+}
+.ym-role-preview.rp-reader .rp-discovery .rp-eyebrow{
+  color:#d9a5e6;font-size:10px;letter-spacing:.12em;
+}
+.ym-role-preview.rp-reader .rp-discovery h3{
+  margin:12px 0 13px;
+  font:800 clamp(26px,2.25vw,33px)/1.07 var(--ym-serif);
+  letter-spacing:-.032em;color:#fff7fc;
+  text-shadow:0 1px 13px rgba(20,13,30,.2);
+}
+.ym-role-preview.rp-reader .rp-discovery h3 em{
+  color:#dca4ec;
+}
+.ym-role-preview.rp-reader .rp-discovery p{
+  max-width:285px;margin:0 0 19px;
+  color:#e6d3ec;font-size:12px;line-height:1.65;
+}
+.ym-role-preview.rp-reader .rp-discovery .rp-secondary{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:41px;padding:10px 14px;
+  border:1px solid rgba(217,157,237,.85);
+  border-radius:9px;background:rgba(40,26,51,.58);
+  color:#fff7fd;
+  box-shadow:inset 0 0 0 1px rgba(224,157,234,.03);
+  transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.ym-role-preview.rp-reader .rp-discovery .rp-secondary:hover{
+  color:#fff;border-color:#f0baff;
+  background:rgba(120,65,146,.30);
+  box-shadow:0 0 16px rgba(208,123,231,.17);
+  transform:translateY(-2px);
+}
+.ym-role-preview.rp-reader .rp-discovery .rp-secondary>svg{
+  transition:transform .22s ease;
+}
+.ym-role-preview.rp-reader .rp-discovery .rp-secondary:hover>svg{
+  transform:translateX(3px);
+}
+@media(max-width:900px){
+  .ym-role-preview.rp-reader .rp-discovery{
+    min-height:315px;
+  }
+  .ym-role-preview.rp-reader .rp-discovery-scene{
+    width:65%;
+    background-position:58% 44%;
+  }
+}
+@media(max-width:630px){
+  .ym-role-preview.rp-reader .rp-discovery{
+    min-height:308px;padding:22px 20px;
+  }
+  .ym-role-preview.rp-reader .rp-discovery-scene{
+    width:88%;opacity:.62;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.22) 27%,#000 75%);
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.22) 27%,#000 75%);
+  }
+  .ym-role-preview.rp-reader .rp-discovery-content{
+    max-width:min(100%,300px);
+  }
+  .ym-role-preview.rp-reader .rp-discovery h3{
+    font-size:clamp(25px,6.5vw,32px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .ym-role-preview.rp-reader .rp-discovery .rp-secondary,
+  .ym-role-preview.rp-reader .rp-discovery .rp-secondary>svg{
+    transition:none;transform:none;
+  }
+}
