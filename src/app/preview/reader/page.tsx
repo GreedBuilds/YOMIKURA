@@ -210,7 +210,7 @@ export default function ReaderPreview() {
     <div className="rp-workspace">
       <aside className="rp-sidebar" aria-label="Reader navigation">
         <div className="rp-sidebar-label">READER SPACE <span lang="ja">読書室</span></div>
-        <div className="rp-profile"><div className="rp-avatar"><BookOpenText size={22}/></div><div><strong>Guest Reader</strong><small>Design preview profile</small></div><span className="rp-profile-dot"/></div>
+        <div className="rp-profile"><div className="rp-avatar"><BookOpenText size={22}/></div><div><strong>Guest Reader</strong><small>Your reading space</small></div><span className="rp-profile-dot"/></div>
         <div className="rp-sidebar-section">YOUR SPACE</div>
         <nav className="rp-side-links">
           {nav.map(({id,label,Icon}) => <button type="button" key={id} className={area === id ? "is-active" : ""} aria-current={area === id ? "page" : undefined} onClick={() => showArea(id)}><Icon size={18}/><span>{label}</span>{area === id && <span className="rp-active-pip"/>}</button>)}
@@ -220,7 +220,6 @@ export default function ReaderPreview() {
           <span className="rp-sidebar-mini-art" aria-hidden="true"/>
           <strong>Stories stay with you.</strong>
           <small>Your library, a chapter at a time.</small>
-          <span className="rp-preview-annotation">DEMO · NO SIGN-IN</span>
         </div>
       </aside>
       <main className="rp-main" ref={mainRef}>

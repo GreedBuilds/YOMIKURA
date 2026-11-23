@@ -101,7 +101,7 @@ export default function CreatorPreview(){
         <div className="rp-sidebar-label">CREATOR STUDIO <span lang="ja">創作室</span></div>
         <div className="rp-profile">
           <div className="rp-avatar rc-avatar"><Feather size={22}/></div>
-          <div><strong>Guest Creator</strong><small>Design preview profile</small></div>
+          <div><strong>Guest Creator</strong><small>Creative workspace</small></div>
           <span className="rp-profile-dot"/>
         </div>
         <div className="rp-sidebar-section">YOUR WORKSPACE</div>
@@ -116,7 +116,6 @@ export default function CreatorPreview(){
           <span className="rp-sidebar-mini-art" aria-hidden="true"/>
           <strong>Write your next chapter.</strong>
           <small>Every story deserves a beginning.</small>
-          <span className="rp-preview-annotation">CREATOR DEMO · NO SIGN-IN</span>
         </div>
       </aside>
       <main className="rp-main rc-main">

@@ -58,7 +58,7 @@ export default function AdminPreview() {
     <div className="rp-workspace">
       <aside className="rp-sidebar" aria-label="Admin navigation">
         <div className="rp-sidebar-label">CONTROL ROOM <span lang="ja">管理画面</span></div>
-        <div className="rp-profile"><div className="rp-avatar rp-avatar-admin"><ShieldCheck size={22}/></div><div><strong>Admin Preview</strong><small>Visual demo · no access</small></div><span className="rp-profile-dot"/></div>
+        <div className="rp-profile"><div className="rp-avatar rp-avatar-admin"><ShieldCheck size={22}/></div><div><strong>Admin Workspace</strong><small>Publishing management</small></div><span className="rp-profile-dot"/></div>
         <div className="rp-sidebar-section">WORKSPACE</div>
         <nav className="rp-side-links">
           {menu.map(({id,title,Icon}) => <button key={id} type="button" aria-current={page===id?"page":undefined} className={page===id?"is-active":""} onClick={()=>goto(id)}><Icon size={18}/><span>{title}</span>{id==="reviews" && <i className="rp-counter">3</i>}{id===page && <span className="rp-active-pip"/>}</button>)}
@@ -68,7 +68,6 @@ export default function AdminPreview() {
           <span className="rp-sidebar-mini-art" aria-hidden="true"/>
           <strong>Every story matters.</strong>
           <small>A calm home for your entire catalog.</small>
-          <span className="rp-preview-annotation">UI PREVIEW · MOCK DATA</span>
         </div>
       </aside>
       <main className="rp-main rp-admin-main">
