@@ -59,10 +59,6 @@
 .ym-info-page .ym-info-origin-art span,.ym-info-page .ym-info-origin-art strong{font:750 clamp(22px,2.2vw,30px) var(--ym-serif);text-shadow:0 2px 17px rgba(9,2,14,.8)}
 .ym-info-page .ym-info-origin-art i{height:28px;border-left:2px solid #d9b0e8;position:relative}
 .ym-info-page .ym-info-origin-art i:after{content:"▼";position:absolute;color:#d9b0e8;font-size:14px;left:-6px;bottom:-13px}
-.ym-info-page .ym-info-origin-timeline{display:flex;align-items:center;gap:12px;margin-top:18px;color:var(--ym-ink)}
-.ym-info-page .ym-info-origin-timeline>span{min-width:0;font-size:13px;font-weight:800}
-.ym-info-page .ym-info-origin-timeline small{display:block;font-size:10px;color:var(--ym-soft);font-weight:500;margin-top:4px}
-.ym-info-page .ym-info-origin-timeline svg{color:var(--ym-violet)}
 .ym-info-page .ym-info-philosophy{margin:11px 0 26px}
 .ym-info-page .ym-info-four-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
 .ym-info-page .ym-info-feature-tile--center{text-align:center;min-height:170px;display:flex;flex-direction:column;align-items:center}
@@ -237,7 +233,6 @@
   .ym-info-page .ym-info-inquiry-categories{grid-template-columns:1fr}
   .ym-info-page .ym-info-four-grid{grid-template-columns:1fr}
   .ym-info-page .ym-info-steps-grid{grid-template-columns:1fr}
-  .ym-info-page .ym-info-origin-timeline{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.ym-info-page .ym-info-btn{transition:none}.ym-info-page .ym-info-btn:hover:not(:disabled){transform:none}}
 
@@ -348,7 +343,6 @@
 .ym-info-page--our-story .ym-info-origin-lantern:after{
   content:"";position:absolute;left:-17px;right:-17px;bottom:-14px;height:7px;background:#312033;border-radius:3px
 }
-.ym-info-page--our-story .ym-info-origin-timeline{font-size:13px;margin-top:20px}
 .ym-info-page--our-story .ym-info-philosophy{margin:3px 0 24px}
 .ym-info-page--our-story .ym-info-philosophy .ym-info-section-title{margin-bottom:27px}
 .ym-info-page--our-story .ym-info-philosophy .ym-info-section-title h2{font-size:35px}

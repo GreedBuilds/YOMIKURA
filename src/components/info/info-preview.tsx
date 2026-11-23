@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft, ArrowRight, BookOpen, BookOpenText, BookMarked, Bookmark,
-  CheckCircle2, ChevronRight, Compass, FileText, Flower2, Heart,
+  CheckCircle2, Compass, FileText, Flower2, Heart,
   HelpCircle, Layers3, LibraryBig, LockKeyhole, Mail, MessageCircle,
   PenLine, Search, ShieldCheck, Sparkles, Sprout, Target, Users,
   WandSparkles, Zap, Clock3, SlidersHorizontal, MonitorSmartphone,
@@ -89,7 +89,6 @@ function StoryPage({section}:{section:Section}) {
         <p>Yomikura began as <strong>NovelaArchive</strong>, an earlier platform concept focused primarily on Filipino novels. Its goal was to give readers an organized place to discover literary works.</p>
         <p>As the project evolved, its focus shifted toward <strong>Japanese-inspired manga and light novels</strong>. The transition brought a new name, a distinct visual identity, and a more immersive reading interface.</p>
         <p>The content focus changed, but the original intention remained: build a space where stories are easy to discover, follow, and enjoy.</p>
-        <div className="ym-info-origin-timeline"><span>NovelaArchive <small>Filipino novels</small></span><ChevronRight size={19}/><span>Yomikura <small>Manga & light novels</small></span></div>
       </div>
     </section>
     <section className="ym-info-philosophy">
