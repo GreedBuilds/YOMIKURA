@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import {
   ArrowRight, BookOpenText, Bookmark, Check, ChevronLeft, ChevronRight,
   Clock3, Compass, LibraryBig, PanelLeft, Play, Search, Sparkles, Type,
@@ -16,8 +17,26 @@ const sampleShelf = [books[5], books[1], books[2], books[0], books[7], books[8]]
 const progressTitles = [books[5], books[2], books[1], books[0]];
 const LIBRARY_PAGE_SIZE = 4;
 
+/**
+ * The old ranked cover strips contain permanently drawn # badges and black
+ * frame bars. Reader previews use clean, full-frame Yomikura concept art
+ * instead. These are display crops only: no nonuniform image scaling.
+ * This mapping remains Reader-only; other role and landing art is untouched.
+ */
+const readerCoverArt: Record<string,{src:string;position:string}> = {
+  sakura: {src:"/art/yomikura-hero-light.webp", position:"83% 44%"},
+  echo: {src:"/art/auth-washi.webp", position:"55% 49%"},
+  school: {src:"/art/home-hero-light.webp", position:"83% 47%"},
+  night: {src:"/art/yomikura-hero-dark.webp", position:"82% 44%"},
+  summer: {src:"/art/auth-scenery-sakura.webp", position:"50% 44%"},
+  moonlit: {src:"/art/home-hero-dark.webp", position:"80% 44%"}
+};
+
 function Cover({ book, className = "" }: { book: Book; className?: string }) {
-  return <div className={"rp-cover " + className} role="img" aria-label={"Cover illustration: " + book.title}><span className={"rp-cover-slice rp-cover--" + book.art}/></div>;
+  const art=readerCoverArt[book.art] ?? readerCoverArt.sakura;
+  return <div className={"rp-cover rp-clean-cover " + className}>
+    <Image src={art.src} alt={"Story artwork for " + book.title} fill sizes="(max-width: 630px) 100px, (max-width: 1300px) 130px, 170px" style={{objectFit:"cover",objectPosition:art.position}}/>
+  </div>;
 }
 
 const readerPages = [

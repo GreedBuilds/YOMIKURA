@@ -680,3 +680,23 @@
   }
   .ym-role-preview .rp-minimal-footer-tagline{text-align:left;}
 }
+
+/* Reader-only clean cover assets.
+ * Rank numbers and black bars live inside the old sprite strips. The shared
+ * Reader Cover component now uses full-size original art with object-fit cover.
+ * Image dimensions never affect the cards or stretch the illustration.
+ */
+.ym-role-preview.rp-reader .rp-cover.rp-clean-cover{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:var(--ym-panel);container-type:normal;
+  display:block;min-width:0;
+}
+.ym-role-preview.rp-reader .rp-cover.rp-clean-cover img{
+  display:block;position:absolute;inset:0;
+  width:100%;height:100%;object-fit:cover;
+  max-width:none;transform:none;
+}
+.ym-role-preview.rp-reader .rp-cover.rp-clean-cover::after{
+  z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,transparent 72%,rgba(26,14,34,.1));
+}
