@@ -781,3 +781,63 @@
 @media(prefers-reduced-motion:reduce){
   .ym-role-preview .rp-return-link{transition:none;}
 }
+
+/* Reader My Library: keep the approved two-column horizontal card composition
+ * while providing a compact synopsis and progress context for ongoing titles. */
+.ym-role-preview.rp-reader .rp-library-card{
+  min-height:252px;
+  transition:border-color .2s ease,background-color .2s ease;
+}
+.ym-role-preview.rp-reader .rp-library-card:hover{border-color:var(--ym-line-strong);}
+.ym-role-preview.rp-reader .rp-library-card>.rp-cover{min-height:252px;}
+.ym-role-preview.rp-reader .rp-library-info{
+  padding:18px 16px 16px;gap:0;min-width:0;
+}
+.ym-role-preview.rp-reader .rp-library-info h3{
+  margin:6px 0 5px;line-height:1.17;
+}
+.ym-role-preview.rp-reader .rp-library-info>.rp-library-jp{
+  font-size:10px;line-height:1.35;
+}
+.ym-role-preview.rp-reader .rp-library-info>.rp-library-synopsis{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  line-clamp:2;overflow:hidden;
+  font:400 11px/1.55 "Segoe UI",Inter,system-ui,sans-serif;
+  color:var(--ym-soft);margin:11px 0 0;
+  max-width:48ch;
+}
+.ym-role-preview.rp-reader .rp-library-progress{
+  margin-top:auto;padding-top:13px;gap:6px;
+}
+.ym-role-preview.rp-reader .rp-library-progress>div{
+  font-size:10px;gap:8px;
+}
+.ym-role-preview.rp-reader .rp-library-progress>i{height:5px;}
+.ym-role-preview.rp-reader .rp-library-actions{
+  margin-top:auto;padding-top:15px;
+}
+.ym-role-preview.rp-reader .rp-library-progress+.rp-library-actions{
+  margin-top:0;padding-top:13px;
+}
+.ym-role-preview.rp-reader .rp-library-actions>.rp-secondary{
+  min-height:36px;padding:8px 12px;
+}
+@media(max-width:1150px) and (min-width:801px){
+  .ym-role-preview.rp-reader .rp-library-card{grid-template-columns:108px minmax(0,1fr);}
+  .ym-role-preview.rp-reader .rp-library-info{padding:15px 12px;}
+  .ym-role-preview.rp-reader .rp-library-info h3{font-size:17px;}
+  .ym-role-preview.rp-reader .rp-library-info>.rp-library-synopsis{font-size:10px;}
+}
+@media(max-width:630px){
+  .ym-role-preview.rp-reader .rp-library-card{grid-template-columns:100px minmax(0,1fr);min-height:235px;}
+  .ym-role-preview.rp-reader .rp-library-card>.rp-cover{min-height:235px;}
+  .ym-role-preview.rp-reader .rp-library-info{padding:13px 11px;}
+  .ym-role-preview.rp-reader .rp-library-info h3{font-size:16px;}
+  .ym-role-preview.rp-reader .rp-library-info>.rp-library-synopsis{margin-top:8px;font-size:10px;}
+  .ym-role-preview.rp-reader .rp-library-actions{padding-top:11px;}
+  .ym-role-preview.rp-reader .rp-library-actions>.rp-secondary{font-size:10px;padding:7px 9px;}
+  .ym-role-preview.rp-reader .rp-library-progress{padding-top:9px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .ym-role-preview.rp-reader .rp-library-card{transition:none;}
+}

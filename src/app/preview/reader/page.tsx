@@ -23,6 +23,15 @@ const sampleHistoryDates:Record<string,{started:string;lastRead:string;startedIS
   night:{started:"Nov 10, 2026",lastRead:"Nov 22, 2026",startedISO:"2026-11-10",lastReadISO:"2026-11-22"}
 };
 const LIBRARY_PAGE_SIZE = 4;
+// UI-only blurbs for the fictional Reader catalog; not publisher descriptions.
+const librarySynopses: Record<string,string> = {
+  sakura: "A forgotten library beneath falling blossoms holds a promise no one remembers making.",
+  echo: "A sealed reading room hides the last trace of a world written out of memory.",
+  school: "One school festival brings two unfinished conversations back into the light.",
+  night: "An oath beneath the moon draws a reluctant guardian into an unseen conflict.",
+  summer: "Letters from a quiet seaside summer reconnect two friends across the years.",
+  moonlit: "A mysterious pact begins to unravel as secrets surface beneath the moon."
+};
 
 /**
  * The old ranked cover strips contain permanently drawn # badges and black
@@ -156,7 +165,26 @@ export default function ReaderPreview() {
             </div>
             <label className="rp-search"><Search size={16}/><input value={query} onChange={e => {setQuery(e.target.value);setLibraryPage(1);}} placeholder="Search your shelf..." aria-label="Search sample books"/></label>
           </div>
-          <div className="rp-library-grid">{currentLibraryBooks.map(book => <article className="rp-library-card" key={book.title}><Cover book={book}/><div className="rp-library-info"><small>{book.type} · {book.tags.join(" / ")}</small><h3>{book.title}</h3><p lang="ja">{book.jp}</p><div className="rp-library-actions"><button type="button" className="rp-secondary" onClick={() => goRead(book.type === "Manga" ? "manga" : "novel")}>Read preview <ArrowRight size={15}/></button><button className="rp-icon-btn" type="button" aria-label={(saved.includes(book.title) ? "Remove saved " : "Save ") + book.title} aria-pressed={saved.includes(book.title)} onClick={() => toggleSaved(book.title)}>{saved.includes(book.title) ? <Check size={18}/> : <Bookmark size={18}/>}</button></div></div></article>)}</div>
+          <div className="rp-library-grid">{currentLibraryBooks.map(book => {
+            const inProgress = progressTitles.some(entry => entry.title === book.title);
+            return <article className="rp-library-card" key={book.title}>
+              <Cover book={book}/>
+              <div className="rp-library-info">
+                <small>{book.type} · {book.tags.join(" / ")}</small>
+                <h3>{book.title}</h3>
+                <p lang="ja" className="rp-library-jp">{book.jp}</p>
+                <p className="rp-library-synopsis">{librarySynopses[book.art] ?? "Discover a new story in the Yomikura collection."}</p>
+                {inProgress && <div className="rp-progress-rail rp-library-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={book.progress} aria-label={book.title + " reading progress"}>
+                  <div><span>{book.chapter.split(" — ")[0]} <span aria-hidden="true">·</span> In Progress</span><strong>{book.progress}%</strong></div>
+                  <i aria-hidden="true"><b style={{width:book.progress + "%"}}/></i>
+                </div>}
+                <div className="rp-library-actions">
+                  <button type="button" className="rp-secondary" onClick={() => goRead(book.type === "Manga" ? "manga" : "novel")}>{inProgress ? "Continue Reading" : "Start Reading"} <ArrowRight size={15}/></button>
+                  <button className="rp-icon-btn" type="button" aria-label={(saved.includes(book.title) ? "Remove saved " : "Save ") + book.title} aria-pressed={saved.includes(book.title)} onClick={() => toggleSaved(book.title)}>{saved.includes(book.title) ? <Check size={18}/> : <Bookmark size={18}/>}</button>
+                </div>
+              </div>
+            </article>;
+          })}</div>
           {filteredBooks.length === 0 && <div className="rp-empty">No titles match this filter or search. Save a title to add it to Favorites.</div>}
           {filteredBooks.length > 0 && <nav className="rp-library-pagination" aria-label="My Library pages">
             <span>Showing {(actualLibraryPage-1)*LIBRARY_PAGE_SIZE+1}–{Math.min(actualLibraryPage*LIBRARY_PAGE_SIZE,filteredBooks.length)} of {filteredBooks.length} titles</span>
