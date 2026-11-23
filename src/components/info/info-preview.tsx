@@ -392,19 +392,147 @@ const privacy=[
  ["Policy Updates","When a finalized policy exists, it should carry an effective date and explain how meaningful revisions are communicated."],
  ["Privacy Inquiries","An official privacy contact method will be published after it has been verified and configured. The General Inquiries page currently provides development-stage information."]
 ];
-const terms=[
- ["Introduction","Yomikura (読み蔵) is a manga and light novel reading experience focused on title discovery, chapter browsing, and a calm interface. This page explains the intended responsibilities and practical conditions associated with using the platform and its currently available features."],
- ["Service Scope","The website provides a public catalog and reading-interface demonstrations. Account-based libraries, creator tools, and some interactive controls may be presented as previews rather than connected services. Availability depends on which functions have actually been enabled."],
- ["Accounts & Access","Readers should protect their login credentials whenever operational account access is available. Account, password-recovery, and registration previews should not be treated as proof that persistent account services are active."],
- ["Acceptable Use","Use Yomikura responsibly and respect other readers and creators. Attempts to gain unauthorized access, interfere with platform operation, impersonate others, or exploit features in ways that harm the service are not appropriate uses of the platform."],
- ["Creative Works & Rights","Manga, light novels, illustrations, names, and other creative materials may belong to Yomikura, individual creators, or other rights holders. Browsing or reading material on the website does not transfer ownership or grant permission to redistribute works without authorization."],
- ["Content & Publishing","The creator area illustrates how publishing tools may be organized. Where content submission becomes available, contributors should publish only materials they are authorized to share and provide accurate information about their work. Availability of the preview interface does not mean submissions are currently being accepted."],
- ["Features & Availability","Reading previews, catalog entries, navigation tools, and sample content can change as the platform evolves. Some showcase titles and artworks are demonstration materials, and certain features may not store changes or remain available between sessions."],
- ["Reader Expectations","Information and examples shown in previews are intended to explain the reading experience, not to guarantee particular features, content availability, performance, or uninterrupted access. Any legal rights and obligations depend on applicable law and the services actually provided."],
- ["Responsibilities & Limitations","Readers are responsible for using available features lawfully and respecting the rights of others. Platform-specific limitations or responsibilities must reflect operational services and applicable legal requirements; interface examples should not be interpreted as contractual promises."],
- ["Account Restrictions","Connected account services may require reasonable access controls to address misuse or security concerns. Any restrictions must follow the applicable policies and procedures of the operational service rather than assumptions based on preview screens."],
- ["Updates & Platform Information","Yomikura's functionality and informational pages may be updated as features are developed, changed, or introduced. Readers can refer to current platform pages for information about the experiences that are available."],
- ["Questions & Inquiries","The General Inquiries page provides available inquiry categories and explains the status of contact options. The presence of an information page does not mean a live support or message-submission service is connected."]
+/* Reader-facing platform-use information for Yomikura's currently accessible experiences. */
+const termsSections = [
+  {
+    "title": "Introduction",
+    "label": "THE PLATFORM",
+    "paragraphs": [
+      "Yomikura (読み蔵) is a manga and light novel reading platform built around discovering stories, exploring chapters, and enjoying a clear, comfortable interface. This page explains the expectations associated with using the platform and interacting with its content and features.",
+      "Yomikura includes public browsing experiences and interactive demonstrations. Access to a preview screen does not mean every service displayed on that screen is connected or available for persistent use. The guidance here should be read in the context of the features actually accessible on the website."
+    ],
+    "points": [
+      "A reading space for manga and light novels",
+      "Thoughtful discovery and navigation",
+      "Respect for readers and creative works"
+    ]
+  },
+  {
+    "title": "Service Scope",
+    "label": "WHAT YOMIKURA PROVIDES",
+    "paragraphs": [
+      "Available experiences may include title listings, genre browsing, featured works, sample chapters, and reader interfaces. Some showcased titles and artwork are original examples used to demonstrate the product design rather than a complete public publishing catalog.",
+      "Additional areas, including saved libraries, user accounts, and creator tools, may be presented as interface previews. Availability and persistence depend on whether the associated services have been connected and activated."
+    ],
+    "points": [
+      "Catalog discovery and reading previews",
+      "Navigation between sample titles and chapters",
+      "Library and creator interface demonstrations"
+    ]
+  },
+  {
+    "title": "Accounts & Access",
+    "label": "PERSONAL ACCOUNT USE",
+    "paragraphs": [
+      "Where operational account services are available, readers should provide accurate required information and maintain the security of their credentials. Account access should be used only by the person authorized to use it.",
+      "Login, registration, or password-recovery pages may also be shown as interface previews. A visible button or form does not itself establish that account creation, authentication, password resets, or personal data storage is active."
+    ],
+    "points": [
+      "Keep credentials private when accounts are supported",
+      "Use only accounts you are authorized to access",
+      "Review available account features before relying on saved settings"
+    ]
+  },
+  {
+    "title": "Acceptable Use",
+    "label": "COMMUNITY RESPONSIBILITIES",
+    "paragraphs": [
+      "Yomikura should be used in a way that respects other readers, creators, and the platform itself. Users should not attempt unauthorized access, interfere with site functionality, impersonate others, or misuse available interfaces.",
+      "Activities that compromise privacy, disrupt availability, or infringe on someone else's creative rights are inconsistent with the purpose of a responsible reading community. Access to public pages does not authorize testing or interfering with protected systems."
+    ],
+    "points": [
+      "Respect other people and their works",
+      "Do not disrupt the platform or attempt unauthorized access",
+      "Use available features for their intended reading or discovery purposes"
+    ]
+  },
+  {
+    "title": "Creative Works & Rights",
+    "label": "STORIES AND OWNERSHIP",
+    "paragraphs": [
+      "Manga, light novels, illustrations, logos, and other materials may be protected by the rights of their respective creators or owners. Viewing content through Yomikura does not transfer ownership of that material to the reader.",
+      "Unless permission is provided by the relevant rights holder or applicable law permits it, readers should not reproduce, republish, or redistribute creative material outside its authorized context. Some images and titles shown in previews are original demonstration content."
+    ],
+    "points": [
+      "Respect creator attribution and ownership",
+      "Do not redistribute works without authorization",
+      "Recognize original Yomikura examples as illustrative content where identified"
+    ]
+  },
+  {
+    "title": "Content & Publishing",
+    "label": "CREATOR PARTICIPATION",
+    "paragraphs": [
+      "Yomikura's creator-oriented interfaces illustrate how authors and contributors might organize titles, chapters, and publication details. These screens should not be taken as confirmation that public content submission is currently open.",
+      "If content contributions are enabled, creators should share only works they are entitled to publish, provide accurate information about their content, and respect the rights and privacy of other users. Review and moderation processes must align with the publishing functionality made available."
+    ],
+    "points": [
+      "Publish content only when authorized",
+      "Describe submitted works accurately",
+      "Use available author tools responsibly"
+    ]
+  },
+  {
+    "title": "Features & Availability",
+    "label": "SERVICE EXPERIENCE",
+    "paragraphs": [
+      "The website may change as its reading and platform features evolve. User interface experiments, catalog examples, and sample chapters can be updated, reorganized, or removed as part of the development and maintenance process.",
+      "Some interactive previews may reset between sessions or not preserve the choices a reader makes. Readers should not assume that a feature stores information unless the connected functionality is clearly available."
+    ],
+    "points": [
+      "Sample titles and chapters may change",
+      "Preview interactions may not persist",
+      "Availability depends on operational features and maintenance"
+    ]
+  },
+  {
+    "title": "Reader Expectations",
+    "label": "CLEAR PLATFORM INFORMATION",
+    "paragraphs": [
+      "The website aims to present reading and discovery experiences in an understandable format. Descriptions, samples, and demonstrations explain the intended interface; they are not promises that every future feature is already delivered.",
+      "Readers should distinguish accessible functions from illustrations of planned services. Information about a title or capability should be considered in light of the actual page and functionality available when it is viewed."
+    ],
+    "points": []
+  },
+  {
+    "title": "Responsibilities & Limitations",
+    "label": "BALANCED USE",
+    "paragraphs": [
+      "Readers are responsible for using the features available to them lawfully and for respecting the rights of others. They should avoid sharing personal information through interfaces that do not clearly offer a working submission channel.",
+      "Website content and interface demonstrations can have limitations, including incomplete integrations or temporary availability changes. Any operational responsibilities and legally applicable limitations depend on the actual services provided and relevant law."
+    ],
+    "points": []
+  },
+  {
+    "title": "Account Restrictions",
+    "label": "PROTECTING ACCESS",
+    "paragraphs": [
+      "Operational accounts may require access restrictions when serious misuse or security issues arise. Appropriate controls should be proportionate to the service and consistent with the procedures available to its users.",
+      "Preview account screens do not themselves establish active enforcement, suspension, appeal, or deletion workflows. Readers should rely on the features and procedures actually offered by the platform."
+    ],
+    "points": []
+  },
+  {
+    "title": "Updates & Platform Information",
+    "label": "CONTINUING IMPROVEMENT",
+    "paragraphs": [
+      "Yomikura's features and informational pages may be revised as the project develops. Changes to available reading options, creator functions, or connected services can affect the way readers interact with the platform.",
+      "Visitors can review the latest available pages and platform information to understand the current reading experience. Information about a future service should not be interpreted as an announcement that the service is already operating."
+    ],
+    "points": []
+  },
+  {
+    "title": "Questions & Inquiries",
+    "label": "GETTING GUIDANCE",
+    "paragraphs": [
+      "For questions about platform functions, browsing, reading previews, or account availability, the Help & FAQ page provides organized guidance. General Inquiries describes relevant topics and the availability of contact options.",
+      "Only a clearly identified and operational contact channel should be used for submitting messages. A sample interface or inquiry category alone does not mean that a message will reach the Yomikura team."
+    ],
+    "points": [
+      "Browse Help & FAQ for common reading questions",
+      "Use General Inquiries to review contact options"
+    ]
+  }
 ];
 
 /* Reader-facing privacy information for the current Yomikura platform. */
@@ -623,24 +751,92 @@ function PrivacyPage({section}:{section:Section}) {
   </div>;
 }
 
-function PolicyPage({section,kind}:{section:Section;kind:"privacy"|"terms"}) {
-  const isPrivacy=kind==="privacy", data=isPrivacy?privacy:terms;
-  const icon=isPrivacy?<ShieldCheck size={25}/>:<ScrollText size={25}/>;
-  return <>
-    <Hero section={section} compact subtitle={isPrivacy?"Understanding privacy and transparency.":"A framework for responsible platform use."} description={isPrivacy?"Explore privacy and information considerations across Yomikura's features.":"Understand Yomikura's reading experience, content rights, available features, and reader responsibilities."}/>
-    <div className="ym-info-policy-layout">
-      <aside className="ym-info-policy-toc" aria-label={section.title+" contents"}><h2><BookMarked size={20}/> Table of Contents</h2><nav>
-        {data.map(([title],i)=><a key={title} href={"#policy-"+(i+1)}><span>{String(i+1).padStart(2,"0")}</span>{title}</a>)}
-      </nav><div className="ym-info-toc-art" aria-hidden="true"/></aside>
-      <article className="ym-info-policy-article">{data.map(([title,body],i)=><section className="ym-info-policy-item" id={"policy-"+(i+1)} key={title}>
-        <div className="ym-info-policy-number">{String(i+1).padStart(2,"0")}</div>
-        <div><h2>{title}</h2><p>{body}</p></div>
-      </section>)}
-      <div className="ym-info-policy-footer">{icon}<span>Questions about Yomikura and its features?</span><Link href="/info/general-inquiries">General Inquiries <ArrowRight size={15}/></Link></div>
+function TermsPage({section}:{section:Section}) {
+  const [activeSection,setActiveSection] = useState(0);
+  useEffect(()=>{
+    const sections=Array.from(document.querySelectorAll<HTMLElement>("[data-ym-terms-section]"));
+    if(typeof IntersectionObserver==="undefined")return;
+    const observer=new IntersectionObserver(entries=>{
+      const visible=entries.filter(entry=>entry.isIntersecting)
+        .sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+      if(visible.length){
+        const index=Number(visible[0].target.getAttribute("data-ym-terms-section"));
+        if(Number.isFinite(index))setActiveSection(index);
+      }
+    },{rootMargin:"-8% 0px -65% 0px",threshold:0});
+    sections.forEach(section=>observer.observe(section));
+    return ()=>observer.disconnect();
+  },[]);
+  return <div className="ym-terms" id="terms-top">
+    <header className="ym-terms-hero">
+      <div className="ym-terms-hero-copy">
+        <div className="ym-terms-hero-mark"><ScrollText size={25}/><Sparkles size={16}/></div>
+        <span className="ym-terms-eyebrow">PLATFORM GUIDELINES</span>
+        <h1>{section.title}</h1>
+        <span className="ym-terms-jp" lang="ja">利用規約</span>
+        <h2>Stories to enjoy. A community to respect.</h2>
+        <p>Explore Yomikura's available experiences, reader responsibilities, content rights, and platform-use guidance in one organized place.</p>
+      </div>
+      <div className="ym-terms-hero-art" aria-hidden="true">
+        <div className="ym-terms-art-halo"/>
+        <div className="ym-terms-art-page ym-terms-art-page--back"/>
+        <div className="ym-terms-art-page ym-terms-art-page--front">
+          <div className="ym-terms-art-page-head"><ScrollText size={37}/><span>読み蔵</span></div>
+          <div className="ym-terms-art-lines"><i/><i/><i/><i/><i/></div>
+          <div className="ym-terms-art-seal"><BookOpenText size={23}/></div>
+        </div>
+        <span className="ym-terms-art-spark ym-terms-art-spark--one">✧</span>
+        <span className="ym-terms-art-spark ym-terms-art-spark--two">✦</span>
+      </div>
+    </header>
+    <div className="ym-terms-principles" aria-label="Platform principles">
+      <div><BookOpenText size={25}/><span><strong>Respect for Stories</strong><small>Honor creative works and their rights holders.</small></span></div>
+      <div><ShieldCheck size={25}/><span><strong>Responsible Reading</strong><small>Use platform features respectfully and securely.</small></span></div>
+      <div><Compass size={25}/><span><strong>Clear Expectations</strong><small>Understand the features currently available.</small></span></div>
+    </div>
+    <div className="ym-terms-intro">
+      <div className="ym-terms-intro-icon"><BookMarked size={28}/></div>
+      <div>
+        <h2>Understanding Platform Use</h2>
+        <p>Yomikura brings manga and light novels into a reading experience shaped by discovery and organization. These guidelines explain the scope of that experience, how readers should interact with creative works and platform features, and what to expect from currently accessible services.</p>
+      </div>
+    </div>
+    <div className="ym-terms-layout">
+      <aside className="ym-terms-toc">
+        <div className="ym-terms-toc-heading"><BookMarked size={20}/><h2>On this page</h2></div>
+        <nav aria-label="Terms of Service table of contents">
+          {termsSections.map((item,index)=><a key={item.title} href={"#terms-section-"+(index+1)}
+            aria-current={activeSection===index?"location":undefined} onClick={()=>setActiveSection(index)}>
+            <span>{String(index+1).padStart(2,"0")}</span>{item.title}
+          </a>)}
+        </nav>
+      </aside>
+      <article className="ym-terms-article" aria-label="Platform terms and use information">
+        <div className="ym-terms-article-heading">
+          <div><span>YOMIKURA • 読み蔵</span><h2>Platform Use &amp; Guidelines</h2></div>
+          <span className="ym-terms-article-count">{termsSections.length} SECTIONS</span>
+        </div>
+        {termsSections.map((item,index)=><section className="ym-terms-section" id={"terms-section-"+(index+1)}
+          data-ym-terms-section={index} key={item.title}>
+          <header className="ym-terms-section-heading">
+            <span className="ym-terms-section-number">{String(index+1).padStart(2,"0")}</span>
+            <div><span className="ym-terms-section-label">{item.label}</span><h3>{item.title}</h3></div>
+          </header>
+          <div className="ym-terms-section-body">
+            {item.paragraphs.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
+            {item.points.length>0&&<ul>{item.points.map(point=><li key={point}>{point}</li>)}</ul>}
+          </div>
+        </section>)}
+        <div className="ym-terms-article-footer">
+          <div><BookOpenText size={21}/><span>Continue exploring Yomikura's reading experience.</span></div>
+          <div><Link href="/info/help-faq">Help &amp; FAQ <ArrowRight size={16}/></Link><Link href="/info/general-inquiries">General Inquiries <ArrowRight size={16}/></Link></div>
+        </div>
+        <a className="ym-terms-back-top" href="#terms-top">Back to top <ArrowRight size={15}/></a>
       </article>
     </div>
-  </>;
+  </div>;
 }
+
 export function InfoPreview({section}:{section:Section}) {
   const [query,setQuery]=useState("");
   return <div className={"ym-home ym-info-page ym-info-page--"+section.slug}><CatalogHeader search={query} onSearchChange={setQuery}/>
@@ -651,7 +847,7 @@ export function InfoPreview({section}:{section:Section}) {
        section.slug==="general-inquiries"?<InquiriesPage section={section}/>:
        section.slug==="help-faq"?<HelpPage section={section}/>:
        section.slug==="privacy-policy"?<PrivacyPage section={section}/>:
-       section.slug==="terms-of-service"?<PolicyPage section={section} kind="terms"/>:null}
+       section.slug==="terms-of-service"?<TermsPage section={section}/>:null}
     </div></main><CatalogFooter/>
   </div>;
 }
