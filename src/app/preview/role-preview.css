@@ -841,3 +841,24 @@
 @media(prefers-reduced-motion:reduce){
   .ym-role-preview.rp-reader .rp-library-card{transition:none;}
 }
+
+/* My Library book-cover proportions: avoid the narrow half-width strips.
+ * Use a near-3:4 portrait at desktop while preserving the existing cards. */
+.ym-role-preview.rp-reader .rp-library-card{
+  grid-template-columns:clamp(170px,27%,190px) minmax(0,1fr);
+}
+@media(max-width:1150px) and (min-width:801px){
+  .ym-role-preview.rp-reader .rp-library-card{
+    grid-template-columns:145px minmax(0,1fr);
+  }
+}
+@media(max-width:630px){
+  .ym-role-preview.rp-reader .rp-library-card{
+    grid-template-columns:130px minmax(0,1fr);
+  }
+}
+@media(max-width:380px){
+  .ym-role-preview.rp-reader .rp-library-card{
+    grid-template-columns:116px minmax(0,1fr);
+  }
+}
