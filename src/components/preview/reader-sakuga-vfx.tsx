@@ -3,9 +3,10 @@
 import { useEffect } from "react";
 
 /**
- * Reader-only, bounded Sakuga-style ink: one reusable canvas, never injected
- * inside React-managed buttons, removed on navigation/unmount. The official
- * Sakuga light/dark toggle keeps its own original animation.
+ * Reader/Author bounded Sakuga-style ink: one reusable canvas, never injected
+ * inside React-managed buttons, removed on navigation/unmount. Author reuses
+ * existing Sakuga wedges, speed lines, impact rings and kira glints.
+ * The official Sakuga theme toggle retains its original 43-frame animation.
  */
 type Burst = {x:number;y:number;time:number;kind:"hover"|"click"|"type"|"switch"};
 const clamp=(n:number,a:number,b:number)=>Math.max(a,Math.min(b,n));
@@ -16,6 +17,9 @@ export function ReaderSakugaVFX({role="reader"}:{role?:"reader"|"creator"}){
     const root=document.querySelector<HTMLElement>(role==="creator"?".ym-role-preview.rp-creator":".ym-role-preview.rp-reader");
     if(!root)return;
     const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Author controls use more legible, bounded feedback; Reader motion is unchanged.
+    const creatorMotion=role==="creator";
+    const durations=creatorMotion?{hover:410,click:590,type:395,switch:610}:lifetime;
     const canvas=document.createElement("canvas");
     canvas.className="rp-reader-fx-canvas";
     canvas.setAttribute("aria-hidden","true");
@@ -55,16 +59,18 @@ export function ReaderSakugaVFX({role="reader"}:{role?:"reader"|"creator"}){
       frame=0;
       ctx!.clearRect(0,0,window.innerWidth,window.innerHeight);
       if(motion.matches){bursts=[];return;}
-      bursts=bursts.filter(b=>now-b.time<lifetime[b.kind]);
+      bursts=bursts.filter(b=>now-b.time<durations[b.kind]);
       const computed=getComputedStyle(root!);
       const pink=computed.getPropertyValue("--ym-pink").trim()||"#e9a4cb";
       const violet=computed.getPropertyValue("--ym-violet").trim()||"#bb95cd";
       for(const b of bursts){
-        const t=clamp((now-b.time)/lifetime[b.kind],0,1);
+        const t=clamp((now-b.time)/durations[b.kind],0,1);
         const fade=Math.pow(1-t,1.65);
         const grow=1-Math.pow(1-t,3);
-        const radius=b.kind==="type"?16:b.kind==="hover"?13:b.kind==="switch"?27:23;
-        ctx!.save();ctx!.globalAlpha=fade*(b.kind==="hover"?.40:.83);
+        const radius=creatorMotion?
+          (b.kind==="type"?19:b.kind==="hover"?21:b.kind==="switch"?38:32):
+          (b.kind==="type"?16:b.kind==="hover"?13:b.kind==="switch"?27:23);
+        ctx!.save();ctx!.globalAlpha=fade*(b.kind==="hover"?(creatorMotion?.68:.40):(creatorMotion?.93:.83));
         ctx!.strokeStyle=violet;ctx!.lineWidth=1.25;
         ctx!.beginPath();
         ctx!.ellipse(b.x,b.y,3+radius*grow,2+radius*.60*grow,-.12,0,Math.PI*2);ctx!.stroke();
@@ -76,7 +82,38 @@ export function ReaderSakugaVFX({role="reader"}:{role?:"reader"|"creator"}){
           ctx!.lineTo(b.x+Math.cos(a)*far,b.y+Math.sin(a)*far);
           ctx!.strokeStyle=i%2===0?pink:violet;ctx!.lineWidth=i%2===0?2.2:1.4;ctx!.stroke();
         }
-        glint(b.x+radius*.70,b.y-radius*.47,(b.kind==="type"?4:6)*Math.sin(Math.PI*t),pink);
+        if(creatorMotion){
+          // Reuse Sakuga's wedge / manga speed-line / kira motifs from the
+          // existing interaction audit, rather than introducing new motion assets.
+          const n=b.kind==="type"?3:6;
+          for(let i=0;i<n;i++){
+            const angle=i/n*Math.PI*2-.33;
+            const inner=radius*(.18+.36*t);
+            const outer=radius*(.38+.68*grow);
+            const sx=b.x+Math.cos(angle)*inner,sy=b.y+Math.sin(angle)*inner;
+            ctx!.beginPath();
+            ctx!.moveTo(sx-Math.sin(angle)*2.2,sy+Math.cos(angle)*2.2);
+            ctx!.lineTo(b.x+Math.cos(angle)*outer,b.y+Math.sin(angle)*outer);
+            ctx!.lineTo(sx+Math.sin(angle)*2.2,sy-Math.cos(angle)*2.2);
+            ctx!.closePath();
+            ctx!.fillStyle=i%2===0?pink:violet;
+            ctx!.globalAlpha=fade*(b.kind==="hover"?.48:.73);
+            ctx!.fill();
+          }
+          ctx!.globalAlpha=fade*.64;
+          for(let i=0;i<3;i++){
+            const y=b.y+(i-1)*10;
+            const x=b.x-radius*(.92+.07*(i%2));
+            ctx!.beginPath();
+            ctx!.moveTo(x,y);
+            ctx!.lineTo(x+radius*(.30+.58*grow),y-(i%2?2:0));
+            ctx!.strokeStyle=i%2?pink:violet;
+            ctx!.lineWidth=i===1?1.8:1.1;
+            ctx!.stroke();
+          }
+          ctx!.globalAlpha=fade*.92;
+        }
+        glint(b.x+radius*.70,b.y-radius*.47,(b.kind==="type"?4:creatorMotion?8:6)*Math.sin(Math.PI*t),pink);
         ctx!.restore();
       }
       if(bursts.length)frame=requestAnimationFrame(draw);
