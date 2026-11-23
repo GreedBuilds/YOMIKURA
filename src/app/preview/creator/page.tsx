@@ -14,6 +14,7 @@ import "../role-preview.css";
 import "./creator.css";
 import ChapterStudio from "./chapter-studio";
 import ReaderFeedback, { feedbackCommentCount } from "./reader-feedback";
+import StoryInsights from "./story-insights";
 
 type Area = "overview" | "stories" | "editor" | "feedback" | "insights";
 type StoryStatus = "Published" | "Draft" | "In Progress";
@@ -106,8 +107,6 @@ const navigation:SectionNav[] = [
   {id:"feedback",label:"Reader Feedback",Icon:MessageSquareText},
   {id:"insights",label:"Insights",Icon:BarChart3}
 ];
-const activity = [37,49,43,66,59,77,71];
-
 function StoryArtwork({story,className=""}:{story:Story;className?:string}){
   return <span className={"rc-story-art "+className} role="img" aria-label={"Illustration for "+story.title}
     style={{backgroundImage:"url('"+story.image+"')",backgroundPosition:story.position}}/>;
@@ -144,7 +143,6 @@ export default function CreatorPreview(){
   const [activeId,setActiveId]=useState("sakura");
   const [checklistCompleted,setChecklistCompleted]=useState<boolean[]>([false,false,true]);
   const checklistDone=checklistCompleted.filter(Boolean).length;
-  const [insightPeriod,setInsightPeriod]=useState<"7d"|"30d">("7d");
   const filtered=useMemo(()=>{
     const keyword=search.trim().toLowerCase();
     return stories.filter(story=>
@@ -204,14 +202,14 @@ export default function CreatorPreview(){
         </div>
       </aside>
       <main className="rp-main rc-main">
-        <div className={"rc-pageheading"+(area==="stories"?" rc-pageheading--stories":"")}>
+        <div className={"rc-pageheading"+(area==="stories"?" rc-pageheading--stories":area==="insights"?" rc-pageheading--insights":"")}>
           <div><span className="rp-eyebrow">YOMIKURA CREATOR STUDIO <span lang="ja">· 創作室</span></span>
           <h1>{area==="overview"?<>Where stories <em>begin.</em></>:area==="stories"?"My Stories":area==="editor"?(selected.format==="Manga"?"Chapter Studio — Manga":"Chapter Studio — Light Novel"):area==="feedback"?"Reader Feedback":"Story Insights"}</h1>
           <p>{area==="overview"?"A thoughtful space to create, organize, and share the worlds you imagine.":
           area==="stories"?"Manage, continue, and organize your manga and novel projects.":
           area==="editor"?"Upload PDFs, manage chapters, and submit your work for Admin review.":
           area==="feedback"?"Read story ratings, reader reviews, and chapter discussions.":
-          "Explore example audience activity and publishing trends."}</p></div>
+          "Track engagement, reader interest, and overall story performance."}</p></div>
           {(area==="overview"||area==="stories")&&<button className="rp-primary rc-new" type="button" onClick={newDraft}><Plus size={16}/> Create New Story {area!=="stories"&&<ArrowRight size={16}/>}</button>}
         </div>
 
@@ -387,24 +385,8 @@ export default function CreatorPreview(){
 
         {area==="feedback"&&<ReaderFeedback stories={stories}/>}
 
-        {area==="insights"&&<>
-          <div className="rc-metrics rc-insight-metrics">
-            <div className="rc-metric"><Eye size={19}/><span><strong>19.2k</strong><small>Story reads</small></span></div>
-            <div className="rc-metric"><UsersRound size={19}/><span><strong>1.4k</strong><small>Readers</small></span></div>
-            <div className="rc-metric"><MessageSquareText size={19}/><span><strong>32</strong><small>Reactions</small></span></div>
-            <div className="rc-metric"><TrendingUp size={19}/><span><strong>+12%</strong><small>Engagement</small></span></div>
-          </div>
-          <section className="rp-panel rc-insight-chart">
-            <div className="rp-panel-top"><div><span className="rp-eyebrow">ACTIVITY OVERVIEW</span><h2>How your stories are finding readers</h2></div>
-            <div className="rp-tabgroup"><button type="button" className={insightPeriod==="7d"?"is-selected":""} aria-pressed={insightPeriod==="7d"} onClick={()=>setInsightPeriod("7d")}>7 days</button>
-            <button type="button" className={insightPeriod==="30d"?"is-selected":""} aria-pressed={insightPeriod==="30d"} onClick={()=>setInsightPeriod("30d")}>30 days</button></div></div>
-            <div className="rc-chart-stats"><strong>{insightPeriod==="7d"?"4,820":"18,430"}</strong><span>Chapter views</span></div>
-            <div className="rc-chart-bars" role="img" aria-label="Example engagement chart for seven periods">{activity.map((n,i)=><div key={i} className="rc-chart-column">
-              <div className="rc-chart-column-bar" style={{height:(insightPeriod==="7d"?n:Math.min(95,n+10+(i%3)*4))+"%"}}/><small>{insightPeriod==="7d"?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i]:["W1","W2","W3","W4","W5","W6","W7"][i]}</small>
-            </div>)}</div>
-          </section>
-          <div className="rc-insight-footnote"><Sparkles size={15}/> Example activity shown here is not live analytics.</div>
-        </>}
+        {area==="insights"&&<StoryInsights stories={stories}
+          onBrowseStories={()=>go("stories")} onViewFeedback={()=>go("feedback")}/>}
         <div className="rp-sample-disclaimer"><Sparkles size={14}/> A creative space for the stories only you can tell.</div>
       </main>
     </div>
