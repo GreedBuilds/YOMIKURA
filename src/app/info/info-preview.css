@@ -608,13 +608,13 @@
   content:none!important;
   display:none!important;
 }
-/* Long-form reading copy: justified lines with a first-line paragraph indent. */
+/* Long-form copy matches book-style paragraph layout, overriding shared page defaults. */
 .ym-info-page .ym-info-prose > p,
 .ym-info-page .ym-info-policy-item p,
 .ym-info-page .ym-info-faq-group details p,
 .ym-info-page--our-story .ym-info-feature-tile--landscape > p{
-  text-align:justify;
-  text-indent:2em;
+  text-align:justify !important;
+  text-indent:2rem !important;
   text-align-last:left;
   hyphens:auto;
   overflow-wrap:break-word;
