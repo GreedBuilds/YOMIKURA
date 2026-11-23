@@ -392,7 +392,7 @@ export default function ChapterStudio({story,stories,onBack,onStoryChange}:{
           <small>{isManga?"Use the PDF viewer to navigate manga pages":"Review text, illustrations, and page layout"}</small></div>
       </section>
     </div>
-    <div className="rcs-session-note"><Clock3 size={15}/> This is a frontend preview. Uploads and chapter changes last only while this tab stays open and are cleared on refresh.</div>
+    <div className="rcs-session-note"><FileCheck2 size={15}/> Upload a PDF, inspect the preview, and prepare the chapter for review.</div>
 
     {fullPreview&&portalHost&&createPortal(
       <div className="rcs-modal-backdrop rcs-modal-backdrop--fullscreen" role="dialog" aria-modal="true" aria-label="Full-screen chapter PDF preview">
