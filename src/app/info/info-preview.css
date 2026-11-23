@@ -1,0 +1,29 @@
+/* Yomikura footer destinations: branded placeholders until platform pages are ready. */
+.ym-home.ym-info-page{min-height:100vh;display:flex;flex-direction:column}
+.ym-info-main{position:relative;z-index:1;flex:1;padding:clamp(22px,3.5vw,52px) clamp(16px,5vw,78px) clamp(42px,6vw,88px)}
+.ym-info-inner{max-width:1250px;margin:0 auto}
+.ym-info-breadcrumb{display:flex;gap:10px;align-items:center;margin-bottom:22px;color:var(--ym-soft);font-size:12px}
+.ym-info-breadcrumb a:hover{color:var(--ym-violet)}
+.ym-info-breadcrumb [aria-current="page"]{color:var(--ym-ink);font-weight:700}
+.ym-info-hero{position:relative;isolation:isolate;overflow:hidden;min-height:480px;display:flex;align-items:center;border:1px solid var(--ym-line-strong);border-radius:19px;background:var(--ym-paper);box-shadow:0 18px 50px color-mix(in srgb,var(--ym-ink) 8%,transparent)}
+.ym-info-hero-art{position:absolute;inset:0 0 0 auto;width:58%;z-index:-1;background:url("/art/yomikura-approved-discovery-scene.webp") 51% center/cover no-repeat;opacity:.38;mask-image:linear-gradient(90deg,transparent,#000 65%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 65%)}
+.ym-info-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--ym-paper) 0%,var(--ym-paper) 40%,transparent 100%)}
+.ym-info-copy{width:min(100%,780px);padding:clamp(24px,5vw,70px)}
+.ym-info-symbol{display:flex;align-items:center;gap:6px;color:var(--ym-violet);margin-bottom:25px}
+.ym-info-eyebrow{display:block;color:var(--ym-violet);font-size:11px;font-weight:850;letter-spacing:.17em;margin-bottom:12px}
+.ym-info-copy h1{font:800 clamp(35px,4.5vw,60px)/1.08 var(--ym-serif);letter-spacing:-.04em;margin:0 0 17px;color:var(--ym-ink)}
+.ym-info-copy h1 small{display:block;font:650 16px "Yu Mincho","Noto Serif JP",serif;color:var(--ym-violet);letter-spacing:.03em;margin-top:12px}
+.ym-info-copy h2{font:750 clamp(19px,2.3vw,27px)/1.25 var(--ym-serif);color:var(--ym-ink);margin:0 0 16px}
+.ym-info-copy>p{max-width:620px;font-size:15px;line-height:1.78;color:var(--ym-soft);margin:0 0 26px}
+.ym-info-status{max-width:650px;display:flex;align-items:flex-start;gap:13px;padding:17px 18px;background:var(--ym-wash);border:1px solid var(--ym-line);border-radius:12px}
+.ym-info-status-mark{flex:0 0 8px;height:8px;border-radius:50%;background:var(--ym-violet);margin-top:6px}
+.ym-info-status>div{display:flex;flex-direction:column;gap:5px}
+.ym-info-status strong{color:var(--ym-ink);font-size:13px}
+.ym-info-status div span{font-size:12px;line-height:1.6;color:var(--ym-soft)}
+.ym-info-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:27px}
+.ym-info-actions a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:10px 15px;border:1px solid var(--ym-line-strong);border-radius:9px;font-size:12px;font-weight:750;transition:transform .18s,background .18s,color .18s}
+.ym-info-actions a:hover{background:var(--ym-wash);color:var(--ym-violet);transform:translateY(-1px)}
+.ym-info-actions .ym-info-home{color:var(--ym-violet)}
+.ym-info-actions .ym-info-explore{background:var(--ym-wash);color:var(--ym-ink)}
+@media(max-width:700px){.ym-info-hero-art{width:100%;opacity:.15}.ym-info-hero{min-height:0}.ym-info-copy{padding:32px 22px}.ym-info-copy>p{font-size:14px}.ym-info-main{padding-bottom:42px}}
+@media(prefers-reduced-motion:reduce){.ym-info-actions a{transition:none}.ym-info-actions a:hover{transform:none}}

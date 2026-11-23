@@ -56,15 +56,15 @@ export function CatalogFooter(){
         </nav>
         <section className="ym-footer-col" aria-label="Yomikura information">
           <h3>Yomikura <span lang="ja">読み蔵</span></h3>
-          <span className="ym-footer-info-label">Our Story</span>
-          <span className="ym-footer-info-label">Platform Overview</span>
-          <span className="ym-footer-info-label">General Inquiries</span>
+          <Link href="/info/our-story">Our Story</Link>
+          <Link href="/info/platform-overview">Platform Overview</Link>
+          <Link href="/info/general-inquiries">General Inquiries</Link>
         </section>
         <section className="ym-footer-col" aria-label="Support information">
           <h3>Support <span lang="ja">サポート</span></h3>
-          <span className="ym-footer-info-label">Help &amp; FAQ</span>
-          <span className="ym-footer-info-label">Privacy Policy</span>
-          <span className="ym-footer-info-label">Terms of Service</span>
+          <Link href="/info/help-faq">Help &amp; FAQ</Link>
+          <Link href="/info/privacy-policy">Privacy Policy</Link>
+          <Link href="/info/terms-of-service">Terms of Service</Link>
         </section>
       </div>
     </div>
