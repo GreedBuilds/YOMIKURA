@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
 import { CatalogHeader, CatalogFooter } from "@/components/catalog-navigation";
+import { books } from "@/lib/catalog-preview";
 
 type Section = { slug: string; title: string; jp: string; eyebrow: string; heading: string; body: string; note: string; };
 
@@ -120,6 +121,7 @@ function StoryPage({section}:{section:Section}) {
   </>;
 }
 function PlatformPage({section}:{section:Section}) {
+  const libraryPreviewBooks=[books[5],books[1],books[2]];
   const features=[
     {Icon:BookOpen,title:"Read Manga & Light Novels",body:"Dedicated layouts and chapter navigation support a focused reading experience."},
     {Icon:Compass,title:"Discover New Titles",body:"Explore sample titles by genre, latest chapters, and curated selections."},
@@ -151,16 +153,45 @@ function PlatformPage({section}:{section:Section}) {
           <li><CheckCircle2 size={17}/> Consistent desktop and mobile layouts</li>
         </ul>
       </div>
-      <div className="ym-info-reader-mock">
-        <div className="ym-info-reader-mock__top"><BookOpenText size={14}/><b>The Sakura Archive</b><span>Chapter 42</span><MonitorSmartphone size={15}/></div>
-        <img src="/art/auth-manga-single-spread.webp" alt="Sample Yomikura manga art shown inside a reader interface"/>
-        <div className="ym-info-reader-mock__bottom"><span>Previous chapter</span><b>Chapter 42</b><span>Next chapter</span></div>
+      <div className="ym-info-reader-mock" aria-label="Preview of the Yomikura manga reader">
+        <div className="ym-info-reader-mock__top">
+          <BookOpenText size={18} aria-hidden="true"/>
+          <div className="ym-info-reader-mock__story"><b>The Sakura Archive</b><small>Manga · Chapter 42</small></div>
+          <span className="ym-info-reader-mock__chapter">42 · The Promise</span>
+          <Link className="ym-info-reader-mock__link" href="/preview/reader">View Reader <ArrowRight size={14}/></Link>
+        </div>
+        <div className="ym-info-reader-mock__canvas"><img src="/art/auth-manga-single-spread.webp" alt="Original Yomikura Sakura Archive artwork displayed fully without cropping"/></div>
+        <div className="ym-info-reader-mock__bottom"><span>Chapter 42 of 44</span><span className="ym-info-reader-mock__view">Fit to page · 100%</span><span>Page 1 of 3</span></div>
       </div>
     </section>
     <section className="ym-info-platform-showcase ym-info-split ym-info-platform-showcase--reverse">
-      <div className="ym-info-library-mock" aria-label="Illustration of the planned personal library">
-        <div className="ym-info-library-side"><b>My Library</b><span>Reading</span><span>Favorites</span><span>Bookmarks</span></div>
-        <div className="ym-info-library-shelf"><strong>Continue Reading</strong><div><i/><i/><i/></div><small>Your stories, organized in one space.</small></div>
+      <div className="ym-info-library-mock" aria-label="Sample My Library interface showing the same titles and reading progress as the Yomikura Reader">
+        <div className="ym-info-library-side">
+          <div className="ym-info-library-brand"><BookOpenText size={21} aria-hidden="true"/><b>My Library</b><small lang="ja">本棚</small></div>
+          <div className="ym-info-library-navigation">
+            <span className="is-current"><BookOpen size={15} aria-hidden="true"/>Reading</span>
+            <span><Heart size={15} aria-hidden="true"/>Favorites</span>
+            <span><Bookmark size={15} aria-hidden="true"/>Bookmarks</span>
+          </div>
+          <small className="ym-info-library-preview-label">SAMPLE COLLECTION</small>
+        </div>
+        <div className="ym-info-library-shelf">
+          <header className="ym-info-library-shelf-heading">
+            <div><small>YOUR READING SHELF</small><strong>Continue Reading</strong></div>
+            <span>03 stories</span>
+          </header>
+          <div className="ym-info-library-cards">
+            {libraryPreviewBooks.map(book=><article className="ym-info-library-book-card" key={book.title}>
+              <div className={"ym-info-library-book-cover ym-info-library-book-cover--"+book.art} role="img" aria-label={"Artwork for "+book.title}><span>{book.type}</span></div>
+              <div className="ym-info-library-book-description">
+                <h3 title={book.title}>{book.title}</h3>
+                <small>{book.chapter.split(" — ")[0]}</small>
+                <div className="ym-info-library-book-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={book.progress} aria-label={"Reading progress for "+book.title}><i style={{width:book.progress+"%"}}/></div>
+              </div>
+            </article>)}
+          </div>
+          <footer className="ym-info-library-shelf-footer"><span>Sample reading progress</span><Link href="/preview/reader">View Library <ArrowRight size={13}/></Link></footer>
+        </div>
       </div>
       <div className="ym-info-prose">
         <SectionHeading label="DISCOVERY & ORGANIZATION" title="Find, Keep, and Continue"/>
