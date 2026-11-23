@@ -318,9 +318,6 @@
 .ym-role-preview.rp-creator .rc-feedback-pagination button.is-current{
   color:var(--ym-paper);background:var(--ym-violet);border-color:var(--ym-violet);font-weight:900;
 }
-.ym-role-preview.rp-creator .rc-feedback-data-note{
-  margin:14px 0 0;color:var(--ym-soft);font-size:10px;line-height:1.5;
-}
 @media(max-width:1260px){
   .ym-role-preview.rp-creator .rc-feedback-selects{flex:1 1 100%}
   .ym-role-preview.rp-creator .rc-feedback-selects .rc-feedback-select{max-width:none}
