@@ -1131,3 +1131,37 @@
     width:43px;height:43px;
   }
 }
+
+/* Fullscreen reader QA: one chapter picker, approved Yomikura logo and 100% maximum zoom. */
+.ym-role-preview.rp-reader .rp-fullscreen-story .rp-fullscreen-story-brand{
+  width:38px;height:38px;flex:0 0 38px;min-width:38px;
+  display:grid;place-items:center;position:relative;
+}
+.ym-role-preview.rp-reader .rp-fullscreen-story .rp-fullscreen-story-brand > .ym-brand-mark-image{
+  width:38px;height:38px;object-fit:contain;display:block;
+}
+.ym-role-preview.rp-reader .rp-fullscreen-navigation{
+  justify-content:center;
+  min-width:0;
+}
+.ym-role-preview.rp-reader .rp-fullscreen-chapter-picker{
+  width:clamp(230px,23vw,340px);min-width:0;
+}
+@media(max-width:1280px){
+  .ym-role-preview.rp-reader .rp-fullscreen-navigation{
+    width:100%;justify-content:center;
+  }
+  .ym-role-preview.rp-reader .rp-fullscreen-chapter-picker{
+    width:min(100%,340px);
+  }
+}
+@media(max-width:700px){
+  .ym-role-preview.rp-reader .rp-fullscreen-chapter-picker{
+    width:min(100%,390px);
+  }
+}
+@media(max-width:380px){
+  .ym-role-preview.rp-reader .rp-fullscreen-chapter-picker{
+    width:min(100%,320px);
+  }
+}

@@ -7,6 +7,7 @@ import {
   ChevronDown, Clock3, Compass, LibraryBig, Maximize2, Minimize2, Minus, PanelLeft, Play, Plus, Search, Sparkles, Type,
 } from "lucide-react";
 import { RolePreviewHeader, RolePreviewFooter, ReturnToYomikura } from "@/components/preview/role-preview-shell";
+import { BrandMark } from "@/components/brand-mark";
 import { ReaderSakugaVFX } from "@/components/preview/reader-sakuga-vfx";
 import { books, type Book } from "@/lib/catalog-preview";
 import "../role-preview.css";
@@ -305,11 +306,10 @@ export default function ReaderPreview() {
             <section className={"rp-chapter-stage"+(fullscreenFallback ? " rp-fullscreen-fallback" : "")} ref={chapterRef}>
               {readingFullscreen && <div className="rp-fullscreen-toolbar" role="toolbar" aria-label="Fullscreen reader controls">
                 <div className="rp-fullscreen-story">
-                  <BookOpenText size={20} aria-hidden="true"/>
+                  <span className="ym-brand-icon rp-fullscreen-story-brand" aria-hidden="true"><BrandMark size={38}/></span>
                   <span><strong>{format === "manga" ? "The Sakura Archive" : "Echoes of the Last Library"}</strong><small>{format === "manga" ? "Manga" : "Light Novel"} · Chapter {format === "manga" ? page+41 : page+6}</small></span>
                 </div>
                 <nav className="rp-fullscreen-navigation" aria-label="Chapter navigation">
-                  <button type="button" aria-label="Previous chapter" disabled={page <= 1} onClick={() => changePage(page-1)}><ChevronLeft size={17}/><span className="rp-nav-label-full">Previous</span><span className="rp-nav-label-short">Prev</span></button>
                   <div className="rp-fullscreen-chapter-picker" ref={chapterPickerRef}>
                     <span className="rp-chapter-picker-label">Choose chapter</span>
                     <button type="button" className="rp-chapter-picker-trigger" aria-label="Choose chapter" aria-haspopup="listbox" aria-expanded={chapterMenuOpen} aria-controls="rp-chapter-options" onClick={() => setChapterMenuOpen(open => !open)}>
@@ -323,14 +323,13 @@ export default function ReaderPreview() {
                       </button>)}
                     </div>}
                   </div>
-                  <button type="button" aria-label="Next chapter" disabled={page >= readerPages.length} onClick={() => changePage(page+1)}><span>Next</span><ChevronRight size={17}/></button>
                 </nav>
                 <div className="rp-fullscreen-actions">
                 {format === "manga" && <div className="rp-fullscreen-zoom" role="group" aria-label="Manga zoom controls">
                   <span>Zoom</span>
                   <button type="button" aria-label="Zoom out" disabled={zoom <= 70} onClick={() => setZoom(value => Math.max(70,value-10))}><Minus size={15}/></button>
                   <button type="button" className="rp-zoom-percent" aria-label="Reset zoom to 100 percent" title="Reset zoom to 100%" onClick={() => setZoom(100)}>{zoom}%</button>
-                  <button type="button" aria-label="Zoom in" disabled={zoom >= 200} onClick={() => setZoom(value => Math.min(200,value+10))}><Plus size={15}/></button>
+                  <button type="button" aria-label="Zoom in" disabled={zoom >= 100} onClick={() => setZoom(value => Math.min(100,value+10))}><Plus size={15}/></button>
                 </div>}
                 <button type="button" className="rp-fullscreen-exit" onClick={exitReadingFullscreen} aria-label="Exit fullscreen"><Minimize2 size={17}/><span>Exit Fullscreen</span></button>
                 </div>
