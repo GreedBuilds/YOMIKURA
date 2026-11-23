@@ -122,3 +122,19 @@ Sakuga VFX: https://github.com/finktheartist/sakuga-vfx (MIT; vendored notices u
 | Authentication submit and remember-me | Original native Sakuga button and checkbox (unchanged) |
 
 **Design safeguards:** No nested button inside a link; no global overlay over search, title cards or footer; reduced-motion users retain visible focus; disabled buttons do not animate. Link targets and navigation behaviors are unchanged. Real browser review remains necessary to confirm visual results on desktop/mobile in both themes.
+
+## Project Requirement — Sakuga-First Motion Standard (2026-11-23)
+
+**User-approved direction for all YOMIKURA work:** The existing Sakuga VFX integration is the default motion library/design reference for new or revised Yomikura UI. Before inventing any new animation, inspect and reuse the vendored upstream components, the approved Sakuga interaction-layer motifs, and current role-preview adapters. Do not ship motionless default-looking interaction controls when a suitable Sakuga treatment already exists.
+
+**Reference implementation inventory:**
+- Original MIT-licensed `sakuga-button`, `sakuga-input`, `sakuga-tabs`, `sakuga-checkbox`, `sakuga-toggle`, `sakuga-rating`, and `sakuga-toast`, sourced from `public/sakuga-vfx/`, for controls that actually match those functions.
+- Reusable bounded ring, ticks/wedges, manga speed-lines, burst, and kira/glint motifs in `src/components/sakuga-interaction-layer.tsx`. Use them for standard semantic HTML controls where the original web components are unsuitable.
+- `src/components/preview/reader-sakuga-vfx.tsx` is the existing **Reader and Creator preview adapter**; its Author-specific style makes interaction feedback more visible, without altering Reader timings.
+- The header's original theme switch retains its 43-frame Sakuga animation.
+
+**Application rule:** Reuse the complete *available Sakuga animation vocabulary where appropriate*, not every effect on every control simultaneously. Animations must support navigation and user actions, be visible but not cover neighboring text, honor `prefers-reduced-motion`, preserve keyboard/focus/assistive-tech behavior, and keep overlays from blanketing the site header. Do not add decorative rating, slider, progress, radio, or toast components where no real functional requirement exists.
+
+**Author Chapter Studio:** The custom story dropdown (rather than the system-native blue option menu) uses the existing Sakuga feedback for open/select and constrained lavender hover/enter transitions. Manga/Light Novel format toggles, chapter actions, file-upload buttons and selected states use the same Yomikura motion palette. Do not replace them with unrelated animation packages or one-off motion effects.
+
+This requirement is intentionally recorded in the repo alongside the interaction audit for future work in Reader, Author and Admin areas; each screen must still be reviewed in its own scope.
