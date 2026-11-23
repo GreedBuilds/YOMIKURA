@@ -111,8 +111,11 @@ function StoryPage({section}:{section:Section}) {
     </section>
     <section className="ym-info-story-cta">
       <h2>A Home for Readers</h2>
-      <p>From NovelaArchive's beginnings to Yomikura's next chapter, the goal remains the same: to make room for stories worth reading.</p>
-      <div className="ym-info-cta-actions"><ExploreLink/><Link href="/info/platform-overview" className="ym-info-btn ym-info-btn--outline">Explore the Platform <ArrowRight size={16}/></Link></div>
+      <p>More than just a platform, Yomikura is a growing library of stories built for readers, by readers.</p>
+      <div className="ym-info-cta-actions">
+        <Link href="/explore" className="ym-info-btn ym-info-btn--outline ym-info-cta-browse">Browse Titles <ArrowRight size={16}/></Link>
+        <Link href="/info/platform-overview" className="ym-info-btn ym-info-btn--primary ym-info-cta-platform"><BookOpenText size={16}/> Explore the Platform</Link>
+      </div>
     </section>
   </>;
 }
