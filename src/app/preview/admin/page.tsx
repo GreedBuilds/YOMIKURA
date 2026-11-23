@@ -115,6 +115,6 @@ export default function AdminPreview() {
         {previewNote}
       </main>
     </div>
-    <RolePreviewFooter role="admin" current={page} onNavigate={goto}/>
+    <RolePreviewFooter role="admin"/>
   </div>;
 }

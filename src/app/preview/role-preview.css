@@ -650,3 +650,33 @@
 @media(prefers-reduced-motion:reduce){
   .ym-role-preview .rp-footer-links button{transition:none;}
 }
+
+/*
+ * Final shared dashboard footer: Reader / Admin / future Creator.
+ * No logo (already in header), no repeated navigation (already in sidebar).
+ * The full public landing-page CatalogFooter remains untouched.
+ */
+.ym-role-preview .rp-footer.rp-minimal-footer,
+.ym-role-preview.rp-reader .rp-footer.rp-minimal-footer{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px 24px;
+  position:relative;z-index:5;
+  width:100%;max-width:none;min-height:48px;
+  margin:0;padding:12px clamp(20px,3.6vw,58px);
+  border-top:1px solid var(--ym-line);
+  background:var(--ym-paper);
+  box-shadow:none;
+}
+.ym-role-preview .rp-minimal-footer-copy,
+.ym-role-preview .rp-minimal-footer-tagline{
+  color:var(--ym-soft);font-size:11px;line-height:1.45;
+  font-weight:500;letter-spacing:.005em;
+}
+.ym-role-preview .rp-minimal-footer-tagline{font-style:italic;text-align:right;}
+@media(max-width:630px){
+  .ym-role-preview .rp-footer.rp-minimal-footer,
+  .ym-role-preview.rp-reader .rp-footer.rp-minimal-footer{
+    padding:13px 16px;gap:6px 12px;align-items:flex-start;
+  }
+  .ym-role-preview .rp-minimal-footer-tagline{text-align:left;}
+}
