@@ -1164,3 +1164,11 @@
     width:min(100%,320px);
   }
 }
+
+/* Reader sidebar card: single-line heading without widening the card or clipping text. */
+.ym-role-preview.rp-reader .rp-sidebar-bottom > strong{
+  font:750 14px/1.25 var(--ym-serif);
+  letter-spacing:-.025em;
+  white-space:nowrap;
+  max-width:100%;
+}
