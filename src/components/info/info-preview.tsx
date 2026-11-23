@@ -79,11 +79,7 @@ function StoryPage({section}:{section:Section}) {
       </article>
     </section>
     <section className="ym-info-origin ym-info-split">
-      <div className="ym-info-origin-art" aria-label="Atmospheric Japanese reading room illustration with moonlight, a cat by the window, and a lantern" role="img">
-        <div className="ym-info-origin-shoji" aria-hidden="true"/>
-        <div className="ym-info-origin-cat" aria-hidden="true"><svg viewBox="0 0 140 180" fill="currentColor" role="presentation"><path d="M42 70 36 31 56 49Q73 39 87 47L112 25 110 77Q125 105 113 125Q104 140 94 140L96 164H51L53 135Q35 126 30 109Q26 89 42 70Z"/><path d="M58 133 Q-1 161 12 124 Q14 109 26 113 Q33 119 28 125 Q23 130 22 136 Q39 128 49 119Z"/></svg></div>
-        <div className="ym-info-origin-lantern" aria-hidden="true"><span/></div>
-      </div>
+      <div className="ym-info-origin-art" role="img" aria-label="Approved Yomikura artwork showing a cat beside books and a glowing lantern, looking at a moonlit pagoda through a cherry-blossom-framed window" />
       <div className="ym-info-prose">
         <SectionHeading label="FROM FILIPINO NOVELS TO JAPANESE STORYTELLING" title="The Origin of Yomikura"/>
         <p>Yomikura began as <strong>NovelaArchive</strong>, an earlier platform concept focused primarily on Filipino novels. Its goal was to give readers an organized place to discover literary works.</p>

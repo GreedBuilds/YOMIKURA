@@ -593,3 +593,29 @@
   position:relative;
   z-index:1;
 }
+
+/* Approved Origin scene and editorial reading alignment — 23 Nov 2026. */
+/* Actual approved scene, not CSS approximations of the moon, cat, lantern or shoji. */
+.ym-info-page--our-story .ym-info-origin-art{
+  background-image:url("/art/our-story-origin-approved.webp");
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:cover;
+  box-shadow:none;
+}
+.ym-info-page--our-story .ym-info-origin-art::before,
+.ym-info-page--our-story .ym-info-origin-art::after{
+  content:none!important;
+  display:none!important;
+}
+/* Long-form reading copy: justified lines with a first-line paragraph indent. */
+.ym-info-page .ym-info-prose > p,
+.ym-info-page .ym-info-policy-item p,
+.ym-info-page .ym-info-faq-group details p,
+.ym-info-page--our-story .ym-info-feature-tile--landscape > p{
+  text-align:justify;
+  text-indent:2em;
+  text-align-last:left;
+  hyphens:auto;
+  overflow-wrap:break-word;
+}
