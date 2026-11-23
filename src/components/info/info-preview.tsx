@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft, ArrowRight, BookOpen, BookOpenText, BookMarked, Bookmark,
-  CheckCircle2, Compass, FileText, Flower2, Heart,
+  CheckCircle2, Compass, FileText, Heart,
   HelpCircle, Layers3, LibraryBig, LockKeyhole, Mail, MessageCircle,
   PenLine, Search, ShieldCheck, Sparkles, Sprout, Target, Users,
   WandSparkles, Zap, Clock3, SlidersHorizontal, MonitorSmartphone,
@@ -40,10 +40,10 @@ function ExploreLink({children="Browse Titles"}:{children?:React.ReactNode}) {
 }
 function StoryPage({section}:{section:Section}) {
   const principles = [
-    {Icon:Layers3,title:"Clarity & Focus",description:"Organized layouts keep the reading experience simple and distraction-free."},
-    {Icon:Flower2,title:"Japanese Aesthetic",description:"A visual identity inspired by Japanese literature, sakura, and traditional atmospheres."},
-    {Icon:Users,title:"Reader-Centered",description:"Tools and navigation designed around what readers actually need."},
-    {Icon:Sprout,title:"Continuous Growth",description:"An evolving project shaped by testing, thoughtful design, and feedback."}
+    {Icon:Layers3,title:"Clarity & Focus",description:"A clean and organized layout that keeps the reading experience simple and distraction-free.",isTorii:false},
+    {Icon:null,title:"Japanese Aesthetic",description:"A visual identity inspired by Japanese literature, culture, and traditional atmospheres.",isTorii:true},
+    {Icon:Users,title:"Reader-Centered",description:"Thoughtful features and structure designed around what readers need and enjoy.",isTorii:false},
+    {Icon:Sprout,title:"Continuous Growth",description:"A platform that evolves with feedback, new ideas, and the growing reading community.",isTorii:false}
   ];
   return <>
     <Hero section={section} subtitle="A reading space shaped by stories." description="Discover the story behind Yomikura, from its Filipino novel roots to a Japanese-inspired reading experience."/>
@@ -87,9 +87,27 @@ function StoryPage({section}:{section:Section}) {
         <p>The content focus changed, but the original intention remained: build a space where stories are easy to discover, follow, and enjoy.</p>
       </div>
     </section>
-    <section className="ym-info-philosophy">
-      <SectionHeading center title="Our Design Philosophy" subtitle="The principles that shape Yomikura's reading experience."/>
-      <div className="ym-info-four-grid">{principles.map(({Icon,title,description})=><article className="ym-info-feature-tile ym-info-feature-tile--center" key={title}><Icon size={28}/><h3>{title}</h3><p>{description}</p></article>)}</div>
+    <section className="ym-info-philosophy" aria-labelledby="ym-philosophy-title">
+      <header className="ym-info-philosophy-heading">
+        <h2 id="ym-philosophy-title">Our Design Philosophy</h2>
+        <div className="ym-info-philosophy-ornament">
+          <span className="ym-info-philosophy-rule" aria-hidden="true"/>
+          <div className="ym-info-philosophy-jp" lang="ja">デザインの考え方<span className="ym-info-philosophy-diamond" aria-hidden="true"/></div>
+          <span className="ym-info-philosophy-rule" aria-hidden="true"/>
+        </div>
+      </header>
+      <div className="ym-info-four-grid">{principles.map(({Icon,title,description,isTorii})=>
+        <article className="ym-info-feature-tile ym-info-feature-tile--center" key={title}>
+          {isTorii
+            ? <svg className="ym-info-torii" viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 10 Q24 16 44 10 L42.5 15 Q24 21 5.5 15Z" stroke="none" fill="currentColor"/>
+                <path d="M8 21H40M13 26H35M15.5 21V43M32.5 21V43M13 43H19M29 43H35"/>
+              </svg>
+            : Icon ? <Icon size={33} aria-hidden="true"/> : null}
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </article>
+      )}</div>
     </section>
     <section className="ym-info-story-cta">
       <h2>A Home for Readers</h2>

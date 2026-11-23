@@ -631,3 +631,144 @@
 .ym-info-page--our-story .ym-info-origin .ym-info-prose > p:first-of-type{
   text-indent:2rem !important;
 }
+
+/* Approved Our Story: exact philosophy hierarchy, Japanese motif, four cards. */
+.ym-info-page--our-story .ym-info-philosophy{
+  position:relative;
+  isolation:isolate;
+  margin:6px 0 28px;
+  padding:16px 0 5px;
+}
+.ym-info-page--our-story .ym-info-philosophy::before,
+.ym-info-page--our-story .ym-info-philosophy::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:-25px;
+  width:min(27vw,300px);
+  height:125px;
+  opacity:.54;
+  pointer-events:none;
+  background-image:
+    radial-gradient(ellipse 42px 29px at 50% 100%,transparent 70%,#7b4e88 72%,transparent 74%,transparent 80%,#7b4e88 82%,transparent 84%),
+    radial-gradient(ellipse 42px 29px at 50% 100%,transparent 70%,#7b4e88 72%,transparent 74%,transparent 80%,#7b4e88 82%,transparent 84%);
+  background-size:78px 45px;
+  background-position:0 0,39px 22px;
+  background-repeat:repeat;
+  mask-image:linear-gradient(90deg,#000 4%,transparent 98%);
+  -webkit-mask-image:linear-gradient(90deg,#000 4%,transparent 98%);
+}
+.ym-info-page--our-story .ym-info-philosophy::before{left:calc(-1 * clamp(12px,4vw,60px))}
+.ym-info-page--our-story .ym-info-philosophy::after{
+  right:calc(-1 * clamp(12px,4vw,60px));
+  transform:scaleX(-1);
+}
+.ym-info-page--our-story .ym-info-philosophy-heading{
+  text-align:center;
+  margin:0 auto 22px;
+}
+.ym-info-page--our-story .ym-info-philosophy-heading h2{
+  margin:0 0 3px;
+  color:var(--ym-ink);
+  font:800 clamp(29px,2.8vw,38px)/1.18 var(--ym-serif);
+  letter-spacing:-.022em;
+}
+.ym-info-page--our-story .ym-info-philosophy-ornament{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  max-width:730px;
+  margin:0 auto;
+}
+.ym-info-page--our-story .ym-info-philosophy-jp{
+  position:relative;
+  flex:none;
+  font-family:"Yu Mincho","Noto Serif JP",serif;
+  color:#dca3e3;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.5;
+  letter-spacing:.07em;
+}
+.ym-info-page--our-story .ym-info-philosophy-rule{
+  flex:1 1 0;
+  min-width:30px;
+  max-width:280px;
+  border-top:1px solid #a875b6;
+}
+.ym-info-page--our-story .ym-info-philosophy-diamond{
+  position:absolute;
+  left:calc(50% - 4px);
+  bottom:-15px;
+  width:8px;
+  height:8px;
+  border:2px solid #d2a0dc;
+  transform:rotate(45deg);
+}
+.ym-info-page--our-story .ym-info-philosophy .ym-info-four-grid{
+  width:88%;
+  max-width:1300px;
+  margin:27px auto 0;
+  gap:clamp(12px,1.5vw,19px);
+}
+.ym-info-page--our-story .ym-info-philosophy .ym-info-feature-tile--center{
+  display:flex;
+  align-items:stretch;
+  justify-content:flex-start;
+  text-align:center;
+  min-height:172px;
+  padding:17px 20px 16px;
+  border:1px solid #7e5b89;
+  border-radius:12px;
+  background:linear-gradient(152deg,#2a2034,#251c2f);
+  box-shadow:inset 0 1px 0 rgba(231,175,245,.025);
+}
+.ym-info-page--our-story .ym-info-philosophy .ym-info-feature-tile--center::after{
+  display:none;
+}
+.ym-info-page--our-story .ym-info-philosophy .ym-info-feature-tile--center > svg{
+  display:block;
+  align-self:center;
+  flex:none;
+  width:34px;
+  height:34px;
+  margin:0 0 9px;
+  color:#d79ae1;
+  stroke-width:1.8px;
+}
+.ym-info-page--our-story .ym-info-philosophy .ym-info-feature-tile--center > svg.ym-info-torii{
+  stroke-width:2.8px;
+}
+.ym-info-page--our-story .ym-info-philosophy .ym-info-feature-tile--center h3{
+  margin:0 0 9px;
+  color:#f9e8f5;
+  font:750 clamp(16px,1.35vw,19px)/1.16 var(--ym-serif);
+  text-align:center;
+}
+.ym-info-page--our-story .ym-info-philosophy .ym-info-feature-tile--center p{
+  width:100%;
+  max-width:260px;
+  margin:0 auto;
+  text-align:left !important;
+  text-indent:0 !important;
+  text-align-last:auto;
+  hyphens:none;
+  color:#eee0f0;
+  font-size:clamp(11px,.9vw,12.5px);
+  line-height:1.54;
+}
+@media (max-width:1100px){
+  .ym-info-page--our-story .ym-info-philosophy .ym-info-four-grid{width:95%;}
+}
+@media (max-width:600px){
+  .ym-info-page--our-story .ym-info-philosophy{padding-top:10px;}
+  .ym-info-page--our-story .ym-info-philosophy::before,
+  .ym-info-page--our-story .ym-info-philosophy::after{opacity:.25;top:2px;width:100px;}
+  .ym-info-page--our-story .ym-info-philosophy-ornament{gap:10px;}
+  .ym-info-page--our-story .ym-info-philosophy-jp{font-size:12px;}
+  .ym-info-page--our-story .ym-info-philosophy .ym-info-four-grid{width:100%;gap:10px;}
+  .ym-info-page--our-story .ym-info-philosophy .ym-info-feature-tile--center{min-height:165px;padding:16px 13px;}
+  .ym-info-page--our-story .ym-info-philosophy .ym-info-feature-tile--center h3{font-size:15px;}
+  .ym-info-page--our-story .ym-info-philosophy .ym-info-feature-tile--center p{font-size:11px;}
+}
