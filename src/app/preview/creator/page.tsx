@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight, BarChart3, BookOpenText, Bookmark, CalendarDays, Check, CheckCircle2,
-  ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, Feather, FilePlus2,
+  ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, Feather,
   FileText, Layers3, LayoutDashboard, LibraryBig, MessageSquareText, MoreHorizontal,
   PenLine, Plus, RefreshCw, Search, SlidersHorizontal, Sparkles,
   TrendingUp, UsersRound
@@ -14,7 +14,7 @@ import "../role-preview.css";
 import "./creator.css";
 import ChapterStudio from "./chapter-studio";
 
-type Area = "overview" | "stories" | "editor" | "drafts" | "feedback" | "insights";
+type Area = "overview" | "stories" | "editor" | "feedback" | "insights";
 type StoryStatus = "Published" | "Draft" | "In Progress";
 type Story = {
   id: string; title: string; japanese: string; format: string; genres: string;
@@ -107,7 +107,6 @@ const navigation:SectionNav[] = [
   {id:"overview",label:"Overview",Icon:LayoutDashboard},
   {id:"stories",label:"My Stories",Icon:LibraryBig},
   {id:"editor",label:"Chapter Studio",Icon:PenLine},
-  {id:"drafts",label:"Drafts",Icon:FileText},
   {id:"feedback",label:"Reader Feedback",Icon:MessageSquareText},
   {id:"insights",label:"Insights",Icon:BarChart3}
 ];
@@ -212,14 +211,13 @@ export default function CreatorPreview(){
       <main className="rp-main rc-main">
         <div className={"rc-pageheading"+(area==="stories"?" rc-pageheading--stories":"")}>
           <div><span className="rp-eyebrow">YOMIKURA CREATOR STUDIO <span lang="ja">· 創作室</span></span>
-          <h1>{area==="overview"?<>Where stories <em>begin.</em></>:area==="stories"?"My Stories":area==="editor"?(selected.format==="Manga"?"Chapter Studio — Manga":"Chapter Studio — Light Novel"):area==="drafts"?"Draft Collection":area==="feedback"?"Reader Feedback":"Story Insights"}</h1>
+          <h1>{area==="overview"?<>Where stories <em>begin.</em></>:area==="stories"?"My Stories":area==="editor"?(selected.format==="Manga"?"Chapter Studio — Manga":"Chapter Studio — Light Novel"):area==="feedback"?"Reader Feedback":"Story Insights"}</h1>
           <p>{area==="overview"?"A thoughtful space to create, organize, and share the worlds you imagine.":
           area==="stories"?"Manage, continue, and organize your manga and novel projects.":
           area==="editor"?"Upload PDFs, manage chapters, and submit your work for Admin review.":
-          area==="drafts"?"Keep the stories in progress close at hand.":
           area==="feedback"?"See how the community connects with your stories.":
           "Explore example audience activity and publishing trends."}</p></div>
-          {area!=="editor"&&<button className="rp-primary rc-new" type="button" onClick={newDraft}><Plus size={16}/> {area==="stories"?"Create New Story":"New Draft"} {area!=="stories"&&<ArrowRight size={16}/>}</button>}
+          {area!=="editor"&&<button className="rp-primary rc-new" type="button" onClick={newDraft}><Plus size={16}/> Create New Story {area!=="stories"&&<ArrowRight size={16}/>}</button>}
         </div>
 
         {area==="overview"&&<>
@@ -271,7 +269,7 @@ export default function CreatorPreview(){
               </div>
               <div className="rc-checklist-items">
                 {[{label:"Continue your current chapter",info:"The Sakura Archive · Chapter 43",target:"editor" as Area,status:"In Progress"},
-                  {label:"Review unpublished drafts",info:"Keep your chapter ideas together",target:"drafts" as Area,status:"Pending"},
+                  {label:"Review unpublished drafts",info:"Keep your chapter ideas together",target:"stories" as Area,status:"Pending"},
                   {label:"Read community responses",info:"Three reader conversations",target:"feedback" as Area,status:"Pending"}].map((item,i)=>{
                     const done=checklistCompleted[i];
                     return <div className={"rc-todo-row"+(done?" is-complete":"")} key={item.label}>
@@ -279,7 +277,7 @@ export default function CreatorPreview(){
                         <input type="checkbox" checked={done} aria-label={"Mark "+item.label+" as completed"} onChange={event=>setChecklistCompleted(current=>current.map((value,index)=>index===i?event.target.checked:value))}/>
                         <span className="rc-todo-check-box" aria-hidden="true"><Check size={15}/></span>
                       </label>
-                      <button className="rc-todo-target" type="button" onClick={()=>go(item.target)}>
+                      <button className="rc-todo-target" type="button" onClick={()=>{if(item.target==="stories")setFilter("draft");go(item.target);}}>
                         <span className="rc-todo-copy"><strong>{item.label}</strong><small>{item.info}</small></span>
                         <ArrowRight size={15} className="rc-todo-arrow" aria-hidden="true"/>
                       </button>
@@ -361,14 +359,6 @@ export default function CreatorPreview(){
                         <span className="rc-story-menu-copy"><strong>Reader Feedback</strong><small>Community responses</small></span>
                         <ChevronRight size={15} className="rc-story-menu-chevron"/>
                       </button>
-                      {story.status!=="Published"&&<>
-                        <span className="rc-story-menu-divider" aria-hidden="true"/>
-                        <button type="button" role="menuitem" onClick={()=>{setOpenStoryMenu(null);go("drafts");}}>
-                          <span className="rc-story-menu-icon"><FileText size={16}/></span>
-                          <span className="rc-story-menu-copy"><strong>Draft Collection</strong><small>View your unfinished stories</small></span>
-                          <ChevronRight size={15} className="rc-story-menu-chevron"/>
-                        </button>
-                      </>}
                     </div>}
                   </div>
                 </div>
@@ -399,15 +389,6 @@ export default function CreatorPreview(){
         </>}
 
         {area==="editor"&&<ChapterStudio key={selected.id} story={selected} stories={stories} onBack={()=>go("stories")} onStoryChange={id=>{const target=stories.find(item=>item.id===id);if(target)selectStory(target);}}/>}
-
-        {area==="drafts"&&<>
-          <div className="rc-section-intro"><span className="rp-eyebrow">WORK IN PROGRESS</span><h2>Ideas worth keeping.</h2><p>Select a draft to manage its PDF chapters in the Chapter Studio.</p></div>
-          <div className="rc-draft-grid">{stories.filter(story=>story.status!=="Published").map(story=><button type="button" className="rc-draft-card" key={story.id} onClick={()=>selectStory(story)}>
-            <span className="rc-draft-icon"><FileText size={24}/></span><Status value={story.status}/><strong>{story.title}</strong>
-            <small>{story.chaptersDescription}</small><span>Continue draft <ArrowRight size={15}/></span>
-          </button>)}</div>
-          <button type="button" className="rc-create-inline" onClick={newDraft}><FilePlus2 size={20}/> Create another draft <Plus size={16}/></button>
-        </>}
 
         {area==="feedback"&&<>
           <div className="rp-section-title rc-section-title"><div><span className="rp-section-icon"><MessageSquareText size={22}/></span><h2>From your readers</h2></div><span className="rp-pill">EXAMPLE RESPONSES</span></div>
