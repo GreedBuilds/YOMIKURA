@@ -15,6 +15,13 @@ type Area = "home" | "library" | "reading" | "history";
 type Format = "manga" | "novel";
 const sampleShelf = [books[5], books[1], books[2], books[0], books[7], books[8]];
 const progressTitles = [books[5], books[2], books[1], books[0]];
+// Fictional Reader preview dates. Real timestamps require a connected reading backend.
+const sampleHistoryDates:Record<string,{started:string;lastRead:string;startedISO:string;lastReadISO:string}> = {
+  sakura:{started:"Nov 16, 2026",lastRead:"Nov 22, 2026",startedISO:"2026-11-16",lastReadISO:"2026-11-22"},
+  school:{started:"Nov 15, 2026",lastRead:"Nov 21, 2026",startedISO:"2026-11-15",lastReadISO:"2026-11-21"},
+  echo:{started:"Nov 12, 2026",lastRead:"Nov 19, 2026",startedISO:"2026-11-12",lastReadISO:"2026-11-19"},
+  night:{started:"Nov 10, 2026",lastRead:"Nov 22, 2026",startedISO:"2026-11-10",lastReadISO:"2026-11-22"}
+};
 const LIBRARY_PAGE_SIZE = 4;
 
 /**
@@ -182,7 +189,27 @@ export default function ReaderPreview() {
 
         {area === "history" && <>
           <div className="rp-heading rp-heading-inline"><div><span className="rp-eyebrow">READING HISTORY · 履歴</span><h1>Where you left off</h1><p>Illustrative reading progress for UI review.</p></div><span className="rp-heading-stamp">栞</span></div>
-          <div className="rp-history-list">{progressTitles.map(book => <div className="rp-history-card" key={book.title}><Cover book={book}/><div><small>{book.type}</small><h3>{book.title}</h3><p>{book.chapter}</p><div className="rp-progress-rail"><div><span>Sample progress</span><strong>{book.progress}%</strong></div><i><b style={{width:book.progress + "%"}}/></i></div></div><button className="rp-secondary" type="button" onClick={()=>goRead(book.type==="Manga"?"manga":"novel")}>Continue <ArrowRight size={16}/></button></div>)}</div>
+          <div className="rp-history-list">{progressTitles.map(book => {
+            const dates = sampleHistoryDates[book.art] ?? sampleHistoryDates.sakura;
+            return <div className="rp-history-card" key={book.title}>
+              <Cover book={book}/>
+              <div className="rp-history-body">
+                <div className="rp-history-primary">
+                  <small>{book.type}</small>
+                  <h3>{book.title}</h3>
+                  <p>{book.chapter}</p>
+                  <div className="rp-progress-rail"><div><span>Sample progress</span><strong>{book.progress}%</strong></div><i><b style={{width:book.progress + "%"}}/></i></div>
+                </div>
+                <dl className="rp-history-dates" aria-label={"Reading history dates for " + book.title}>
+                  <div><dt>Date Started</dt><dd><time dateTime={dates.startedISO}>{dates.started}</time></dd></div>
+                  <div><dt>Last Read</dt><dd><time dateTime={dates.lastReadISO}>{dates.lastRead}</time></dd></div>
+                  <div><dt>Date Finished</dt><dd>Not yet completed</dd></div>
+                  <div><dt>Reading Status</dt><dd><span className="rp-history-status">In Progress</span></dd></div>
+                </dl>
+              </div>
+              <button className="rp-secondary" type="button" onClick={()=>goRead(book.type==="Manga"?"manga":"novel")}>Continue <ArrowRight size={16}/></button>
+            </div>;
+          })}</div>
         </>}
 
         <div className="rp-sample-disclaimer"><Sparkles size={14}/> Interactive design preview · Sample stories and progress only · No login required</div>

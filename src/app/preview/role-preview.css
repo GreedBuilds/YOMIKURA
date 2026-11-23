@@ -700,3 +700,44 @@
   z-index:1;pointer-events:none;
   background:linear-gradient(180deg,transparent 72%,rgba(26,14,34,.1));
 }
+
+/* Reading History: subtle sample dates in the empty part of the existing
+ * wide cards. Preserve cover, chapter, progress rail and Continue action. */
+.ym-role-preview.rp-reader .rp-history-body{
+  display:grid;grid-template-columns:minmax(230px,400px) minmax(0,1fr);
+  align-items:center;gap:clamp(20px,3.2vw,52px);min-width:0;
+}
+.ym-role-preview.rp-reader .rp-history-primary{min-width:0;}
+.ym-role-preview.rp-reader .rp-history-dates{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:center;gap:12px 20px;
+  margin:0;padding:0;min-width:0;
+}
+.ym-role-preview.rp-reader .rp-history-dates>div{min-width:0;}
+.ym-role-preview.rp-reader .rp-history-dates dt{
+  font:600 10px/1.35 "Segoe UI",Inter,system-ui,sans-serif;
+  color:var(--ym-soft);letter-spacing:.015em;margin-bottom:5px;
+}
+.ym-role-preview.rp-reader .rp-history-dates dd{
+  margin:0;font:700 11px/1.35 "Segoe UI",Inter,system-ui,sans-serif;
+  color:var(--ym-ink);white-space:normal;
+}
+.ym-role-preview.rp-reader .rp-history-status{
+  display:inline-flex;align-items:center;padding:3px 9px;
+  border-radius:999px;background:var(--ym-wash);color:var(--ym-violet);
+  border:1px solid var(--ym-line-strong);
+  font:750 10px/1.3 "Segoe UI",Inter,system-ui,sans-serif;
+}
+@media(max-width:1150px){
+  .ym-role-preview.rp-reader .rp-history-body{
+    grid-template-columns:minmax(0,1fr);gap:14px;
+  }
+  .ym-role-preview.rp-reader .rp-history-dates{
+    border-top:1px solid var(--ym-line);padding-top:12px;
+  }
+}
+@media(max-width:630px){
+  .ym-role-preview.rp-reader .rp-history-dates{gap:11px 12px;}
+  .ym-role-preview.rp-reader .rp-history-dates dt{font-size:9px;}
+  .ym-role-preview.rp-reader .rp-history-dates dd{font-size:10px;}
+}
