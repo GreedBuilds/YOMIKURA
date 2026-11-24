@@ -31,7 +31,7 @@ type Member={name:string;handle:string;role:"Reader"|"Creator"|"Administrator";j
 type Review={id:number;user:string;title:string;body:string;rating:number;date:string;status:"Published"|"Flagged"|"Hidden"};
 type Submission={id:number;title:string;chapter:string;creator:string;date:string;pages:number;assets:boolean;status:"Pending"|"Approved"|"Changes Requested"|"Rejected"};
 type Release={id:number;title:string;chapter:string;date:string;time:string;status:"Scheduled"|"Paused"|"Published"};
-type Alert={id:number;user:string;title:string;kind:string;confidence:number;time:string;body:string;status:"Flagged"|"Removed"|"Restored"};
+type Alert={id:number;user:string;title:string;kind:string;confidence:number;time:string;body:string;status:"Flagged"|"Removed"|"Restored"|"Escalated"};
 const groups:{title:string;items:{page:Page;label:string;Icon:LucideIcon}[]}[]=[
  {title:"",items:[{page:"dashboard",label:"Dashboard",Icon:LayoutDashboard}]},
  {title:"CONTENT MANAGEMENT",items:[{page:"series",label:"Titles & Series",Icon:BookOpen},{page:"chapters",label:"Chapters",Icon:Layers3},{page:"homepage",label:"Homepage Manager",Icon:LayoutDashboard}]},
@@ -139,6 +139,14 @@ export default function AdminRedesign(){
  const [alerts,setAlerts]=useState<Alert[]>(initAlerts);
  const [modTab,setModTab]=useState<Tab>("queue");
  const [modKind,setModKind]=useState("All");
+ const [modSearch,setModSearch]=useState("");
+ const [modSort,setModSort]=useState<"newest"|"confidence">("newest");
+ const [modPage,setModPage]=useState(1);
+ const [issuedWarnings,setIssuedWarnings]=useState<{name:string;reason:string;at:string}[]>([]);
+ const [memberPage,setMemberPage]=useState(1);
+ const [auditPage,setAuditPage]=useState(1);
+ const [selectedAudit,setSelectedAudit]=useState<number|null>(null);
+ const [accessOpen,setAccessOpen]=useState(false);
  const [members,setMembers]=useState<Member[]>(initMembers);
  const [selectedMember,setSelectedMember]=useState("SakuraReader");
  const [roleFilter,setRoleFilter]=useState("All");
@@ -154,6 +162,9 @@ export default function AdminRedesign(){
  const [auditKind,setAuditKind]=useState("All");
  const [audit,setAudit]=useState(defaultLog);
  const [expandedSearch,setExpandedSearch]=useState(false);
+ const modVisible=alerts.filter(a=>a.status==="Flagged"&&(modKind==="All"||a.kind===modKind)&&(a.user+" "+a.title+" "+a.body+" "+a.kind).toLowerCase().includes(modSearch.toLowerCase())).sort((a,b)=>modSort==="confidence"?b.confidence-a.confidence:a.id-b.id);
+ const auditFiltered=audit.filter(a=>(auditKind==="All"||a.kind===auditKind)&&a.text.toLowerCase().includes(search.toLowerCase()));
+
 
  const go=(p:Page)=>{setPage(p);setSearch("");setMessage("");setShowSearch(false);setShowProfile(false);window.scrollTo({top:0,behavior:"instant"});};
  const act=(text:string,kind="Admin")=>{setMessage(text);setAudit(prev=>[{kind,text,at:"Nov 24 · PHT"},...prev].slice(0,32));};
@@ -165,6 +176,12 @@ export default function AdminRedesign(){
      const setReleaseState=(id:number,status:Release["status"])=>{setReleases(prev=>prev.map(r=>r.id===id?{...r,status}:r));act("Release status updated","Scheduling");};
   const changeReview=(id:number,status:Review["status"])=>{setReviews(prev=>prev.map(r=>r.id===id?{...r,status}:r));act("Review "+status.toLowerCase(),"Moderation");};
  const changeAlert=(id:number,status:Alert["status"])=>{setAlerts(prev=>prev.map(a=>a.id===id?{...a,status}:a));act("Flagged content "+status.toLowerCase(),"Moderation");};
+ const issueWarning=(a:Alert)=>{
+   setIssuedWarnings(prev=>[{name:a.user,reason:a.kind,at:a.time},...prev]);
+   setMembers(prev=>prev.map(m=>m.name===a.user?{...m,warnings:m.warnings+1}:m));
+   act("Warning issued · "+a.user+" · "+a.kind,"Moderation");
+ };
+
  const applyRestriction=()=>{setMembers(prev=>prev.map(m=>m.name===selectedMember?{...m,status:duration==="Permanent"?"Banned":"Suspended",until:duration==="Permanent"?undefined:duration}:m));act(selectedMember+" account restricted · "+reason,"Users");};
  const restoreAccount=()=>{setMembers(prev=>prev.map(m=>m.name===selectedMember?{...m,status:"Active",until:undefined}:m));act(selectedMember+" access restored","Users");};
  const focused=(p:Page,term?:string)=>{go(p);if(term)setSearch(term)};
@@ -172,7 +189,7 @@ export default function AdminRedesign(){
  const openSchedule=(title:string,chapter?:string)=>{setReleaseBook(title);if(chapter)setReleaseChapter(chapter);go("schedule")};
  const onKeyGlobal=(e:React.KeyboardEvent<HTMLInputElement>)=>{if(e.key==="Enter"&&matchingGlobal.length){const first=matchingGlobal[0];setGlobalSearch("");go(first.page);setSearch(first.label);}};
 
- return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series"||page==="reviews")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":page==="chapters"?"ya-chapters-active":page==="schedule"?"ya-scheduling-active":page==="submissions"?"ya-submissions-active":page==="reviews"?"ya-reviews-active":"")}>
+ return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series"||page==="reviews")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":page==="chapters"?"ya-chapters-active":page==="schedule"?"ya-scheduling-active":page==="submissions"?"ya-submissions-active":page==="reviews"?"ya-reviews-active":page==="moderation"?"ya-moderation-active":page==="users"?"ya-users-active":page==="analytics"?"ya-analytics-active":page==="settings"?"ya-settings-active":page==="audit"?"ya-audit-active":"")}>
   <header className="ya-top">
    <button type="button" className="ya-brand" onClick={()=>go("dashboard")} aria-label="Yomikura dashboard"><BookOpen size={36}/><span><strong>Yomikura</strong><small>ADMIN CONTROL CENTER</small></span></button>
    <div className="ya-top-tools">
