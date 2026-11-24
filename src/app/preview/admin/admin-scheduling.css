@@ -189,6 +189,11 @@
 }
 .ym-role-preview.rp-admin .sc-date-box small{font-size:10px;color:#edd2f0;}
 .ym-role-preview.rp-admin .sc-date-box strong{font:800 20px Georgia,"Times New Roman",serif;}
+.ym-role-preview.rp-admin .sc-publication-thumb{
+ display:block;flex:0 0 55px;width:55px;height:52px;overflow:hidden;
+ border:1px solid #ac78bb;border-radius:8px;
+ box-shadow:0 2px 7px rgba(16,6,20,.22);
+}
 .ym-role-preview.rp-admin .sc-publication-text{
  display:grid;gap:5px;min-width:0;flex:1;
 }
