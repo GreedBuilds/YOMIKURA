@@ -3,7 +3,7 @@
 import Link from "next/link";
 import {useState,type ReactNode} from "react";
 import {
-  Activity,ArrowDown,ArrowRight,ArrowUp,Ban,Bell,BookOpen,BookOpenText,
+  Activity,ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Ban,Bell,BookOpen,BookOpenText,
   Calendar,CalendarCheck,CalendarClock,CalendarDays,Check,CheckCircle2,
   ChevronDown,ChevronLeft,ChevronRight,Clock3,Edit3,Eye,EyeOff,
   FileCheck2,FileClock,FileText,Filter,Flag,Flame,FolderOpen,
@@ -204,7 +204,38 @@ export default function AdminRedesign(){
    </div>
   </header>
   <div className="ya-layout">
-   <aside className="ya-sidebar"><nav aria-label="Admin sections">{groups.map((group,i)=><div className="ya-nav-group" key={i}>{group.title&&<span className="ya-nav-label">{group.title}</span>}{group.items.map(item=><button type="button" key={item.page} className={"ya-nav-item"+(page===item.page?" selected":"")} aria-current={page===item.page?"page":undefined} onClick={()=>go(item.page)}><item.Icon size={18}/><span>{item.label}</span>{item.page==="submissions"&&countSub>0&&<b>{countSub}</b>}{item.page==="moderation"&&countAlerts>0&&<b>{countAlerts}</b>}</button>)}</div>)}</nav><div className="ya-sidebar-scenery" aria-hidden="true"/></aside>
+   <aside className="ya-sidebar" aria-label="Administrator sidebar">
+    <div className="ya-sidebar-intro">
+     <div className="ya-sidebar-eyebrow">ADMIN SPACE <span lang="ja">管理室</span></div>
+     <div className="ya-sidebar-profile">
+      <span className="ya-sidebar-profile-icon"><ShieldCheck size={22}/></span>
+      <span className="ya-sidebar-profile-details"><strong>Administrator</strong><small>Platform control center</small></span>
+      <span className="ya-sidebar-status-dot" aria-label="Administrator workspace"/>
+     </div>
+    </div>
+    <nav className="ya-sidebar-navigation" aria-label="Admin sections">
+     {groups.map((group,i)=><div className="ya-nav-group" key={i}>
+      {group.title&&<span className="ya-nav-label">{group.title}</span>}
+      {group.items.map(item=><button type="button" key={item.page}
+       className={"ya-nav-item"+(page===item.page?" selected":"")}
+       aria-current={page===item.page?"page":undefined}
+       onClick={()=>go(item.page)}>
+       <item.Icon size={18}/><span>{item.label}</span>
+       {item.page==="submissions"&&countSub>0&&<b>{countSub}</b>}
+       {item.page==="moderation"&&countAlerts>0&&<b>{countAlerts}</b>}
+       {page===item.page&&<i className="ya-sidebar-active-dot" aria-hidden="true"/>}
+      </button>)}
+     </div>)}
+    </nav>
+    <div className="ya-sidebar-footer">
+     <Link className="ya-sidebar-return" href="/"><ArrowLeft size={18}/><span>Return to Yomikura</span></Link>
+     <div className="ya-sidebar-feature">
+      <span className="ya-sidebar-feature-art" aria-hidden="true"/>
+      <strong>Every story matters.</strong>
+      <small>A better space for every reader and creator.</small>
+     </div>
+    </div>
+   </aside>
    <main className="ya-main" id="admin-content">
     <div className="ya-page-heading"><div><h1>{headings[page][0]}</h1><p>{headings[page][1]}</p></div>{page==="schedule"&&<Badge tone={publishing?"green":"yellow"}><CheckCircle2 size={14}/> {publishing?"Automated Publishing Enabled":"Automated Publishing Paused"}</Badge>}</div>
     {message&&<div className="ya-toast" role="status"><CheckCircle2 size={16}/>{message}<button type="button" aria-label="Dismiss" onClick={()=>setMessage("")}><X size={15}/></button></div>}
