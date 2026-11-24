@@ -24,6 +24,7 @@ import AdminDashboard from "./admin-dashboard";
 import "../role-preview.css";
 import "./admin-redesign.css";
 import "./admin-dashboard.css";
+import "./admin-system.css";
 
 type Page="dashboard"|"series"|"chapters"|"homepage"|"schedule"|"submissions"|"reviews"|"moderation"|"users"|"analytics"|"settings"|"audit";
 type Tab="queue"|"warnings"|"suspended";
@@ -371,8 +372,7 @@ export default function AdminRedesign(){
          const originalIndex=audit.indexOf(item);
          return <div className="ya-audit-item" key={originalIndex}>
           <div className="ya-audit-row">
-           <span className="ya-setting-icon"><History size={20}/></span>
-           <span className="ya-audit-text"><strong>{item.text}</strong><small>Recorded platform activity</small></span>
+           <span className="ya-audit-activity"><span className="ya-setting-icon"><History size={20}/></span><span className="ya-audit-text"><strong>{item.text}</strong><small>Recorded platform activity</small></span></span>
            <Badge tone={item.kind==="Moderation"?"yellow":item.kind==="Publishing"?"green":"purple"}>{item.kind}</Badge>
            <time>{item.at}</time>
            <button type="button" className="ya-button small" aria-expanded={selectedAudit===originalIndex} onClick={()=>setSelectedAudit(selectedAudit===originalIndex?null:originalIndex)}>{selectedAudit===originalIndex?"Close":"Details"} <ChevronDown size={14}/></button>
