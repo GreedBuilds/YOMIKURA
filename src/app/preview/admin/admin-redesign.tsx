@@ -231,7 +231,7 @@ export default function AdminRedesign(){
     {page==="chapters"&&<AdminChapters
       rows={chapterRows}
       onSchedule={openSchedule}
-      onSubmission={()=>go("submissions")}
+      onSubmission={title=>{const match=submissions.find(item=>item.title===title);if(match)setSubmissionIndex(match.id);go("submissions");}}
       onRecord={message=>act(message,"Publishing")}
     />}
 
