@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import {books,genres,type Book} from "@/lib/catalog-preview";
 import HomepageManager from "./homepage-manager";
+import AdminDashboard from "./admin-dashboard";
 import "../role-preview.css";
 import "./admin-redesign.css";
 import "./admin-dashboard.css";
@@ -34,7 +35,7 @@ const groups:{title:string;items:{page:Page;label:string;Icon:LucideIcon}[]}[]=[
  {title:"SYSTEM",items:[{page:"analytics",label:"Analytics",Icon:Activity},{page:"settings",label:"Settings",Icon:Settings},{page:"audit",label:"Audit Logs",Icon:History}]}
 ];
 const headings:Record<Page,[string,string]>={
- dashboard:["Homepage Manager","Curate discovery and front-page content."],
+ dashboard:["Dashboard","Manage content, users, and platform activity."],
  series:["Titles & Series","Organize and manage manga and light novels."],
  chapters:["Chapters","Manage chapter releases and organization across all series."],
  homepage:["Homepage Manager","Curate discovery and front-page content."],
@@ -114,7 +115,7 @@ function CoverTitle({book,subtitle}:{book:Book;subtitle?:string}){return <span c
 function Status({value}:{value:string}){return <Badge tone={["Active","Published","Ongoing","Approved","Restored","Scheduled"].includes(value)?"green":value==="Banned"||value==="Suspended"||value==="Rejected"?"red":value==="Flagged"||value==="Pending"||value==="Restricted"?"yellow":"purple"}>{value}</Badge>;}
 
 export default function AdminRedesign(){
- const [page,setPage]=useState<Page>("dashboard");
+ const [page,setPage]=useState<Page>("homepage");
  const [search,setSearch]=useState("");
  const [globalSearch,setGlobalSearch]=useState("");
  const [showSearch,setShowSearch]=useState(false);
@@ -197,7 +198,7 @@ export default function AdminRedesign(){
  const openSchedule=(title:string,chapter?:string)=>{setReleaseBook(title);if(chapter)setReleaseChapter(chapter);go("schedule")};
  const onKeyGlobal=(e:React.KeyboardEvent<HTMLInputElement>)=>{if(e.key==="Enter"&&matchingGlobal.length){const first=matchingGlobal[0];setGlobalSearch("");go(first.page);setSearch(first.label);}};
 
- return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+(page==="dashboard"?"ya-dashboard-active":"")}>
+ return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage")?"ya-dashboard-active":"")}>
   <header className="ya-top">
    <button type="button" className="ya-brand" onClick={()=>go("dashboard")} aria-label="Yomikura dashboard"><BookOpen size={36}/><span><strong>Yomikura</strong><small>ADMIN CONTROL CENTER</small></span></button>
    <div className="ya-top-tools">
@@ -216,13 +217,14 @@ export default function AdminRedesign(){
     {message&&<div className="ya-toast" role="status"><CheckCircle2 size={16}/>{message}<button type="button" aria-label="Dismiss" onClick={()=>setMessage("")}><X size={15}/></button></div>}
     {page==="homepage"&&<HomepageManager featured={featured} setFeatured={setFeatured} categories={categories} setCategories={setCategories} excluded={excluded} setExcluded={setExcluded} communityVisible={communityVisible} setCommunityVisible={setCommunityVisible} reviews={reviews} onRecord={act} onNavigate={p=>go(p==="reviews"?"reviews":"schedule")}/>}
 
-    {page==="dashboard"&&<HomepageManager
-      featured={featured} setFeatured={setFeatured}
-      categories={categories} setCategories={setCategories}
-      excluded={excluded} setExcluded={setExcluded}
-      communityVisible={communityVisible} setCommunityVisible={setCommunityVisible}
-      reviews={reviews} onRecord={act}
-      onNavigate={p=>go(p==="reviews"?"reviews":"schedule")}
+    {page==="dashboard"&&<AdminDashboard
+      onNavigate={go}
+      releases={releases}
+      submissions={submissions}
+      alerts={countAlerts}
+      audit={audit}
+      protect={protect[0]}
+      publishing={publishing}
     />}
 
     {page==="series"&&<>
