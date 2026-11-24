@@ -115,7 +115,7 @@ function CoverTitle({book,subtitle}:{book:Book;subtitle?:string}){return <span c
 function Status({value}:{value:string}){return <Badge tone={["Active","Published","Ongoing","Approved","Restored","Scheduled"].includes(value)?"green":value==="Banned"||value==="Suspended"||value==="Rejected"?"red":value==="Flagged"||value==="Pending"||value==="Restricted"?"yellow":"purple"}>{value}</Badge>;}
 
 export default function AdminRedesign(){
- const [page,setPage]=useState<Page>("homepage");
+ const [page,setPage]=useState<Page>("dashboard");
  const [search,setSearch]=useState("");
  const [globalSearch,setGlobalSearch]=useState("");
  const [showSearch,setShowSearch]=useState(false);
