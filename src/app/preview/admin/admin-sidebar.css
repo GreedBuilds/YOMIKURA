@@ -422,3 +422,92 @@
  }
  .ym-role-preview.rp-admin.ya-app .ya-sidebar-active-dot{display:none}
 }
+
+
+/* Desktop height-fit: show Settings and Audit Logs above the fixed footer.
+   The full list stays accessible if browser zoom or window height is unusually small. */
+@media (min-width:851px) and (max-height:1080px){
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar{
+  padding:clamp(8px,1.4dvh,15px) 17px 10px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-intro{gap:2px}
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-eyebrow{
+  padding-left:10px;
+  font-size:9px;
+  line-height:1.35;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-profile{
+  min-height:57px;
+  padding:6px 8px 9px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-profile-icon{
+  flex-basis:37px;
+  width:37px;
+  height:37px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-profile-icon svg{
+  width:19px;
+  height:19px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-navigation{
+  padding-top:3px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-nav-group{
+  gap:0;
+  padding-bottom:2px;
+  margin-bottom:2px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-nav-label{
+  padding:5px 10px 4px;
+  line-height:1.2;
+  font-size:9px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-nav-item{
+  min-height:31px;
+  padding:6px 10px;
+  gap:9px;
+  font-size:11.5px;
+  line-height:1.2;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-nav-item>svg{
+  flex-basis:16px;
+  width:16px;
+  height:16px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-footer{
+  gap:4px;
+  padding-top:4px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-return{
+  min-height:31px;
+  padding:5px 10px;
+  font-size:11.5px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-feature{
+  min-height:82px;
+  padding:23px 12px 10px;
+  gap:5px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-feature strong{
+  font-size:14px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-feature small{
+  font-size:9px;
+ }
+}
+@media (min-width:851px) and (max-height:760px){
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar{
+  padding-top:8px;
+  padding-bottom:7px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-profile{
+  min-height:48px;
+  padding:4px 8px 6px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-navigation{
+  padding-top:1px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-feature{
+  display:none;
+ }
+}
