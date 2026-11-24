@@ -2,9 +2,9 @@
 
 import {useMemo,useState} from "react";
 import {
-  Activity,ArrowRight,Check,ChevronDown,Eye,EyeOff,Flag,MessageCircle,
+  Activity,ArrowRight,BookOpen,Check,ChevronDown,EyeOff,Flag,MessageCircle,
   MessageSquareText,MoreHorizontal,Search,ShieldAlert,Star,TrendingUp,
-  UsersRound,X
+  UsersRound
 } from "lucide-react";
 import {books} from "@/lib/catalog-preview";
 import "./admin-reviews.css";
@@ -24,7 +24,6 @@ const getDate=(text:string)=>{
  const d=new Date(text);
  return Number.isNaN(d.getTime())?new Date(0):d;
 };
-const dayKey=(d:Date)=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 const shortLabel=(d:Date)=>d.toLocaleDateString("en-PH",{month:"short",day:"numeric"});
 function calculateStats(items:Review[]){
  const published=items.filter(r=>r.status==="Published");
@@ -51,7 +50,7 @@ function Wreath(){
 }
 function Sparkline({items,days}:{items:Review[];days:number}){
  const samples=useMemo(()=>{
-  const d=new Date();d.setHours(12,0,0,0);
+  const d=new Date();d.setHours(0,0,0,0);
   const buckets=Array.from({length:N},(_,i)=>{
    const start=new Date(d);start.setDate(d.getDate()-days+1+Math.floor(i*days/N));
    const end=new Date(d);end.setDate(d.getDate()-days+1+Math.floor((i+1)*days/N));
