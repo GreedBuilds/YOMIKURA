@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type Dispatch, type DragEvent, type SetStateAction } from "react";
 import {
-  ArrowRight, BookOpen, ChevronLeft, ChevronRight, Clock3, Eye, Flame,
+  ArrowDown, ArrowRight, ArrowUp, BookOpen, ChevronLeft, ChevronRight, Clock3, Eye, Flame,
   GripVertical, Heart, Layers3, Monitor, Plus, Search, Settings2, Smartphone,
   Star, Tablet, TrendingUp, UsersRound, WandSparkles, X
 } from "lucide-react";
@@ -153,7 +153,7 @@ export default function HomepageManager({
     {section==="featured"&&<>
       <div className="hm-main-layout">
         <section className="hm-panel">
-          <Header icon={Star} title={"Featured Stories ("+featured.length+")"} action={<span className="hm-heading-hint"><GripVertical size={14}/> Drag to reorder or select a position</span>}/>
+          <Header icon={Star} title={"Featured Stories ("+featured.length+")"} action={<span className="hm-heading-hint"><GripVertical size={14}/> Drag to reorder or use the controls</span>}/>
           <div className="hm-feature-list">
             {featured.map((title,index)=>{
               const book=books.find(item=>item.title===title)??books[0];
@@ -167,9 +167,10 @@ export default function HomepageManager({
                   <MiniCover book={book}/>
                   <span className="hm-feature-copy"><strong>{book.title}</strong><small>{book.type} · {book.tags.slice(0,2).join(" / ")}</small></span>
                 </button>
-                <select className="hm-position" value={index} aria-label={"Position for "+title} onChange={event=>reorder(index,Number(event.target.value))}>
-                  {featured.map((_,pos)=><option key={pos} value={pos}>Position {pos+1}</option>)}
-                </select>
+                <span className="hm-order-actions">
+                  <button type="button" title="Move up" aria-label={"Move "+title+" up"} disabled={index===0} onClick={()=>reorder(index,index-1)}><ArrowUp size={16}/></button>
+                  <button type="button" title="Move down" aria-label={"Move "+title+" down"} disabled={index===featured.length-1} onClick={()=>reorder(index,index+1)}><ArrowDown size={16}/></button>
+                </span>
               </div>;
             })}
           </div>
