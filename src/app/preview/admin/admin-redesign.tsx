@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import {books,genres,type Book} from "@/lib/catalog-preview";
 import HomepageManager from "./homepage-manager";
+import AdminDashboard from "./admin-dashboard";
 import "../role-preview.css";
 import "./admin-redesign.css";
 
@@ -196,7 +197,7 @@ export default function AdminRedesign(){
  const openSchedule=(title:string,chapter?:string)=>{setReleaseBook(title);if(chapter)setReleaseChapter(chapter);go("schedule")};
  const onKeyGlobal=(e:React.KeyboardEvent<HTMLInputElement>)=>{if(e.key==="Enter"&&matchingGlobal.length){const first=matchingGlobal[0];setGlobalSearch("");go(first.page);setSearch(first.label);}};
 
- return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact":"")}>
+ return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+(page==="dashboard"?"ya-dashboard-active":"")}>
   <header className="ya-top">
    <button type="button" className="ya-brand" onClick={()=>go("dashboard")} aria-label="Yomikura dashboard"><BookOpen size={36}/><span><strong>Yomikura</strong><small>ADMIN CONTROL CENTER</small></span></button>
    <div className="ya-top-tools">
@@ -215,28 +216,15 @@ export default function AdminRedesign(){
     {message&&<div className="ya-toast" role="status"><CheckCircle2 size={16}/>{message}<button type="button" aria-label="Dismiss" onClick={()=>setMessage("")}><X size={15}/></button></div>}
     {page==="homepage"&&<HomepageManager featured={featured} setFeatured={setFeatured} categories={categories} setCategories={setCategories} excluded={excluded} setExcluded={setExcluded} communityVisible={communityVisible} setCommunityVisible={setCommunityVisible} reviews={reviews} onRecord={act} onNavigate={p=>go(p==="reviews"?"reviews":"schedule")}/>}
 
-    {page==="dashboard"&&<>
-     <div className="ya-metrics five">
-      <Metric Icon={UsersRound} name="Total Users" value="2,468" detail="+4.8%" go={()=>go("users")}/>
-      <Metric Icon={BookOpen} name="Published Titles" value={String(books.length)} detail="+2.1%" go={()=>go("series")}/>
-      <Metric Icon={Layers3} name="Total Chapters" value="128" detail="+6.3%" go={()=>go("chapters")}/>
-      <Metric Icon={Star} name="Reviews & Ratings" value="18,420" detail="+5.7%" go={()=>go("reviews")}/>
-      <Metric Icon={CalendarDays} name="Scheduled Releases" value={String(releases.filter(r=>r.status==="Scheduled").length)} detail="Upcoming" go={()=>go("schedule")}/>
-     </div>
-     <div className="ya-columns two-thirds">
-      <Section title="Platform Engagement" Icon={TrendingUp} action={<div className="ya-tabs-mini"><button className={chartPeriod==="7"?"active":""} onClick={()=>setChartPeriod("7")}>7 Days</button><button className={chartPeriod==="30"?"active":""} onClick={()=>setChartPeriod("30")}>30 Days</button></div>}><div className="ya-graph-top"><strong>{chartPeriod==="7"?"8,426":"32,184"}</strong><span>Reading sessions</span><Badge tone="green">+12.8%</Badge></div><Graph points={chartPeriod==="7"?[25,40,39,55,66,60,83]:[24,35,48,39,57,71,87]}/></Section>
-      <Section title="Content by Type" Icon={Layers3}><div className="ya-donut-wrap"><div className="ya-donut"><strong>{books.length}</strong><span>Titles</span></div><div className="ya-donut-legend"><span>Manga <strong>{books.filter(b=>b.type==="Manga").length}</strong></span><span>Light Novels <strong>{books.filter(b=>b.type==="Light Novel").length}</strong></span></div></div></Section>
-     </div>
-     <div className="ya-columns three">
-      <Section title="Scheduled Releases" Icon={CalendarDays} action={<button className="ya-link" onClick={()=>go("schedule")}>View All <ArrowRight size={14}/></button>}>{releases.filter(r=>r.status==="Scheduled").slice(0,3).map(r=><button className="ya-condensed" type="button" key={r.id} onClick={()=>openSchedule(r.title,r.chapter)}><span className="ya-date-box"><strong>{r.date.slice(8)}</strong><small>{new Date(r.date+"T12:00").toLocaleDateString("en-PH",{month:"short"})}</small></span><span><strong>{r.title}</strong><small>{r.chapter}</small></span><em>{r.time} PHT</em></button>)}</Section>
-      <Section title="Moderation Overview" Icon={ShieldCheck}>{[["Flagged Comments",countAlerts],["User Warnings",members.reduce((v,m)=>v+m.warnings,0)],["Temporary Suspensions",members.filter(m=>m.status==="Suspended").length],["Permanent Bans",members.filter(m=>m.status==="Banned").length]].map(([title,num])=><button className="ya-stat-line" key={title} type="button" onClick={()=>go("moderation")}><span>{title}</span><strong>{num}</strong><ChevronRight size={15}/></button>)}</Section>
-      <Section title="System Status" Icon={ShieldCheck}>{[["Auto Publishing",publishing],["Content Moderation",protect[0]],["Spam & Profanity Filter",protect[0]]].map(([title,on])=><div className="ya-stat-line" key={String(title)}><span>{String(title)}</span><Badge tone={on?"green":"yellow"}>{on?"Active":"Paused"}</Badge></div>)}</Section>
-     </div>
-     <div className="ya-columns half">
-      <Section title="Pending Approvals" Icon={FileCheck2} action={<button className="ya-link" onClick={()=>go("submissions")}>View All <ArrowRight size={14}/></button>}>{submissions.filter(s=>s.status==="Pending").slice(0,3).map(s=><div className="ya-approval" key={s.id}><CoverTitle book={books.find(b=>b.title===s.title)||books[0]} subtitle={s.chapter}/><button type="button" className="ya-button primary" onClick={()=>{setSubmissions(prev=>prev.map(v=>v.id===s.id?{...v,status:"Approved"}:v));act("Submission approved","Publishing")}}>Approve</button><button type="button" className="ya-button" onClick={()=>{setSubmissionIndex(s.id);go("submissions")}}>Review</button></div>)}</Section>
-      <Section title="Recent Activity" Icon={History} action={<button className="ya-link" onClick={()=>go("audit")}>View All <ArrowRight size={14}/></button>}>{audit.slice(0,3).map((l,i)=><div className="ya-activity" key={i}><span className="ya-activity-dot"/><span><strong>{l.text}</strong><small>{l.kind}</small></span><time>{l.at.split("·").pop()}</time></div>)}</Section>
-     </div>
-    </>}
+    {page==="dashboard"&&<AdminDashboard
+      onNavigate={go}
+      releases={releases}
+      submissions={submissions}
+      alerts={countAlerts}
+      audit={audit}
+      protect={protect[0]}
+      publishing={publishing}
+    />}
 
     {page==="series"&&<>
      <div className="ya-toolbar"><div className="ya-segment">{(["All","Manga","Light Novel"] as const).map(v=><button type="button" key={v} className={seriesFilter===v?"active":""} onClick={()=>setSeriesFilter(v)}>{v==="All"?"All Titles":v==="Light Novel"?"Light Novels":v}</button>)}</div><Finder value={search} onChange={setSearch} placeholder="Search titles or Japanese titles"/></div>
