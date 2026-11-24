@@ -1,0 +1,337 @@
+/* Yomikura Scheduling — approved calendar layout and Philippine time */
+.ym-role-preview.rp-admin .sc-root{
+ display:grid;gap:14px;min-width:0;
+ color:#f7eafa;
+}
+.ym-role-preview.rp-admin .sc-stats{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;
+}
+.ym-role-preview.rp-admin .sc-stat{
+ display:flex;align-items:center;gap:13px;position:relative;min-width:0;overflow:hidden;
+ min-height:96px;padding:14px;
+ border:1px solid #9063a5;border-radius:12px;
+ background:linear-gradient(140deg,#3b2848,#2e203c 78%,#392446);
+ box-shadow:inset 0 1px 0 rgba(255,221,255,.08);
+}
+.ym-role-preview.rp-admin .sc-stat:after{
+ content:"";position:absolute;right:-14px;bottom:-31px;width:132px;height:64px;
+ border-top:2px solid rgba(221,139,235,.35);border-radius:50% 0 0 0;
+ transform:rotate(-11deg);
+ background:radial-gradient(ellipse at 55% 95%,rgba(188,98,221,.23),transparent 73%);
+ pointer-events:none;
+}
+.ym-role-preview.rp-admin .sc-stat-icon{
+ display:grid;place-items:center;flex:0 0 51px;width:51px;height:52px;
+ border:1px solid rgba(211,132,224,.38);border-radius:11px;
+ background:linear-gradient(135deg,#734580,#4c2c5d);color:#f2bff8;
+}
+.ym-role-preview.rp-admin .sc-stat>span:last-child{
+ display:grid;gap:5px;min-width:0;position:relative;z-index:1;
+}
+.ym-role-preview.rp-admin .sc-stat small{font-size:12px;color:#f5e5f7;font-weight:700;}
+.ym-role-preview.rp-admin .sc-stat strong{
+ color:#fff;font:800 clamp(24px,2.25vw,33px)/1.08 Georgia,"Times New Roman",serif;
+}
+.ym-role-preview.rp-admin .sc-stat em{color:#dfb7e7;font-size:10px;font-style:normal;}
+.ym-role-preview.rp-admin .sc-content{
+ display:grid;grid-template-columns:minmax(0,1.48fr) minmax(340px,1fr);
+ gap:14px;align-items:start;min-width:0;
+}
+.ym-role-preview.rp-admin .sc-content>*,.ym-role-preview.rp-admin .sc-side{min-width:0;}
+.ym-role-preview.rp-admin .sc-side{display:grid;gap:14px;}
+.ym-role-preview.rp-admin .sc-panel{
+ display:flex;flex-direction:column;min-width:0;margin:0;position:relative;overflow:hidden;
+ padding:14px;border:1px solid #9764ad;border-radius:13px;
+ background:linear-gradient(145deg,#362540,#2b1d36 65%,#2b1b34);
+ box-shadow:0 6px 22px rgba(11,5,17,.13),inset 0 1px 0 rgba(252,223,255,.08);
+}
+.ym-role-preview.rp-admin .sc-card-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+ padding:1px 0 12px;margin-bottom:13px;border-bottom:1px solid rgba(221,155,233,.25);
+}
+.ym-role-preview.rp-admin .sc-card-heading h2{
+ display:flex;align-items:center;gap:10px;min-width:0;margin:0;
+ font:800 clamp(17px,1.6vw,22px)/1.18 Georgia,"Times New Roman",serif;color:#fff;
+}
+.ym-role-preview.rp-admin .sc-card-heading h2>svg{flex:0 0 auto;color:#e9b5f2;}
+.ym-role-preview.rp-admin .sc-calendar-controls{
+ display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:9px;min-width:0;
+}
+.ym-role-preview.rp-admin .sc-view-picker{
+ display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid #845899;
+ border-radius:9px;background:#281a32;
+}
+.ym-role-preview.rp-admin .sc-view-picker button{
+ padding:8px 13px;border:0;border-radius:7px;background:transparent;
+ color:#e1c5e6;font-size:11px;font-weight:750;
+}
+.ym-role-preview.rp-admin .sc-view-picker button.active{
+ color:#2b1534;background:#d28de1;
+}
+.ym-role-preview.rp-admin .sc-today-btn{
+ min-height:32px;padding:6px 12px;border:1px solid #a374b6;border-radius:8px;
+ background:#432e50;color:#f5dff5;font-size:11px;font-weight:750;
+}
+.ym-role-preview.rp-admin .sc-today-btn:hover{background:#72447d;}
+.ym-role-preview.rp-admin .sc-month-switch{
+ display:flex;align-items:center;justify-content:space-between;gap:9px;
+ padding:1px 0 1px 4px;
+}
+.ym-role-preview.rp-admin .sc-month-switch strong{
+ color:#fff;font-size:12px;white-space:nowrap;text-align:center;
+}
+.ym-role-preview.rp-admin .sc-month-switch button{
+ display:grid;place-items:center;flex:0 0 31px;width:31px;height:31px;
+ border:1px solid #8d639e;border-radius:8px;
+ background:#35243d;color:#f7e4f8;
+}
+.ym-role-preview.rp-admin .sc-month-switch button:hover{border-color:#e8b7ee;background:#644071;}
+.ym-role-preview.rp-admin .sc-month-intro{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:2px 1px 14px;flex-wrap:wrap;
+}
+.ym-role-preview.rp-admin .sc-month-intro>span{
+ display:flex;align-items:center;gap:12px;min-width:0;
+}
+.ym-role-preview.rp-admin .sc-month-intro>span svg{color:#ebadf2;flex:0 0 auto;}
+.ym-role-preview.rp-admin .sc-month-intro>span strong{
+ font:800 clamp(20px,1.95vw,29px) Georgia,"Times New Roman",serif;color:#fff;
+}
+.ym-role-preview.rp-admin .sc-calendar-key{display:flex;gap:13px;align-items:center;flex-wrap:wrap;}
+.ym-role-preview.rp-admin .sc-calendar-key>span{display:flex;align-items:center;gap:6px;color:#e2cae5;font-size:10px;white-space:nowrap;}
+.ym-role-preview.rp-admin .sc-calendar-key i{
+ width:10px;height:10px;border-radius:50%;display:inline-block;
+ background:#d17be3;
+}
+.ym-role-preview.rp-admin .sc-calendar-key i.multiple{background:#9e5fb7;}
+.ym-role-preview.rp-admin .sc-calendar-key i.paused{background:#91819b;}
+.ym-role-preview.rp-admin .sc-weekdays,.ym-role-preview.rp-admin .sc-days{
+ display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+}
+.ym-role-preview.rp-admin .sc-weekdays span{
+ min-width:0;padding:10px 4px;text-align:center;font-size:12px;font-weight:800;
+ color:#f1daf5;border:1px solid #704e80;background:#422b4d;
+}
+.ym-role-preview.rp-admin .sc-weekdays span:first-child{border-top-left-radius:9px;}
+.ym-role-preview.rp-admin .sc-weekdays span:last-child{border-top-right-radius:9px;}
+.ym-role-preview.rp-admin .sc-days{
+ overflow:hidden;border-radius:0 0 10px 10px;
+}
+.ym-role-preview.rp-admin .sc-day{
+ display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+ min-width:0;min-height:65px;padding:9px;
+ border:1px solid rgba(142,94,163,.56);
+ background:rgba(42,28,52,.65);color:#f8eafb;text-align:left;
+ transition:background .13s;
+}
+.ym-role-preview.rp-admin .sc-day:hover{background:#51305d;}
+.ym-role-preview.rp-admin .sc-day.out-month{color:#9e87ac;background:rgba(34,21,44,.36);}
+.ym-role-preview.rp-admin .sc-day.selected{
+ position:relative;z-index:1;border-color:#dc99ef;
+ background:linear-gradient(145deg,#674076,#452d59);
+ box-shadow:inset 0 0 0 2px #e29ced,0 0 11px rgba(205,109,224,.17);
+}
+.ym-role-preview.rp-admin .sc-day-number{
+ display:grid;place-items:center;min-width:22px;height:22px;
+ font-size:12px;font-weight:750;color:inherit;
+}
+.ym-role-preview.rp-admin .sc-day.today .sc-day-number{
+ background:#de9bec;color:#38183d;border-radius:50%;
+}
+.ym-role-preview.rp-admin .sc-day-chip{
+ display:flex;align-items:center;justify-content:center;gap:4px;
+ max-width:100%;padding:5px 6px;
+ background:#7f438e;border-radius:7px;
+ font-size:9px;color:#fff;font-weight:750;white-space:nowrap;
+}
+.ym-role-preview.rp-admin .sc-day-chip.multiple{background:#9d53b4;}
+.ym-role-preview.rp-admin .sc-day-chip.paused{background:#64536e;color:#ebdbe9;}
+.ym-role-preview.rp-admin .sc-day-chip svg{flex:0 0 auto;}
+.ym-role-preview.rp-admin .sc-week-mode .sc-day{min-height:147px;}
+.ym-role-preview.rp-admin .sc-calendar-bottom{
+ display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+ margin:12px 0 0;color:#d6c0dd;font-size:10px;
+}
+.ym-role-preview.rp-admin .sc-selected-info{display:flex;align-items:center;gap:13px;flex-wrap:wrap;}
+.ym-role-preview.rp-admin .sc-selected-info span{display:flex;align-items:center;gap:7px;color:#e7c0ef;}
+.ym-role-preview.rp-admin .sc-selected-info strong{font-size:10px;color:#f1e0f4;}
+.ym-role-preview.rp-admin .sc-calendar-landscape{
+ height:76px;margin:9px -14px -14px;
+ background:
+ linear-gradient(180deg,#2a1b35 0%,rgba(43,27,54,.08) 35%,rgba(45,24,54,.28) 100%),
+ url("/art/admin-sakura-banner.svg") center 70%/cover no-repeat;
+ opacity:.85;pointer-events:none;
+}
+.ym-role-preview.rp-admin .sc-upcoming-count{
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ padding:6px 10px;border-radius:17px;border:1px solid #ab72b9;
+ background:rgba(161,96,177,.2);color:#e8b8ef;
+ white-space:nowrap;font-size:10px;font-weight:800;
+}
+.ym-role-preview.rp-admin .sc-publications{display:grid;min-width:0;}
+.ym-role-preview.rp-admin .sc-publication{
+ display:flex;align-items:center;gap:8px;
+ width:100%;min-width:0;min-height:60px;padding:8px 4px;
+ border-bottom:1px solid rgba(215,147,229,.23);
+}
+.ym-role-preview.rp-admin .sc-publication:last-child{border-bottom:0;}
+.ym-role-preview.rp-admin .sc-publication.highlight{
+ background:linear-gradient(90deg,rgba(163,91,188,.17),transparent);
+}
+.ym-role-preview.rp-admin .sc-publication-info{
+ display:flex;align-items:center;gap:10px;
+ flex:1;min-width:0;border:0;padding:0;background:transparent;color:#fff;text-align:left;
+}
+.ym-role-preview.rp-admin .sc-date-box{
+ display:grid;align-content:center;justify-items:center;flex:0 0 47px;width:47px;height:49px;
+ border:1px solid #9a6cb1;border-radius:9px;
+ background:linear-gradient(140deg,#77448a,#51305d);
+}
+.ym-role-preview.rp-admin .sc-date-box small{font-size:10px;color:#edd2f0;}
+.ym-role-preview.rp-admin .sc-date-box strong{font:800 20px Georgia,"Times New Roman",serif;}
+.ym-role-preview.rp-admin .sc-publication-text{
+ display:grid;gap:5px;min-width:0;flex:1;
+}
+.ym-role-preview.rp-admin .sc-publication-text strong{
+ font:800 12px/1.25 Georgia,"Times New Roman",serif;
+ overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+.ym-role-preview.rp-admin .sc-publication-text small{
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+ color:#ddc3e3;font-size:10px;
+}
+.ym-role-preview.rp-admin .sc-publication-text>span{
+ display:flex;align-items:center;gap:5px;
+ color:#ecc6f2;font-size:10px;
+}
+.ym-role-preview.rp-admin .sc-publication-text em{
+ margin-left:5px;color:#f0c184;font-style:normal;font-size:9px;
+}
+.ym-role-preview.rp-admin .sc-release-control{
+ display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;
+ border:1px solid #8d609b;border-radius:8px;
+ background:#3a2845;color:#eec7f4;
+}
+.ym-role-preview.rp-admin .sc-release-control:hover{border-color:#e1a6ed;background:#71427e;}
+.ym-role-preview.rp-admin .sc-no-releases{padding:25px 6px;color:#e0c7e4;text-align:center;font-size:11px;}
+.ym-role-preview.rp-admin .sc-form{display:grid;gap:12px;}
+.ym-role-preview.rp-admin .sc-field{
+ display:grid;grid-template-columns:104px minmax(0,1fr);gap:11px;align-items:center;min-width:0;
+ color:#f3e4f5;font-size:12px;font-weight:700;
+}
+.ym-role-preview.rp-admin .sc-field>span{white-space:nowrap;}
+.ym-role-preview.rp-admin .sc-field :is(input,select){
+ display:block;min-width:0;width:100%;min-height:41px;
+ padding:8px 10px;border:1px solid #a673b3;border-radius:9px;
+ background:#2d1f37;color:#f5e6f7;font-size:12px;font-weight:500;
+ color-scheme:dark;outline:0;
+}
+.ym-role-preview.rp-admin .sc-field :is(input,select):focus{
+ border-color:#e2a5ef;box-shadow:0 0 0 2px rgba(202,123,226,.13);
+}
+.ym-role-preview.rp-admin .sc-field input::placeholder{color:#cbb4d0;}
+.ym-role-preview.rp-admin .sc-timezone{
+ display:inline-flex;align-items:center;gap:9px;justify-self:start;
+ margin-top:1px;padding:9px 13px;
+ color:#eed0f4;background:#4b2e58;
+ border:1px solid #9c6eb1;border-radius:20px;
+ font-size:11px;font-weight:750;
+}
+.ym-role-preview.rp-admin .sc-form-error{
+ margin:0;padding:10px;border:1px solid #ba768c;border-radius:8px;
+ color:#ffc3d4;background:rgba(135,51,85,.18);font-size:11px;
+}
+.ym-role-preview.rp-admin .sc-form-actions{
+ display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;
+ padding-top:3px;
+}
+.ym-role-preview.rp-admin .sc-form-actions button{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ min-height:43px;padding:9px 15px;border:1px solid #ad77ba;border-radius:10px;
+ background:linear-gradient(130deg,#51345f,#35243f);
+ color:#f6e7f8;font-size:12px;font-weight:750;
+}
+.ym-role-preview.rp-admin .sc-form-actions button:hover{border-color:#e8aef0;background:#6d4680;}
+.ym-role-preview.rp-admin .sc-form-actions button.sc-submit{
+ border-color:#eab6f4;color:#301538;
+ background:linear-gradient(120deg,#c884d8,#e4a6ed);
+ box-shadow:0 3px 12px rgba(197,99,224,.15);
+}
+.ym-role-preview.rp-admin .sc-form-actions button.sc-submit:hover{background:#f0bdf5;}
+
+/* Shared approved shell proportions, applied only while Scheduling is open. */
+.ym-role-preview.rp-admin.ya-scheduling-active .ya-main{padding-top:14px;}
+.ym-role-preview.rp-admin.ya-scheduling-active .ya-page-heading{
+ min-height:112px;margin:0 -4px 10px;padding:9px 14px 13px;
+}
+.ym-role-preview.rp-admin.ya-scheduling-active .ya-page-heading::before{
+ inset:0 -4px;opacity:1;
+ background:
+ linear-gradient(90deg,#1a101f 0%,rgba(26,16,31,.85) 25%,rgba(26,16,31,.04) 60%,rgba(26,16,31,.18) 100%),
+ url("/art/admin-sakura-banner.svg") right 45%/cover no-repeat;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,black 23%,black 96%);
+ mask-image:linear-gradient(90deg,transparent 0%,black 23%,black 96%);
+}
+.ym-role-preview.rp-admin.ya-scheduling-active .ya-page-heading h1{
+ font-size:clamp(33px,2.9vw,44px);
+}
+.ym-role-preview.rp-admin.ya-scheduling-active .ya-page-heading p{
+ font-size:14px;color:#e9d5ed;line-height:1.5;
+}
+.ym-role-preview.rp-admin.ya-scheduling-active .ya-sidebar-scenery{
+ height:310px;left:0;right:0;bottom:0;opacity:1;
+ background:
+ linear-gradient(180deg,#25152e 0%,rgba(36,19,47,.04) 24%,transparent 100%),
+ url("/art/admin-sakura-sidebar.svg") center bottom/100% auto no-repeat;
+}
+.ym-role-preview.rp-admin.ya-scheduling-active .ya-nav-item{
+ min-height:42px;font-size:12px;
+}
+.ym-role-preview.rp-admin.ya-scheduling-active .ya-nav-item.selected{
+ border-color:#ce91dd;
+ background:linear-gradient(100deg,#9054a1,#714181);
+}
+@media(max-width:1420px){
+ .ym-role-preview.rp-admin .sc-content{grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr);}
+ .ym-role-preview.rp-admin .sc-calendar-controls{justify-content:flex-start;}
+ .ym-role-preview.rp-admin .sc-card-heading h2{font-size:19px;}
+}
+@media(max-width:1150px){
+ .ym-role-preview.rp-admin .sc-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .ym-role-preview.rp-admin .sc-content{grid-template-columns:1fr;}
+ .ym-role-preview.rp-admin .sc-side{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}
+ .ym-role-preview.rp-admin .sc-field{grid-template-columns:1fr;gap:6px;}
+ .ym-role-preview.rp-admin .sc-calendar-controls{justify-content:flex-end;}
+}
+@media(max-width:850px){
+ .ym-role-preview.rp-admin.ya-scheduling-active .ya-sidebar-scenery{display:none;}
+ .ym-role-preview.rp-admin .sc-side{grid-template-columns:1fr;}
+ .ym-role-preview.rp-admin .sc-field{grid-template-columns:103px minmax(0,1fr);}
+}
+@media(max-width:600px){
+ .ym-role-preview.rp-admin .sc-root{gap:11px;}
+ .ym-role-preview.rp-admin .sc-stats{gap:9px;}
+ .ym-role-preview.rp-admin .sc-stat{gap:9px;min-height:82px;padding:10px;}
+ .ym-role-preview.rp-admin .sc-stat-icon{flex:0 0 35px;width:35px;height:39px;}
+ .ym-role-preview.rp-admin .sc-stat-icon svg{width:19px;}
+ .ym-role-preview.rp-admin .sc-stat small{font-size:10px;white-space:normal;}
+ .ym-role-preview.rp-admin .sc-stat strong{font-size:25px;}
+ .ym-role-preview.rp-admin .sc-panel{padding:10px;}
+ .ym-role-preview.rp-admin .sc-card-heading{align-items:flex-start;}
+ .ym-role-preview.rp-admin .sc-calendar-controls{justify-content:flex-start;}
+ .ym-role-preview.rp-admin .sc-month-intro>span strong{font-size:21px;}
+ .ym-role-preview.rp-admin .sc-calendar-key{gap:9px;}
+ .ym-role-preview.rp-admin .sc-calendar-key>span{font-size:9px;}
+ .ym-role-preview.rp-admin .sc-weekdays span{font-size:10px;padding:8px 1px;}
+ .ym-role-preview.rp-admin .sc-day{min-height:56px;padding:5px;gap:5px;}
+ .ym-role-preview.rp-admin .sc-day-number{font-size:11px;}
+ .ym-role-preview.rp-admin .sc-day-chip{padding:4px 3px;font-size:8px;}
+ .ym-role-preview.rp-admin .sc-day-chip svg{display:none;}
+ .ym-role-preview.rp-admin .sc-calendar-landscape{margin:9px -10px -10px;}
+ .ym-role-preview.rp-admin .sc-field{grid-template-columns:1fr;gap:7px;}
+ .ym-role-preview.rp-admin .sc-form-actions{justify-content:stretch;}
+ .ym-role-preview.rp-admin .sc-form-actions button{flex:1;}
+}
+@media(prefers-reduced-motion:reduce){
+ .ym-role-preview.rp-admin .sc-day{transition:none;}
+}
