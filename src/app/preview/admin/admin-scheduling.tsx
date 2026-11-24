@@ -1,6 +1,6 @@
 "use client";
 
-import {useMemo,useState,type Dispatch,type FormEvent,type SetStateAction} from "react";
+import {useMemo,useState,type Dispatch,type FormEvent,type ReactNode,type SetStateAction} from "react";
 import {
   ArrowRight,BookOpen,CalendarCheck2,CalendarClock,CalendarDays,CheckCircle2,
   ChevronLeft,ChevronRight,Clock3,Globe2,Layers3,PauseCircle,PlayCircle,Plus
@@ -60,8 +60,8 @@ function Stat({label,value,Icon,detail}:{label:string;value:number;Icon:typeof C
   return <div className="sc-stat"><span className="sc-stat-icon"><Icon size={25}/></span><span><small>{label}</small><strong>{value}</strong><em>{detail}</em></span></div>;
 }
 function Card({title,Icon,action,children,className=""}:{
-  title:string;Icon:typeof CalendarDays;action?:React.ReactNode;
-  children:React.ReactNode;className?:string
+  title:string;Icon:typeof CalendarDays;action?:ReactNode;
+  children:ReactNode;className?:string
 }){
   return <section className={"sc-panel "+className}>
     <header className="sc-card-heading"><h2><Icon size={24}/>{title}</h2>{action}</header>
@@ -224,6 +224,7 @@ export default function AdminScheduling({
                 aria-label={"Select "+row.title+" release on "+displayDate(row.date)}>
                 <span className="sc-date-box"><small>{asDate(row.date).toLocaleDateString("en-PH",{month:"short"})}</small><strong>{asDate(row.date).getDate()}</strong></span>
                 <span className="sc-release-cover rp-cover rp-cover--" aria-hidden="true" style={{display:"none"}}/>
+                <span className={"sc-publication-thumb rp-cover rp-cover--"+(books.find(b=>b.title===row.title)?.art||books[0].art)} aria-hidden="true"/>
                 <span className="sc-publication-text"><strong>{row.title}</strong><small>{row.chapter}</small><span><Clock3 size={13}/>{timeLabel(row.time)} PHT {row.status==="Paused"&&<em>Paused</em>}</span></span>
               </button>
               <button type="button" className="sc-release-control"
