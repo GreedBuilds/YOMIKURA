@@ -19,6 +19,7 @@ import AdminSeries from "./admin-series";
 import AdminChapters from "./admin-chapters";
 import AdminScheduling from "./admin-scheduling";
 import AdminSubmissions from "./admin-submissions";
+import AdminReviews from "./admin-reviews";
 import AdminDashboard from "./admin-dashboard";
 import "../role-preview.css";
 import "./admin-redesign.css";
@@ -135,8 +136,6 @@ export default function AdminRedesign(){
    const [submissions,setSubmissions]=useState<Submission[]>(initSubmissions);
  const [submissionIndex,setSubmissionIndex]=useState(1);
  const [reviews,setReviews]=useState<Review[]>(initReviews);
- const [reviewFilter,setReviewFilter]=useState<"Published"|"Flagged"|"Hidden">("Published");
- const [reviewPeriod,setReviewPeriod]=useState("30");
  const [alerts,setAlerts]=useState<Alert[]>(initAlerts);
  const [modTab,setModTab]=useState<Tab>("queue");
  const [modKind,setModKind]=useState("All");
@@ -161,7 +160,6 @@ export default function AdminRedesign(){
  const countSub=submissions.filter(s=>s.status==="Pending").length;
  const countAlerts=alerts.filter(a=>a.status==="Flagged").length;
  const selected=members.find(m=>m.name===selectedMember)||members[0];
- const visibleReviews=reviews.filter(r=>r.status===reviewFilter&&(r.title+" "+r.user+" "+r.body).toLowerCase().includes(search.toLowerCase()));
  const filteredMembers=members.filter(m=>(roleFilter==="All"||m.role===roleFilter)&&(statusFilter==="All"||m.status===statusFilter)&&(m.name+" "+m.handle).toLowerCase().includes(search.toLowerCase()));
  const matchingGlobal=[...books.map(b=>({label:b.title,page:"series" as Page})),...members.map(m=>({label:m.name,page:"users" as Page}))].filter(v=>v.label.toLowerCase().includes(globalSearch.toLowerCase())).slice(0,6);
      const setReleaseState=(id:number,status:Release["status"])=>{setReleases(prev=>prev.map(r=>r.id===id?{...r,status}:r));act("Release status updated","Scheduling");};
@@ -174,7 +172,7 @@ export default function AdminRedesign(){
  const openSchedule=(title:string,chapter?:string)=>{setReleaseBook(title);if(chapter)setReleaseChapter(chapter);go("schedule")};
  const onKeyGlobal=(e:React.KeyboardEvent<HTMLInputElement>)=>{if(e.key==="Enter"&&matchingGlobal.length){const first=matchingGlobal[0];setGlobalSearch("");go(first.page);setSearch(first.label);}};
 
- return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":page==="chapters"?"ya-chapters-active":page==="schedule"?"ya-scheduling-active":page==="submissions"?"ya-submissions-active":"")}>
+ return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series"||page==="reviews")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":page==="chapters"?"ya-chapters-active":page==="schedule"?"ya-scheduling-active":page==="submissions"?"ya-submissions-active":page==="reviews"?"ya-reviews-active":"")}>
   <header className="ya-top">
    <button type="button" className="ya-brand" onClick={()=>go("dashboard")} aria-label="Yomikura dashboard"><BookOpen size={36}/><span><strong>Yomikura</strong><small>ADMIN CONTROL CENTER</small></span></button>
    <div className="ya-top-tools">
@@ -245,23 +243,10 @@ export default function AdminRedesign(){
       }}
     />}
 
-    {page==="reviews"&&<>
-      <div className="ya-toolbar"><div className="ya-segment">{(["Published","Flagged","Hidden"] as const).map(v=><button type="button" key={v} className={reviewFilter===v?"active":""} onClick={()=>setReviewFilter(v)}>{v}</button>)}</div><select value={reviewPeriod} onChange={e=>setReviewPeriod(e.target.value)} aria-label="Rating period"><option value="7">Last 7 Days</option><option value="30">Last 30 Days</option><option value="90">Last 90 Days</option></select></div>
-      <div className="ya-columns review-top">
-       <Section title="Rating Summary" Icon={Star}><div className="ya-rating-summary"><div className="ya-big-rating"><strong>4.8</strong><span>/ 5</span><div>{"★ ★ ★ ★ ★"}</div><small>Overall Score</small></div><div className="ya-rating-bars"><h3>Rating Distribution</h3>{[["5",80],["4",13],["3",4],["2",2],["1",1]].map(([star,n])=><div key={star}><span>{star} ★</span><i><b style={{width:n+"%"}}/></i><strong>{n}%</strong></div>)}</div><div className="ya-rating-trends"><h3>Trends</h3><div><Star size={17}/> Overall Score <strong>+0.06</strong></div><div><MessageSquare size={17}/> Total Reviews <strong>+12.8%</strong></div><div><UsersRound size={17}/> Unique Reviewers <strong>+9.4%</strong></div></div></div></Section>
-       <Section title="Recent Ratings Activity" Icon={Activity}><Graph compact points={reviewPeriod==="7"?[56,62,60,63,68,70,76]:[53,57,62,60,66,72,82]}/></Section>
-      </div>
-      <div className="ya-columns review-bottom">
-       <Section title="Reader Reviews" Icon={MessageSquare} action={<Finder value={search} onChange={setSearch} placeholder="Search reviews"/>}>
-        {visibleReviews.map(r=><div className="ya-review-row" key={r.id}><span className="ya-review-avatar"><UserRound size={18}/></span><span className="ya-review-details"><strong>{r.user}</strong><small>{r.title} · {r.date}</small><p>{r.body}</p></span><span className="ya-review-score">{"★".repeat(r.rating)}</span><button type="button" className="ya-icon" aria-label={"Flag review by "+r.user} onClick={()=>changeReview(r.id,r.status==="Flagged"?"Published":"Flagged")}><Flag size={16}/></button></div>)}
-        {visibleReviews.length===0&&<div className="ya-empty">No reviews match this filter.</div>}
-       </Section>
-       <Section title="Flagged / Hidden Reviews" Icon={ShieldAlert} action={<Badge tone="yellow">{reviews.filter(r=>r.status!=="Published").length} to review</Badge>}>
-        {reviews.filter(r=>r.status!=="Published").map(r=><div className="ya-review-alert" key={r.id}><CoverTitle book={books.find(b=>b.title===r.title)||books[0]} subtitle={r.status+" · "+r.user}/><p>{r.body}</p><div><button type="button" className="ya-button small" onClick={()=>changeReview(r.id,"Published")}><Check size={14}/> Restore</button><button type="button" className="ya-button small danger" onClick={()=>changeReview(r.id,"Hidden")}><EyeOff size={14}/> Hide</button></div></div>)}
-        <div className="ya-stat-foot"><div><strong>{reviews.length}</strong><small>Total reviews</small></div><div><strong>{reviews.filter(r=>r.status==="Flagged").length}</strong><small>Flagged</small></div><div><strong>{reviews.filter(r=>r.status==="Hidden").length}</strong><small>Hidden</small></div></div><button className="ya-button wide" type="button" onClick={()=>{setReviewFilter("Flagged");setSearch("");}}>Review All <ArrowRight size={14}/></button>
-       </Section>
-      </div>
-    </>}
+    {page==="reviews"&&<AdminReviews
+      reviews={reviews}
+      onStatusChange={changeReview}
+    />}
 
     {page==="moderation"&&<>
       <div className="ya-guard-banner"><ShieldCheck size={31}/><span><strong>Automatic Moderation {protect[0]?"Active":"Paused"}</strong><small>Content screening, warnings, and community safety monitoring.</small></span><Badge tone={protect[0]?"green":"yellow"}>{protect[0]?"Active":"Paused"}</Badge></div>
