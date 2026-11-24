@@ -25,6 +25,7 @@ import "../role-preview.css";
 import "./admin-redesign.css";
 import "./admin-dashboard.css";
 import "./admin-system.css";
+import "./admin-sidebar.css";
 
 type Page="dashboard"|"series"|"chapters"|"homepage"|"schedule"|"submissions"|"reviews"|"moderation"|"users"|"analytics"|"settings"|"audit";
 type Tab="queue"|"warnings"|"suspended";
