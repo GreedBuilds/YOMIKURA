@@ -17,6 +17,7 @@ import {books,genres,type Book} from "@/lib/catalog-preview";
 import HomepageManager from "./homepage-manager";
 import "../role-preview.css";
 import "./admin-redesign.css";
+import "./admin-dashboard.css";
 
 type Page="dashboard"|"series"|"chapters"|"homepage"|"schedule"|"submissions"|"reviews"|"moderation"|"users"|"analytics"|"settings"|"audit";
 type Tab="queue"|"warnings"|"suspended";
