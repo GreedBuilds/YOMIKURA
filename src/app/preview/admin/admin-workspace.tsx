@@ -16,7 +16,6 @@ import HomepageManager from "./homepage-manager";
 import "./admin.css";
 
 type Area = "overview" | "homepage" | "catalog" | "chapters" | "schedule" | "submissions" | "reviews" | "moderation" | "members" | "settings" | "audit";
-type HomeTab = "featured" | "categories" | "trending" | "community";
 type ModTab = "queue" | "warnings" | "suspended";
 type Review = {id:number; user:string;title:string;body:string;rating:number;date:string;status:"Published"|"Flagged"|"Removed"};
 type Member = {name:string;role:string;joined:string;warnings:number;status:"Active"|"Restricted"|"Suspended"|"Banned";until?:string};
@@ -66,11 +65,6 @@ const initialReleases:Release[] = [
   {id:3,title:"After School, Still You",chapter:"Chapter 25 — First Snow",date:"2026-12-02",time:"19:30",status:"Scheduled"}
 ];
 const plot = [40,52,48,64,58,77,72];
-const heroArt:Record<string,string> = {
-  "The Sakura Archive":"/art/yomikura-hero-light.webp",
-  "Nightbound Contract":"/art/yomikura-hero-dark.webp",
-  "Echoes of the Last Library":"/art/auth-washi.webp"
-};
 function Cover({book}:{book:Book}) {
   return <span role="img" aria-label={"Cover artwork: "+book.title} className={"rp-cover rp-cover--"+book.art}/>;
 }
@@ -87,17 +81,13 @@ function Empty({label}:{label:string}) {return <div className="ac-empty"><Search
 
 export default function AdminWorkspace(){
   const [area,setArea]=useState<Area>("overview");
-  const [homeTab,setHomeTab]=useState<HomeTab>("featured");
   const [modTab,setModTab]=useState<ModTab>("queue");
   const [period,setPeriod]=useState<"7d"|"30d">("7d");
   const [query,setQuery]=useState("");
   const [format,setFormat]=useState<"all"|"Manga"|"Light Novel">("all");
   const [featured,setFeatured]=useState<string[]>(["Re:World Craftsman","The Daughter of the Crimson Clan","Nightbound Contract","Echoes of the Last Library"]);
-  const [selectedFeature,setSelectedFeature]=useState("The Sakura Archive");
   const [selectedTitle,setSelectedTitle]=useState<string|null>(null);
   const [categories,setCategories]=useState(genres.map(g=>({name:g.name,jp:g.jp,visible:true})));
-  const [newCategory,setNewCategory]=useState("");
-  const [trendWindow,setTrendWindow]=useState<"7d"|"30d">("7d");
   const [excluded,setExcluded]=useState<string[]>([]);
   const [communityVisible,setCommunityVisible]=useState(true);
   const [reviews,setReviews]=useState<Review[]>(originalReviews);
@@ -126,25 +116,13 @@ export default function AdminWorkspace(){
     (format==="all"||b.type===format)&&
     (b.title+" "+b.jp+" "+b.tags.join(" ")).toLowerCase().includes(query.toLowerCase())
   ),[format,query]);
-  const currentFeature=books.find(b=>b.title===selectedFeature)||books[5];
   const pending=submissions.filter(s=>s.status==="Pending").length;
   const flagged=reviews.filter(r=>r.status==="Flagged").length;
   const suspended=members.filter(m=>m.status==="Suspended"||m.status==="Banned").length;
   const sortedReleases=[...releases].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-  const trending=[...books].filter(b=>!excluded.includes(b.title)).sort((a,b)=>Number.parseFloat(b.change)-Number.parseFloat(a.change)).slice(0,5);
   const activeMember=members.find(m=>m.name===memberAction);
   const changeArea=(next:Area)=>{setArea(next);setQuery("");setSelectedTitle(null);setMessage("");window.scrollTo({top:0,behavior:"instant" as ScrollBehavior});};
   const record=(action:string)=>{setActivity(prev=>[action+" · Nov 24, 2026",...prev].slice(0,20));setMessage(action);};
-  const moveFeature=(title:string,dir:number)=>{
-    const index=featured.indexOf(title),target=index+dir;
-    if(target<0||target>=featured.length)return;
-    const next=[...featured];[next[index],next[target]]=[next[target],next[index]];setFeatured(next);record("Featured order updated");
-  };
-  const addCategory=()=>{
-    const name=newCategory.trim();
-    if(!name||categories.some(g=>g.name.toLowerCase()===name.toLowerCase()))return;
-    setCategories(prev=>[...prev,{name,jp:"",visible:true}]);setNewCategory("");record(name+" added to categories");
-  };
   const toggleReview=(id:number,status:Review["status"])=>{
     setReviews(prev=>prev.map(r=>r.id===id?{...r,status}:r));
     record("Review "+(status==="Published"?"restored":status==="Removed"?"removed":"flagged"));
@@ -232,7 +210,7 @@ export default function AdminWorkspace(){
           </div>
           <div className="ac-two-column">
             <section className="ac-card"><SectionHead kicker="EDITORIAL CALENDAR" title="Upcoming chapters" action={<button type="button" className="ac-link" onClick={()=>changeArea("schedule")}>View calendar <ArrowRight size={15}/></button>}/>{upcoming(3)}</section>
-            <section className="ac-card"><SectionHead kicker="HOMEPAGE HIGHLIGHTS" title="Featured collection" action={<button type="button" className="ac-link" onClick={()=>{changeArea("homepage");setHomeTab("featured")}}>Manage homepage <ArrowRight size={15}/></button>}/>
+            <section className="ac-card"><SectionHead kicker="HOMEPAGE HIGHLIGHTS" title="Featured collection" action={<button type="button" className="ac-link" onClick={()=>changeArea("homepage")}>Manage homepage <ArrowRight size={15}/></button>}/>
               {featured.slice(0,3).map((title,i)=>{const book=books.find(b=>b.title===title)||books[0];return <div className="ac-feature-mini" key={title}><Cover book={book}/><span><strong>{title}</strong><small>Position {String(i+1).padStart(2,"0")} · Featured</small></span><Pill tone="violet">#{i+1}</Pill></div>;})}
             </section>
           </div>
