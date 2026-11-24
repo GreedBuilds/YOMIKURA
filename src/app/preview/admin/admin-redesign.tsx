@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import {books,genres,type Book} from "@/lib/catalog-preview";
 import HomepageManager from "./homepage-manager";
+import AdminSeries from "./admin-series";
 import AdminDashboard from "./admin-dashboard";
 import "../role-preview.css";
 import "./admin-redesign.css";
@@ -48,7 +49,6 @@ const headings:Record<Page,[string,string]>={
  settings:["Settings","Keep the platform secure, comfortable, and consistent."],
  audit:["Audit Logs","Review publishing, account, and moderation actions."]
 };
-const authors=["Rin Amagi","Shiori Minase","Haru Fujimoto","Aoi Tsubaki","Miyu Sakuragi","Kaede Aoi","Riku Minase","Natsuki Hoshino","Sora Minori","Ren Kaito","Hana Shiro"];
 const initMembers:Member[]=[
  {name:"SakuraReader",handle:"@sakurareader",role:"Reader",joined:"Mar 14, 2023",warnings:2,status:"Active"},
  {name:"CrimsonLeaf",handle:"@crimsonleaf",role:"Creator",joined:"Apr 02, 2023",warnings:0,status:"Restricted"},
@@ -126,7 +126,6 @@ export default function AdminRedesign(){
  const [categories,setCategories]=useState(genres.map(g=>({name:g.name,jp:g.jp,visible:true})));
  const [excluded,setExcluded]=useState<string[]>([]);
  const [communityVisible,setCommunityVisible]=useState(true);
- const [seriesFilter,setSeriesFilter]=useState<"All"|"Manga"|"Light Novel">("All");
  const [chosenSeries,setChosenSeries]=useState(books[3].title);
  const [chapterFilter,setChapterFilter]=useState("All");
  const [chosenChapter,setChosenChapter]=useState(0);
@@ -172,11 +171,9 @@ export default function AdminRedesign(){
  const act=(text:string,kind="Admin")=>{setMessage(text);setAudit(prev=>[{kind,text,at:"Nov 24 · PHT"},...prev].slice(0,32));};
  const countSub=submissions.filter(s=>s.status==="Pending").length;
  const countAlerts=alerts.filter(a=>a.status==="Flagged").length;
- const chosen=books.find(b=>b.title===chosenSeries)||books[0];
  const selected=members.find(m=>m.name===selectedMember)||members[0];
  const submission=submissions.find(s=>s.id===submissionIndex)||submissions[0];
  const currentChapter=chapterRows[chosenChapter]||chapterRows[0];
- const filteredBooks=books.filter(b=>(seriesFilter==="All"||b.type===seriesFilter)&&(b.title+" "+b.jp+" "+b.tags.join(" ")).toLowerCase().includes(search.toLowerCase()));
  const filteredChapters=chapterRows.map((v,i)=>({...v,index:i})).filter(r=>(chapterFilter==="All"||r.status===chapterFilter)&&(r.book.title+" "+r.chapter).toLowerCase().includes(search.toLowerCase()));
  const visibleReviews=reviews.filter(r=>r.status===reviewFilter&&(r.title+" "+r.user+" "+r.body).toLowerCase().includes(search.toLowerCase()));
  const filteredMembers=members.filter(m=>(roleFilter==="All"||m.role===roleFilter)&&(statusFilter==="All"||m.status===statusFilter)&&(m.name+" "+m.handle).toLowerCase().includes(search.toLowerCase()));
@@ -198,7 +195,7 @@ export default function AdminRedesign(){
  const openSchedule=(title:string,chapter?:string)=>{setReleaseBook(title);if(chapter)setReleaseChapter(chapter);go("schedule")};
  const onKeyGlobal=(e:React.KeyboardEvent<HTMLInputElement>)=>{if(e.key==="Enter"&&matchingGlobal.length){const first=matchingGlobal[0];setGlobalSearch("");go(first.page);setSearch(first.label);}};
 
- return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage")?"ya-dashboard-active":"")}>
+ return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":"")}>
   <header className="ya-top">
    <button type="button" className="ya-brand" onClick={()=>go("dashboard")} aria-label="Yomikura dashboard"><BookOpen size={36}/><span><strong>Yomikura</strong><small>ADMIN CONTROL CENTER</small></span></button>
    <div className="ya-top-tools">
@@ -227,13 +224,14 @@ export default function AdminRedesign(){
       publishing={publishing}
     />}
 
-    {page==="series"&&<>
-     <div className="ya-toolbar"><div className="ya-segment">{(["All","Manga","Light Novel"] as const).map(v=><button type="button" key={v} className={seriesFilter===v?"active":""} onClick={()=>setSeriesFilter(v)}>{v==="All"?"All Titles":v==="Light Novel"?"Light Novels":v}</button>)}</div><Finder value={search} onChange={setSearch} placeholder="Search titles or Japanese titles"/></div>
-     <Section title="Series Collection" Icon={BookOpen} action={<Badge>{filteredBooks.length} titles</Badge>}>
-      <div className="ya-table-scroller"><table className="ya-table"><thead><tr><th>#</th><th>Title / Japanese Subtitle</th><th>Format</th><th>Genres</th><th>Author</th><th>Chapters</th><th>Status</th><th>Rating</th><th>Action</th></tr></thead><tbody>{filteredBooks.map((b,i)=><tr key={b.title} className={chosenSeries===b.title?"focused":""}><td>{i+1}</td><td><CoverTitle book={b}/></td><td><Badge>{b.type}</Badge></td><td><div className="ya-tags">{b.tags.slice(0,3).map(t=><span key={t}>{t}</span>)}</div></td><td>{authors[books.indexOf(b)]}</td><td>{[56,25,24,41,67,42,18,27,67,92,12][books.indexOf(b)]}</td><td><Status value={i%7===4?"Completed":"Ongoing"}/></td><td className="ya-rating"><Star size={14} fill="currentColor"/> {b.rating}</td><td><button className="ya-button small" type="button" onClick={()=>setChosenSeries(b.title)}><Search size={14}/> Inspect</button></td></tr>)}</tbody></table></div>
-     </Section>
-     <Section title="Series Inspector" Icon={Layers3} action={<span className="ya-small-muted">Selected: {chosen.title}</span>} cls="ya-inspector"><div className="ya-series-inspector"><Img book={chosen} wide/><div className="ya-inspector-main"><h3>{chosen.title}</h3><p lang="ja">{chosen.jp}</p><div className="ya-tags">{chosen.tags.map(t=><span key={t}>{t}</span>)}</div><p className="ya-description">Explore the world of {chosen.title}, its characters, chapters, and evolving storyline. Review the publication details and manage its visibility on Yomikura.</p></div><div className="ya-inspector-meta"><div><span>Format</span><strong>{chosen.type}</strong></div><div><span>Publication Status</span><Status value="Ongoing"/></div><div><span>Total Chapters</span><strong>{[56,25,24,41,67,42,18,27,67,92,12][books.indexOf(chosen)]}</strong></div><div><span>Average Rating</span><strong className="ya-rating"><Star size={13} fill="currentColor"/> {chosen.rating}</strong></div></div><div className="ya-inspector-actions"><button type="button" className="ya-button primary" onClick={()=>act("Metadata editor opened for "+chosen.title,"Publishing")}><Edit3 size={15}/> Edit Metadata</button><button type="button" className="ya-button" onClick={()=>{setFeatured(prev=>prev.includes(chosen.title)?prev:[...prev,chosen.title]);go("homepage")}}><Star size={15}/> Feature on Homepage</button><button type="button" className="ya-button" onClick={()=>focused("chapters",chosen.title)}><BookOpen size={15}/> Open Chapters</button></div></div></Section>
-    </>}
+    {page==="series"&&<AdminSeries
+      active={chosenSeries}
+      setActive={setChosenSeries}
+      featured={featured}
+      setFeatured={setFeatured}
+      openHomepage={()=>go("homepage")}
+      openChapters={title=>focused("chapters",title)}
+    />}
 
     {page==="chapters"&&<>
      <div className="ya-metrics four"><Metric Icon={Layers3} name="Total Chapters" value="128" detail="+6.3%"/><Metric Icon={CalendarDays} name="Scheduled Chapters" value={String(chapterRows.filter(c=>c.status==="Scheduled").length)} detail="Upcoming"/><Metric Icon={FileText} name="Drafts" value={String(chapterRows.filter(c=>c.status==="Draft").length)}/><Metric Icon={CheckCircle2} name="Published Chapters" value="122" detail="+6.2%"/></div>
