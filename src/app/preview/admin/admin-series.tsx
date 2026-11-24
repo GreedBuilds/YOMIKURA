@@ -1,7 +1,7 @@
 "use client";
 
 import {useEffect,useMemo,useState,type Dispatch,type SetStateAction} from "react";
-import {ArrowLeft,ArrowRight,BookOpen,ChevronLeft,ChevronRight,Check,Edit3,Layers3,Search,Star,X} from "lucide-react";
+import {ArrowRight,BookOpen,ChevronLeft,ChevronRight,Check,Edit3,Layers3,Search,Star,X} from "lucide-react";
 import {books,type Book} from "@/lib/catalog-preview";
 import "./admin-series.css";
 
@@ -57,7 +57,7 @@ export default function AdminSeries({active,setActive,featured,setFeatured,openH
   const chosenIndex=books.indexOf(chosen);
   const chosenDetails=overrides[chosen.title];
   const chosenTitle=chosenDetails?.title||chosen.title;
-  const summary=chosenDetails?.summary||("Explore "+chosen.title+": its original characters, developing storyline, and published chapters. Manage how this series is presented to Yomikura readers.");
+  const summary=chosenDetails?.summary||(chosen.title==="Re:World Craftsman"?"After a sudden death, a skilled artisan is reborn in a fantasy world where craftsmanship can change destinies. Armed with modern knowledge and a love for building, he sets out to create a new life—one tool, one atelier, and one city at a time.":chosen.title==="Nightbound Contract"?"A mysterious contract draws an unlikely hero into a world of supernatural secrets and forbidden promises.":chosen.title==="The Sakura Archive"?"Stories and memories unfold beneath the blossoms of an old Japanese library.":"Explore the characters, world, and unfolding story of "+chosen.title+".");
   const isFeatured=featured.includes(chosen.title);
 
   function choose(book:Book){setActive(book.title);setEditing(false)}
