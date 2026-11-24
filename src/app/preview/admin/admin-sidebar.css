@@ -103,7 +103,7 @@
 /* Shared breakpoint uses the actual header height. */
 @media(min-width:1401px){
   .ym-role-preview.rp-admin.ya-app .ya-layout{
-    grid-template-columns:clamp(248px,14.7vw,282px) minmax(0,1fr);
+    grid-template-columns:251px minmax(0,1fr);
   }
 }
 @media (max-width:1400px) and (min-width:851px){
