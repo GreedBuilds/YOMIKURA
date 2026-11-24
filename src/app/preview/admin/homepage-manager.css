@@ -476,3 +476,167 @@
 @media(prefers-reduced-motion:reduce){
  .ym-role-preview.rp-admin .hm-root :is(.hm-switch>span,.hm-tabs button,.hm-feature-row){transition:none;}
 }
+
+
+/* Approved four-tab Homepage Manager composition */
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-main-layout{
+ grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);
+ gap:13px;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-root{gap:13px;}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-tabs{
+ padding:3px;gap:4px;
+ border:0;background:transparent;box-shadow:none;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-tabs button{
+ min-height:49px;border-radius:11px;
+ border:1px solid #8d579a;
+ background:linear-gradient(120deg,#301f3a,#291b33);
+ color:#eeddf2;
+ font-size:14px;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-tabs button.is-active{
+ background:linear-gradient(180deg,#a46ab5 0%,#8d50a0 55%,#cb8adb 100%);
+ border:1px solid #ebb0f1;
+ box-shadow:inset 0 1px 0 rgba(255,232,255,.5),0 0 14px rgba(215,118,235,.25);
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-panel{
+ padding:14px;border-color:#945da2;
+ border-radius:13px;
+ background:linear-gradient(150deg,#352440,#2c1c36 70%,#291b32)!important;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-card-heading{
+ padding-bottom:12px;margin-bottom:12px;
+ border-bottom:1px solid rgba(212,146,225,.26);
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-heading-title h2{
+ font-size:21px;line-height:1.18;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-heading-hint{
+ font-size:11px;color:#d7c0de;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-feature-list{gap:7px;}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-feature-row{
+ min-height:66px;padding:7px 9px;
+ border:1px solid #81528e;border-radius:9px;
+ background:#36243f;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-feature-row.is-active{
+ border-color:#bb79ca;background:#43294d;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-feature-select .rp-cover{
+ width:68px;height:55px;flex-basis:68px;border-radius:7px;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-feature-copy strong{font-size:14px;}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-feature-copy small{font-size:11px;}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-feature-num{
+ width:29px;flex-basis:29px;height:32px;
+ font-size:16px;background:#5c3869;border-color:#b17ac0;color:#fff;
+}
+.ym-role-preview.rp-admin .hm-order-actions{
+ display:flex;align-items:center;gap:6px;flex:0 0 auto;
+}
+.ym-role-preview.rp-admin .hm-order-actions button{
+ display:grid;place-items:center;flex:0 0 31px;width:31px;height:31px;
+ border:1px solid #a56db3;border-radius:8px;
+ background:#563461;color:#efc9f5;
+}
+.ym-role-preview.rp-admin .hm-order-actions button:hover:not(:disabled){
+ border-color:#edb8f5;background:#70457e;
+}
+.ym-role-preview.rp-admin .hm-order-actions button:disabled{
+ opacity:.28;cursor:not-allowed;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-add-feature{
+ margin-top:12px;padding:10px 12px;min-height:42px;
+ border-color:#b077bf;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-add-feature>span{
+ font-size:12px;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-add-feature select{
+ font-size:11px;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-preview-stage,
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-hero{min-height:286px;}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-hero{
+ border:1px solid #9d69af;background-position:center;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-hero-copy h3{
+ font-size:clamp(26px,2.1vw,34px);
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-hero-copy>p{
+ font-size:13px;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-hero-copy small{
+ font-size:11px;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-preview-details{
+ margin-top:12px;padding:11px 6px;background:#3a2644;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-preview-details>span>span{font-size:11px;}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-preview-details strong{font-size:12px;}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-preview-action{display:none;}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-quick-grid{gap:13px;}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-quick{min-height:222px;}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-quick .hm-heading-title h2{
+ font-size:19px;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-quick>p{
+ font-size:12px;margin-bottom:9px;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-link{
+ font-size:12px;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-quick-row{
+ min-height:35px;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-quick-row>span,
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-select-field>span{
+ font-size:12px;
+}
+.ym-role-preview.rp-admin.ya-dashboard-active .hm-select-field select{
+ font-size:11px;
+}
+@media(max-width:1180px){
+ .ym-role-preview.rp-admin.ya-dashboard-active .hm-main-layout{
+  grid-template-columns:1fr;
+ }
+ .ym-role-preview.rp-admin.ya-dashboard-active .hm-quick-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+ .ym-role-preview.rp-admin.ya-dashboard-active .hm-quick:last-child{
+  grid-column:1/-1;
+ }
+}
+@media(max-width:720px){
+ .ym-role-preview.rp-admin.ya-dashboard-active .hm-tabs{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+ .ym-role-preview.rp-admin.ya-dashboard-active .hm-tabs button{
+  font-size:12px;
+ }
+ .ym-role-preview.rp-admin.ya-dashboard-active .hm-quick-grid{
+  grid-template-columns:1fr;
+ }
+ .ym-role-preview.rp-admin.ya-dashboard-active .hm-quick:last-child{
+  grid-column:auto;
+ }
+ .ym-role-preview.rp-admin.ya-dashboard-active .hm-order-actions button{
+  flex-basis:28px;width:28px;height:29px;
+ }
+}
+@media(max-width:420px){
+ .ym-role-preview.rp-admin.ya-dashboard-active .hm-feature-select .rp-cover{
+  width:39px;flex-basis:39px;height:43px;
+ }
+ .ym-role-preview.rp-admin.ya-dashboard-active .hm-feature-copy strong{
+  font-size:11px;white-space:normal;
+ }
+ .ym-role-preview.rp-admin.ya-dashboard-active .hm-feature-copy small{
+  font-size:9px;
+ }
+ .ym-role-preview.rp-admin.ya-dashboard-active .hm-feature-row{
+  gap:5px;
+ }
+}
