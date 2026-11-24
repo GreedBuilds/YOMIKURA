@@ -362,3 +362,15 @@
   transition:none;
  }
 }
+
+
+/* Chapter screen uses the same sharp sakura ornament as the approved admin shell. */
+.ym-role-preview.rp-admin.ya-chapters-active .ya-sidebar-scenery{
+ height:310px;left:0;right:0;bottom:0;opacity:1;
+ background:
+  linear-gradient(180deg,#25152e 0%,rgba(36,19,47,.04) 25%,transparent 100%),
+  url("/art/admin-sakura-sidebar.svg") center bottom/100% auto no-repeat;
+}
+@media(max-width:850px){
+ .ym-role-preview.rp-admin.ya-chapters-active .ya-sidebar-scenery{display:none;}
+}
