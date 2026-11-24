@@ -561,6 +561,9 @@
 .ym-role-preview.rp-admin .ya-audit-row{
  min-height:73px;padding:9px 13px
 }
+.ym-role-preview.rp-admin .ya-audit-activity{
+ display:flex;align-items:center;gap:11px;min-width:0
+}
 .ym-role-preview.rp-admin .ya-audit-row .ya-setting-icon{
  display:grid;place-items:center;flex:0 0 45px;width:45px;height:45px;
  background:linear-gradient(130deg,#673d78,#452b55);border:1px solid #8f5d9e
