@@ -181,3 +181,244 @@
   }
   .ym-role-preview.rp-admin.ya-app .ya-nav-item span{flex:initial;}
 }
+
+
+/* Reader/Creator-parity Admin sidebar: shared header, profile, navigation and feature card. */
+@media (min-width:851px){
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  padding:26px 22px 20px;
+  overflow:hidden;
+  background:linear-gradient(155deg,rgba(192,136,188,.045),transparent 36%),#231a2a;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-intro{
+  flex:0 0 auto;
+  display:grid;
+  gap:10px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-eyebrow{
+  padding-left:12px;
+  color:#e9a6e8;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.14em;
+  line-height:1.6;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-eyebrow span{
+  letter-spacing:0;
+  font-size:10px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-profile{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-height:78px;
+  padding:11px 10px 16px;
+  border-bottom:1px solid rgba(207,161,218,.34);
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-profile-icon{
+  display:grid;
+  place-items:center;
+  flex:0 0 43px;
+  width:43px;
+  height:43px;
+  color:#d8a1df;
+  background:rgba(208,153,213,.11);
+  border:1px solid #98759f;
+  border-radius:13px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-profile-details{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  gap:6px;
+  min-width:0;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-profile-details strong{
+  color:#f6e9f6;
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-profile-details small{
+  color:#c6b2cc;
+  font-size:10px;
+  white-space:nowrap;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-status-dot{
+  display:block;
+  flex:0 0 7px;
+  width:7px;
+  height:7px;
+  background:#df9bdb;
+  border-radius:50%;
+  box-shadow:0 0 0 4px rgba(229,160,226,.12);
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-navigation{
+  flex:1 1 auto;
+  min-height:0;
+  display:block;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  padding-top:10px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-navigation::-webkit-scrollbar{
+  display:none;
+  width:0;
+  height:0;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-nav-group{
+  gap:2px;
+  padding:0 0 5px;
+  margin:0 0 5px;
+  border-bottom:1px solid rgba(198,151,213,.23);
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-nav-group:last-child{border:0;margin-bottom:0;padding-bottom:4px}
+ .ym-role-preview.rp-admin.ya-app .ya-nav-label{
+  padding:8px 12px 6px;
+  color:#d4b2da;
+  font-size:9px;
+  letter-spacing:.13em;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-nav-item{
+  min-height:36px;
+  padding:8px 11px;
+  gap:11px;
+  border-radius:10px;
+  color:#d6c2dc;
+  font-size:12px;
+  font-weight:650;
+  line-height:1.25;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-nav-item.selected{
+  border:1px solid #98749f;
+  background:rgba(205,157,218,.115);
+  color:#ebafea;
+  box-shadow:none;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-nav-item.selected>svg{color:#e5a1e8}
+ .ym-role-preview.rp-admin.ya-app .ya-nav-item b{
+  min-width:19px;
+  height:19px;
+  font-size:10px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-active-dot{
+  display:block;
+  flex:0 0 5px;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#e5a0e2;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-footer{
+  display:grid;
+  gap:12px;
+  flex:0 0 auto;
+  padding-top:6px;
+  border-top:1px solid rgba(207,161,218,.34);
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-return{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:42px;
+  padding:9px 12px;
+  color:#d2b8d5;
+  font-size:12px;
+  font-weight:700;
+  text-decoration:none;
+  border-radius:9px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-return:hover{
+  background:rgba(188,130,204,.13);
+  color:#e9b4ec;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-feature{
+  display:flex;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  flex-direction:column;
+  justify-content:flex-end;
+  gap:7px;
+  min-height:117px;
+  padding:44px 16px 16px;
+  border:1px solid #826688;
+  border-radius:13px;
+  color:#fff0fa;
+  background:linear-gradient(150deg,#34253c,#241b2a);
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-feature-art{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(0deg,rgba(29,18,35,.92) 0%,rgba(29,18,35,.17) 100%),
+    url("/art/yomikura-hero-light.webp") center 27% / cover no-repeat;
+  opacity:.57;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-feature strong{
+  font:750 16px/1.2 Georgia,"Times New Roman",serif;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-feature small{
+  font-size:10px;
+  line-height:1.45;
+  color:#ebd0e9;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-scenery{
+  display:none;
+ }
+}
+@media (min-width:851px) and (max-height:850px){
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar{
+  padding:16px 17px 12px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-intro{gap:3px}
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-profile{
+  min-height:64px;
+  padding:8px 8px 11px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-navigation{padding-top:5px}
+ .ym-role-preview.rp-admin.ya-app .ya-nav-group{
+  gap:1px;
+  padding-bottom:3px;
+  margin-bottom:3px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-nav-label{padding:6px 10px 4px}
+ .ym-role-preview.rp-admin.ya-app .ya-nav-item{
+  min-height:33px;
+  padding:7px 10px;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-footer{gap:5px}
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-return{min-height:35px;padding:7px 10px}
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-feature{
+  min-height:94px;
+  padding:27px 12px 12px;
+ }
+}
+@media (min-width:851px) and (max-height:650px){
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-feature{display:none}
+}
+@media (max-width:850px){
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar{
+  display:block;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-intro,
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-footer{
+  display:none;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-navigation{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:max-content;
+  min-width:100%;
+  overflow:visible;
+ }
+ .ym-role-preview.rp-admin.ya-app .ya-sidebar-active-dot{display:none}
+}
