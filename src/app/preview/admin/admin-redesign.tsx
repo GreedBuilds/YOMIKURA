@@ -274,7 +274,7 @@ export default function AdminRedesign(){
         <Badge tone={protect[0]?"green":"yellow"}>{protect[0]?"● Active":"Paused"}</Badge>
       </div>
       <div className="ya-mod-tabs" role="tablist" aria-label="Moderation queues">
-       {([["queue","Review Queue",Flag,alerts.filter(a=>a.status==="Flagged").length],["warnings","Warnings",ShieldAlert,members.reduce((n,m)=>n+m.warnings,0)+issuedWarnings.length],["suspended","Suspended Users",Ban,members.filter(m=>["Suspended","Banned"].includes(m.status)).length]] as const).map(([key,label,Icon,count])=>
+       {([["queue","Review Queue",Flag,alerts.filter(a=>a.status==="Flagged").length],["warnings","Warnings",ShieldAlert,members.reduce((n,m)=>n+m.warnings,0)+issuedWarnings.filter(w=>!members.some(m=>m.name===w.name)).length],["suspended","Suspended Users",Ban,members.filter(m=>["Suspended","Banned"].includes(m.status)).length]] as const).map(([key,label,Icon,count])=>
         <button key={key} type="button" role="tab" aria-selected={modTab===key} className={modTab===key?"active":""} onClick={()=>{setModTab(key);setModPage(1)}}><Icon size={20}/>{label} ({count})</button>)}
       </div>
       <div className="ya-columns moderation-layout">
@@ -321,7 +321,7 @@ export default function AdminRedesign(){
          </Section>
          <Section title="Moderation Statistics" Icon={ShieldCheck}>
           <div className="ya-mod-stats">
-           {([["Warnings",members.reduce((a,m)=>a+m.warnings,0)+issuedWarnings.length,ShieldAlert],["Temporary Suspensions",members.filter(m=>m.status==="Suspended").length,Clock3],["Permanent Bans",members.filter(m=>m.status==="Banned").length,Ban]] as const).map(([label,value,Icon])=><div key={label}><Icon size={24}/><strong>{value}</strong><small>{label}</small></div>)}
+           {([["Warnings",members.reduce((n,m)=>n+m.warnings,0)+issuedWarnings.filter(w=>!members.some(m=>m.name===w.name)).length,ShieldAlert],["Temporary Suspensions",members.filter(m=>m.status==="Suspended").length,Clock3],["Permanent Bans",members.filter(m=>m.status==="Banned").length,Ban]] as const).map(([label,value,Icon])=><div key={label}><Icon size={24}/><strong>{value}</strong><small>{label}</small></div>)}
           </div>
          </Section>
        </div>
