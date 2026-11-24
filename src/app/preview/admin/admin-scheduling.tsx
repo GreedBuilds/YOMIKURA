@@ -2,8 +2,8 @@
 
 import {useMemo,useState,type Dispatch,type FormEvent,type ReactNode,type SetStateAction} from "react";
 import {
-  ArrowRight,BookOpen,CalendarCheck2,CalendarClock,CalendarDays,CheckCircle2,
-  ChevronLeft,ChevronRight,Clock3,Globe2,Layers3,PauseCircle,PlayCircle,Plus
+  ArrowRight,BookOpen,CalendarCheck2,CalendarClock,CalendarDays,
+  ChevronLeft,ChevronRight,Clock3,Globe2,Layers3,PauseCircle,PlayCircle
 } from "lucide-react";
 import {books} from "@/lib/catalog-preview";
 import "./admin-scheduling.css";
@@ -73,11 +73,14 @@ export default function AdminScheduling({
   releases,scheduleBook,setScheduleBook,scheduleChapter,setScheduleChapter,
   automaticPublishing,onCreate,onChangeStatus
 }:Props){
-  const [month,setMonth]=useState(10);
-  const [year,setYear]=useState(2026);
-  const [selected,setSelected]=useState("2026-11-25");
+  const initialDay=()=>releases
+    .filter(row=>row.status!=="Published"&&row.date>=todayManila())
+    .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0]?.date||todayManila();
+  const [month,setMonth]=useState(()=>asDate(initialDay()).getMonth());
+  const [year,setYear]=useState(()=>asDate(initialDay()).getFullYear());
+  const [selected,setSelected]=useState(initialDay);
   const [view,setView]=useState<"Month"|"Week">("Month");
-  const [releaseDate,setReleaseDate]=useState("2026-11-28");
+  const [releaseDate,setReleaseDate]=useState("");
   const [releaseTime,setReleaseTime]=useState("20:00");
   const [error,setError]=useState("");
 
@@ -245,9 +248,10 @@ export default function AdminScheduling({
             <label className="sc-field"><span>Release Date</span><input type="date" required min={today} value={releaseDate} onChange={e=>{setReleaseDate(e.target.value);setError("")}}/></label>
             <label className="sc-field"><span>Release Time</span><input type="time" required value={releaseTime} onChange={e=>setReleaseTime(e.target.value)}/></label>
             <div className="sc-timezone"><Globe2 size={17}/> Timezone: Asia/Manila (UTC+8)</div>
+            {!automaticPublishing&&<p className="sc-form-error" role="status">Automated publishing is paused in Settings.</p>}
             {error&&<p className="sc-form-error" role="alert">{error}</p>}
             <div className="sc-form-actions">
-              <button type="button" className="sc-clear" onClick={()=>{setScheduleChapter("");setReleaseDate(today);setReleaseTime("20:00");setError("")}}>Clear</button>
+              <button type="button" className="sc-clear" onClick={()=>{setScheduleChapter("");setReleaseDate("");setReleaseTime("20:00");setError("")}}>Clear</button>
               <button type="submit" className="sc-submit"><CalendarCheck2 size={17}/> Schedule Release <ArrowRight size={17}/></button>
             </div>
           </form>
