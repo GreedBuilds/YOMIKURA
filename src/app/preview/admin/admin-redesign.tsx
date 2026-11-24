@@ -18,6 +18,7 @@ import HomepageManager from "./homepage-manager";
 import AdminSeries from "./admin-series";
 import AdminChapters from "./admin-chapters";
 import AdminScheduling from "./admin-scheduling";
+import AdminSubmissions from "./admin-submissions";
 import AdminDashboard from "./admin-dashboard";
 import "../role-preview.css";
 import "./admin-redesign.css";
@@ -133,9 +134,6 @@ export default function AdminRedesign(){
  const [releaseChapter,setReleaseChapter]=useState("");
    const [submissions,setSubmissions]=useState<Submission[]>(initSubmissions);
  const [submissionIndex,setSubmissionIndex]=useState(1);
- const [submissionFilter,setSubmissionFilter]=useState("Pending");
- const [notes,setNotes]=useState("");
- const [subPage,setSubPage]=useState(1);
  const [reviews,setReviews]=useState<Review[]>(initReviews);
  const [reviewFilter,setReviewFilter]=useState<"Published"|"Flagged"|"Hidden">("Published");
  const [reviewPeriod,setReviewPeriod]=useState("30");
@@ -163,14 +161,11 @@ export default function AdminRedesign(){
  const countSub=submissions.filter(s=>s.status==="Pending").length;
  const countAlerts=alerts.filter(a=>a.status==="Flagged").length;
  const selected=members.find(m=>m.name===selectedMember)||members[0];
- const submission=submissions.find(s=>s.id===submissionIndex)||submissions[0];
  const visibleReviews=reviews.filter(r=>r.status===reviewFilter&&(r.title+" "+r.user+" "+r.body).toLowerCase().includes(search.toLowerCase()));
  const filteredMembers=members.filter(m=>(roleFilter==="All"||m.role===roleFilter)&&(statusFilter==="All"||m.status===statusFilter)&&(m.name+" "+m.handle).toLowerCase().includes(search.toLowerCase()));
- const filteredSubmissions=submissions.filter(s=>(submissionFilter==="All"||s.status===submissionFilter)&&(s.title+" "+s.chapter+" "+s.creator).toLowerCase().includes(search.toLowerCase()));
  const matchingGlobal=[...books.map(b=>({label:b.title,page:"series" as Page})),...members.map(m=>({label:m.name,page:"users" as Page}))].filter(v=>v.label.toLowerCase().includes(globalSearch.toLowerCase())).slice(0,6);
      const setReleaseState=(id:number,status:Release["status"])=>{setReleases(prev=>prev.map(r=>r.id===id?{...r,status}:r));act("Release status updated","Scheduling");};
-  const changeSubmission=(status:Submission["status"])=>{setSubmissions(prev=>prev.map(s=>s.id===submissionIndex?{...s,status}:s));act("Submission "+status.toLowerCase()+" · "+submission.title,"Publishing");};
- const changeReview=(id:number,status:Review["status"])=>{setReviews(prev=>prev.map(r=>r.id===id?{...r,status}:r));act("Review "+status.toLowerCase(),"Moderation");};
+  const changeReview=(id:number,status:Review["status"])=>{setReviews(prev=>prev.map(r=>r.id===id?{...r,status}:r));act("Review "+status.toLowerCase(),"Moderation");};
  const changeAlert=(id:number,status:Alert["status"])=>{setAlerts(prev=>prev.map(a=>a.id===id?{...a,status}:a));act("Flagged content "+status.toLowerCase(),"Moderation");};
  const applyRestriction=()=>{setMembers(prev=>prev.map(m=>m.name===selectedMember?{...m,status:duration==="Permanent"?"Banned":"Suspended",until:duration==="Permanent"?undefined:duration}:m));act(selectedMember+" account restricted · "+reason,"Users");};
  const restoreAccount=()=>{setMembers(prev=>prev.map(m=>m.name===selectedMember?{...m,status:"Active",until:undefined}:m));act(selectedMember+" access restored","Users");};
@@ -179,7 +174,7 @@ export default function AdminRedesign(){
  const openSchedule=(title:string,chapter?:string)=>{setReleaseBook(title);if(chapter)setReleaseChapter(chapter);go("schedule")};
  const onKeyGlobal=(e:React.KeyboardEvent<HTMLInputElement>)=>{if(e.key==="Enter"&&matchingGlobal.length){const first=matchingGlobal[0];setGlobalSearch("");go(first.page);setSearch(first.label);}};
 
- return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":page==="chapters"?"ya-chapters-active":page==="schedule"?"ya-scheduling-active":"")}>
+ return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":page==="chapters"?"ya-chapters-active":page==="schedule"?"ya-scheduling-active":page==="submissions"?"ya-submissions-active":"")}>
   <header className="ya-top">
    <button type="button" className="ya-brand" onClick={()=>go("dashboard")} aria-label="Yomikura dashboard"><BookOpen size={36}/><span><strong>Yomikura</strong><small>ADMIN CONTROL CENTER</small></span></button>
    <div className="ya-top-tools">
@@ -238,16 +233,17 @@ export default function AdminRedesign(){
       }}
     />}
 
-    {page==="submissions"&&<>
-      <div className="ya-metrics four"><Metric Icon={FolderOpen} name="Pending" value={String(countSub)}/><Metric Icon={CheckCircle2} name="Approved Today" value={String(submissions.filter(s=>s.status==="Approved").length)}/><Metric Icon={Edit3} name="Changes Requested" value={String(submissions.filter(s=>s.status==="Changes Requested").length)}/><Metric Icon={CalendarDays} name="Ready for Scheduling" value={String(submissions.filter(s=>s.status==="Approved").length)}/></div>
-      <div className="ya-columns submission-layout">
-       <Section title="Creator Submissions" Icon={FileCheck2} action={<select value={submissionFilter} onChange={e=>{setSubmissionFilter(e.target.value);setSubPage(1);}} aria-label="Submission status"><option>Pending</option><option>All</option><option>Approved</option><option>Changes Requested</option><option>Rejected</option></select>}>
-        <div className="ya-sub-list">{filteredSubmissions.slice((subPage-1)*5,subPage*5).map(s=>{const b=books.find(b=>b.title===s.title)||books[0];return <button type="button" className={"ya-sub-row"+(submissionIndex===s.id?" chosen":"")} onClick={()=>{setSubmissionIndex(s.id);setNotes("")}} key={s.id}><Img book={b}/><span className="ya-sub-info"><strong>{s.title}</strong><small>{s.chapter}</small><small>{s.creator} · {s.date}</small></span><span className="ya-sub-check"><span><CheckCircle2 size={13}/> Pages ({s.pages})</span><span><CheckCircle2 size={13}/> Cover</span><span><CheckCircle2 size={13}/> Metadata</span></span><Status value={s.status}/><ChevronRight size={16}/></button>})}</div>
-        <div className="ya-pagination"><span>{filteredSubmissions.length} submissions</span><button type="button" disabled={subPage<=1} onClick={()=>setSubPage(subPage-1)}>Previous</button><b>{subPage}</b><button type="button" disabled={subPage*5>=filteredSubmissions.length} onClick={()=>setSubPage(subPage+1)}>Next</button></div>
-       </Section>
-       <Section title="Submission Details" Icon={FileText} action={<span className="ya-small-muted">#{String(submission.id).padStart(5,"0")}</span>}><div className="ya-sub-detail"><CoverTitle book={books.find(b=>b.title===submission.title)||books[0]} subtitle={submission.chapter}/><Status value={submission.status}/></div><div className="ya-sub-previewer"><div className="ya-paper-art" role="img" aria-label="Manga panel illustration"/><span>Chapter Preview</span></div><div className="ya-sub-metadata"><h3>Metadata & Asset Checklist</h3>{[["Chapter pages",submission.pages+" / "+submission.pages],["Cover image","1 / 1"],["Chapter metadata","Complete"],["Series linking","Linked"],["Additional assets",submission.assets?"Complete":"Needs attention"]].map(([label,value])=><div key={label}><CheckCircle2 size={14}/>{label}<strong>{value}</strong></div>)}</div><label className="ya-field">Review Notes<textarea value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Feedback for the creator"/></label><div className="ya-form-actions"><button type="button" className="ya-button primary" onClick={()=>changeSubmission("Approved")}><Check size={15}/> Approve</button><button type="button" className="ya-button" onClick={()=>changeSubmission("Changes Requested")}>Request Changes</button><button type="button" className="ya-button danger" onClick={()=>changeSubmission("Rejected")}>Reject</button></div></Section>
-      </div>
-    </>}
+    {page==="submissions"&&<AdminSubmissions
+      submissions={submissions}
+      selectedId={submissionIndex}
+      onSelect={setSubmissionIndex}
+      onDecision={(id,status,reviewNotes)=>{
+        const item=submissions.find(s=>s.id===id);
+        if(!item)return;
+        setSubmissions(prev=>prev.map(s=>s.id===id?{...s,status}:s));
+        act("Submission "+status.toLowerCase()+" · "+item.title+(reviewNotes?" · Review notes added":""),"Publishing");
+      }}
+    />}
 
     {page==="reviews"&&<>
       <div className="ya-toolbar"><div className="ya-segment">{(["Published","Flagged","Hidden"] as const).map(v=><button type="button" key={v} className={reviewFilter===v?"active":""} onClick={()=>setReviewFilter(v)}>{v}</button>)}</div><select value={reviewPeriod} onChange={e=>setReviewPeriod(e.target.value)} aria-label="Rating period"><option value="7">Last 7 Days</option><option value="30">Last 30 Days</option><option value="90">Last 90 Days</option></select></div>
