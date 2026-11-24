@@ -16,6 +16,7 @@ import {
 import {books,genres,type Book} from "@/lib/catalog-preview";
 import HomepageManager from "./homepage-manager";
 import AdminSeries from "./admin-series";
+import AdminChapters from "./admin-chapters";
 import AdminDashboard from "./admin-dashboard";
 import "../role-preview.css";
 import "./admin-redesign.css";
@@ -127,10 +128,6 @@ export default function AdminRedesign(){
  const [excluded,setExcluded]=useState<string[]>([]);
  const [communityVisible,setCommunityVisible]=useState(true);
  const [chosenSeries,setChosenSeries]=useState(books[3].title);
- const [chapterFilter,setChapterFilter]=useState("All");
- const [chosenChapter,setChosenChapter]=useState(0);
- const [editingChapter,setEditingChapter]=useState(false);
- const [chapterEdit,setChapterEdit]=useState(chapterRows[0].chapter);
  const [releases,setReleases]=useState<Release[]>(initReleases);
  const [calendarMonth,setCalendarMonth]=useState(10);
  const [calendarYear,setCalendarYear]=useState(2026);
@@ -173,8 +170,6 @@ export default function AdminRedesign(){
  const countAlerts=alerts.filter(a=>a.status==="Flagged").length;
  const selected=members.find(m=>m.name===selectedMember)||members[0];
  const submission=submissions.find(s=>s.id===submissionIndex)||submissions[0];
- const currentChapter=chapterRows[chosenChapter]||chapterRows[0];
- const filteredChapters=chapterRows.map((v,i)=>({...v,index:i})).filter(r=>(chapterFilter==="All"||r.status===chapterFilter)&&(r.book.title+" "+r.chapter).toLowerCase().includes(search.toLowerCase()));
  const visibleReviews=reviews.filter(r=>r.status===reviewFilter&&(r.title+" "+r.user+" "+r.body).toLowerCase().includes(search.toLowerCase()));
  const filteredMembers=members.filter(m=>(roleFilter==="All"||m.role===roleFilter)&&(statusFilter==="All"||m.status===statusFilter)&&(m.name+" "+m.handle).toLowerCase().includes(search.toLowerCase()));
  const filteredSubmissions=submissions.filter(s=>(submissionFilter==="All"||s.status===submissionFilter)&&(s.title+" "+s.chapter+" "+s.creator).toLowerCase().includes(search.toLowerCase()));
@@ -195,7 +190,7 @@ export default function AdminRedesign(){
  const openSchedule=(title:string,chapter?:string)=>{setReleaseBook(title);if(chapter)setReleaseChapter(chapter);go("schedule")};
  const onKeyGlobal=(e:React.KeyboardEvent<HTMLInputElement>)=>{if(e.key==="Enter"&&matchingGlobal.length){const first=matchingGlobal[0];setGlobalSearch("");go(first.page);setSearch(first.label);}};
 
- return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":"")}>
+ return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":page==="chapters"?"ya-chapters-active":"")}>
   <header className="ya-top">
    <button type="button" className="ya-brand" onClick={()=>go("dashboard")} aria-label="Yomikura dashboard"><BookOpen size={36}/><span><strong>Yomikura</strong><small>ADMIN CONTROL CENTER</small></span></button>
    <div className="ya-top-tools">
@@ -233,14 +228,12 @@ export default function AdminRedesign(){
       openChapters={title=>focused("chapters",title)}
     />}
 
-    {page==="chapters"&&<>
-     <div className="ya-metrics four"><Metric Icon={Layers3} name="Total Chapters" value="128" detail="+6.3%"/><Metric Icon={CalendarDays} name="Scheduled Chapters" value={String(chapterRows.filter(c=>c.status==="Scheduled").length)} detail="Upcoming"/><Metric Icon={FileText} name="Drafts" value={String(chapterRows.filter(c=>c.status==="Draft").length)}/><Metric Icon={CheckCircle2} name="Published Chapters" value="122" detail="+6.2%"/></div>
-     <div className="ya-toolbar"><Finder value={search} onChange={setSearch} placeholder="Search chapters by series, number, or title"/><div className="ya-select-inline"><label>Status <select value={chapterFilter} onChange={e=>setChapterFilter(e.target.value)}><option>All</option><option>Published</option><option>Scheduled</option><option>Draft</option></select></label></div></div>
-     <div className="ya-columns chapter-layout">
-      <Section title="Chapter Library" Icon={BookOpenText} action={<span className="ya-small-muted">{filteredChapters.length} chapters</span>}><div className="ya-table-scroller"><table className="ya-table ya-chapter-table"><thead><tr><th>Series</th><th>Chapter (No. & Title)</th><th>Format</th><th>Status</th><th>Scheduled Time</th><th>Last Updated</th><th>Action</th></tr></thead><tbody>{filteredChapters.map(row=><tr key={row.index} className={chosenChapter===row.index?"focused":""}><td><CoverTitle book={row.book} subtitle={row.book.tags.join(" · ")}/></td><td><strong>{row.chapter}</strong></td><td>{row.book.type}</td><td><Status value={row.status}/></td><td>{row.when}</td><td>{row.updated}</td><td><button type="button" className="ya-button small" onClick={()=>{setChosenChapter(row.index);setEditingChapter(false);setChapterEdit(row.chapter);}}>Inspect</button></td></tr>)}</tbody></table></div></Section>
-      <Section title="Chapter Details" Icon={BookOpenText} cls="ya-chapter-details"><div className="ya-detail-cover"><Img book={currentChapter.book} wide/><span><h3>{currentChapter.book.title}</h3><p>{currentChapter.chapter}</p><Status value={currentChapter.status}/></span></div><div className="ya-properties">{[["Series",currentChapter.book.title],["Chapter",currentChapter.chapter],["Format",currentChapter.book.type],["Page Count",currentChapter.pages+" pages"],["Scheduled Time",currentChapter.when],["Last Updated",currentChapter.updated]].map(([a,b])=><div key={a}><span>{a}</span><strong>{b}</strong></div>)}</div>{editingChapter&&<label className="ya-field">Chapter title<input value={chapterEdit} onChange={e=>setChapterEdit(e.target.value)}/></label>}<div className="ya-action-stack"><button className="ya-button primary" type="button" onClick={()=>openSchedule(currentChapter.book.title,currentChapter.chapter)}><CalendarDays size={15}/> Schedule Release</button><button className="ya-button" type="button" onClick={()=>{if(editingChapter){act("Chapter details updated","Publishing");setEditingChapter(false)}else setEditingChapter(true)}}><Edit3 size={15}/> {editingChapter?"Save Chapter":"Edit Chapter"}</button><button className="ya-button" type="button" onClick={()=>go("submissions")}><FileText size={15}/> View Submission</button></div></Section>
-     </div>
-    </>}
+    {page==="chapters"&&<AdminChapters
+      rows={chapterRows}
+      onSchedule={openSchedule}
+      onSubmission={()=>go("submissions")}
+      onRecord={message=>act(message,"Publishing")}
+    />}
 
     {page==="schedule"&&<>
       <div className="ya-metrics four"><Metric Icon={CalendarDays} name="Scheduled" value={String(releases.filter(r=>r.status==="Scheduled").length)}/><Metric Icon={CalendarCheck} name="Today" value={String(releases.filter(r=>r.date==="2026-11-24").length)}/><Metric Icon={Layers3} name="This Week" value={String(releases.filter(r=>r.status==="Scheduled").length)}/><Metric Icon={PauseCircle} name="Paused" value={String(releases.filter(r=>r.status==="Paused").length)}/></div>
