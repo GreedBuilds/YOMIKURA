@@ -265,17 +265,67 @@ export default function AdminRedesign(){
       onStatusChange={changeReview}
     />}
 
-    {page==="moderation"&&<>
-      <div className="ya-guard-banner"><ShieldCheck size={31}/><span><strong>Automatic Moderation {protect[0]?"Active":"Paused"}</strong><small>Content screening, warnings, and community safety monitoring.</small></span><Badge tone={protect[0]?"green":"yellow"}>{protect[0]?"Active":"Paused"}</Badge></div>
-      <div className="ya-columns moderation-layout">
-       <div><div className="ya-segment ya-mod-tabs">{([["queue","Review Queue"],["warnings","Warnings"],["suspended","Suspended Users"]] as const).map(([value,label])=><button type="button" key={value} className={modTab===value?"active":""} onClick={()=>setModTab(value)}>{label} {value==="queue"?alerts.filter(a=>a.status==="Flagged").length:value==="warnings"?members.reduce((n,m)=>n+m.warnings,0):members.filter(m=>["Suspended","Banned"].includes(m.status)).length}</button>)}</div>
-        {modTab==="queue"&&<Section title="Review Queue" Icon={Flag} action={<select value={modKind} onChange={e=>setModKind(e.target.value)} aria-label="Filter offense"><option value="All">All offenses</option>{[...new Set(alerts.map(a=>a.kind))].map(k=><option key={k}>{k}</option>)}</select>}><div className="ya-mod-list">{alerts.filter(a=>a.status==="Flagged"&&(modKind==="All"||a.kind===modKind)).map(a=><div className="ya-mod-row" key={a.id}><span className="ya-review-avatar"><ShieldAlert size={19}/></span><span className="ya-mod-main"><strong>{a.user}</strong><small>{a.title}</small><p>{a.body}</p></span><span className="ya-mod-class"><Badge tone="yellow">{a.kind}</Badge><small>{a.confidence}% confidence</small></span><span className="ya-mod-time">{a.time}</span><div className="ya-mod-actions"><button type="button" className="ya-button small danger" onClick={()=>changeAlert(a.id,"Removed")}><X size={14}/> Remove</button><button type="button" className="ya-button small" onClick={()=>changeAlert(a.id,"Restored")}><Check size={14}/> Restore</button><button type="button" className="ya-button small" onClick={()=>{setMembers(prev=>prev.map(m=>m.name===a.user?{...m,warnings:m.warnings+1}:m));act("Warning issued to "+a.user,"Moderation");}}>Warn</button></div></div>)}</div>{alerts.every(a=>a.status!=="Flagged")&&<div className="ya-empty">No flagged items require review.</div>}</Section>}
-        {modTab==="warnings"&&<Section title="Warning History" Icon={ShieldAlert}><div className="ya-table-scroller"><table className="ya-table"><thead><tr><th>User</th><th>Warnings</th><th>Account status</th><th>Action</th></tr></thead><tbody>{members.filter(m=>m.warnings>0).map(m=><tr key={m.name}><td>{m.name}</td><td>{m.warnings}</td><td><Status value={m.status}/></td><td><button className="ya-button small" onClick={()=>{setSelectedMember(m.name);go("users")}}>Manage</button></td></tr>)}</tbody></table></div></Section>}
-        {modTab==="suspended"&&<Section title="Suspended Users" Icon={Ban}>{members.filter(m=>["Suspended","Banned"].includes(m.status)).map(m=><div className="ya-stat-line" key={m.name}><span>{m.name}</span><Status value={m.status}/><button type="button" className="ya-button small" onClick={()=>{setSelectedMember(m.name);go("users")}}>Manage</button></div>)}</Section>}
-       </div>
-       <div className="ya-side-stack"><Section title="Automation Rules" Icon={Settings}>{[["Profanity Filter","Offensive comments and reviews",protect[0]],["Spam Detection","Repeated links and promotions",protect[0]],["Repeat-Offender Restrictions","Warnings and temporary suspensions",protect[2]]].map(([name,desc,on])=><div className="ya-rule" key={String(name)}><ShieldCheck size={18}/><span><strong>{String(name)}</strong><small>{String(desc)}</small></span><Badge tone={on?"green":"yellow"}>{on?"On":"Off"}</Badge></div>)}</Section><Section title="Moderation Statistics" Icon={Activity}><div className="ya-mod-stats">{[["Warnings",members.reduce((a,m)=>a+m.warnings,0)],["Temporary Suspensions",members.filter(m=>m.status==="Suspended").length],["Permanent Bans",members.filter(m=>m.status==="Banned").length]].map(([name,n])=><div key={String(name)}><strong>{n}</strong><small>{name}</small></div>)}</div></Section></div>
+    {page==="moderation"&&<div className="ya-mod-screen">
+      <div className="ya-guard-banner">
+        <span className="ya-guard-symbol"><ShieldCheck size={40}/></span>
+        <span><strong>Automatic Moderation {protect[0]?"Active":"Paused"}</strong>
+        <small>Content screening, automatic warnings, and community safety monitoring with administrator oversight.</small></span>
+        <Badge tone={protect[0]?"green":"yellow"}>{protect[0]?"● Active":"Paused"}</Badge>
       </div>
-    </>}
+      <div className="ya-mod-tabs" role="tablist" aria-label="Moderation queues">
+       {([["queue","Review Queue",Flag,alerts.filter(a=>a.status==="Flagged").length],["warnings","Warnings",ShieldAlert,members.reduce((n,m)=>n+m.warnings,0)+issuedWarnings.length],["suspended","Suspended Users",Ban,members.filter(m=>["Suspended","Banned"].includes(m.status)).length]] as const).map(([key,label,Icon,count])=>
+        <button key={key} type="button" role="tab" aria-selected={modTab===key} className={modTab===key?"active":""} onClick={()=>{setModTab(key);setModPage(1)}}><Icon size={20}/>{label} ({count})</button>)}
+      </div>
+      <div className="ya-columns moderation-layout">
+       <div className="ya-mod-primary">
+       {modTab==="queue"&&<Section title="Review Queue" Icon={Flag} cls="ya-mod-queue" action={<div className="ya-filter-cluster">
+        <Finder value={modSearch} onChange={v=>{setModSearch(v);setModPage(1)}} placeholder="Search reports"/>
+        <select value={modKind} onChange={e=>{setModKind(e.target.value);setModPage(1)}} aria-label="Offense category">
+         <option value="All">All Offense Categories</option>{[...new Set(alerts.map(a=>a.kind))].map(k=><option key={k}>{k}</option>)}
+        </select>
+        <select value={modSort} onChange={e=>setModSort(e.target.value as typeof modSort)} aria-label="Sort reports"><option value="newest">Newest First</option><option value="confidence">Highest Confidence</option></select>
+       </div>}>
+        <p className="ya-mod-help">Reported comments and reviews that require an administrator decision.</p>
+        <div className="ya-mod-scroller"><div className="ya-mod-table-header"><span>Content / Report</span><span>Offense Category</span><span>Confidence</span><span>Time Flagged</span><span>Actions</span></div>
+         {modVisible.slice((Math.min(modPage,Math.max(1,Math.ceil(modVisible.length/5)))-1)*5,Math.min(modPage,Math.max(1,Math.ceil(modVisible.length/5)))*5).map(a=>
+          <article className="ya-mod-row" key={a.id}>
+           <span className="ya-mod-main"><span className="ya-review-avatar"><ShieldAlert size={21}/></span><span><strong>{a.title}</strong><small>{a.user} · Reported content</small><p>{a.body}</p></span></span>
+           <span className="ya-mod-category"><ShieldAlert size={15}/>{a.kind}</span>
+           <span className={"ya-mod-confidence "+(a.confidence>=90?"high":"medium")}><strong>{a.confidence}%</strong><small>{a.confidence>=90?"High":"Medium"}</small></span>
+           <time className="ya-mod-time">{a.time}</time>
+           <span className="ya-mod-actions">
+            <button type="button" aria-label={"Remove report content by "+a.user} onClick={()=>changeAlert(a.id,"Removed")}><X size={16}/> Remove</button>
+            <button type="button" aria-label={"Restore report content by "+a.user} onClick={()=>changeAlert(a.id,"Restored")}><Check size={16}/> Restore</button>
+            <button type="button" aria-label={"Warn "+a.user} onClick={()=>issueWarning(a)}><ShieldAlert size={16}/> Warn</button>
+            <button type="button" aria-label={"Escalate report by "+a.user} onClick={()=>changeAlert(a.id,"Escalated")}><ArrowRight size={16}/> Escalate</button>
+           </span>
+          </article>)}
+        </div>
+        {modVisible.length===0&&<div className="ya-empty">No reports match the selected filters.</div>}
+        {modVisible.length>5&&<div className="ya-mod-page"><span>{(Math.min(modPage,Math.ceil(modVisible.length/5))-1)*5+1}–{Math.min(Math.min(modPage,Math.ceil(modVisible.length/5))*5,modVisible.length)} of {modVisible.length} reports</span><nav aria-label="Report pagination"><button type="button" disabled={modPage<=1} onClick={()=>setModPage(p=>p-1)}><ChevronLeft size={16}/></button>{Array.from({length:Math.ceil(modVisible.length/5)},(_,i)=><button key={i} type="button" className={modPage===i+1?"active":""} onClick={()=>setModPage(i+1)}>{i+1}</button>)}<button type="button" disabled={modPage>=Math.ceil(modVisible.length/5)} onClick={()=>setModPage(p=>p+1)}><ChevronRight size={16}/></button></nav></div>}
+       </Section>}
+       {modTab==="warnings"&&<Section title="Warning History" Icon={ShieldAlert} cls="ya-mod-warning-card">
+        <div className="ya-table-scroller"><table className="ya-table"><thead><tr><th>User</th><th>Warnings</th><th>Account Status</th><th>Action</th></tr></thead><tbody>
+         {members.filter(m=>m.warnings>0).map(m=><tr key={m.name}><td><strong>{m.name}</strong></td><td>{m.warnings}</td><td><Status value={m.status}/></td><td><button type="button" className="ya-button" onClick={()=>{setSelectedMember(m.name);go("users")}}>Manage Account</button></td></tr>)}
+        </tbody></table></div>
+        {issuedWarnings.length>0&&<div className="ya-mod-recent-warnings"><h3>Recent Warnings</h3>{issuedWarnings.map((w,i)=><div key={i}><ShieldAlert size={18}/><span><strong>{w.name}</strong><small>{w.reason} · {w.at}</small></span></div>)}</div>}
+       </Section>}
+       {modTab==="suspended"&&<Section title="Suspended Users" Icon={Ban} cls="ya-mod-suspended">
+         {members.filter(m=>["Suspended","Banned"].includes(m.status)).map(m=><div className="ya-mod-user" key={m.name}><span className="ya-review-avatar"><UserRound size={19}/></span><span><strong>{m.name}</strong><small>{m.handle} · {m.warnings} warnings</small></span><Status value={m.status}/><button type="button" className="ya-button" onClick={()=>{setSelectedMember(m.name);go("users")}}>Manage Account</button></div>)}
+       </Section>}
+       </div>
+       <div className="ya-side-stack ya-mod-side">
+         <Section title="Automation Rules" Icon={Settings}>
+          {([["Profanity Filter","Detects offensive comments and reviews",protect[0],MessageSquare],["Spam Detection","Identifies spam, links and repetitive content",protect[0],Layers3],["Repeat-Offender Restrictions","Monitors repeated policy violations",protect[2],UsersRound]] as const).map(([name,desc,on,Icon])=><div className="ya-rule" key={name}><span className="ya-rule-icon"><Icon size={21}/></span><span><strong>{name}</strong><small>{desc}</small></span><Badge tone={on?"green":"yellow"}>{on?"● On":"Off"}</Badge></div>)}
+         </Section>
+         <Section title="Moderation Statistics" Icon={ShieldCheck}>
+          <div className="ya-mod-stats">
+           {([["Warnings",members.reduce((a,m)=>a+m.warnings,0)+issuedWarnings.length,ShieldAlert],["Temporary Suspensions",members.filter(m=>m.status==="Suspended").length,Clock3],["Permanent Bans",members.filter(m=>m.status==="Banned").length,Ban]] as const).map(([label,value,Icon])=><div key={label}><Icon size={24}/><strong>{value}</strong><small>{label}</small></div>)}
+          </div>
+         </Section>
+       </div>
+      </div>
+    </div>}
 
     {page==="users"&&<>
      <div className="ya-metrics four"><Metric Icon={UsersRound} name="Total Accounts" value="2,468" detail="+4.6%"/><Metric Icon={PenLine} name="Creators" value="312" detail="+7.9%"/><Metric Icon={Ban} name="Suspended Users" value={String(members.filter(m=>m.status==="Suspended").length)}/><Metric Icon={ShieldAlert} name="Warnings Issued" value={String(members.reduce((a,m)=>a+m.warnings,0))}/></div>
