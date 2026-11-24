@@ -158,8 +158,13 @@
  background:#211628;min-width:0
 }
 .ym-role-preview.rp-admin .ss-preview-art{
- height:215px;min-height:120px;width:100%;
- background:#f3e8ee url("/art/auth-manga-single-spread.webp") center 41%/cover no-repeat;
+ display:block;width:100%;height:auto;min-height:240px;max-height:400px;
+ aspect-ratio:16/9;
+ background-color:#17111e;
+ background-image:url("/art/auth-manga-single-spread.webp");
+ background-position:center center;
+ background-size:contain;
+ background-repeat:no-repeat;
  filter:grayscale(1) contrast(1.06)
 }
 .ym-role-preview.rp-admin .ss-preview-controls{
@@ -265,7 +270,10 @@
  display:flex;justify-content:space-between;align-items:center;gap:10px;color:#f6e7f7
 }
 .ym-role-preview.rp-admin .ss-preview-dialog header strong{font:800 16px Georgia,serif}
-.ym-role-preview.rp-admin .ss-preview-dialog .ss-preview-art{height:min(60vh,570px);background-size:contain}
+.ym-role-preview.rp-admin .ss-preview-dialog .ss-preview-art{
+ width:100%;height:min(70vh,680px);min-height:240px;max-height:none;aspect-ratio:auto;
+ background-size:contain;background-position:center center
+}
 .ym-role-preview.rp-admin .ss-preview-dialog footer span{font-size:13px}
 
 /* Match the approved Administration scenery only while Submissions is active. */
@@ -332,3 +340,13 @@
  .ym-role-preview.rp-admin .ss-detail-tabs button svg{width:12px}
 }
 @media(prefers-reduced-motion:reduce){.ym-role-preview.rp-admin .ss-submission{transition:none}}
+
+/* Keep the chapter image entirely within the reading area on narrow screens. */
+@media(max-width:690px){
+ .ym-role-preview.rp-admin .ss-preview-art{
+  min-height:180px;max-height:320px;aspect-ratio:16/10;
+ }
+ .ym-role-preview.rp-admin .ss-preview-dialog .ss-preview-art{
+  min-height:180px;height:min(65vh,560px);max-height:none;aspect-ratio:auto;
+ }
+}
