@@ -65,7 +65,7 @@ export default function AdminSeries({active,setActive,featured,setFeatured,openH
   function saveEdit(){
     const title=draft.title.trim(),subtitle=draft.subtitle.trim();
     if(!title)return;
-    setOverrides(prev=>({...prev,[chosen.title],title,subtitle,summary:draft.summary.trim()}));
+    setOverrides(prev=>({...prev,[chosen.title]:{title,subtitle,summary:draft.summary.trim()}}));
     setEditing(false);
   }
   function setType(type:SeriesType){setKind(type);setPage(1);}
