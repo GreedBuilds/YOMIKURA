@@ -21,7 +21,7 @@ type Row={
 type Props={
   rows:Row[];
   onSchedule:(title:string,chapter:string)=>void;
-  onSubmission:()=>void;
+  onSubmission:(title:string)=>void;
   onRecord:(description:string)=>void;
 };
 const perPageOptions=[6,10,20] as const;
@@ -157,7 +157,7 @@ export default function AdminChapters({rows,onSchedule,onSubmission,onRecord}:Pr
           <div className="ac-details-actions">
             <button type="button" className="ac-primary" onClick={()=>onSchedule(selected.book.title,currentTitle)}><CalendarDays size={18}/> Schedule Release</button>
             <button type="button" onClick={()=>editing?setEditing(false):startEdit()}><Edit3 size={18}/> {editing?"Cancel Editing":"Edit Chapter"}</button>
-            <button type="button" onClick={onSubmission}><FileText size={18}/> View Submission <ArrowRight size={16}/></button>
+            <button type="button" onClick={()=>onSubmission(selected.book.title)}><FileText size={18}/> View Submission <ArrowRight size={16}/></button>
           </div>
         </>}
       </aside>
