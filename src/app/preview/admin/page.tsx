@@ -1,5 +1,5 @@
-import AdminWorkspace from "./admin-workspace";
+import AdminRedesign from "./admin-redesign";
 
 export default function AdminPage() {
-  return <AdminWorkspace />;
+  return <AdminRedesign />;
 }
