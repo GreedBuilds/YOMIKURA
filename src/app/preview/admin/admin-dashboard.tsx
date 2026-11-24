@@ -23,8 +23,8 @@ type Props={
   protect:boolean;
   publishing:boolean;
 };
-const chart7=[28,46,40,63,55,79,70,90,81,97,89,100];
-const chart30=[22,29,38,44,36,51,55,63,61,76,86,92];
+const chart7=[34,48,58,53,75,84,97];
+const chart30=[36,52,69,89];
 const prettyDate=(date:string)=>new Date(date+"T12:00:00").toLocaleDateString("en-PH",{month:"short",day:"numeric"});
 function Panel({Icon,title,description,action,children,className=""}:{Icon:LucideIcon;title:string;description?:string;action?:ReactNode;children:ReactNode;className?:string}){
  return <section className={"yd-panel "+className}><header className="yd-panel-header"><div className="yd-panel-heading"><Icon size={25}/><span><h2>{title}</h2>{description&&<p>{description}</p>}</span></div>{action}</header>{children}</section>;
@@ -56,9 +56,9 @@ export default function AdminDashboard({onNavigate,releases,submissions,alerts,a
      <div className="yd-engagement-summary"><div><strong>{period==="7"?"8,426":"32,184"}</strong><span>Reading sessions</span></div><span className="yd-growth"><TrendingUp size={15}/> +12.8%</span></div>
      <div className="yd-activity-plot">
       <div className="yd-plot-axis"><span>100%</span><span>75%</span><span>50%</span><span>25%</span></div>
-      <div className="yd-plot-bars">{points.map((point,i)=><div className="yd-bar" key={i}><span style={{height:point+"%"}} title={"Activity period "+(i+1)+": "+point+"%"}/></div>)}</div>
+      <div className="yd-plot-bars" style={{gridTemplateColumns:`repeat(${points.length},minmax(0,1fr))`}}>{points.map((point,i)=><div className="yd-bar" key={i}><span style={{height:point+"%"}} title={"Activity period "+(i+1)+": "+point+"%"}/></div>)}</div>
      </div>
-     <div className="yd-plot-days">{["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=><span key={d}>{d}</span>)}</div>
+     <div className="yd-plot-days">{(period==="7"?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]:["Week 1","Week 2","Week 3","Week 4"]).map(d=><span key={d}>{d}</span>)}</div>
      <div className="yd-engagement-footer"><span><span className="yd-indicator"/> Reader activity</span><Destination label="Explore Analytics" action={()=>onNavigate("analytics")}/></div>
     </Panel>
     <Panel Icon={ShieldCheck} title="Needs Attention" description="Items requiring an administrator decision" className="yd-queue" action={<span className="yd-alert-count">{submitted.length+alerts} pending</span>}>
