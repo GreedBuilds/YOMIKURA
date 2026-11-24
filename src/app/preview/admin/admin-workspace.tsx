@@ -12,6 +12,7 @@ import {
 import { RolePreviewHeader, RolePreviewFooter, ReturnToYomikura } from "@/components/preview/role-preview-shell";
 import { books, genres, type Book } from "@/lib/catalog-preview";
 import "../role-preview.css";
+import HomepageManager from "./homepage-manager";
 import "./admin.css";
 
 type Area = "overview" | "homepage" | "catalog" | "chapters" | "schedule" | "submissions" | "reviews" | "moderation" | "members" | "settings" | "audit";
@@ -91,7 +92,7 @@ export default function AdminWorkspace(){
   const [period,setPeriod]=useState<"7d"|"30d">("7d");
   const [query,setQuery]=useState("");
   const [format,setFormat]=useState<"all"|"Manga"|"Light Novel">("all");
-  const [featured,setFeatured]=useState<string[]>(["The Sakura Archive","Nightbound Contract","Echoes of the Last Library"]);
+  const [featured,setFeatured]=useState<string[]>(["Re:World Craftsman","The Daughter of the Crimson Clan","Nightbound Contract","Echoes of the Last Library"]);
   const [selectedFeature,setSelectedFeature]=useState("The Sakura Archive");
   const [selectedTitle,setSelectedTitle]=useState<string|null>(null);
   const [categories,setCategories]=useState(genres.map(g=>({name:g.name,jp:g.jp,visible:true})));
@@ -237,54 +238,13 @@ export default function AdminWorkspace(){
           </div>
         </>}
 
-        {area==="homepage"&&<>
-          <div className="ac-section-tabs" role="tablist" aria-label="Homepage sections">
-            {([["featured","Featured Stories"],["categories","Categories"],["trending","Trending"],["community","Community & Ratings"]] as const).map(([id,label])=><button type="button" role="tab" aria-selected={homeTab===id} className={homeTab===id?"is-active":""} key={id} onClick={()=>setHomeTab(id)}>{label}</button>)}
-          </div>
-          {homeTab==="featured"&&<div className="ac-manager-grid">
-            <section className="ac-card"><SectionHead kicker="FRONT PAGE" title="Featured carousel" action={<Pill tone="green">{featured.length} active</Pill>}/>
-              <p className="ac-muted">Choose which stories readers see first. Arrange the carousel using the controls below.</p>
-              <div className="ac-feature-stack">{featured.map((title,i)=>{const book=books.find(b=>b.title===title)||books[0];return <div className={"ac-feature-item "+(selectedFeature===title?"is-selected":"")} key={title}>
-                <button type="button" className="ac-feature-pick" onClick={()=>setSelectedFeature(title)}><span className="ac-order">{String(i+1).padStart(2,"0")}</span><Cover book={book}/><span><strong>{title}</strong><small>{book.type} · {book.tags.slice(0,2).join(" / ")}</small></span></button>
-                <div className="ac-order-actions"><button type="button" title="Move up" aria-label={"Move "+title+" up"} disabled={i===0} onClick={()=>moveFeature(title,-1)}><ArrowUp size={15}/></button><button type="button" title="Move down" aria-label={"Move "+title+" down"} disabled={i===featured.length-1} onClick={()=>moveFeature(title,1)}><ArrowDown size={15}/></button><button type="button" title="Remove from featured" aria-label={"Remove "+title+" from featured"} onClick={()=>{setFeatured(prev=>prev.filter(t=>t!==title));record("Featured collection updated")}}><X size={15}/></button></div>
-              </div>})}</div>
-              <label className="ac-field"><span>Add a story to featured</span><select value="" onChange={e=>{if(e.target.value){setFeatured(prev=>[...prev,e.target.value]);setSelectedFeature(e.target.value);record("Featured collection updated")}}}><option value="">Choose a title</option>{books.filter(b=>!featured.includes(b.title)).map(b=><option key={b.title} value={b.title}>{b.title}</option>)}</select></label>
-            </section>
-            <section className="ac-card ac-feature-inspector"><SectionHead kicker="LIVE LAYOUT" title="Featured appearance"/>
-              <div className="ac-hero-look" style={{backgroundImage:"linear-gradient(90deg,rgba(20,14,31,.90) 0%,rgba(28,18,40,.55) 65%,rgba(27,18,38,.15)),url('"+(heroArt[currentFeature.title]||"/art/home-hero-dark.webp")+"')"}}>
-                <span>FEATURED · 注目作品</span><h3>{currentFeature.title}</h3><p>{currentFeature.jp}</p><small>{currentFeature.type} · {currentFeature.tags.join(" / ")}</small><div className="ac-hero-button">Start Reading <ArrowRight size={13}/></div>
-              </div>
-              <div className="ac-detail-row"><span>Homepage placement</span><strong>Featured carousel</strong></div><div className="ac-detail-row"><span>Order</span><strong>{Math.max(1,featured.indexOf(selectedFeature)+1)} / {featured.length}</strong></div><div className="ac-detail-row"><span>Story format</span><strong>{currentFeature.type}</strong></div>
-            </section>
-          </div>}
-          {homeTab==="categories"&&<div className="ac-manager-grid">
-            <section className="ac-card"><SectionHead kicker="DISCOVERY" title="Categories & genres" action={<Pill>{categories.filter(c=>c.visible).length} visible</Pill>}/>
-              <div className="ac-category-list">{categories.map(g=><div className="ac-category-row" key={g.name}><span className="ac-cat-mark"><Layers3 size={17}/></span><div><strong>{g.name}</strong><small lang="ja">{g.jp||"ジャンル"}</small></div><button type="button" className={"ac-toggle "+(g.visible?"is-on":"")} role="switch" aria-checked={g.visible} aria-label={"Show "+g.name} onClick={()=>{setCategories(prev=>prev.map(c=>c.name===g.name?{...c,visible:!c.visible}:c));record(g.name+" visibility updated")}}><span/></button></div>)}</div>
-              <div className="ac-inline-field"><input aria-label="New category name" placeholder="New category name" value={newCategory} onChange={e=>setNewCategory(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")addCategory()}}/><button type="button" className="ac-primary" disabled={!newCategory.trim()} onClick={addCategory}><Plus size={15}/> Add category</button></div>
-            </section>
-            <section className="ac-card"><SectionHead kicker="HOMEPAGE GRID" title="Category visibility"/><p className="ac-muted">Visible genres appear in the homepage category section and discovery filters.</p><div className="ac-category-preview">{categories.filter(c=>c.visible).map(c=><span key={c.name}><Layers3 size={20}/><strong>{c.name}</strong><small lang="ja">{c.jp}</small></span>)}</div></section>
-          </div>}
-          {homeTab==="trending"&&<div className="ac-manager-grid">
-            <section className="ac-card"><SectionHead kicker="READER DISCOVERY" title="Trending rankings" action={<Pill tone="green"><Activity size={13}/> Automatic</Pill>}/>
-              <div className="ac-segment ac-window-switch"><button type="button" className={trendWindow==="7d"?"is-active":""} onClick={()=>setTrendWindow("7d")}>Past 7 days</button><button type="button" className={trendWindow==="30d"?"is-active":""} onClick={()=>setTrendWindow("30d")}>Past 30 days</button></div>
-              <div className="ac-ranking">{trending.map((b,i)=><div className="ac-ranking-row" key={b.title}><span className={"ac-rank ac-rank-"+(i+1)}>{String(i+1).padStart(2,"0")}</span><Cover book={b}/><div><strong>{b.title}</strong><small>{b.type} · {b.tags.join(" / ")}</small></div><span className="ac-trend-rise"><TrendingUp size={14}/> {b.change}</span></div>)}</div>
-            </section>
-            <section className="ac-card"><SectionHead kicker="RANKING RULES" title="Automated discovery"/><p className="ac-muted">Trending is based on readership, completion, new follows, ratings, and recent activity. Administrators can exclude individual titles from promotion.</p>
-              <div className="ac-info-strip"><Flame size={18}/><span><strong>Engagement-based ranking</strong><small>Refreshed automatically</small></span></div>
-              <label className="ac-field"><span>Exclude a title from trending</span><select value="" onChange={e=>{if(e.target.value){setExcluded(prev=>[...prev,e.target.value]);record("Trending exclusions updated")}}}><option value="">Choose a title</option>{books.filter(b=>!excluded.includes(b.title)).map(b=><option value={b.title} key={b.title}>{b.title}</option>)}</select></label>
-              {excluded.map(title=><div className="ac-exclusion" key={title}><span>{title}</span><button type="button" aria-label={"Remove trending exclusion for "+title} onClick={()=>{setExcluded(prev=>prev.filter(t=>t!==title));record("Trending exclusions updated")}}><X size={15}/></button></div>)}
-            </section>
-          </div>}
-          {homeTab==="community"&&<div className="ac-manager-grid">
-            <section className="ac-card"><SectionHead kicker="READER VOICES" title="Community & Ratings" action={<Pill tone="green">Aggregated ratings</Pill>}/>
-              <div className="ac-community-score"><Star size={28} fill="currentColor"/><strong>4.8</strong><span>out of 5 · Story ratings</span></div>
-              <div className="ac-info-strip"><ShieldCheck size={19}/><span><strong>Ratings come from readers</strong><small>Community scores are not manually edited by administrators</small></span></div>
-              <div className="ac-section-head ac-subheading"><h3>Featured reviews</h3><button type="button" className="ac-link" onClick={()=>changeArea("reviews")}>All reviews <ArrowRight size={14}/></button></div>
-              {reviews.filter(r=>r.status==="Published").slice(0,2).map(r=><div className="ac-quote" key={r.id}><span>{"★".repeat(r.rating)}</span><p>{r.body}</p><small>{r.user} · {r.title}</small></div>)}
-            </section>
-            <section className="ac-card"><SectionHead kicker="SECTION SETTINGS" title="Homepage visibility"/><div className="ac-setting-line"><div><strong>Community & Ratings section</strong><small>Show aggregated scores and community participation.</small></div><button type="button" className={"ac-toggle "+(communityVisible?"is-on":"")} role="switch" aria-checked={communityVisible} aria-label="Show community section" onClick={()=>{setCommunityVisible(!communityVisible);record("Community section visibility updated")}}><span/></button></div><div className="ac-detail-row"><span>Section status</span><Pill tone={communityVisible?"green":"amber"}>{communityVisible?"Visible":"Hidden"}</Pill></div><div className="ac-detail-row"><span>Rating source</span><strong>Reader reviews</strong></div><div className="ac-detail-row"><span>Protection</span><strong>Automatic moderation</strong></div></section>
-          </div>}
-        </>}
+        {area==="homepage"&&<HomepageManager
+          featured={featured} setFeatured={setFeatured}
+          categories={categories} setCategories={setCategories}
+          excluded={excluded} setExcluded={setExcluded}
+          communityVisible={communityVisible} setCommunityVisible={setCommunityVisible}
+          reviews={reviews} onRecord={record} onNavigate={changeArea}
+        />}
 
         {(area==="catalog"||area==="chapters")&&<>
           <div className="ac-toolbar"><div className="ac-segment"><button type="button" className={format==="all"?"is-active":""} onClick={()=>setFormat("all")}>All titles</button><button type="button" className={format==="Manga"?"is-active":""} onClick={()=>setFormat("Manga")}>Manga</button><button type="button" className={format==="Light Novel"?"is-active":""} onClick={()=>setFormat("Light Novel")}>Light Novel</button></div><label className="ac-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search titles or genres" aria-label="Search titles or genres"/></label></div>
