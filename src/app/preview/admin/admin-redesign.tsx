@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 import {books,genres,type Book} from "@/lib/catalog-preview";
 import HomepageManager from "./homepage-manager";
-import AdminDashboard from "./admin-dashboard";
 import "../role-preview.css";
 import "./admin-redesign.css";
 
@@ -34,7 +33,7 @@ const groups:{title:string;items:{page:Page;label:string;Icon:LucideIcon}[]}[]=[
  {title:"SYSTEM",items:[{page:"analytics",label:"Analytics",Icon:Activity},{page:"settings",label:"Settings",Icon:Settings},{page:"audit",label:"Audit Logs",Icon:History}]}
 ];
 const headings:Record<Page,[string,string]>={
- dashboard:["Dashboard","Manage content, users, and platform activity."],
+ dashboard:["Homepage Manager","Curate discovery and front-page content."],
  series:["Titles & Series","Organize and manage manga and light novels."],
  chapters:["Chapters","Manage chapter releases and organization across all series."],
  homepage:["Homepage Manager","Curate discovery and front-page content."],
@@ -216,14 +215,13 @@ export default function AdminRedesign(){
     {message&&<div className="ya-toast" role="status"><CheckCircle2 size={16}/>{message}<button type="button" aria-label="Dismiss" onClick={()=>setMessage("")}><X size={15}/></button></div>}
     {page==="homepage"&&<HomepageManager featured={featured} setFeatured={setFeatured} categories={categories} setCategories={setCategories} excluded={excluded} setExcluded={setExcluded} communityVisible={communityVisible} setCommunityVisible={setCommunityVisible} reviews={reviews} onRecord={act} onNavigate={p=>go(p==="reviews"?"reviews":"schedule")}/>}
 
-    {page==="dashboard"&&<AdminDashboard
-      onNavigate={go}
-      releases={releases}
-      submissions={submissions}
-      alerts={countAlerts}
-      audit={audit}
-      protect={protect[0]}
-      publishing={publishing}
+    {page==="dashboard"&&<HomepageManager
+      featured={featured} setFeatured={setFeatured}
+      categories={categories} setCategories={setCategories}
+      excluded={excluded} setExcluded={setExcluded}
+      communityVisible={communityVisible} setCommunityVisible={setCommunityVisible}
+      reviews={reviews} onRecord={act}
+      onNavigate={p=>go(p==="reviews"?"reviews":"schedule")}
     />}
 
     {page==="series"&&<>
