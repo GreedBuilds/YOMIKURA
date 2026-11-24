@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {useMemo,useState,type ReactNode,type FormEvent} from "react";
+import {useState,type ReactNode} from "react";
 import {
   Activity,ArrowDown,ArrowRight,ArrowUp,Ban,Bell,BookOpen,BookOpenText,
   Calendar,CalendarCheck,CalendarClock,CalendarDays,Check,CheckCircle2,
@@ -17,6 +17,7 @@ import {books,genres,type Book} from "@/lib/catalog-preview";
 import HomepageManager from "./homepage-manager";
 import AdminSeries from "./admin-series";
 import AdminChapters from "./admin-chapters";
+import AdminScheduling from "./admin-scheduling";
 import AdminDashboard from "./admin-dashboard";
 import "../role-preview.css";
 import "./admin-redesign.css";
@@ -111,7 +112,6 @@ function Switch({checked,onChange,name}:{checked:boolean;onChange:(v:boolean)=>v
 function Metric({Icon,name,value,detail,go}:{Icon:LucideIcon;name:string;value:string;detail?:string;go?:()=>void}){return <button type="button" className="ya-metric" onClick={go}><span className="ya-metric-symbol"><Icon size={23}/></span><span><small>{name}</small><strong>{value}</strong>{detail&&<em>{detail}</em>}</span></button>;}
 function Graph({points=[25,40,39,55,66,60,83],compact=false}:{points?:number[];compact?:boolean}){const coords=points.map((v,i)=>(18+i*(624/(points.length-1)))+","+(150-v*1.42)).join(" ");return <div className={"ya-graph"+(compact?" compact":"")}><svg viewBox="0 0 666 184" preserveAspectRatio="none" role="img" aria-label="Engagement activity over seven days"><defs><linearGradient id="ya-graph-fill" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#d985e7" stopOpacity=".5"/><stop offset="1" stopColor="#d985e7" stopOpacity="0"/></linearGradient></defs>{[30,70,110,150].map(y=><line key={y} x1="18" y1={y} x2="645" y2={y} stroke="rgba(195,145,210,.16)"/>)}<polygon points={"18,157 "+coords+" 642,157"} fill="url(#ya-graph-fill)"/><polyline points={coords} fill="none" stroke="#e6a2f4" strokeWidth="3" vectorEffect="non-scaling-stroke"/>{points.map((v,i)=><circle key={i} cx={18+i*624/(points.length-1)} cy={150-v*1.42} r="4" fill="#ffe5ff"/>)}</svg><div className="ya-chart-labels">{["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(s=><span key={s}>{s}</span>)}</div></div>;}
 function Finder({value,onChange,placeholder}:{value:string;onChange:(v:string)=>void;placeholder:string}){return <label className="ya-finder"><Search size={15}/><input value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder}/></label>;}
-function formatDate(date:string){const [y,m,d]=date.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("en-PH",{month:"short",day:"numeric",year:"numeric"});}
 function CoverTitle({book,subtitle}:{book:Book;subtitle?:string}){return <span className="ya-cover-title"><Img book={book}/><span><strong>{book.title}</strong><small>{subtitle??book.jp}</small></span></span>;}
 function Status({value}:{value:string}){return <Badge tone={["Active","Published","Ongoing","Approved","Restored","Scheduled"].includes(value)?"green":value==="Banned"||value==="Suspended"||value==="Rejected"?"red":value==="Flagged"||value==="Pending"||value==="Restricted"?"yellow":"purple"}>{value}</Badge>;}
 
@@ -129,15 +129,9 @@ export default function AdminRedesign(){
  const [communityVisible,setCommunityVisible]=useState(true);
  const [chosenSeries,setChosenSeries]=useState(books[3].title);
  const [releases,setReleases]=useState<Release[]>(initReleases);
- const [calendarMonth,setCalendarMonth]=useState(10);
- const [calendarYear,setCalendarYear]=useState(2026);
- const [calendarView,setCalendarView]=useState<"Month"|"Week">("Month");
- const [selectedDay,setSelectedDay]=useState("2026-11-25");
- const [releaseBook,setReleaseBook]=useState(books[3].title);
+     const [releaseBook,setReleaseBook]=useState(books[3].title);
  const [releaseChapter,setReleaseChapter]=useState("");
- const [releaseDate,setReleaseDate]=useState("2026-11-28");
- const [releaseTime,setReleaseTime]=useState("20:00");
- const [submissions,setSubmissions]=useState<Submission[]>(initSubmissions);
+   const [submissions,setSubmissions]=useState<Submission[]>(initSubmissions);
  const [submissionIndex,setSubmissionIndex]=useState(1);
  const [submissionFilter,setSubmissionFilter]=useState("Pending");
  const [notes,setNotes]=useState("");
@@ -174,13 +168,8 @@ export default function AdminRedesign(){
  const filteredMembers=members.filter(m=>(roleFilter==="All"||m.role===roleFilter)&&(statusFilter==="All"||m.status===statusFilter)&&(m.name+" "+m.handle).toLowerCase().includes(search.toLowerCase()));
  const filteredSubmissions=submissions.filter(s=>(submissionFilter==="All"||s.status===submissionFilter)&&(s.title+" "+s.chapter+" "+s.creator).toLowerCase().includes(search.toLowerCase()));
  const matchingGlobal=[...books.map(b=>({label:b.title,page:"series" as Page})),...members.map(m=>({label:m.name,page:"users" as Page}))].filter(v=>v.label.toLowerCase().includes(globalSearch.toLowerCase())).slice(0,6);
- const monthName=new Date(calendarYear,calendarMonth,1).toLocaleDateString("en-PH",{month:"long",year:"numeric"});
- const goMonth=(diff:number)=>{const date=new Date(calendarYear,calendarMonth+diff,1);setCalendarYear(date.getFullYear());setCalendarMonth(date.getMonth());};
- const days=useMemo(()=>{const start=new Date(calendarYear,calendarMonth,1);const count=new Date(calendarYear,calendarMonth+1,0).getDate();return [...Array(start.getDay()).fill(null),...Array.from({length:count},(_,i)=>i+1)] as (number|null)[];},[calendarMonth,calendarYear]);
- const dayKey=(d:number)=>calendarYear+"-"+String(calendarMonth+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
- const setReleaseState=(id:number,status:Release["status"])=>{setReleases(prev=>prev.map(r=>r.id===id?{...r,status}:r));act("Release status updated","Scheduling");};
- const submitRelease=(e:FormEvent)=>{e.preventDefault();if(!releaseBook||!releaseChapter.trim()||!releaseDate)return;setReleases(prev=>[...prev,{id:Date.now(),title:releaseBook,chapter:releaseChapter.trim(),date:releaseDate,time:releaseTime,status:"Scheduled"}]);setSelectedDay(releaseDate);setReleaseChapter("");act("Chapter scheduled for "+formatDate(releaseDate)+" at "+releaseTime+" PHT","Scheduling");};
- const changeSubmission=(status:Submission["status"])=>{setSubmissions(prev=>prev.map(s=>s.id===submissionIndex?{...s,status}:s));act("Submission "+status.toLowerCase()+" · "+submission.title,"Publishing");};
+     const setReleaseState=(id:number,status:Release["status"])=>{setReleases(prev=>prev.map(r=>r.id===id?{...r,status}:r));act("Release status updated","Scheduling");};
+  const changeSubmission=(status:Submission["status"])=>{setSubmissions(prev=>prev.map(s=>s.id===submissionIndex?{...s,status}:s));act("Submission "+status.toLowerCase()+" · "+submission.title,"Publishing");};
  const changeReview=(id:number,status:Review["status"])=>{setReviews(prev=>prev.map(r=>r.id===id?{...r,status}:r));act("Review "+status.toLowerCase(),"Moderation");};
  const changeAlert=(id:number,status:Alert["status"])=>{setAlerts(prev=>prev.map(a=>a.id===id?{...a,status}:a));act("Flagged content "+status.toLowerCase(),"Moderation");};
  const applyRestriction=()=>{setMembers(prev=>prev.map(m=>m.name===selectedMember?{...m,status:duration==="Permanent"?"Banned":"Suspended",until:duration==="Permanent"?undefined:duration}:m));act(selectedMember+" account restricted · "+reason,"Users");};
@@ -190,7 +179,7 @@ export default function AdminRedesign(){
  const openSchedule=(title:string,chapter?:string)=>{setReleaseBook(title);if(chapter)setReleaseChapter(chapter);go("schedule")};
  const onKeyGlobal=(e:React.KeyboardEvent<HTMLInputElement>)=>{if(e.key==="Enter"&&matchingGlobal.length){const first=matchingGlobal[0];setGlobalSearch("");go(first.page);setSearch(first.label);}};
 
- return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":page==="chapters"?"ya-chapters-active":"")}>
+ return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":page==="chapters"?"ya-chapters-active":page==="schedule"?"ya-scheduling-active":"")}>
   <header className="ya-top">
    <button type="button" className="ya-brand" onClick={()=>go("dashboard")} aria-label="Yomikura dashboard"><BookOpen size={36}/><span><strong>Yomikura</strong><small>ADMIN CONTROL CENTER</small></span></button>
    <div className="ya-top-tools">
@@ -205,7 +194,7 @@ export default function AdminRedesign(){
   <div className="ya-layout">
    <aside className="ya-sidebar"><nav aria-label="Admin sections">{groups.map((group,i)=><div className="ya-nav-group" key={i}>{group.title&&<span className="ya-nav-label">{group.title}</span>}{group.items.map(item=><button type="button" key={item.page} className={"ya-nav-item"+(page===item.page?" selected":"")} aria-current={page===item.page?"page":undefined} onClick={()=>go(item.page)}><item.Icon size={18}/><span>{item.label}</span>{item.page==="submissions"&&countSub>0&&<b>{countSub}</b>}{item.page==="moderation"&&countAlerts>0&&<b>{countAlerts}</b>}</button>)}</div>)}</nav><div className="ya-sidebar-scenery" aria-hidden="true"/></aside>
    <main className="ya-main" id="admin-content">
-    <div className="ya-page-heading"><div><h1>{headings[page][0]}</h1><p>{headings[page][1]}</p></div>{page==="schedule"&&<Badge tone="green"><CheckCircle2 size={14}/> Automated Publishing Enabled</Badge>}</div>
+    <div className="ya-page-heading"><div><h1>{headings[page][0]}</h1><p>{headings[page][1]}</p></div>{page==="schedule"&&<Badge tone={publishing?"green":"yellow"}><CheckCircle2 size={14}/> {publishing?"Automated Publishing Enabled":"Automated Publishing Paused"}</Badge>}</div>
     {message&&<div className="ya-toast" role="status"><CheckCircle2 size={16}/>{message}<button type="button" aria-label="Dismiss" onClick={()=>setMessage("")}><X size={15}/></button></div>}
     {page==="homepage"&&<HomepageManager featured={featured} setFeatured={setFeatured} categories={categories} setCategories={setCategories} excluded={excluded} setExcluded={setExcluded} communityVisible={communityVisible} setCommunityVisible={setCommunityVisible} reviews={reviews} onRecord={act} onNavigate={p=>go(p==="reviews"?"reviews":"schedule")}/>}
 
@@ -235,18 +224,19 @@ export default function AdminRedesign(){
       onRecord={message=>act(message,"Publishing")}
     />}
 
-    {page==="schedule"&&<>
-      <div className="ya-metrics four"><Metric Icon={CalendarDays} name="Scheduled" value={String(releases.filter(r=>r.status==="Scheduled").length)}/><Metric Icon={CalendarCheck} name="Today" value={String(releases.filter(r=>r.date==="2026-11-24").length)}/><Metric Icon={Layers3} name="This Week" value={String(releases.filter(r=>r.status==="Scheduled").length)}/><Metric Icon={PauseCircle} name="Paused" value={String(releases.filter(r=>r.status==="Paused").length)}/></div>
-      <div className="ya-columns calendar-layout">
-       <Section title="Release Calendar" Icon={CalendarDays} action={<div className="ya-cal-tools"><div className="ya-tabs-mini"><button type="button" className={calendarView==="Month"?"active":""} onClick={()=>setCalendarView("Month")}>Month</button><button type="button" className={calendarView==="Week"?"active":""} onClick={()=>setCalendarView("Week")}>Week</button></div><button className="ya-button small" onClick={()=>{setCalendarMonth(10);setCalendarYear(2026);setSelectedDay("2026-11-24")}}>Today</button><button className="ya-icon" onClick={()=>goMonth(-1)} aria-label="Previous month"><ChevronLeft size={17}/></button><span>{monthName}</span><button className="ya-icon" onClick={()=>goMonth(1)} aria-label="Next month"><ChevronRight size={17}/></button></div>}>
-        <div className="ya-calendar-weekdays">{["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=><span key={d}>{d}</span>)}</div><div className={"ya-calendar-grid"+(calendarView==="Week"?" show-week":"")}>{days.map((d,i)=>{if(!d)return <div className="empty" key={"empty"+i}/>;const day=dayKey(d);const dayReleases=releases.filter(r=>r.date===day);return <button type="button" key={day} className={"ya-calendar-day"+(selectedDay===day?" selected":"")+(day==="2026-11-24"?" today":"")} onClick={()=>setSelectedDay(day)}><span>{d}</span>{dayReleases.length>0&&<small>{dayReleases.length} {dayReleases.length===1?"Release":"Releases"}</small>}</button>})}</div><div className="ya-calendar-legend"><span><i/> Scheduled release</span><span><i/> Multiple releases</span><span><i/> Paused</span></div>
-       </Section>
-       <div className="ya-side-stack">
-        <Section title="Upcoming Publications" Icon={BookOpen} action={<Badge>{releases.filter(r=>r.status==="Scheduled").length} upcoming</Badge>}>{[...releases].filter(r=>r.status!=="Published").sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(r=><div className="ya-release-row" key={r.id}><span className="ya-date-box"><strong>{r.date.slice(8)}</strong><small>{new Date(r.date+"T12:00").toLocaleDateString("en-PH",{month:"short"})}</small></span><span><strong>{r.title}</strong><small>{r.chapter} · {r.time} PHT</small></span><button type="button" aria-label={r.status==="Paused"?"Resume release":"Pause release"} className="ya-icon" onClick={()=>setReleaseState(r.id,r.status==="Paused"?"Scheduled":"Paused")}>{r.status==="Paused"?<CalendarCheck size={16}/>:<PauseCircle size={16}/>}</button></div>)}</Section>
-        <Section title="Schedule a Chapter" Icon={CalendarClock}><form className="ya-schedule-form" onSubmit={submitRelease}><label className="ya-field">Series<select value={releaseBook} onChange={e=>setReleaseBook(e.target.value)}>{books.map(b=><option key={b.title}>{b.title}</option>)}</select></label><label className="ya-field">Chapter<input value={releaseChapter} onChange={e=>setReleaseChapter(e.target.value)} placeholder="Chapter number and title" required/></label><div className="ya-form-split"><label className="ya-field">Release Date<input type="date" value={releaseDate} onChange={e=>setReleaseDate(e.target.value)} required/></label><label className="ya-field">Release Time<input type="time" value={releaseTime} onChange={e=>setReleaseTime(e.target.value)} required/></label></div><span className="ya-timezone"><Clock3 size={15}/> Asia/Manila (UTC+8)</span><div className="ya-form-actions"><button type="button" className="ya-button" onClick={()=>{setReleaseChapter("");setReleaseDate("2026-11-28");setReleaseTime("20:00")}}>Clear</button><button className="ya-button primary" type="submit"><CalendarCheck size={16}/> Schedule Release</button></div></form></Section>
-       </div>
-      </div>
-    </>}
+    {page==="schedule"&&<AdminScheduling
+      releases={releases}
+      scheduleBook={releaseBook}
+      setScheduleBook={setReleaseBook}
+      scheduleChapter={releaseChapter}
+      setScheduleChapter={setReleaseChapter}
+      automaticPublishing={publishing}
+      onChangeStatus={setReleaseState}
+      onCreate={({title,chapter,date,time})=>{
+        setReleases(prev=>[...prev,{id:Date.now(),title,chapter,date,time,status:"Scheduled"}]);
+        act("Release scheduled for "+title+" · "+date+" "+time+" PHT","Scheduling");
+      }}
+    />}
 
     {page==="submissions"&&<>
       <div className="ya-metrics four"><Metric Icon={FolderOpen} name="Pending" value={String(countSub)}/><Metric Icon={CheckCircle2} name="Approved Today" value={String(submissions.filter(s=>s.status==="Approved").length)}/><Metric Icon={Edit3} name="Changes Requested" value={String(submissions.filter(s=>s.status==="Changes Requested").length)}/><Metric Icon={CalendarDays} name="Ready for Scheduling" value={String(submissions.filter(s=>s.status==="Approved").length)}/></div>
