@@ -22,8 +22,8 @@ export async function POST(request: NextRequest) {
   if (!body || typeof body.seriesId !== "string" ||
       !/^[0-9a-f-]{36}$/i.test(body.seriesId)) return badRequest("Invalid series");
   const { error } = await result.viewer.supabase.from("user_library")
-    .upsert({ user_id: result.viewer.userId, series_id: body.seriesId }, { onConflict:"user_id,series_id" });
-  if (error) return badRequest("Unable to save title", 403);
+    .insert({ user_id: result.viewer.userId, series_id: body.seriesId });
+  if (error && error.code !== "23505") return badRequest("Unable to save title", 403);
   return NextResponse.json({ saved:true });
 }
 export async function DELETE(request: NextRequest) {
