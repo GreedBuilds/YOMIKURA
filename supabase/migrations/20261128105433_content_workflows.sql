@@ -290,9 +290,9 @@ grant insert (user_id,series_id,stars,body) on public.ratings to authenticated;
 grant update (stars,body,updated_at) on public.ratings to authenticated;
 grant delete on public.ratings to authenticated;
 create policy ratings_guest_read_visible on public.ratings for select to anon
-using(visibility='published');
+using(visibility='published' and exists(select 1 from public.series where id=series_id and status='published'));
 create policy ratings_authenticated_read on public.ratings for select to authenticated
-using(visibility='published' or user_id=(select auth.uid()) or (select private.is_admin()));
+using((visibility='published' and exists(select 1 from public.series where id=series_id and status='published')) or user_id=(select auth.uid()) or (select private.is_admin()));
 create policy ratings_create on public.ratings for insert to authenticated
 with check(user_id=(select auth.uid()) and (select private.is_active_user()) and visibility='published' and exists(
 select 1 from public.series where id=series_id and status='published'));
@@ -306,9 +306,9 @@ grant insert (user_id,chapter_id,parent_id,body) on public.comments to authentic
 grant update (body,updated_at) on public.comments to authenticated;
 grant delete on public.comments to authenticated;
 create policy comments_guest_read_visible on public.comments for select to anon
-using(visibility='published');
+using(visibility='published' and exists(select 1 from public.chapters where id=chapter_id and status='published'));
 create policy comments_authenticated_read on public.comments for select to authenticated
-using(visibility='published' or user_id=(select auth.uid()) or (select private.is_admin()));
+using((visibility='published' and exists(select 1 from public.chapters where id=chapter_id and status='published')) or user_id=(select auth.uid()) or (select private.is_admin()));
 create policy comments_create on public.comments for insert to authenticated
 with check(user_id=(select auth.uid()) and (select private.is_active_user()) and visibility='published' and exists(
 select 1 from public.chapters where id=chapter_id and status='published'));
