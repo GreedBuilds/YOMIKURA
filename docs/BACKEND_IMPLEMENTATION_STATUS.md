@@ -1,5 +1,13 @@
 # Yomikura Backend Implementation Status
 
+## New dedicated Yomikura Supabase project — November 28, 2026
+
+- User supplied a screenshot confirming **new** Supabase project `Yomikura`, reference `ifdefxmtphmnwfzgawcg`, in organization `yomikura-production`, status **Healthy**, region **ap-northeast-2 (Seoul, South Korea)** (not Singapore). Screenshot showed no migrations yet. This project is in a **different Supabase account** from the Supabase connector account used earlier.
+- The separately saved browser profile `Yomikura Supabase (dedicated account)` exists; profile shows a Google sign-in, but no Supabase signed-in-site confirmation. TinyFish browser run did not start because the browser automation service reported insufficient wallet credit. **No browser changes occurred.**
+- Connected Supabase MCP still lists only old project `gabayiskolar-dev` (paused, INACTIVE). Direct `get_project` of new project `ifdefxmtphmnwfzgawcg` failed with **permission denied**. Never apply migrations to the old project.
+- **Next prerequisite:** User must reconnect the ChatGPT Supabase plugin in Settings > Plugins using the **new Supabase account** that owns the Yomikura project, then re-run `list_projects` and confirm that `ifdefxmtphmnwfzgawcg` appears. Alternatively obtain authorized browser access through a supported, funded browser service. Do not ask user to paste private keys/passwords into chat.
+- **Release remains blocked:** No database migrations have been applied; no Vercel environment keys configured; login/role/data APIs not live-tested. Continue on draft PR #2, not production, until SQL migration validation, security advisors, live auth/authorization tests and frontend integration are complete.
+
 ## Supabase project-slot follow-up — November 28, 2026
 
 User confirmed that `gabayiskolar-dev` in `The Prompters` is an obsolete copy and requested deletion to free a project slot. Connected Supabase integration exposes project pause/restore but **not permanent project deletion**. Paused `gabayiskolar-dev` via supported `pause_project` operation; verified status `INACTIVE` for project `jchbbechdldfcyralrln`. **Not deleted.** No tables, users or files intentionally deleted; restoring the project remains possible.
