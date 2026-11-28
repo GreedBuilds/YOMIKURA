@@ -10,6 +10,8 @@ import {
 import { AuthShell, type AuthMode } from "@/components/auth/auth-shell";
 import { SakugaAction } from "@/components/sakuga-action";
 import { SakugaCheckbox } from "@/components/sakuga-checkbox";
+import { createClient } from "@/lib/supabase/client";
+import { homeForRole, type AccountRole } from "@/lib/auth/roles";
 
 type Notice = { kind: "info" | "error"; message: string };
 type Fields = { fullName: string; email: string; password: string; confirm: string; penName: string; portfolio: string; bio: string; message: string };
@@ -62,12 +64,14 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
   const [remember, setRemember] = useState(false);
   const [selectedFiles, setSelectedFiles] = useState<string[]>([]);
   const [agreed, setAgreed] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   const set = (name: FieldName, value: string) => { setFields(previous => ({ ...previous, [name]: value })); setNotice(null); };
   const props = (name: FieldName) => ({ value: fields[name], onChange: (value: string) => set(name, value) });
 
-  function submit(e: FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (busy) return;
     if ((mode === "register" || mode === "reset") && fields.password !== fields.confirm) {
       setNotice({ kind: "error", message: "Your passwords do not match." }); return;
     }
@@ -77,12 +81,97 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
     if (mode === "author" && !agreed) {
       setNotice({ kind: "error", message: "Please confirm that you own or have permission to publish the work." }); return;
     }
-    setNotice({
-      kind: "info",
-      message: mode === "author"
-        ? "Application layout confirmed. Submissions will be enabled after authentication, storage, and review workflow are connected."
-        : "This is a UI preview. No account or password action has been sent. Authentication will be connected and tested in the next phase.",
-    });
+    setBusy(true);
+    setNotice(null);
+    try {
+      if (mode === "author") {
+        if (selectedFiles.length) {
+          setNotice({ kind: "error", message: "Sample file uploads are not available yet. Please use an HTTPS portfolio link, or remove the selected files before submitting." });
+          return;
+        }
+        const response = await fetch("/api/author/applications", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            penName: fields.penName, bio: fields.bio,
+            statement: fields.message, portfolioUrl: fields.portfolio,
+            rightsConfirmed: agreed,
+          }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error ?? "Application could not be submitted.");
+        setNotice({ kind: "info", message: "Your author application was submitted for review." });
+        return;
+      }
+      const supabase = createClient();
+      if (mode === "login") {
+        const { error } = await supabase.auth.signInWithPassword({ email: fields.email.trim(), password: fields.password });
+        if (error) throw new Error(error.message);
+        const response = await fetch("/api/auth/me", { cache: "no-store" });
+        if (!response.ok) {
+          await supabase.auth.signOut();
+          throw new Error("This account is not available for sign-in. Please contact support.");
+        }
+        const data: { role: AccountRole } = await response.json();
+        const next = new URLSearchParams(window.location.search).get("next");
+        const safeNext = next && next.startsWith("/preview/") && !next.startsWith("//") && !next.includes("\\") ? next : null;
+        window.location.assign(safeNext ?? homeForRole(data.role));
+        return;
+      }
+      if (mode === "register") {
+        const { data, error } = await supabase.auth.signUp({
+          email: fields.email.trim(),
+          password: fields.password,
+          options: {
+            data: { display_name: fields.fullName.trim().slice(0, 100) },
+            emailRedirectTo: window.location.origin + "/auth/callback",
+          },
+        });
+        if (error) throw new Error(error.message);
+        if (data.session) {
+          window.location.assign("/preview/reader");
+        } else {
+          setNotice({ kind: "info", message: "Check your email for the verification link before signing in." });
+        }
+        return;
+      }
+      if (mode === "forgot") {
+        const { error } = await supabase.auth.resetPasswordForEmail(fields.email.trim(), {
+          redirectTo: window.location.origin + "/auth/callback?next=/reset-password",
+        });
+        if (error) throw new Error(error.message);
+        setNotice({ kind: "info", message: "If your email is registered, a reset link will be sent." });
+        return;
+      }
+      if (mode === "reset") {
+        const { error } = await supabase.auth.updateUser({ password: fields.password });
+        if (error) throw new Error(error.message);
+        await supabase.auth.signOut();
+        window.location.assign("/login?reset=success");
+        return;
+      }
+      if (mode === "verify") {
+        const { error } = await supabase.auth.resend({ email: fields.email.trim(), type: "signup" });
+        if (error) throw new Error(error.message);
+        setNotice({ kind: "info", message: "If this email has a pending verification, a new link will be sent." });
+      }
+    } catch (error) {
+      setNotice({ kind: "error", message: error instanceof Error ? error.message : "An unexpected error occurred." });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function continueWithGoogle() {
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google", options: { redirectTo: window.location.origin + "/auth/callback" },
+      });
+      if (error) throw new Error(error.message);
+    } catch (error) {
+      setNotice({ kind: "error", message: error instanceof Error ? error.message : "Google sign-in is unavailable." });
+    }
   }
 
   const section = pageCopy[mode];
@@ -109,7 +198,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
         {mode === "verify" && (
           <div className="verification-art" aria-hidden="true">
             <div className="mail-orbit"><Mail size={45}/><span className="orbit-star top">✦</span><span className="orbit-star bottom">✧</span></div>
-            <p>We&apos;ll add a verified email flow when Supabase Auth is ready.</p>
+            <p>Enter your email and request another verification link if needed.</p>
           </div>
         )}
 
@@ -123,7 +212,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
             <label className="upload-drop" htmlFor="portfolio-files">
               <FileImage size={23}/>
               <strong>{selectedFiles.length ? selectedFiles.length + " sample(s) selected" : "Choose sample pages or writing"}</strong>
-              <small>Images or PDF · maximum 5 files (preview only)</small>
+              <small>Sample uploads are not enabled. Use an HTTPS portfolio link instead.</small>
               <input id="portfolio-files" type="file" multiple accept="image/png,image/jpeg,image/webp,application/pdf" onChange={e => setSelectedFiles(Array.from(e.target.files ?? []).slice(0, 5).map(f => f.name))}/>
             </label>
             {selectedFiles.length > 0 && <p className="selected-files">{selectedFiles.join(", ")} — not uploaded</p>}
@@ -136,7 +225,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
         {notice && <p className={"form-notice " + notice.kind} role={notice.kind === "error" ? "alert" : "status"} aria-live="polite">{notice.kind === "error" ? <CircleHelp size={17}/> : <ShieldCheck size={17}/>}<span>{notice.message}</span></p>}
 
         <div className="form-action">
-          <SakugaAction type="submit">
+          <SakugaAction type="submit" disabled={busy}>
             {mode === "login" && <>Log in <ArrowRight size={19}/></>}
             {mode === "register" && <>Create account <ArrowRight size={19}/></>}
             {mode === "forgot" && <>Send reset link <Send size={18}/></>}
@@ -149,7 +238,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
         {(mode === "login" || mode === "register") && (
           <>
             <div className="auth-divider"><span>or continue with</span></div>
-            <button type="button" data-sakuga-ink="compact" className="google-button" onClick={() => setNotice({kind:"info",message:"Google sign-in will be enabled after a verified OAuth integration is configured."})}><GoogleMark/> Continue with Google</button>
+            <button type="button" data-sakuga-ink="compact" className="google-button" onClick={continueWithGoogle}><GoogleMark/> Continue with Google</button>
           </>
         )}
       </form>
