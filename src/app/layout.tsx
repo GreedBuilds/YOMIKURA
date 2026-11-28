@@ -11,6 +11,7 @@ import "@/app/shared-theme-colors.css";
 import "@/app/sakuga-theme-toggle.css";
 import "@/app/login-shortcut.css";
 import "@/app/mobile-public.css";
+import "@/app/auth-session.css";
 import { SakugaInteractionLayer } from "@/components/sakuga-interaction-layer";
 
 export const metadata: Metadata = {
