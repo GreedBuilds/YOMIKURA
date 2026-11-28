@@ -123,10 +123,6 @@ function Status({value}:{value:string}){return <Badge tone={["Active","Published
 export default function AdminRedesign(){
  const [page,setPage]=useState<Page>("dashboard");
  const [search,setSearch]=useState("");
- const [globalSearch,setGlobalSearch]=useState("");
- const [showSearch,setShowSearch]=useState(false);
- const [showBell,setShowBell]=useState(false);
- const [showProfile,setShowProfile]=useState(false);
  const [message,setMessage]=useState("");
  const [featured,setFeatured]=useState<string[]>(["Re:World Craftsman","The Daughter of the Crimson Clan","Nightbound Contract","Echoes of the Last Library"]);
  const [categories,setCategories]=useState(genres.map(g=>({name:g.name,jp:g.jp,visible:true})));
@@ -169,13 +165,12 @@ export default function AdminRedesign(){
  const auditFiltered=audit.filter(a=>(auditKind==="All"||a.kind===auditKind)&&a.text.toLowerCase().includes(search.toLowerCase()));
 
 
- const go=(p:Page)=>{setPage(p);setSearch("");setMessage("");setShowSearch(false);setShowProfile(false);window.scrollTo({top:0,behavior:"instant"});};
+ const go=(p:Page)=>{setPage(p);setSearch("");setMessage("");window.scrollTo({top:0,behavior:"instant"});};
  const act=(text:string,kind="Admin")=>{setMessage(text);setAudit(prev=>[{kind,text,at:"Nov 24 · PHT"},...prev].slice(0,32));};
  const countSub=submissions.filter(s=>s.status==="Pending").length;
  const countAlerts=alerts.filter(a=>a.status==="Flagged").length;
  const selected=members.find(m=>m.name===selectedMember)||members[0];
  const filteredMembers=members.filter(m=>(roleFilter==="All"||m.role===roleFilter)&&(statusFilter==="All"||m.status===statusFilter)&&(m.name+" "+m.handle).toLowerCase().includes(search.toLowerCase()));
- const matchingGlobal=[...books.map(b=>({label:b.title,page:"series" as Page})),...members.map(m=>({label:m.name,page:"users" as Page}))].filter(v=>v.label.toLowerCase().includes(globalSearch.toLowerCase())).slice(0,6);
      const setReleaseState=(id:number,status:Release["status"])=>{setReleases(prev=>prev.map(r=>r.id===id?{...r,status}:r));act("Release status updated","Scheduling");};
   const changeReview=(id:number,status:Review["status"])=>{setReviews(prev=>prev.map(r=>r.id===id?{...r,status}:r));act("Review "+status.toLowerCase(),"Moderation");};
  const changeAlert=(id:number,status:Alert["status"])=>{setAlerts(prev=>prev.map(a=>a.id===id?{...a,status}:a));act("Flagged content "+status.toLowerCase(),"Moderation");};
@@ -190,7 +185,6 @@ export default function AdminRedesign(){
  const focused=(p:Page,term?:string)=>{go(p);if(term)setSearch(term)};
  const findSeries=(title:string)=>{setChosenSeries(title);focused("series",title)};
  const openSchedule=(title:string,chapter?:string)=>{setReleaseBook(title);if(chapter)setReleaseChapter(chapter);go("schedule")};
- const onKeyGlobal=(e:React.KeyboardEvent<HTMLInputElement>)=>{if(e.key==="Enter"&&matchingGlobal.length){const first=matchingGlobal[0];setGlobalSearch("");go(first.page);setSearch(first.label);}};
 
  return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series"||page==="reviews")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":page==="chapters"?"ya-chapters-active":page==="schedule"?"ya-scheduling-active":page==="submissions"?"ya-submissions-active":page==="reviews"?"ya-reviews-active":page==="moderation"?"ya-moderation-active":page==="users"?"ya-users-active":page==="analytics"?"ya-analytics-active":page==="settings"?"ya-settings-active":page==="audit"?"ya-audit-active":"")}>
   <RolePreviewHeader role="admin"/>
@@ -229,16 +223,6 @@ export default function AdminRedesign(){
    </aside>
    <main className="ya-main" id="admin-content">
     <div className="ya-page-heading"><div><h1>{headings[page][0]}</h1><p>{headings[page][1]}</p></div>{page==="schedule"&&<Badge tone={publishing?"green":"yellow"}><CheckCircle2 size={14}/> {publishing?"Automated Publishing Enabled":"Automated Publishing Paused"}</Badge>}</div>
-    <div className="ya-admin-tools-shell" aria-label="Administration tools">
-   <div className="ya-top-tools ya-workspace-tools">
-    <div className="ya-global-wrap"><label className="ya-global-search"><Search size={19}/><input value={globalSearch} placeholder="Search titles, users, chapters, or reports..." aria-label="Search platform" onFocus={()=>setShowSearch(true)} onKeyDown={onKeyGlobal} onChange={e=>{setGlobalSearch(e.target.value);setShowSearch(true);}}/></label>
-    {showSearch&&globalSearch.trim()&&<div className="ya-global-results">{matchingGlobal.length?matchingGlobal.map(item=><button key={item.page+item.label} type="button" onClick={()=>{setGlobalSearch("");focused(item.page,item.label);setShowSearch(false);}}><Search size={14}/>{item.label}<ArrowRight size={13}/></button>):<p>No results found.</p>}<button type="button" onClick={()=>setShowSearch(false)}>Close results</button></div>}</div>
-    <div className="ya-pop-anchor"><button type="button" className="ya-bell" aria-label="Notifications" aria-expanded={showBell} onClick={()=>setShowBell(!showBell)}><Bell size={20}/>{countSub+countAlerts>0&&<i/>}</button>{showBell&&<div className="ya-dropdown"><strong>Notifications</strong><button type="button" onClick={()=>{go("submissions");setShowBell(false)}}>{countSub} submissions awaiting review</button><button type="button" onClick={()=>{go("moderation");setShowBell(false)}}>{countAlerts} moderation alerts</button></div>}</div>
-    <div className="ya-pop-anchor"><button type="button" className="ya-profile" onClick={()=>setShowProfile(!showProfile)} aria-expanded={showProfile}><span className="ya-avatar"><UserRound size={21}/></span><span><strong>Administrator</strong><small>System Access</small></span><ChevronDown size={15}/></button>
-      {showProfile&&<div className="ya-dropdown"><strong>Switch workspace</strong><Link href="/preview/reader">Reader</Link><Link href="/preview/creator">Creator</Link><Link href="/">Return to Yomikura</Link></div>}
-    </div>
-   </div>
-    </div>
     {message&&<div className="ya-toast" role="status"><CheckCircle2 size={16}/>{message}<button type="button" aria-label="Dismiss" onClick={()=>setMessage("")}><X size={15}/></button></div>}
     {page==="homepage"&&<HomepageManager featured={featured} setFeatured={setFeatured} categories={categories} setCategories={setCategories} excluded={excluded} setExcluded={setExcluded} communityVisible={communityVisible} setCommunityVisible={setCommunityVisible} reviews={reviews} onRecord={act} onNavigate={p=>go(p==="reviews"?"reviews":"schedule")}/>}
 
