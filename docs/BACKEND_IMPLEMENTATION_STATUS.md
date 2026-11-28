@@ -1,5 +1,13 @@
 # Yomikura Backend Implementation Status
 
+## Supabase project-slot follow-up — November 28, 2026
+
+User confirmed that `gabayiskolar-dev` in `The Prompters` is an obsolete copy and requested deletion to free a project slot. Connected Supabase integration exposes project pause/restore but **not permanent project deletion**. Paused `gabayiskolar-dev` via supported `pause_project` operation; verified status `INACTIVE` for project `jchbbechdldfcyralrln`. **Not deleted.** No tables, users or files intentionally deleted; restoring the project remains possible.
+
+Supabase documentation confirms paused projects do not count toward the two-active-free-project quota. Nevertheless, creation of a separate `Yomikura` project in Singapore was still rejected after the old project had become inactive and after a retry. Provider error names organization member `Rikitu03` as exceeding the two-active-free-project limit across organizations they own/administer. The Supabase connection only lists `gabayiskolar-dev`; the other projects contributing to that person's quota are not accessible. **Do not pause/delete unknown third-party projects.**
+
+Next prerequisite: project-owner/account operator checks all active Free projects in other organizations where `Rikitu03` has Admin/Owner role and frees an available slot, or changes organization role/membership as appropriate. To permanently delete the old copy, an authorized operator can use Supabase Dashboard > Project Settings > General > Delete project, after confirming irreversible loss of DB, Auth, Storage and backups. Current connector cannot perform the deletion.
+
 ## Latest verified checkpoint — November 28, 2026
 
 **Current state:** PARTIALLY IMPLEMENTED; backend not deployed to production and not verified live.
