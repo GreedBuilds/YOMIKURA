@@ -19,7 +19,8 @@ const destinations = [
 export function CatalogHeader({search,onSearchChange}:{search:string;onSearchChange:(next:string)=>void}) {
   const pathname=usePathname();
   const [open,setOpen]=useState(false);
-  return <header className="ym-nav">
+  return <>
+  <header className="ym-nav">
     <Link href="/" data-sakuga-ink="compact" className="ym-brand" aria-label="YOMIKURA homepage">
       <span className="ym-brand-icon"><BrandMark size={56}/></span>
       <span className="ym-brand-copy"><b>YOMIKURA <i lang="ja">読み蔵</i></b><small>Manga & Light Novel Platform</small></span>
@@ -40,13 +41,15 @@ export function CatalogHeader({search,onSearchChange}:{search:string;onSearchCha
       <Link href="/login">Sign In</Link>
       <Link href="/register">Sign Up</Link>
     </div>
+
+  </header>
     <nav className="ym-public-mobile-tabs" aria-label="Guest mobile navigation">
       <Link href="/" aria-current={pathname==="/"?"page":undefined} className={pathname==="/"?"is-active":""}><House size={19}/><span>Home</span></Link>
       <Link href="/explore" aria-current={pathname==="/explore"?"page":undefined} className={pathname==="/explore"?"is-active":""}><Compass size={19}/><span>Discover</span></Link>
       <Link href="/genres" aria-current={pathname==="/genres"?"page":undefined} className={pathname==="/genres"?"is-active":""}><Layers size={19}/><span>Genres</span></Link>
       <Link href="/latest" aria-current={pathname==="/latest"?"page":undefined} className={pathname==="/latest"?"is-active":""}><Zap size={19}/><span>Latest</span></Link>
     </nav>
-  </header>;
+  </>;
 }
 
 export function CatalogFooter(){
