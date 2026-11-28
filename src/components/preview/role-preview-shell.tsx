@@ -1,11 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, BookOpenText, LayoutDashboard, PenLine } from "lucide-react";
+import { ArrowLeft, BookOpenText, LayoutDashboard, Menu, PenLine, X } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
 import { SakugaThemeToggle } from "@/components/sakuga-theme-toggle";
 
-export function RolePreviewHeader({ role }: { role: "reader" | "creator" | "admin" }) {
+export function RolePreviewHeader({ role, mobileMenuOpen = false, onMobileMenuToggle }: {
+  role: "reader" | "creator" | "admin";
+  mobileMenuOpen?: boolean;
+  onMobileMenuToggle?: () => void;
+}) {
   return (
     <header className="rp-topbar">
       <Link href="/" className="rp-logo" aria-label="Yomikura home">
@@ -21,6 +25,11 @@ export function RolePreviewHeader({ role }: { role: "reader" | "creator" | "admi
       )}
       <div className="rp-top-actions">
         <SakugaThemeToggle placement="catalog" />
+        {onMobileMenuToggle && <button type="button" className="rp-mobile-menu-toggle"
+          onClick={onMobileMenuToggle} aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={mobileMenuOpen} aria-controls={role + "-mobile-navigation"}>
+          {mobileMenuOpen ? <X size={23} aria-hidden="true"/> : <Menu size={23} aria-hidden="true"/>}
+        </button>}
       </div>
     </header>
   );
