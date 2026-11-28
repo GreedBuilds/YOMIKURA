@@ -1,0 +1,25 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { createClient } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
+export async function GET(request: NextRequest) {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL ||
+      !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)
+    return NextResponse.json({ error: "Catalog unavailable" }, { status: 503 });
+
+  const offset = Math.max(0, Math.min(10000, Number.parseInt(request.nextUrl.searchParams.get("offset") || "0", 10) || 0));
+  const limit = Math.max(1, Math.min(30, Number.parseInt(request.nextUrl.searchParams.get("limit") || "12", 10) || 12));
+  const format = request.nextUrl.searchParams.get("format");
+  const query = request.nextUrl.searchParams.get("q")?.trim() || "";
+  const supabase = await createClient();
+  let builder = supabase.from("series")
+    .select("id,slug,title,synopsis,format,genres,cover_url,published_at", { count: "exact" })
+    .eq("status","published")
+    .order("published_at", { ascending: false }).range(offset, offset + limit - 1);
+  if (format === "manga" || format === "light_novel") builder = builder.eq("format",format);
+  if (query) builder = builder.ilike("title","%" + query.replace(/[%_,]/g, " ") + "%");
+  const { data, count, error } = await builder;
+  if (error) return NextResponse.json({ error: "Catalog query failed" }, { status: 503 });
+  return NextResponse.json({ items: data ?? [], total: count ?? 0, offset, limit },
+    { headers: { "Cache-Control": "public, max-age=30, s-maxage=60" } });
+}
