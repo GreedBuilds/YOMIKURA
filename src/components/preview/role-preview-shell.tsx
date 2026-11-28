@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowLeft, BookOpenText, LayoutDashboard, Menu, PenLine, X } from "lucide-react";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 import { BrandMark } from "@/components/brand-mark";
 import { SakugaThemeToggle } from "@/components/sakuga-theme-toggle";
 
@@ -43,6 +44,7 @@ export function ReturnToYomikura() {
         <ArrowLeft size={18} aria-hidden="true"/>
         <span>Return to Yomikura</span>
       </Link>
+      <SignOutButton/>
     </div>
   );
 }
