@@ -286,6 +286,17 @@
  .ym-role-preview.rp-creator .rc-story-filters button.is-selected .rc-filter-count{
    color:#26172f!important;
  }
+ :root:not([data-theme="dark"]) .ym-role-preview.rp-creator .rc-story-filters button.is-selected{
+   background:#654174!important;
+   border-color:#654174!important;
+   color:#ffffff!important;
+ }
+ :root:not([data-theme="dark"]) .ym-role-preview.rp-creator .rc-story-filters button.is-selected svg{
+   color:#ffffff!important;
+ }
+ :root:not([data-theme="dark"]) .ym-role-preview.rp-creator .rc-story-filters button.is-selected .rc-filter-count{
+   color:#30203d!important;background:#f1e4f5!important;
+ }
  :root:not([data-theme="dark"]) .ym-role-preview.rp-creator .rc-status-published{
    color:#1f6542!important;
    border-color:rgba(31,101,66,.45);
