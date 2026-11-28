@@ -1,5 +1,15 @@
 # Yomikura Backend Implementation Status
 
+## Live Supabase integration checkpoint — November 28, 2026
+
+- **Connected project verified**: `Yomikura` (`ifdefxmtphmnwfzgawcg`), `ACTIVE_HEALTHY`, in separate organization `yomikura-production`. This is **not** `gabayiskolar-dev`.
+- **Migrations applied and verified** in order: `identity_foundation` (`20261128113742`), `content_workflows` (`20261128113807`), `atomic_workflow_transitions` (`20261128113825`). The first migration required a GitHub SQL fix: replace malformed `DO  block with a direct REVOKE against the verified Supabase RLS helper; first failed attempt created **no tables/migration history**.
+- **Tables**: 15 public tables created, all with RLS enabled. **Policies**: 40 in `public`. Supabase **security advisors**: 0 findings. Performance advisors: 15 unindexed FKs and 14 as-yet-unused indexes; address useful FK indexes before significant data volumes.
+- **Live security test**: inserted a temporary QA user with user_metadata claiming `admin`. Auth trigger created DB profile with `reader` and `active`; authenticated roles cannot UPDATE `profiles.role` or `profiles.status`. Test account and cascade profile were deleted. Rechecked empty auth.users, profiles, series.
+- **Vercel**: set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` as encrypted preview-only environment variables for project `yomikura` (not production); no secret role key configured. Feature branch preview deployment `dpl_C2o2BEoje7UrU1stNZCqGfgmqkNL` was READY after initial migration-fix commit.
+- **Remaining blockers**: live login/register/E2E flow testing, provider email Auth URL configuration, privileged server secret configuration, real data UI wiring, Admin/Author/Reader action coverage, storage, scheduling, monitoring, feature tests. DO NOT merge draft PR #2 or enable real public login in production until complete.
+
+
 ## New dedicated Yomikura Supabase project — November 28, 2026
 
 - User supplied a screenshot confirming **new** Supabase project `Yomikura`, reference `ifdefxmtphmnwfzgawcg`, in organization `yomikura-production`, status **Healthy**, region **ap-northeast-2 (Seoul, South Korea)** (not Singapore). Screenshot showed no migrations yet. This project is in a **different Supabase account** from the Supabase connector account used earlier.
