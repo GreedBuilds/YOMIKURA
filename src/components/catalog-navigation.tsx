@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, House, Compass, Layers, Zap, Menu, Search, LogIn } from "lucide-react";
+import { BookOpen, House, Compass, Layers, Zap, Menu, X, Search, LogIn } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
 import { SakugaThemeToggle } from "@/components/sakuga-theme-toggle";
 import { SakugaSearch } from "@/components/sakuga-experiences";
@@ -34,8 +34,18 @@ export function CatalogHeader({search,onSearchChange}:{search:string;onSearchCha
     <label className="ym-search"><Search size={18}/><SakugaSearch value={search} onChange={onSearchChange}/></label>
     <SakugaThemeToggle placement="catalog" />
     <Link className="ym-user ym-login-link" href="/login" aria-label="Log in to Yomikura"><LogIn size={17} aria-hidden="true"/><span>Log in</span></Link>
-    <button data-sakuga-ink="compact" className="ym-mobile-menu" type="button" onClick={()=>setOpen(!open)} aria-label="Toggle navigation"
-      aria-controls="ym-primary-navigation" aria-expanded={open}><Menu size={24}/></button>
+    <button data-sakuga-ink="compact" className="ym-mobile-menu" type="button" onClick={()=>setOpen(!open)} aria-label={open?"Close navigation":"Open navigation"}
+      aria-controls="ym-primary-navigation" aria-expanded={open}>{open?<X size={23}/>:<Menu size={23}/>}</button>
+    <div className="ym-mobile-guest-actions" aria-label="Guest account actions">
+      <Link href="/login">Sign In</Link>
+      <Link href="/register">Sign Up</Link>
+    </div>
+    <nav className="ym-public-mobile-tabs" aria-label="Guest mobile navigation">
+      <Link href="/" aria-current={pathname==="/"?"page":undefined} className={pathname==="/"?"is-active":""}><House size={19}/><span>Home</span></Link>
+      <Link href="/explore" aria-current={pathname==="/explore"?"page":undefined} className={pathname==="/explore"?"is-active":""}><Compass size={19}/><span>Discover</span></Link>
+      <Link href="/genres" aria-current={pathname==="/genres"?"page":undefined} className={pathname==="/genres"?"is-active":""}><Layers size={19}/><span>Genres</span></Link>
+      <Link href="/latest" aria-current={pathname==="/latest"?"page":undefined} className={pathname==="/latest"?"is-active":""}><Zap size={19}/><span>Latest</span></Link>
+    </nav>
   </header>;
 }
 

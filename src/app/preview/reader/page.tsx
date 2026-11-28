@@ -7,10 +7,12 @@ import {
   ChevronDown, Clock3, Compass, LibraryBig, Maximize2, Minimize2, Minus, PanelLeft, Play, Plus, Search, Sparkles, Type,
 } from "lucide-react";
 import { RolePreviewHeader, RolePreviewFooter, ReturnToYomikura } from "@/components/preview/role-preview-shell";
+import { RoleMobileBottomNav, useMobileWorkspaceMenu } from "@/components/preview/role-mobile-navigation";
 import { BrandMark } from "@/components/brand-mark";
 import { ReaderSakugaVFX } from "@/components/preview/reader-sakuga-vfx";
 import { books, type Book } from "@/lib/catalog-preview";
 import "../role-preview.css";
+import "../mobile-role.css";
 
 type Area = "home" | "library" | "reading" | "history";
 type Format = "manga" | "novel";
@@ -204,16 +206,19 @@ export default function ReaderPreview() {
   const goRead = (next: Format = "manga") => { setFormat(next); setPage(1); showArea("reading"); };
   const toggleSaved = (title: string) => {setSaved(previous => previous.includes(title) ? previous.filter(item => item !== title) : [...previous,title]);setLibraryPage(1);};
 
+  const { mobileMenuOpen, setMobileMenuOpen, closeMobileMenu } = useMobileWorkspaceMenu();
   return <div className="ym-home ym-role-preview rp-reader">
-    <RolePreviewHeader role="reader"/>
+    <RolePreviewHeader role="reader" mobileMenuOpen={mobileMenuOpen} onMobileMenuToggle={() => setMobileMenuOpen(open => !open)}/>
     <ReaderSakugaVFX/>
     <div className="rp-workspace">
-      <aside className="rp-sidebar" aria-label="Reader navigation">
+      <button className={"ym-workspace-scrim"+(mobileMenuOpen?" is-open":"")} type="button"
+        onClick={closeMobileMenu} aria-label="Close Reader navigation" tabIndex={mobileMenuOpen?0:-1}/>
+      <aside id="reader-mobile-navigation" className={"rp-sidebar"+(mobileMenuOpen?" is-mobile-open":"")} aria-label="Reader navigation">
         <div className="rp-sidebar-label">READER SPACE <span lang="ja">読書室</span></div>
         <div className="rp-profile"><div className="rp-avatar"><BookOpenText size={22}/></div><div><strong>Guest Reader</strong><small>Your reading space</small></div><span className="rp-profile-dot"/></div>
         <div className="rp-sidebar-section">YOUR SPACE</div>
         <nav className="rp-side-links">
-          {nav.map(({id,label,Icon}) => <button type="button" key={id} className={area === id ? "is-active" : ""} aria-current={area === id ? "page" : undefined} onClick={() => showArea(id)}><Icon size={18}/><span>{label}</span>{area === id && <span className="rp-active-pip"/>}</button>)}
+          {nav.map(({id,label,Icon}) => <button type="button" key={id} className={area === id ? "is-active" : ""} aria-current={area === id ? "page" : undefined} onClick={() => {showArea(id);closeMobileMenu();}}><Icon size={18}/><span>{label}</span>{area === id && <span className="rp-active-pip"/>}</button>)}
           <ReturnToYomikura/>
         </nav>
         <div className="rp-sidebar-bottom">
@@ -399,6 +404,7 @@ export default function ReaderPreview() {
         <div className="rp-reader-endnote"><BookOpenText size={14} aria-hidden="true"/><span>The stories you return to, all in one place.</span></div>
       </main>
     </div>
+    <RoleMobileBottomNav role="reader" active={area} onSelect={id => {showArea(id as Area);closeMobileMenu();}} onMore={() => setMobileMenuOpen(true)}/>
     <RolePreviewFooter role="reader"/>
   </div>;
 }

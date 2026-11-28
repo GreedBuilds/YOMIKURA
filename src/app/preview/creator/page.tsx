@@ -9,9 +9,11 @@ import {
   TrendingUp, UsersRound
 } from "lucide-react";
 import { RolePreviewHeader, RolePreviewFooter, ReturnToYomikura } from "@/components/preview/role-preview-shell";
+import { RoleMobileBottomNav, useMobileWorkspaceMenu } from "@/components/preview/role-mobile-navigation";
 import { ReaderSakugaVFX } from "@/components/preview/reader-sakuga-vfx";
 import "../role-preview.css";
 import "./creator.css";
+import "../mobile-role.css";
 import ChapterStudio from "./chapter-studio";
 import ReaderFeedback, { feedbackCommentCount } from "./reader-feedback";
 import StoryInsights from "./story-insights";
@@ -176,11 +178,14 @@ export default function CreatorPreview(){
     setStories(previous=>[draft,...previous]);setActiveId(id);
     go("editor");
   };
+  const { mobileMenuOpen, setMobileMenuOpen, closeMobileMenu } = useMobileWorkspaceMenu();
   return <div className="ym-home ym-role-preview rp-creator">
-    <RolePreviewHeader role="creator"/>
+    <RolePreviewHeader role="creator" mobileMenuOpen={mobileMenuOpen} onMobileMenuToggle={() => setMobileMenuOpen(open => !open)}/>
     <ReaderSakugaVFX role="creator"/>
     <div className="rp-workspace">
-      <aside className="rp-sidebar" aria-label="Creator studio navigation">
+      <button className={"ym-workspace-scrim"+(mobileMenuOpen?" is-open":"")} type="button"
+        onClick={closeMobileMenu} aria-label="Close Creator navigation" tabIndex={mobileMenuOpen?0:-1}/>
+      <aside id="creator-mobile-navigation" className={"rp-sidebar"+(mobileMenuOpen?" is-mobile-open":"")} aria-label="Creator studio navigation">
         <div className="rp-sidebar-label">CREATOR STUDIO <span lang="ja">創作室</span></div>
         <div className="rp-profile">
           <div className="rp-avatar rc-avatar"><Feather size={22}/></div>
@@ -190,7 +195,7 @@ export default function CreatorPreview(){
         <div className="rp-sidebar-section">YOUR WORKSPACE</div>
         <nav className="rp-side-links">
           {navigation.map(({id,label,Icon})=><button key={id} type="button" className={area===id?"is-active":""}
-            aria-current={area===id?"page":undefined} onClick={()=>go(id)}>
+            aria-current={area===id?"page":undefined} onClick={()=>{go(id);closeMobileMenu();}}>
             <Icon size={18}/><span>{label}</span>{area===id&&<span className="rp-active-pip"/>}
           </button>)}
           <ReturnToYomikura/>
@@ -390,6 +395,7 @@ export default function CreatorPreview(){
         <div className="rp-sample-disclaimer"><Sparkles size={14}/> A creative space for the stories only you can tell.</div>
       </main>
     </div>
+    <RoleMobileBottomNav role="creator" active={area} onSelect={id => {go(id as Area);closeMobileMenu();}} onMore={() => setMobileMenuOpen(true)}/>
     <RolePreviewFooter role="creator"/>
   </div>;
 }
