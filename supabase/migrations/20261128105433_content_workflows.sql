@@ -155,6 +155,15 @@ create table public.moderation_actions (
   created_at timestamptz not null default now()
 );
 
+create function private.is_active_user()
+returns boolean language sql stable security definer set search_path = ''
+as $$
+  select exists(select 1 from public.profiles
+    where id=(select auth.uid()) and status='active');
+$$;
+revoke all on function private.is_active_user() from public,anon;
+grant execute on function private.is_active_user() to authenticated;
+
 -- All public data objects are RLS-protected, even for anonymous visitors.
 alter table public.series enable row level security;
 alter table public.chapters enable row level security;
@@ -229,30 +238,30 @@ with check(
   exists(select 1 from public.profiles where id=(select auth.uid()) and role='author' and status='active')
 );
 create policy author_edit_own_draft_series on public.series for update to authenticated
-using(author_id=(select auth.uid()) and status='draft')
-with check(author_id=(select auth.uid()) and status='draft');
+using(author_id=(select auth.uid()) and status='draft' and (select private.is_active_user()))
+with check(author_id=(select auth.uid()) and status='draft' and (select private.is_active_user()));
 
 grant insert (series_id,chapter_number,title,body) on public.chapters to authenticated;
 grant update (title,body,updated_at) on public.chapters to authenticated;
 create policy author_create_draft_chapter on public.chapters for insert to authenticated
-with check(status='draft' and exists(select 1 from public.series s
+with check(status='draft' and (select private.is_active_user()) and exists(select 1 from public.series s
   join public.profiles p on p.id=s.author_id
   where s.id=series_id and s.author_id=(select auth.uid())
   and p.role='author' and p.status='active'));
 create policy author_edit_draft_chapter on public.chapters for update to authenticated
-using(status='draft' and exists(select 1 from public.series
+using(status='draft' and (select private.is_active_user()) and exists(select 1 from public.series
  where id=series_id and author_id=(select auth.uid())))
-with check(status='draft' and exists(select 1 from public.series
+with check(status='draft' and (select private.is_active_user()) and exists(select 1 from public.series
  where id=series_id and author_id=(select auth.uid())));
 
 -- Page paths refer to private storage objects; storage policies are a separate migration.
 grant insert (chapter_id,page_number,storage_path,width,height) on public.chapter_pages to authenticated;
 grant delete on public.chapter_pages to authenticated;
 create policy author_add_draft_pages on public.chapter_pages for insert to authenticated
-with check(exists(select 1 from public.chapters c join public.series s on s.id=c.series_id
+with check((select private.is_active_user()) and exists(select 1 from public.chapters c join public.series s on s.id=c.series_id
 where c.id=chapter_id and c.status='draft' and s.author_id=(select auth.uid())));
 create policy author_remove_draft_pages on public.chapter_pages for delete to authenticated
-using(exists(select 1 from public.chapters c join public.series s on s.id=c.series_id
+using((select private.is_active_user()) and exists(select 1 from public.chapters c join public.series s on s.id=c.series_id
 where c.id=chapter_id and c.status='draft' and s.author_id=(select auth.uid())));
 
 -- Reader shelf and progress are strictly owner-scoped.
@@ -260,21 +269,21 @@ grant select,insert,delete on public.user_library to authenticated;
 create policy library_owner_select on public.user_library for select to authenticated
 using(user_id=(select auth.uid()));
 create policy library_owner_insert on public.user_library for insert to authenticated
-with check(user_id=(select auth.uid()) and exists(
+with check(user_id=(select auth.uid()) and (select private.is_active_user()) and exists(
 select 1 from public.series where id=series_id and status='published'));
 create policy library_owner_delete on public.user_library for delete to authenticated
-using(user_id=(select auth.uid()));
+using(user_id=(select auth.uid()) and (select private.is_active_user()));
 
 grant select,insert on public.reading_progress to authenticated;
 grant update (page_number,progress_percent,updated_at) on public.reading_progress to authenticated;
 create policy progress_owner_select on public.reading_progress for select to authenticated
 using(user_id=(select auth.uid()));
 create policy progress_owner_insert on public.reading_progress for insert to authenticated
-with check(user_id=(select auth.uid()) and exists(
+with check(user_id=(select auth.uid()) and (select private.is_active_user()) and exists(
 select 1 from public.chapters where id=chapter_id and status='published'));
 create policy progress_owner_update on public.reading_progress for update to authenticated
-using(user_id=(select auth.uid()))
-with check(user_id=(select auth.uid()));
+using(user_id=(select auth.uid()) and (select private.is_active_user()))
+with check(user_id=(select auth.uid()) and (select private.is_active_user()));
 
 -- Public ratings and comments: only published entries; user owns writes.
 grant insert (user_id,series_id,stars,body) on public.ratings to authenticated;
@@ -285,13 +294,13 @@ using(visibility='published');
 create policy ratings_authenticated_read on public.ratings for select to authenticated
 using(visibility='published' or user_id=(select auth.uid()) or (select private.is_admin()));
 create policy ratings_create on public.ratings for insert to authenticated
-with check(user_id=(select auth.uid()) and visibility='published' and exists(
+with check(user_id=(select auth.uid()) and (select private.is_active_user()) and visibility='published' and exists(
 select 1 from public.series where id=series_id and status='published'));
 create policy ratings_edit_own_visible on public.ratings for update to authenticated
-using(user_id=(select auth.uid()) and visibility='published')
-with check(user_id=(select auth.uid()) and visibility='published');
+using(user_id=(select auth.uid()) and (select private.is_active_user()) and visibility='published')
+with check(user_id=(select auth.uid()) and (select private.is_active_user()) and visibility='published');
 create policy ratings_delete_own on public.ratings for delete to authenticated
-using(user_id=(select auth.uid()));
+using(user_id=(select auth.uid()) and (select private.is_active_user()));
 
 grant insert (user_id,chapter_id,parent_id,body) on public.comments to authenticated;
 grant update (body,updated_at) on public.comments to authenticated;
@@ -301,13 +310,13 @@ using(visibility='published');
 create policy comments_authenticated_read on public.comments for select to authenticated
 using(visibility='published' or user_id=(select auth.uid()) or (select private.is_admin()));
 create policy comments_create on public.comments for insert to authenticated
-with check(user_id=(select auth.uid()) and visibility='published' and exists(
+with check(user_id=(select auth.uid()) and (select private.is_active_user()) and visibility='published' and exists(
 select 1 from public.chapters where id=chapter_id and status='published'));
 create policy comments_edit_own on public.comments for update to authenticated
-using(user_id=(select auth.uid()) and visibility='published')
-with check(user_id=(select auth.uid()) and visibility='published');
+using(user_id=(select auth.uid()) and (select private.is_active_user()) and visibility='published')
+with check(user_id=(select auth.uid()) and (select private.is_active_user()) and visibility='published');
 create policy comments_delete_own on public.comments for delete to authenticated
-using(user_id=(select auth.uid()));
+using(user_id=(select auth.uid()) and (select private.is_active_user()));
 
 -- Reporting to the Admin moderation queue.
 grant select on public.reports to authenticated;
@@ -315,7 +324,7 @@ grant insert (reporter_id,comment_id,rating_id,series_id,reason) on public.repor
 create policy reports_own_or_admin_read on public.reports for select to authenticated
 using(reporter_id=(select auth.uid()) or (select private.is_admin()));
 create policy reports_submit on public.reports for insert to authenticated
-with check(reporter_id=(select auth.uid()) and status='pending' and reviewed_at is null and reviewer_id is null);
+with check(reporter_id=(select auth.uid()) and (select private.is_active_user()) and status='pending' and reviewed_at is null and reviewer_id is null);
 
 create policy schedules_author_or_admin_read on public.scheduled_publications
 for select to authenticated using(
@@ -333,8 +342,8 @@ grant update (read_at) on public.notifications to authenticated;
 create policy notifications_only_owner_read on public.notifications
 for select to authenticated using(recipient_id=(select auth.uid()));
 create policy notifications_only_owner_mark_read on public.notifications
-for update to authenticated using(recipient_id=(select auth.uid()))
-with check(recipient_id=(select auth.uid()));
+for update to authenticated using(recipient_id=(select auth.uid()) and (select private.is_active_user()))
+with check(recipient_id=(select auth.uid()) and (select private.is_active_user()));
 
 -- Admin review/actions are server-side only; RLS keeps audit trails private.
 grant select on public.moderation_actions to authenticated;
