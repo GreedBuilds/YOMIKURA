@@ -16,7 +16,7 @@ import "./qa-sakuga-hero-nav.css";
 import "./qa-interaction-coverage.css";
 import "./catalog-pages.css";
 import "./light-novel-mockup.css";
-import "./mobile-public.css";
+
 
 function SampleCover({ book, small=false }: {book: Book; small?: boolean}) {
   return <span className={`ym-cover ym-cover--${book.art}${small ? " ym-cover--mini" : ""}`} role="img" aria-label={`Illustrated concept art for ${book.title}`}><span className="ym-cover-glimmer" /></span>;
