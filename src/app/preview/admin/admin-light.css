@@ -492,3 +492,8 @@
   background:#f6e6c7;
   border-color:#c7a269;
 }
+
+/* Shared role switch: improve the Admin light-mode active link contrast. */
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .rp-role-switch .is-current{
+  color:#553265;
+}
