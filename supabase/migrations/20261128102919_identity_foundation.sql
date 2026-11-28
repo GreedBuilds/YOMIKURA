@@ -2,15 +2,8 @@
 -- Admin users MUST be created by authorized database provisioning, never public signup.
 begin;
 
--- Supabase-created RLS auto-enable helper is SECURITY DEFINER. Prevent
--- anonymous/authenticated users from invoking it through PostgREST RPC.
-do $
-begin
-  if to_regprocedure('public.rls_auto_enable()') is not null then
-    execute 'revoke execute on function public.rls_auto_enable() from public, anon, authenticated';
-  end if;
-end;
-$;
+-- Restrict the existing privileged RPC helper verified in this dedicated project.
+revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
 
 create schema if not exists private;
 revoke all on schema private from public, anon;
