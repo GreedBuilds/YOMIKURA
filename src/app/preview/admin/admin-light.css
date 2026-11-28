@@ -1,0 +1,355 @@
+/*
+ * Yomikura Admin — Washi Light palette
+ *
+ * Dark mode is untouched. This stylesheet is scoped to the Admin workspace
+ * and consumes the same shared theme tokens as Reader and Creator.
+ * It deliberately changes color/contrast only, not page layout or behavior.
+ */
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app{
+  color-scheme:light;
+  --ym-bg:var(--ym-theme-bg);
+  --ym-paper:var(--ym-theme-paper);
+  --ym-panel:var(--ym-theme-panel);
+  --ym-ink:var(--ym-theme-ink);
+  --ym-soft:var(--ym-theme-soft);
+  --ym-line:var(--ym-theme-line);
+  --ym-line-strong:var(--ym-theme-line-strong);
+  --ym-pink:var(--ym-theme-pink);
+  --ym-violet:var(--ym-theme-violet);
+  --ym-wash:var(--ym-theme-wash);
+  --ym-shadow:var(--ym-theme-shadow);
+  --ya-pale:var(--ym-theme-ink);
+  --ya-text:#413349;
+  --ya-muted:var(--ym-theme-soft);
+  --ya-brand:var(--ym-theme-violet);
+  --ya-line:rgba(112,75,132,.26);
+  --ya-green:#287647;
+  --ya-amber:#97651f;
+  color:var(--ym-theme-ink)!important;
+  background:var(--ym-theme-bg)!important;
+}
+
+/* The global role header must retain the exact Reader/Creator light palette. */
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .rp-topbar{
+  color:var(--ym-theme-ink);
+  background:var(--ym-theme-nav);
+  border-bottom-color:var(--ym-theme-line-strong);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .rp-logo-copy strong{
+  color:var(--ym-theme-ink);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .rp-logo-copy small{
+  color:var(--ym-theme-soft);
+}
+
+/* Sidebar navigation and account identity. Keep the artwork card deliberately dark. */
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-sidebar{
+  color:var(--ym-ink);
+  background:linear-gradient(160deg,rgba(174,146,181,.09),transparent 45%),var(--ym-paper);
+  border-color:var(--ym-line);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(.ya-sidebar-eyebrow,.ya-nav-label){
+  color:var(--ym-violet);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-sidebar-profile{
+  border-color:var(--ym-line);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-sidebar-profile-icon{
+  color:var(--ym-violet);background:var(--ym-wash);border-color:var(--ym-line-strong);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-sidebar-profile-details strong{
+  color:var(--ym-ink);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-sidebar-profile-details small{
+  color:var(--ym-soft);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-nav-group{
+  border-color:var(--ym-line);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-nav-item{
+  color:var(--ym-soft);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-nav-item:hover:not(.selected){
+  color:var(--ym-violet);background:var(--ym-wash);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-nav-item.selected{
+  color:#513363;
+  background:rgba(127,82,153,.16);
+  border-color:var(--ym-line-strong);
+  box-shadow:inset 0 0 0 1px rgba(127,82,153,.07);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-nav-item.selected>svg{
+  color:var(--ym-violet);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-nav-item b{
+  color:#63386b;background:#dfc8e4;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-sidebar-return{
+  color:var(--ym-soft);border-color:var(--ym-line);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-sidebar-return:hover{
+  color:var(--ym-violet);background:var(--ym-wash);
+}
+
+/* Canvas, decorative header, page titles. */
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-main{
+  color:var(--ym-ink);
+  background:radial-gradient(circle at 85% 4%,rgba(127,82,153,.07),transparent 36%),var(--ym-bg);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-page-heading::before{
+  background:
+    linear-gradient(90deg,var(--ym-bg) 0%,rgba(227,220,232,.93) 26%,rgba(227,220,232,.18) 73%,rgba(227,220,232,.37) 100%),
+    url("/art/admin-sakura-banner.svg") right center/cover no-repeat;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-page-heading h1{
+  color:var(--ym-ink);text-shadow:none;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-page-heading p{
+  color:var(--ym-soft);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-toast{
+  color:var(--ym-ink);background:var(--ym-paper);border-color:var(--ym-line-strong);
+}
+
+/* Shared cards, series/chapters, publishing, submissions, reviews, and dashboard. */
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-card,.yd-panel,.as-table-panel,.as-inspector,.ac-panel,.sc-panel,.ss-panel,.ar-card
+){
+  color:var(--ym-ink);
+  background:linear-gradient(145deg,#f3ecf4,var(--ym-paper) 80%);
+  border-color:var(--ym-line-strong);
+  box-shadow:0 5px 18px rgba(76,50,94,.08);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-metric,.yd-stat,.ac-metric,.sc-stat,.ss-metric,
+  .ya-audit-metrics>div,.ya-mod-screen .ya-mod-stats>div,
+  .ya-analytics-screen .ya-analytics-retention-stats>div,.ya-users-screen .ya-account-grid>div,
+  .ya-settings-screen .ya-access-grid>div
+){
+  color:var(--ym-ink);
+  border-color:var(--ym-line-strong);
+  background:linear-gradient(140deg,var(--ym-panel),var(--ym-paper));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .yd-stats{
+  background:var(--ym-paper);border-color:var(--ym-line-strong);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .yd-stat:first-child{
+  background:linear-gradient(125deg,#e1cbe7,#dcc4e1);
+  border-color:#ad88b7;box-shadow:none;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-metric-symbol,.yd-stat-symbol,.ac-metric-icon,.sc-stat-icon,.ss-metric-icon,
+  .ya-setting-icon,.ya-mod-screen .ya-rule-icon,.ya-users-screen .ya-member-avatar,
+  .ya-users-screen .ya-big-avatar,.ya-audit-row .ya-setting-icon
+){
+  color:var(--ym-violet);
+  background:#e5d6e9;
+  border-color:var(--ym-line-strong);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-card-head,.yd-panel-header,.ar-card-header,.as-inspector-head,.ac-panel-head,
+  .sc-card-heading,.ss-panel-header
+){
+  border-color:var(--ym-line);
+}
+
+/* Text on the many previously dark-only cards is explicitly remapped. */
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-card-head h2,.ya-metric strong,.ya-inspector-main h3,.ya-detail-cover h3,
+  .ya-table td>strong,.ya-cover-title strong,.ya-properties strong,
+  .yd-panel-heading h2,.yd-stat-data strong,.yd-engagement-summary strong,
+  .yd-queue-entry strong,.yd-release-body strong,.yd-popular strong,.yd-event strong,
+  .ac-panel-head h2,.ac-metric-copy strong,.ac-book strong,.ac-chapter-title strong,
+  .ac-selected-identity h3,.ac-properties strong,
+  .sc-card-heading h2,.sc-stat strong,.sc-month-switch strong,
+  .ss-panel-header h2,.ss-metric strong,.ss-submission-name>strong,.ss-detail-copy h3,
+  .as-series-name strong,.as-number,.as-inspector-head h2,.as-inspector-copy h3,
+  .as-facts strong,.ar-card-header h2,.ar-overall-value strong,
+  .ar-distribution h3,.ar-trend-stat h3,.ar-review-identity strong,
+  .ya-settings-screen .ya-setting-row strong,.ya-mod-screen .ya-mod-main strong,
+  .ya-mod-screen .ya-mod-stats strong,.ya-users-screen .ya-metric strong,
+  .ya-analytics-screen .ya-metric strong,.ya-audit-metrics strong,
+  .ya-audit-row .ya-audit-text strong
+){
+  color:var(--ym-ink);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-card-head h2>svg,.yd-panel-heading>svg,.ac-panel-head h2 svg,
+  .sc-card-heading h2>svg,.ss-panel-header h2 svg,.ar-card-header h2>svg,
+  .ya-stat-line>svg
+){color:var(--ym-violet)}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-metric small,.ya-metric em,.ya-table th,.ya-table td,
+  .ya-cover-title small,.ya-description,.ya-small-muted,.ya-properties span,
+  .ya-inspector-meta span,.ya-inspector-meta strong,.ya-chart-labels,
+  .yd-stat-data small,.yd-stat-data em,.yd-panel-heading p,.yd-plot-axis,
+  .yd-plot-days,.yd-engagement-summary>div span,.yd-queue-entry small,
+  .yd-release-body small,.yd-popular small,.yd-event small,.yd-event time,
+  .yd-engagement-footer>span,.yd-timezone,.yd-release-time,
+  .ac-metric-copy small,.ac-metric-copy>span,.ac-book small,.ac-time,.ac-updated,
+  .ac-properties>div>span,.ac-selected-identity p,
+  .sc-stat small,.sc-stat em,.sc-calendar-key>span,.sc-weekdays span,.sc-selected-info span,
+  .sc-publication-text small,.sc-publication-text>span,.sc-timezone,
+  .ss-metric small,.ss-metric em,.ss-submission-name>span,.ss-submission-name>small,
+  .ss-detail-copy p,.ss-detail-copy>span,.ss-list-footer,
+  .as-series-name small,.as-author,.as-inspector-head>span,.as-japanese,.as-summary,
+  .ar-card-count,.ar-chart-labels,.ar-overall>span:last-child,
+  .ar-rating-line strong,.ar-review-identity>span,.ar-review p,
+  .ya-settings-screen .ya-setting-row small,.ya-mod-screen .ya-mod-main small,
+  .ya-mod-screen .ya-mod-main p,.ya-mod-screen .ya-mod-time,
+  .ya-audit-row .ya-audit-text small,.ya-audit-row time
+){
+  color:var(--ym-soft);
+}
+
+/* Tables, filters, fields, buttons and segmented controls. */
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-finder,.as-search,.ac-search,.ar-search,.sc-field :is(input,select),
+  .ss-review-notes textarea,.ac-editor input,.as-editor :is(input,textarea),
+  .ya-field :is(input,select,textarea),.ya-app select,.ya-app textarea,
+  .ya-tabs-mini,.ya-segment,.yd-period,.yd-queue-tabs button,
+  .sc-view-picker,.sc-today-btn,.sc-month-switch button,
+  .sc-day,.ar-status-tabs button,.ar-period,.as-tabs button,.ac-filter,
+  .ss-filters select,.ss-detail-tabs,.ss-detail-tabs button,
+  .ar-order select,.ac-table-footer select,.as-sort-label select
+){
+  color:var(--ym-ink);
+  background:var(--ym-paper);
+  border-color:var(--ym-line-strong);
+  color-scheme:light;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  input,textarea,select
+){color-scheme:light}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-finder input,.as-search input,.ac-search input,.ar-search input,
+  .sc-field input,.ac-editor input,.as-editor input,.ss-review-notes textarea,
+  .ya-field input,.ya-field textarea
+){color:var(--ym-ink);background:transparent}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-finder input::placeholder,.as-search input::placeholder,.ac-search input::placeholder,
+  .ar-search input::placeholder,.ss-review-notes textarea::placeholder,
+  .ya-field input::placeholder
+){color:#76667c;opacity:1}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-button,.ya-icon,.yd-header-action,.as-inspect-btn,.as-action,
+  .ac-inspect,.ac-details-actions button,.sc-release-control,
+  .sc-form-actions button,.ss-row-actions button,.ss-detail-actions button,
+  .ar-more,.ar-flag-actions button,.ar-list-footer nav button,
+  .ya-pagination button,.as-pagination button,.ac-pages button,
+  .sc-view-picker button,.ss-pagination button,.ya-mod-screen .ya-mod-actions button,
+  .ya-mod-screen .ya-mod-page button,.ya-settings-screen .ya-density-options button
+){
+  color:var(--ym-violet);
+  background:var(--ym-panel);
+  border-color:var(--ym-line-strong);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-button.primary,.as-action.primary,.ac-details-actions button.ac-primary,
+  .sc-form-actions button.sc-submit,.ss-detail-actions button.approve,
+  .yd-period button.active,.yd-queue-tabs button.active,
+  .as-tabs button.active,.ar-status-tabs button.active,.sc-view-picker button.active,
+  .ss-detail-tabs button.active,.ya-segment button.active,.ya-tabs-mini button.active
+){
+  color:#33213c;background:#d6a9d9;border-color:#b885bf;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-button.danger,.ss-detail-actions button.reject
+){color:#8d3b54;background:#f1dce5;border-color:#cb96a9}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-badge{
+  color:var(--ym-violet);background:var(--ym-wash);border-color:var(--ym-line-strong);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-badge-green{
+  color:#2d7449;background:#deebdd;border-color:#8bb99a;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-badge-yellow{
+  color:#8f611d;background:#f6e6c7;border-color:#d3b57d;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-badge-red{
+  color:#923f58;background:#f1dce6;border-color:#d1a0af;
+}
+
+/* Row states and table surfaces. */
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-table th,.as-table th,.ac-table th,.ya-mod-screen .ya-mod-table-header,
+  .ya-audit-table-head
+){
+  color:var(--ym-violet);
+  background:rgba(127,82,153,.08);
+  border-color:var(--ym-line);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-table td,.as-table td,.ac-table td,.ya-mod-screen .ya-mod-row,
+  .ya-audit-row,.ss-submission,.ar-review,.sc-publication
+){
+  color:var(--ym-ink);
+  border-color:var(--ym-line);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-table tr.focused,.as-table tbody tr.as-selected,.ac-table tbody tr.ac-row-selected,
+  .ss-submission.active,.sc-day.selected
+){
+  color:var(--ym-ink);
+  background:rgba(127,82,153,.12);
+  outline-color:var(--ym-line-strong);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .yd-queue-tabs button,.ya-tabs-mini button,.ya-segment button,
+  .sc-view-picker button,.ss-detail-tabs button,.as-tabs button,
+  .ar-status-tabs button
+){color:var(--ym-violet)}
+
+/* Publishing calendar, preview, user controls and audit detail surfaces. */
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .sc-day.out-month,.sc-calendar-landscape,.ss-chapter-preview,.ss-preview-controls,
+  .ss-checklist>div,.ar-rating-track,.ar-attention,.ar-flag-stats>div,
+  .ya-donut span,.ya-audit-detail,.ya-analytics-screen .ya-analytics-publishing,
+  .ya-users-screen .ya-quick-actions button,.ya-settings-screen .ya-density-options button,
+  .ya-settings-screen .ya-access-roles>div,.ya-settings-screen .ya-access-grid>div
+){
+  color:var(--ym-ink);background:var(--ym-panel);border-color:var(--ym-line);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-mod-screen .ya-mod-page,.ya-audit-footer,.as-table-footer,
+  .ac-table-footer,.ss-list-footer,.ar-list-footer,.sc-calendar-bottom
+){color:var(--ym-soft);border-color:var(--ym-line)}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-mod-screen .ya-mod-category{
+  color:var(--ym-violet);background:var(--ym-panel);border-color:var(--ym-line);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-mod-screen .ya-mod-confidence strong{
+  color:#864f32;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-mod-screen .ya-mod-confidence small{
+  color:#91652d;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-mod-screen .ya-mod-confidence.high strong{
+  color:#983f53;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-settings-screen .ya-switch:not(.on){
+  background:#d5cbd9;border-color:var(--ym-line-strong);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(.as-root,.ac-root,.sc-root,.ss-root,.ar-root){
+  color:var(--ym-ink);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .as-root{
+  --as-line:var(--ym-line-strong);--as-faint:var(--ym-line);
+  --as-muted:var(--ym-soft);--as-text:var(--ym-ink);--as-accent:var(--ym-violet);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ac-root{
+  --ac-line:var(--ym-line);--ac-pale:var(--ym-ink);
+  --ac-muted:var(--ym-soft);--ac-border:var(--ym-line-strong);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ar-root{
+  --ar-border:var(--ym-line-strong);--ar-soft:var(--ym-soft);
+  --ar-ink:var(--ym-ink);--ar-accent:var(--ym-violet);
+}
+
+/* Active/notification/approval colors stay recognizable in both themes. */
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .yd-indicator,.ya-sidebar-active-dot
+){background:var(--ym-violet)}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .yd-queue-tabs button.active,.as-tabs button.active,.ar-status-tabs button.active,
+  .sc-view-picker button.active,.ss-detail-tabs button.active
+){color:#35213d}
