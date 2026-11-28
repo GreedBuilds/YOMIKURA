@@ -207,7 +207,7 @@
 :root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
   .ya-finder,.as-search,.ac-search,.ar-search,.sc-field :is(input,select),
   .ss-review-notes textarea,.ac-editor input,.as-editor :is(input,textarea),
-  .ya-field :is(input,select,textarea),.ya-app select,.ya-app textarea,
+  .ya-field :is(input,select,textarea),select,textarea,
   .ya-tabs-mini,.ya-segment,.yd-period,.yd-queue-tabs button,
   .sc-view-picker,.sc-today-btn,.sc-month-switch button,
   .sc-day,.ar-status-tabs button,.ar-period,.as-tabs button,.ac-filter,
@@ -353,3 +353,123 @@
   .yd-queue-tabs button.active,.as-tabs button.active,.ar-status-tabs button.active,
   .sc-view-picker button.active,.ss-detail-tabs button.active
 ){color:#35213d}
+
+
+/* Component details: prevent dark-only text and controls leaking into Washi Light. */
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  select,textarea,input[type="date"],input[type="time"],
+  .ac-filter select,.ss-filters select,.as-sort-label select
+){
+  color:var(--ym-ink);
+  background-color:#f6f0f7;
+  border-color:var(--ym-line-strong);
+  color-scheme:light;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .yd-queue-entry,.yd-release,.yd-popular,.yd-event,.yd-system,
+  .yd-system-line>div,.yd-review-notice,
+  .ya-sub-row,.ya-stat-line,.ya-activity strong,.ya-member-name strong,
+  .ya-quick-actions button,.ya-density-options strong,
+  .ya-analytics-screen .ya-chart-heading strong,
+  .ya-analytics-screen .ya-analytics-retention-stats strong,
+  .ya-analytics-screen .ya-analytics-publishing .ya-stat-line strong,
+  .ya-settings-screen .ya-access-grid strong,
+  .ya-settings-screen .ya-access-grid span,
+  .ya-audit-detail>span,.ya-audit-detail strong,
+  .as-inspector-head>span strong,.as-index,
+  .as-format,.as-inspector-badges>span:not(.as-format),.as-tags span,
+  .as-inspector-copy h3,.as-editor label,
+  .ac-book,.ac-format,.ac-time,.ac-selected-identity h3,
+  .sc-month-intro>span strong,.sc-selected-info strong,.sc-publication-info,
+  .ss-submission-main,.ss-checklist h3,.ss-review-notes h3,
+  .ss-checklist>div strong,
+  .ar-rating-line>span,.ar-rating-line strong,
+  .ar-trend-stat>div>span,.ar-trend-stat>div>strong,
+  .ar-review-work,.ar-flag-name strong,.ar-flag-text,
+  .ar-flag-stats strong,.ar-flag-stats span
+){color:var(--ym-ink)}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-member-name small,.ya-activity small,.ya-activity time,
+  .ya-density-options small,.ya-analytics-screen .ya-chart-heading small,
+  .ya-analytics-screen .ya-chart-legend,.ya-analytics-screen .ya-analytics-publishing .ya-stat-line span,
+  .ya-mod-screen .ya-mod-stats small,.ya-audit-detail strong,
+  .as-inspector-head>span,.as-facts>div>span:first-child,
+  .ar-flag-name span,.ar-flag-status span,
+  .ar-rating-line strong small,.ss-modal p
+){color:var(--ym-soft)}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .as-format,.as-inspector-badges>span:not(.as-format),.as-tags span,
+  .ac-format,.ss-status,.ya-tags span,
+  .ar-flag-status,.yd-alert-count,.sc-upcoming-count,
+  .ya-quick-actions button,.ya-density-options button,
+  .ya-mod-screen .ya-mod-tabs button,.ar-menu,
+  .as-inspector-head,.as-table-footer
+){
+  background:var(--ym-panel);
+  color:var(--ym-violet);
+  border-color:var(--ym-line-strong);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-quick-actions button,.ya-density-options button,.ya-mod-screen .ya-mod-tabs button,
+  .ar-menu button
+){color:var(--ym-ink)}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-mod-screen .ya-mod-tabs button.active,
+  .as-pagination button.active,.ac-pages button.current,.ss-pagination button.selected
+){background:#d9b4df;color:#35233d;border-color:#ae85b9}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .as-status{
+  color:#287647;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ss-status-pending{
+  color:#8a5d22;background:#f5e6c9;border-color:#cda671;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ss-status-approved{
+  color:#287647;background:#e1f0e2;border-color:#80b68e;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ss-status-rejected{
+  color:#933f5a;background:#f3dce6;border-color:#ca91a4;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ss-status-changes-requested{
+  color:#704b84;background:#e9dbed;border-color:#b998c6;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .yd-alert-count{
+  background:#e9d4ed;color:#683c73;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-date-box,.yd-date,.sc-date-box
+){
+  background:#e0cce6;color:#60396d;border-color:var(--ym-line-strong);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app :is(
+  .ya-date-box small,.yd-date small,.sc-date-box small
+){color:#644c70}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .sc-day:hover{
+  background:#e6d7e9;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .sc-day.selected{
+  background:#decae3;border-color:#986bad;
+  box-shadow:inset 0 0 0 1px rgba(112,75,132,.18);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .sc-day.out-month{
+  background:#e6dfeb;color:#85738d;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .sc-calendar-landscape{
+  background:
+    linear-gradient(180deg,rgba(237,227,240,.92),rgba(237,227,240,.09) 55%,rgba(237,227,240,.48)),
+    url("/art/admin-sakura-banner.svg") center 70%/cover no-repeat;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ar-menu{
+  background:var(--ym-paper);box-shadow:0 9px 23px rgba(54,31,72,.14);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ar-menu button:hover{
+  background:var(--ym-wash);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ss-modal{
+  background:var(--ym-paper);border-color:var(--ym-line-strong);color:var(--ym-ink);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ss-modal button:not(.reject){
+  background:var(--ym-panel);border-color:var(--ym-line-strong);color:var(--ym-ink);
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ss-modal button.reject{
+  background:#f0d9e4;border-color:#c48fa5;color:#842f4b;
+}
