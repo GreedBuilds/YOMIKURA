@@ -34,7 +34,8 @@ export async function updateSession(request: NextRequest) {
   });
 
   // Verified server-side JWT; never authorize using localStorage or user_metadata.
-  const { data: { claims }, error } = await supabase.auth.getClaims();
+  const { data, error } = await supabase.auth.getClaims();
+  const claims = data?.claims;
   if (!needed) return response;
 
   if (error || !claims?.sub) {
