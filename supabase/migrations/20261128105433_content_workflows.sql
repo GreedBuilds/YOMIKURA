@@ -181,7 +181,9 @@ grant select on public.series,public.chapters,public.chapter_pages,
  public.ratings,public.comments,public.homepage_features to authenticated;
 
 create policy series_guest_can_read_published on public.series
-for select to anon,authenticated using(
+for select to anon using(status='published');
+create policy series_authenticated_read on public.series
+for select to authenticated using(
   status='published' or (
     (select auth.uid())=author_id and exists(
       select 1 from public.profiles
@@ -190,7 +192,13 @@ for select to anon,authenticated using(
   ) or (select private.is_admin())
 );
 create policy chapters_guest_can_read_published on public.chapters
-for select to anon,authenticated using (
+for select to anon using (
+  status='published' and exists(
+    select 1 from public.series where id=series_id and status='published'
+  )
+);
+create policy chapters_authenticated_read on public.chapters
+for select to authenticated using (
   (status='published' and exists(
     select 1 from public.series
     where id=series_id and status='published'
@@ -199,7 +207,12 @@ for select to anon,authenticated using (
   ) or (select private.is_admin())
 );
 create policy pages_guest_can_read_published on public.chapter_pages
-for select to anon,authenticated using (
+for select to anon using (
+  exists (select 1 from public.chapters
+    where id=chapter_id and status='published')
+);
+create policy pages_authenticated_read on public.chapter_pages
+for select to authenticated using (
   exists (select 1 from public.chapters
     where id=chapter_id and status='published')
   or exists (select 1 from public.chapters c join public.series s on s.id=c.series_id
@@ -267,7 +280,9 @@ with check(user_id=(select auth.uid()));
 grant insert (user_id,series_id,stars,body) on public.ratings to authenticated;
 grant update (stars,body,updated_at) on public.ratings to authenticated;
 grant delete on public.ratings to authenticated;
-create policy ratings_read_visible on public.ratings for select to anon,authenticated
+create policy ratings_guest_read_visible on public.ratings for select to anon
+using(visibility='published');
+create policy ratings_authenticated_read on public.ratings for select to authenticated
 using(visibility='published' or user_id=(select auth.uid()) or (select private.is_admin()));
 create policy ratings_create on public.ratings for insert to authenticated
 with check(user_id=(select auth.uid()) and visibility='published' and exists(
@@ -281,7 +296,9 @@ using(user_id=(select auth.uid()));
 grant insert (user_id,chapter_id,parent_id,body) on public.comments to authenticated;
 grant update (body,updated_at) on public.comments to authenticated;
 grant delete on public.comments to authenticated;
-create policy comments_read_visible on public.comments for select to anon,authenticated
+create policy comments_guest_read_visible on public.comments for select to anon
+using(visibility='published');
+create policy comments_authenticated_read on public.comments for select to authenticated
 using(visibility='published' or user_id=(select auth.uid()) or (select private.is_admin()));
 create policy comments_create on public.comments for insert to authenticated
 with check(user_id=(select auth.uid()) and visibility='published' and exists(
