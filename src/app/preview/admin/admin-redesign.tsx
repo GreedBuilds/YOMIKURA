@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { RolePreviewHeader } from "@/components/preview/role-preview-shell";
 import { RoleMobileBottomNav, useMobileWorkspaceMenu } from "@/components/preview/role-mobile-navigation";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 import {useState,type ReactNode} from "react";
 import {
   Activity,ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Ban,Bell,BookOpen,BookOpenText,
@@ -222,6 +223,7 @@ export default function AdminRedesign(){
     </nav>
     <div className="ya-sidebar-footer">
      <Link className="ya-sidebar-return" href="/"><ArrowLeft size={18}/><span>Return to Yomikura</span></Link>
+     <SignOutButton/>
      <div className="ya-sidebar-feature">
       <span className="ya-sidebar-feature-art" aria-hidden="true"/>
       <strong>Every story matters.</strong>
