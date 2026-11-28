@@ -61,7 +61,7 @@ export function RoleMobileBottomNav({
   onSelect: (id: string) => void;
   onMore: () => void;
 }) {
-  return <nav className="ym-mobile-role-tabs" aria-label={role + " mobile sections"}>
+  return <nav className={"ym-mobile-role-tabs ym-mobile-role-tabs--" + role} aria-label={role + " mobile sections"}>
     {mobileItems[role].map(({ id, label, Icon }) => (
       <button key={id} type="button" onClick={() => onSelect(id)}
         className={active === id ? "is-active" : ""}
@@ -70,7 +70,7 @@ export function RoleMobileBottomNav({
       </button>
     ))}
     {role === "admin" ? (
-      <button type="button" onClick={onMore} aria-label="All Admin sections">
+      <button type="button" onClick={onMore} aria-label="All Admin sections" className={active !== "dashboard" && active !== "series" && active !== "chapters" ? "is-active" : ""}>
         <MoreHorizontal size={20} aria-hidden="true"/><span>More</span>
       </button>
     ) : (
