@@ -5,7 +5,7 @@
  position:relative;display:flex;align-items:center;gap:13px;overflow:hidden;
  min-width:0;min-height:106px;padding:15px;
  border:1px solid #9662a5;border-radius:12px;
- background:linear-gradient(140deg,#40274b 0%,#35223f 45%,#281a32 100%);
+ background:linear-gradient(140deg,#32293a 0%,#292431 45%,#211c29 100%);
  color:#f7ebf9;text-align:left;box-shadow:inset 0 1px 0 rgba(244,192,249,.1),0 5px 18px rgba(15,6,22,.1);
  transition:transform .15s,border-color .15s;
 }
@@ -32,7 +32,7 @@
 .ym-role-preview.rp-admin .yd-panel{
  min-width:0;display:flex;flex-direction:column;
  padding:17px;border:1px solid #965eaa;border-radius:13px;
- background:linear-gradient(155deg,#35233f 0%,#281b32 80%);
+ background:linear-gradient(155deg,#2b2633 0%,#211c29 80%);
  box-shadow:0 6px 22px rgba(6,2,10,.18),inset 0 1px 0 rgba(246,209,249,.08);
 }
 .ym-role-preview.rp-admin .yd-panel-header{
@@ -56,7 +56,7 @@
 .ym-role-preview.rp-admin .yd-header-action:hover{background:#69417a;border-color:#e7a8ef;}
 .ym-role-preview.rp-admin .yd-engagement{min-height:380px;}
 .ym-role-preview.rp-admin .yd-period{
- display:flex;align-items:center;gap:4px;padding:4px;border:1px solid #81558e;border-radius:9px;background:#291c32;
+ display:flex;align-items:center;gap:4px;padding:4px;border:1px solid #81558e;border-radius:9px;background:#26212d;
 }
 .ym-role-preview.rp-admin .yd-period button{
  min-width:53px;padding:8px 11px;border:0;border-radius:7px;background:transparent;color:#d5c0dc;
@@ -117,9 +117,9 @@
  display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;
  min-height:40px;padding:7px;
  border:1px solid #79518b;border-radius:9px;
- background:#35223e;color:#f4e0f5;font-size:11px;font-weight:750;
+ background:#292431;color:#f4e0f5;font-size:11px;font-weight:750;
 }
-.ym-role-preview.rp-admin .yd-queue-tabs button.active{border-color:#ce8ddd;background:linear-gradient(100deg,#9455a3,#733b86);}
+.ym-role-preview.rp-admin .yd-queue-tabs button.active{border-color:#ce8ddd;background:linear-gradient(100deg,#665075,#503c60);}
 .ym-role-preview.rp-admin .yd-queue-tabs button span{
  display:grid;place-items:center;min-width:20px;height:20px;padding:0 4px;
  border-radius:7px;background:rgba(236,181,241,.21);font-size:10px;
@@ -288,12 +288,12 @@
 
 /* Approved Yomikura Admin composition — Dashboard only */
 .ym-role-preview.rp-admin.ya-dashboard-active{
- --ym-violet:#e2a4ed;--ym-paper:#2d1e36;--ym-panel:#372441;--ym-soft:#e0c8e5;
+ --ym-violet:#c899de;--ym-paper:#211c29;--ym-panel:#26212d;--ym-soft:#c3b1c5;
 }
 .ym-role-preview.rp-admin.ya-dashboard-active .ya-top{
  isolation:isolate;
  border-bottom:1px solid rgba(220,155,234,.19);
- background:linear-gradient(90deg,#21152a 0%,#23162d 45%,#201428 100%);
+ background:linear-gradient(90deg,#201b28 0%,#201b28 45%,#201b28 100%);
 }
 .ym-role-preview.rp-admin.ya-dashboard-active .ya-top::before{
  content:"";pointer-events:none;position:absolute;z-index:0;
@@ -320,7 +320,7 @@
 }
 .ym-role-preview.rp-admin.ya-dashboard-active .ya-global-search{
  height:46px;border-color:#a56bb4;
- background:rgba(31,19,41,.9);
+ background:rgba(38,33,45,.92);
 }
 .ym-role-preview.rp-admin.ya-dashboard-active .ya-global-search input{
  font-size:13px;
@@ -335,7 +335,7 @@
 }
 .ym-role-preview.rp-admin.ya-dashboard-active .ya-sidebar{
  overflow-x:hidden;
- background:linear-gradient(180deg,#211429 0%,#201229 57%,#27152f 100%);
+ background:linear-gradient(180deg,#211c29 0%,#211c29 57%,#26212d 100%);
  border-right:1px solid rgba(219,151,232,.22);
 }
 .ym-role-preview.rp-admin.ya-dashboard-active .ya-sidebar-scenery{
@@ -364,7 +364,7 @@
 }
 .ym-role-preview.rp-admin.ya-dashboard-active .ya-main{
  padding:13px clamp(18px,1.6vw,32px) 38px;
- background:radial-gradient(circle at 84% 0%,rgba(96,45,119,.12),transparent 25%),#1a101f;
+ background:radial-gradient(circle at 84% 0%,rgba(150,113,164,.06),transparent 25%),#17141d;
 }
 .ym-role-preview.rp-admin.ya-dashboard-active .ya-page-heading{
  margin:0 -4px 10px;
@@ -375,7 +375,7 @@
  content:"";opacity:1;
  inset:-2px -4px 0;
  background:
- linear-gradient(90deg,#1a101f 0%,rgba(26,16,31,.83) 28%,rgba(26,16,31,.02) 57%,rgba(26,16,31,.15) 100%),
+ linear-gradient(90deg,#17141d 0%,rgba(23,20,29,.84) 28%,rgba(23,20,29,.04) 57%,rgba(23,20,29,.20) 100%),
  url("/art/admin-sakura-banner.svg") center 43% / cover no-repeat;
  -webkit-mask-image:linear-gradient(90deg,transparent 0%,black 23%,black 97%);
  mask-image:linear-gradient(90deg,transparent 0%,black 23%,black 97%);
@@ -394,18 +394,18 @@
 .ym-role-preview.rp-admin.ya-dashboard-active .yd-stats{
  gap:4px;padding:3px;
  border:1px solid rgba(210,146,227,.45);border-radius:12px;
- background:#24162d;
+ background:#211c29;
 }
 .ym-role-preview.rp-admin.ya-dashboard-active .yd-stat{
  flex-direction:row;
  min-height:68px;padding:10px 12px;gap:10px;
- background:linear-gradient(120deg,#37213f,#2b1b35);
+ background:linear-gradient(120deg,#302938,#26212d);
  border-color:rgba(184,115,200,.44);border-radius:10px;
  box-shadow:none;
 }
 .ym-role-preview.rp-admin.ya-dashboard-active .yd-stat:first-child{
- background:linear-gradient(100deg,#874996,#ad6cbd);
- border-color:#dfaae9;
+ background:linear-gradient(100deg,#574364,#73567f);
+ border-color:#bd99cb;
  box-shadow:inset 0 1px 0 rgba(255,220,255,.35),0 0 14px rgba(214,126,231,.18);
 }
 .ym-role-preview.rp-admin.ya-dashboard-active .yd-stat:hover{
@@ -445,9 +445,9 @@
 }
 .ym-role-preview.rp-admin.ya-dashboard-active .yd-panel{
  padding:17px;
- border:1px solid #9863a8;
+ border:1px solid #756181;
  border-radius:13px;
- background:linear-gradient(150deg,#35233e 0%,#2a1a34 55%,#27192f 100%);
+ background:linear-gradient(150deg,#2b2633 0%,#241f2d 55%,#211c29 100%);
  box-shadow:0 7px 22px rgba(11,4,17,.16),inset 0 1px 0 rgba(255,225,255,.08);
 }
 .ym-role-preview.rp-admin.ya-dashboard-active .yd-panel-header{
@@ -499,7 +499,7 @@
 .ym-role-preview.rp-admin.ya-dashboard-active .yd-activity-plot{min-height:156px;}
 .ym-role-preview.rp-admin.ya-dashboard-active .yd-bottom-grid .yd-panel{min-height:271px;}
 .ym-role-preview.rp-admin.ya-dashboard-active .yd-system-line{
- padding:13px 17px;background:#30203b;border-color:#9a6baa;
+ padding:13px 17px;background:#292431;border-color:#756181;
 }
 .ym-role-preview.rp-admin.ya-dashboard-active .yd-system-line>div,
 .ym-role-preview.rp-admin.ya-dashboard-active .yd-system{
