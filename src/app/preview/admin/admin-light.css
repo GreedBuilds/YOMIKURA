@@ -473,3 +473,22 @@
 :root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ss-modal button.reject{
   background:#f0d9e4;border-color:#c48fa5;color:#842f4b;
 }
+
+/* Accessibility QA 2026-11-28: small calendar labels and amber statuses. */
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .sc-day-chip{
+  color:#30243c;
+  background:#ddc4e5;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .sc-day-chip.multiple{
+  color:#30243c;
+  background:#d5b3e0;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .sc-day-chip.paused{
+  color:#43354a;
+  background:#e0d5e5;
+}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.ya-app .ya-badge-yellow{
+  color:#805319;
+  background:#f6e6c7;
+  border-color:#c7a269;
+}
