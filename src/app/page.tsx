@@ -16,6 +16,7 @@ import "./qa-sakuga-hero-nav.css";
 import "./qa-interaction-coverage.css";
 import "./catalog-pages.css";
 import "./light-novel-mockup.css";
+import "./mobile-public.css";
 
 function SampleCover({ book, small=false }: {book: Book; small?: boolean}) {
   return <span className={`ym-cover ym-cover--${book.art}${small ? " ym-cover--mini" : ""}`} role="img" aria-label={`Illustrated concept art for ${book.title}`}><span className="ym-cover-glimmer" /></span>;
@@ -114,6 +115,16 @@ export default function Home() {
     <div className="ym-home">
       <CatalogHeader search={search} onSearchChange={setSearch}/>
       <main id="top">
+        <section className="ym-mobile-welcome" aria-labelledby="ym-mobile-welcome-title">
+          <div className="ym-mobile-welcome-art" aria-hidden="true"/>
+          <div className="ym-mobile-welcome-copy">
+            <span className="ym-mobile-kicker">YOMIKURA · 読み蔵</span>
+            <h1 id="ym-mobile-welcome-title">Welcome to <em>Yomikura.</em></h1>
+            <p>Discover manga and light novels, find your next favorite chapter, and explore new worlds.</p>
+            <Link className="ym-mobile-welcome-cta" href="/explore"><BookOpen size={18}/> Start Reading <ArrowRight size={17}/></Link>
+          </div>
+        </section>
+        <div className="ym-mobile-featured-title"><h2>Featured This Week</h2><Link href="/explore">View all <ArrowRight size={15}/></Link></div>
         <section className="ym-hero" data-featured={featuredBook.key} aria-label="Featured reading concept" aria-roledescription="carousel">
           <div className="ym-hero-scenery" aria-hidden="true"><span className="ym-hero-moon"/><span className="ym-hero-art"/><span className="ym-hero-petals"/><span className="ym-hero-kanji">物語を開こう</span></div>
           <div className="ym-hero-copy" aria-live="polite" aria-atomic="true">
