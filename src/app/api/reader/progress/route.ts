@@ -21,10 +21,18 @@ export async function PUT(request: NextRequest) {
     || !Number.isInteger(page) || Number(page)<1 || Number(page)>100000
     || !Number.isInteger(percent) || Number(percent)<0 || Number(percent)>100)
     return badRequest("Invalid reading progress");
-  const { error }=await result.viewer.supabase.from("reading_progress").upsert({
-    user_id:result.viewer.userId,chapter_id:chapterId,page_number:page,
-    progress_percent:percent,updated_at:new Date().toISOString()
-  },{onConflict:"user_id,chapter_id"});
+  const { data: existing, error: readError } = await result.viewer.supabase
+    .from("reading_progress").select("chapter_id")
+    .eq("user_id",result.viewer.userId).eq("chapter_id",chapterId).maybeSingle();
+  if (readError) return badRequest("Unable to read progress",503);
+  const { error } = existing
+    ? await result.viewer.supabase.from("reading_progress").update({
+        page_number:page,progress_percent:percent,updated_at:new Date().toISOString()
+      }).eq("user_id",result.viewer.userId).eq("chapter_id",chapterId)
+    : await result.viewer.supabase.from("reading_progress").insert({
+        user_id:result.viewer.userId,chapter_id:chapterId,
+        page_number:page,progress_percent:percent
+      });
   if (error) return badRequest("Unable to save reading progress",403);
   return NextResponse.json({ saved:true });
 }
