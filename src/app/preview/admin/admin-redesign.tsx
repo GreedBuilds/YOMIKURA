@@ -27,6 +27,7 @@ import "./admin-redesign.css";
 import "./admin-dashboard.css";
 import "./admin-system.css";
 import "./admin-sidebar.css";
+import "./admin-light-coverage.css";
 import "./admin-light.css";
 
 type Page="dashboard"|"series"|"chapters"|"homepage"|"schedule"|"submissions"|"reviews"|"moderation"|"users"|"analytics"|"settings"|"audit";
