@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { RolePreviewHeader } from "@/components/preview/role-preview-shell";
+import { RoleMobileBottomNav, useMobileWorkspaceMenu } from "@/components/preview/role-mobile-navigation";
 import {useState,type ReactNode} from "react";
 import {
   Activity,ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Ban,Bell,BookOpen,BookOpenText,
@@ -29,6 +30,8 @@ import "./admin-system.css";
 import "./admin-sidebar.css";
 import "./admin-light-coverage.css";
 import "./admin-light.css";
+import "../mobile-role.css";
+import "./mobile-admin.css";
 
 type Page="dashboard"|"series"|"chapters"|"homepage"|"schedule"|"submissions"|"reviews"|"moderation"|"users"|"analytics"|"settings"|"audit";
 type Tab="queue"|"warnings"|"suspended";
@@ -188,10 +191,13 @@ export default function AdminRedesign(){
  const findSeries=(title:string)=>{setChosenSeries(title);focused("series",title)};
  const openSchedule=(title:string,chapter?:string)=>{setReleaseBook(title);if(chapter)setReleaseChapter(chapter);go("schedule")};
 
+ const { mobileMenuOpen, setMobileMenuOpen, closeMobileMenu } = useMobileWorkspaceMenu();
  return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series"||page==="reviews")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":page==="chapters"?"ya-chapters-active":page==="schedule"?"ya-scheduling-active":page==="submissions"?"ya-submissions-active":page==="reviews"?"ya-reviews-active":page==="moderation"?"ya-moderation-active":page==="users"?"ya-users-active":page==="analytics"?"ya-analytics-active":page==="settings"?"ya-settings-active":page==="audit"?"ya-audit-active":"")}>
-  <RolePreviewHeader role="admin"/>
+  <RolePreviewHeader role="admin" mobileMenuOpen={mobileMenuOpen} onMobileMenuToggle={() => setMobileMenuOpen(open => !open)}/>
   <div className="ya-layout">
-   <aside className="ya-sidebar" aria-label="Administrator sidebar">
+   <button className={"ym-workspace-scrim"+(mobileMenuOpen?" is-open":"")} type="button" onClick={closeMobileMenu}
+      aria-label="Close Administrator navigation" tabIndex={mobileMenuOpen?0:-1}/>
+   <aside id="admin-mobile-navigation" className={"ya-sidebar"+(mobileMenuOpen?" is-mobile-open":"")} aria-label="Administrator sidebar">
     <div className="ya-sidebar-intro">
      <div className="ya-sidebar-eyebrow">ADMIN SPACE <span lang="ja">管理室</span></div>
      <div className="ya-sidebar-profile">
@@ -206,7 +212,7 @@ export default function AdminRedesign(){
       {group.items.map(item=><button type="button" key={item.page}
        className={"ya-nav-item"+(page===item.page?" selected":"")}
        aria-current={page===item.page?"page":undefined}
-       onClick={()=>go(item.page)}>
+       onClick={()=>{go(item.page);closeMobileMenu();}}>
        <item.Icon size={18}/><span>{item.label}</span>
        {item.page==="submissions"&&countSub>0&&<b>{countSub}</b>}
        {item.page==="moderation"&&countAlerts>0&&<b>{countAlerts}</b>}
@@ -408,5 +414,6 @@ export default function AdminRedesign(){
     </div>}
    </main>
   </div>
+  <RoleMobileBottomNav role="admin" active={page} onSelect={id => {go(id as Page);closeMobileMenu();}} onMore={() => setMobileMenuOpen(true)}/>
  </div>;
 }
