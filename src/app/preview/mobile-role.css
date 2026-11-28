@@ -25,6 +25,10 @@
     z-index:100;
     background:var(--ym-theme-nav);
   }
+  .ym-role-preview.rp-admin.ya-app .rp-topbar{
+    min-height:var(--mobile-header-height)!important;
+    height:var(--mobile-header-height)!important;
+  }
   .ym-role-preview .rp-logo {
     flex:1 1 auto;min-width:0;width:auto;
     gap:6px;overflow:hidden;
