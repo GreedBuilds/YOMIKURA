@@ -15,8 +15,8 @@
   min-height:0;
   padding:17px 18px 14px;
   overflow:hidden;
-  background:linear-gradient(150deg,rgba(186,130,190,.045),transparent 40%),#231a2a;
-  border-right:1px solid rgba(208,150,222,.22);
+  background:linear-gradient(150deg,rgba(193,140,207,.035),transparent 40%),#211c29;
+  border-right:1px solid rgba(152,126,152,.42);
 }
 .ym-role-preview.rp-admin.ya-app .ya-sidebar-intro{
   display:grid;
@@ -40,7 +40,7 @@
   gap:10px;
   min-height:65px;
   padding:7px 8px 12px;
-  border-bottom:1px solid rgba(210,161,222,.3);
+  border-bottom:1px solid rgba(152,126,152,.42);
 }
 .ym-role-preview.rp-admin.ya-app .ya-sidebar-profile-icon{
   display:grid;
@@ -49,7 +49,7 @@
   width:42px;
   height:42px;
   color:#dfa9e5;
-  background:rgba(201,145,213,.11);
+  background:rgba(193,140,207,.11);
   border:1px solid #957099;
   border-radius:12px;
 }
@@ -148,8 +148,8 @@
   background:rgba(184,117,198,.14);
 }
 .ym-role-preview.rp-admin.ya-app .ya-nav-item.selected{
-  border-color:#93759d;
-  background:rgba(205,157,218,.115);
+  border-color:#88708d;
+  background:rgba(193,140,207,.12);
   box-shadow:none;
   color:#efb5ed;
   font-weight:800;
@@ -212,9 +212,9 @@
   gap:6px;
   padding:26px 13px 11px;
   overflow:hidden;
-  border:1px solid #876b8b;
+  border:1px solid #756181;
   border-radius:12px;
-  background:#30233a;
+  background:#26212d;
   color:#faeafa;
 }
 .ym-role-preview.rp-admin.ya-app .ya-sidebar-feature-art{
