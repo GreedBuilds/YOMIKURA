@@ -192,11 +192,8 @@ export default function AdminRedesign(){
  const openSchedule=(title:string,chapter?:string)=>{setReleaseBook(title);if(chapter)setReleaseChapter(chapter);go("schedule")};
  const onKeyGlobal=(e:React.KeyboardEvent<HTMLInputElement>)=>{if(e.key==="Enter"&&matchingGlobal.length){const first=matchingGlobal[0];setGlobalSearch("");go(first.page);setSearch(first.label);}};
 
- return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series"||page==="reviews")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":page==="chapters"?"ya-chapters-active":page==="schedule"?"ya-scheduling-active":page==="submissions"?"ya-submissions-active":page==="reviews"?"ya-reviews-active":page==="moderation"?"ya-moderation-active":page==="users"?"ya-users-active":page==="analytics"?"ya-analytics-active":p  <RolePreviewHeader role="admin"/>
-k href="/">Return to Yomikura</Link></div>}
-    </div>
-   </div>
-  </header>
+ return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series"||page==="reviews")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":page==="chapters"?"ya-chapters-active":page==="schedule"?"ya-scheduling-active":page==="submissions"?"ya-submissions-active":page==="reviews"?"ya-reviews-active":page==="moderation"?"ya-moderation-active":page==="users"?"ya-users-active":page==="analytics"?"ya-analytics-active":page==="settings"?"ya-settings-active":page==="audit"?"ya-audit-active":"")}>
+  <RolePreviewHeader role="admin"/>
   <div className="ya-layout">
    <aside className="ya-sidebar" aria-label="Administrator sidebar">
     <div className="ya-sidebar-intro">
