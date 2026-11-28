@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { RolePreviewHeader } from "@/components/preview/role-preview-shell";
 import {useState,type ReactNode} from "react";
 import {
   Activity,ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Ban,Bell,BookOpen,BookOpenText,
@@ -191,15 +192,8 @@ export default function AdminRedesign(){
  const openSchedule=(title:string,chapter?:string)=>{setReleaseBook(title);if(chapter)setReleaseChapter(chapter);go("schedule")};
  const onKeyGlobal=(e:React.KeyboardEvent<HTMLInputElement>)=>{if(e.key==="Enter"&&matchingGlobal.length){const first=matchingGlobal[0];setGlobalSearch("");go(first.page);setSearch(first.label);}};
 
- return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series"||page==="reviews")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":page==="chapters"?"ya-chapters-active":page==="schedule"?"ya-scheduling-active":page==="submissions"?"ya-submissions-active":page==="reviews"?"ya-reviews-active":page==="moderation"?"ya-moderation-active":page==="users"?"ya-users-active":page==="analytics"?"ya-analytics-active":page==="settings"?"ya-settings-active":page==="audit"?"ya-audit-active":"")}>
-  <header className="ya-top">
-   <button type="button" className="ya-brand" onClick={()=>go("dashboard")} aria-label="Yomikura dashboard"><BookOpen size={36}/><span><strong>Yomikura</strong><small>ADMIN CONTROL CENTER</small></span></button>
-   <div className="ya-top-tools">
-    <div className="ya-global-wrap"><label className="ya-global-search"><Search size={19}/><input value={globalSearch} placeholder="Search titles, users, chapters, or reports..." aria-label="Search platform" onFocus={()=>setShowSearch(true)} onKeyDown={onKeyGlobal} onChange={e=>{setGlobalSearch(e.target.value);setShowSearch(true);}}/></label>
-    {showSearch&&globalSearch.trim()&&<div className="ya-global-results">{matchingGlobal.length?matchingGlobal.map(item=><button key={item.page+item.label} type="button" onClick={()=>{setGlobalSearch("");focused(item.page,item.label);setShowSearch(false);}}><Search size={14}/>{item.label}<ArrowRight size={13}/></button>):<p>No results found.</p>}<button type="button" onClick={()=>setShowSearch(false)}>Close results</button></div>}</div>
-    <div className="ya-pop-anchor"><button type="button" className="ya-bell" aria-label="Notifications" aria-expanded={showBell} onClick={()=>setShowBell(!showBell)}><Bell size={20}/>{countSub+countAlerts>0&&<i/>}</button>{showBell&&<div className="ya-dropdown"><strong>Notifications</strong><button type="button" onClick={()=>{go("submissions");setShowBell(false)}}>{countSub} submissions awaiting review</button><button type="button" onClick={()=>{go("moderation");setShowBell(false)}}>{countAlerts} moderation alerts</button></div>}</div>
-    <div className="ya-pop-anchor"><button type="button" className="ya-profile" onClick={()=>setShowProfile(!showProfile)} aria-expanded={showProfile}><span className="ya-avatar"><UserRound size={21}/></span><span><strong>Administrator</strong><small>System Access</small></span><ChevronDown size={15}/></button>
-      {showProfile&&<div className="ya-dropdown"><strong>Switch workspace</strong><Link href="/preview/reader">Reader</Link><Link href="/preview/creator">Creator</Link><Link href="/">Return to Yomikura</Link></div>}
+ return <div className={"ym-home ym-role-preview rp-admin ya-app "+(density==="Compact"?"ya-compact ":"")+((page==="dashboard"||page==="homepage"||page==="series"||page==="reviews")?"ya-dashboard-active ":"")+(page==="series"?"ya-series-active":page==="chapters"?"ya-chapters-active":page==="schedule"?"ya-scheduling-active":page==="submissions"?"ya-submissions-active":page==="reviews"?"ya-reviews-active":page==="moderation"?"ya-moderation-active":page==="users"?"ya-users-active":page==="analytics"?"ya-analytics-active":p  <RolePreviewHeader role="admin"/>
+k href="/">Return to Yomikura</Link></div>}
     </div>
    </div>
   </header>
@@ -238,6 +232,16 @@ export default function AdminRedesign(){
    </aside>
    <main className="ya-main" id="admin-content">
     <div className="ya-page-heading"><div><h1>{headings[page][0]}</h1><p>{headings[page][1]}</p></div>{page==="schedule"&&<Badge tone={publishing?"green":"yellow"}><CheckCircle2 size={14}/> {publishing?"Automated Publishing Enabled":"Automated Publishing Paused"}</Badge>}</div>
+    <div className="ya-admin-tools-shell" aria-label="Administration tools">
+   <div className="ya-top-tools ya-workspace-tools">
+    <div className="ya-global-wrap"><label className="ya-global-search"><Search size={19}/><input value={globalSearch} placeholder="Search titles, users, chapters, or reports..." aria-label="Search platform" onFocus={()=>setShowSearch(true)} onKeyDown={onKeyGlobal} onChange={e=>{setGlobalSearch(e.target.value);setShowSearch(true);}}/></label>
+    {showSearch&&globalSearch.trim()&&<div className="ya-global-results">{matchingGlobal.length?matchingGlobal.map(item=><button key={item.page+item.label} type="button" onClick={()=>{setGlobalSearch("");focused(item.page,item.label);setShowSearch(false);}}><Search size={14}/>{item.label}<ArrowRight size={13}/></button>):<p>No results found.</p>}<button type="button" onClick={()=>setShowSearch(false)}>Close results</button></div>}</div>
+    <div className="ya-pop-anchor"><button type="button" className="ya-bell" aria-label="Notifications" aria-expanded={showBell} onClick={()=>setShowBell(!showBell)}><Bell size={20}/>{countSub+countAlerts>0&&<i/>}</button>{showBell&&<div className="ya-dropdown"><strong>Notifications</strong><button type="button" onClick={()=>{go("submissions");setShowBell(false)}}>{countSub} submissions awaiting review</button><button type="button" onClick={()=>{go("moderation");setShowBell(false)}}>{countAlerts} moderation alerts</button></div>}</div>
+    <div className="ya-pop-anchor"><button type="button" className="ya-profile" onClick={()=>setShowProfile(!showProfile)} aria-expanded={showProfile}><span className="ya-avatar"><UserRound size={21}/></span><span><strong>Administrator</strong><small>System Access</small></span><ChevronDown size={15}/></button>
+      {showProfile&&<div className="ya-dropdown"><strong>Switch workspace</strong><Link href="/preview/reader">Reader</Link><Link href="/preview/creator">Creator</Link><Link href="/">Return to Yomikura</Link></div>}
+    </div>
+   </div>
+    </div>
     {message&&<div className="ya-toast" role="status"><CheckCircle2 size={16}/>{message}<button type="button" aria-label="Dismiss" onClick={()=>setMessage("")}><X size={15}/></button></div>}
     {page==="homepage"&&<HomepageManager featured={featured} setFeatured={setFeatured} categories={categories} setCategories={setCategories} excluded={excluded} setExcluded={setExcluded} communityVisible={communityVisible} setCommunityVisible={setCommunityVisible} reviews={reviews} onRecord={act} onNavigate={p=>go(p==="reviews"?"reviews":"schedule")}/>}
 
