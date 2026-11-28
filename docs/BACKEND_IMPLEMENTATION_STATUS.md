@@ -1,5 +1,33 @@
 # Yomikura Backend Implementation Status
 
+## Latest verified checkpoint — November 28, 2026
+
+**Current state:** PARTIALLY IMPLEMENTED; backend not deployed to production and not verified live.
+
+**Blocking provider response:** Supabase rejected creation of a separate `Yomikura` project in `The Prompters` (Singapore) due to an organization member having reached the active-free-project allowance (2-project limit). User previously approved a separate project; monthly cost quote was $0. No project was created and the unrelated `gabayiskolar-dev` project was not modified. A project slot must be freed by its authorized owner or an eligible plan upgrade approved before continuing. Do not retry create without a changed prerequisite.
+
+**GitHub branch:** `feature/secure-auth-backend-20261128`, PR #2 (draft; not merged). Keep production frontend unchanged until live tests pass.
+
+**Verification evidence:** Vercel feature preview build `dpl_3CEtGL5WnYwtpXbYqiZc7g3AyaAK` was READY for commit `4f3594d` (Next.js compilation and TypeScript). Latest migration files passed real PostgreSQL syntax parsing via `pgsql-parser`: `identity_foundation` (36 statements), `content_workflows` (100 statements), and `atomic_workflow_transitions` (11 statements). Parser success does NOT verify SQL execution, trigger semantics, RLS policies or data integrity in a live database.
+
+**New prepared API contracts (not connected to frontend):**
+- Public: `/api/catalog`, `/api/catalog/[slug]`.
+- Reader: `/api/reader/library`, `/api/reader/progress`.
+- Author: `/api/author/stories`, `/api/author/stories/[id]/chapters`, chapter editing, review submission and applications.
+- Community: `/api/community/ratings`, `/api/community/comments`, `/api/community/reports`.
+- Admin: dashboard metrics and review decisions for author applications, chapters and series.
+- Database tables include profiles, applications, audit events, series, chapters, chapter pages, library, progress, ratings, comments, reports, schedules, homepage features, notifications and moderation actions.
+
+**Major unfinished work:**
+1. Resolve Supabase free-project quota using authorized account actions. Never delete/pause unrelated projects.
+2. Create dedicated Supabase project, configure keys and Auth redirects/mail provider; apply and verify three migrations.
+3. Configure server-only `SUPABASE_SECRET_KEY` in Vercel, never in GitHub/browser; provision initial Admin only with operator-controlled script and verified secret.
+4. Test signup/login/password reset/verification/logout, session refresh, direct role access denial, self-promotion denial and suspended-account denial against actual DB.
+5. Replace synthetic datasets and local React state in public pages and **all** Reader, Author and Admin screens with live data and mutations. Current UI is not yet connected to the new APIs.
+6. Implement secure storage uploads, publication scheduler/cron, notifications, moderation actions, and Admin settings persisted to DB.
+7. Add realistic integration/security/load/browser tests, persistent CI and an npm dependency lockfile. Original repository has no lockfile.
+8. Resolve all security-advisor findings and verify mobile/desktop Light/Dark without regressions. Release only after end-to-end tests pass.
+
 Last reviewed: 2026-11-28 (Asia/Manila)
 Branch: `feature/secure-auth-backend-20261128`
 Production status: **frontend preview only; backend NOT deployed**
