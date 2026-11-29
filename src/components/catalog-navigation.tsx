@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useAccount } from "@/lib/auth/use-account";
+import { useAccount, useAccountStatus } from "@/lib/auth/use-account";
 import { homeForRole } from "@/lib/auth/roles";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -21,6 +21,7 @@ const destinations = [
 export function CatalogHeader({search,onSearchChange}:{search:string;onSearchChange:(next:string)=>void}) {
   const pathname=usePathname();
   const account=useAccount();
+  const accountStatus=useAccountStatus();
   const destination=account?.role==="reader"&&!account.onboardingChoice?"/onboarding":account?homeForRole(account.role):"/login";
   const [open,setOpen]=useState(false);
   return <>
@@ -38,11 +39,11 @@ export function CatalogHeader({search,onSearchChange}:{search:string;onSearchCha
     </nav>
     <label className="ym-search"><Search size={18}/><SakugaSearch value={search} onChange={onSearchChange}/></label>
     <SakugaThemeToggle placement="catalog" />
-    {account!==undefined&&<Link className="ym-user ym-login-link" href={destination} aria-label={account?"Open your account":"Log in to Yomikura"}><LogIn size={17} aria-hidden="true"/><span>{account?"My Account":"Log in"}</span></Link>}
+    <Link className="ym-user ym-login-link" href={accountStatus==="denied"?"/account-unavailable":destination} prefetch={false} aria-label={account?"Open your account":accountStatus==="guest"?"Log in to Yomikura":"Open account"}><LogIn size={17} aria-hidden="true"/><span>{account?"My Account":accountStatus==="guest"?"Log in":"Account"}</span></Link>
     <button data-sakuga-ink="compact" className="ym-mobile-menu" type="button" onClick={()=>setOpen(!open)} aria-label={open?"Close navigation":"Open navigation"}
       aria-controls="ym-primary-navigation" aria-expanded={open}>{open?<X size={23}/>:<Menu size={23}/>}</button>
-    <div className="ym-mobile-guest-actions" aria-label="Guest account actions">
-      {account?<Link href={destination}>My Account</Link>:account===null?<><Link href="/login">Sign In</Link><Link href="/register">Sign Up</Link></>:null}
+    <div className="ym-mobile-guest-actions" aria-label="Account actions">
+      {account?<Link href={destination} prefetch={false}>My Account</Link>:accountStatus==="guest"?<><Link href="/login" prefetch={false}>Sign In</Link><Link href="/register" prefetch={false}>Sign Up</Link></>:<Link href={accountStatus==="denied"?"/account-unavailable":"/login"} prefetch={false}>Account</Link>}
     </div>
 
   </header>
@@ -85,7 +86,7 @@ export function CatalogFooter(){
       </div>
     </div>
     <div className="ym-footer-bottom"><small>© 2026 YOMIKURA 読み蔵. Original YOMIKURA interface.</small>
-      <span>UI preview · Fictional showcase titles · Only authorized content will be published.</span>
+      <span>Only authorized content will be published.</span>
     </div>
   </div></footer>;
 }

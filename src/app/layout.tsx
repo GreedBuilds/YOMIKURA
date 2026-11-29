@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { AccountProvider } from "@/lib/auth/use-account";
+import { readAccount } from "@/lib/auth/read-account";
 import { ThemeProvider } from "@/components/theme-provider";
 import "@/app/globals.css";
 import "@/app/sakuga-interaction-guard.css";
@@ -27,11 +29,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export const dynamic = "force-dynamic";
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const accountResult = await readAccount();
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <ThemeProvider><SakugaInteractionLayer/>{children}</ThemeProvider>
+        <AccountProvider initial={accountResult}><ThemeProvider><SakugaInteractionLayer/>{children}</ThemeProvider></AccountProvider>
         {/* Original MIT-licensed Sakuga VFX controls, vendored locally. */}
         <Script src="/sakuga-vfx/button.js" strategy="afterInteractive" />
         <Script src="/sakuga-vfx/checkbox.js" strategy="afterInteractive" />
