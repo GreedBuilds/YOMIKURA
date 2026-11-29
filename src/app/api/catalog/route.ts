@@ -10,16 +10,18 @@ export async function GET(request: NextRequest) {
   const offset = Math.max(0, Math.min(10000, Number.parseInt(request.nextUrl.searchParams.get("offset") || "0", 10) || 0));
   const limit = Math.max(1, Math.min(30, Number.parseInt(request.nextUrl.searchParams.get("limit") || "12", 10) || 12));
   const format = request.nextUrl.searchParams.get("format");
-  const query = request.nextUrl.searchParams.get("q")?.trim() || "";
+  const query = request.nextUrl.searchParams.get("q")?.trim().slice(0,120) || "";
+  const genre = request.nextUrl.searchParams.get("genre")?.trim().slice(0,60);
   const supabase = await createClient();
   let builder = supabase.from("series")
     .select("id,slug,title,synopsis,format,genres,cover_url,published_at", { count: "exact" })
     .eq("status","published")
-    .order("published_at", { ascending: false }).range(offset, offset + limit - 1);
+    .order("published_at", { ascending: false }).order("id", { ascending: true }).range(offset, offset + limit - 1);
   if (format === "manga" || format === "light_novel") builder = builder.eq("format",format);
+  if (genre) builder = builder.contains("genres",[genre]);
   if (query) builder = builder.ilike("title","%" + query.replace(/[%_,]/g, " ") + "%");
   const { data, count, error } = await builder;
   if (error) return NextResponse.json({ error: "Catalog query failed" }, { status: 503 });
   return NextResponse.json({ items: data ?? [], total: count ?? 0, offset, limit },
-    { headers: { "Cache-Control": "public, max-age=30, s-maxage=60" } });
+    { headers: { "Cache-Control": "private, no-store" } });
 }

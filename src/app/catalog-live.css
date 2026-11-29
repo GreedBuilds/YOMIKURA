@@ -1,0 +1,1 @@
+.ym-live-cover{display:block;overflow:hidden;background:var(--ym-card,#282334);position:relative}.ym-live-cover-placeholder{display:grid;place-items:center;width:100%;height:100%;min-height:110px;color:var(--ym-violet,#bd94c8);opacity:.75}.ym-catalog-empty button{margin-left:8px;cursor:pointer}.ym-catalog-current button:disabled{opacity:.45;cursor:not-allowed}
