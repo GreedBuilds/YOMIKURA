@@ -1,0 +1,15 @@
+import Link from "next/link";
+import {notFound} from "next/navigation";
+import {createClient} from "@/lib/supabase/server";
+import {readAccount} from "@/lib/auth/read-account";
+import {SeriesDetail} from "./series-detail";
+export default async function Page({params}:{params:Promise<{slug:string}>}){
+ const {slug}=await params;if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||slug.length>190)notFound();
+ const supabase=await createClient();
+ const {data:series,error}=await supabase.from("series").select("id,slug,title,synopsis,format,genres,cover_url,published_at").eq("slug",slug).eq("status","published").maybeSingle();
+ if(error)return <main style={{padding:32}}><h1>Story unavailable</h1><Link href="/explore">Return to collection</Link></main>;
+ if(!series)notFound();
+ const account=await readAccount();
+ const [chapters,saved]=await Promise.all([supabase.from("chapters").select("id,title,chapter_number,published_at").eq("series_id",series.id).eq("status","published").order("chapter_number").limit(200),account.kind==="authenticated"&&account.account.role!=="admin"?supabase.from("user_library").select("series_id").eq("user_id",account.account.user.id).eq("series_id",series.id).maybeSingle():Promise.resolve({data:null,error:null})]);
+ return <SeriesDetail series={series} chapters={chapters.data??[]} failed={!!chapters.error} canSave={account.kind==="authenticated"&&account.account.role!=="admin"} initialSaved={!!saved.data} saveUnavailable={!!saved.error}/>;
+}
