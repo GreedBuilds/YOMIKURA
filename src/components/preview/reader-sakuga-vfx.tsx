@@ -12,9 +12,9 @@ type Burst = {x:number;y:number;time:number;kind:"hover"|"click"|"type"|"switch"
 const clamp=(n:number,a:number,b:number)=>Math.max(a,Math.min(b,n));
 const lifetime={hover:270,click:430,type:310,switch:450};
 
-export function ReaderSakugaVFX({role="reader"}:{role?:"reader"|"creator"}){
+export function ReaderSakugaVFX({role="reader"}:{role?:"reader"|"creator"|"admin"}){
   useEffect(()=>{
-    const root=document.querySelector<HTMLElement>(role==="creator"?".ym-role-preview.rp-creator":".ym-role-preview.rp-reader");
+    const root=document.querySelector<HTMLElement>(".ym-role-preview.rp-"+role);
     if(!root)return;
     const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
     // Author controls use more legible, bounded feedback; Reader motion is unchanged.
@@ -37,11 +37,12 @@ export function ReaderSakugaVFX({role="reader"}:{role?:"reader"|"creator"}){
     const ctx=canvas.getContext("2d");
     if(!ctx){document.removeEventListener("fullscreenchange",syncCanvasHost);canvas.remove();return;}
     let pixelRatio=1;
+    let pink="#e9a4cb",violet="#bb95cd";
     let frame=0;
     let bursts:Burst[]=[];
     const last=new WeakMap<HTMLElement,number>();
     function resize(){
-      pixelRatio=Math.min(2,window.devicePixelRatio||1);
+      pixelRatio=Math.min(1.25,window.devicePixelRatio||1);
       canvas.width=Math.max(1,Math.round(window.innerWidth*pixelRatio));
       canvas.height=Math.max(1,Math.round(window.innerHeight*pixelRatio));
       ctx!.setTransform(pixelRatio,0,0,pixelRatio,0,0);
@@ -60,9 +61,7 @@ export function ReaderSakugaVFX({role="reader"}:{role?:"reader"|"creator"}){
       ctx!.clearRect(0,0,window.innerWidth,window.innerHeight);
       if(motion.matches){bursts=[];return;}
       bursts=bursts.filter(b=>now-b.time<durations[b.kind]);
-      const computed=getComputedStyle(root!);
-      const pink=computed.getPropertyValue("--ym-pink").trim()||"#e9a4cb";
-      const violet=computed.getPropertyValue("--ym-violet").trim()||"#bb95cd";
+
       for(const b of bursts){
         const t=clamp((now-b.time)/durations[b.kind],0,1);
         const fade=Math.pow(1-t,1.65);
@@ -129,13 +128,13 @@ export function ReaderSakugaVFX({role="reader"}:{role?:"reader"|"creator"}){
       const xx=x??(kind==="type"?rect.left+Math.min(30,rect.width*.20):rect.left+rect.width*.55);
       const yy=y??(rect.top+rect.height*.5);
       bursts.push({x:clamp(xx,8,window.innerWidth-8),y:clamp(yy,8,window.innerHeight-8),time,kind});
-      bursts=bursts.slice(-8);  // never accumulate indefinite click layers
-      if(!frame)frame=requestAnimationFrame(draw);
+      bursts=bursts.slice(-4);  // never accumulate indefinite click layers
+      if(!frame){const computed=getComputedStyle(root!);pink=computed.getPropertyValue("--ym-pink").trim()||"#e9a4cb";violet=computed.getPropertyValue("--ym-violet").trim()||"#bb95cd";frame=requestAnimationFrame(draw);}
     }
     function control(event:Event):HTMLElement|null{
       const target=event.target;
       if(!(target instanceof Element))return null;
-      if(target.closest(".ym-sakuga-theme-control,sakuga-toggle"))return null;
+      if(target.closest(".ym-sakuga-theme-control,sakuga-toggle,.sakuga-action-wrap,.ym-sakuga-search,.ym-sakuga-tabs"))return null;
       const el=target.closest<HTMLElement>("button:not(:disabled),a[href],input:not(:disabled),textarea:not(:disabled)");
       return el&&root!.contains(el)?el:null;
     }
@@ -180,7 +179,7 @@ export function ReaderSakugaVFX({role="reader"}:{role?:"reader"|"creator"}){
     document.addEventListener("change",change);
     document.addEventListener("keydown",key);
     document.addEventListener("focusin",focus);
-    root.addEventListener("scroll",scroll,true);
+    root.addEventListener("scroll",scroll,{capture:true,passive:true});
     window.addEventListener("resize",resize);
     return ()=>{
       document.removeEventListener("pointerdown",down);

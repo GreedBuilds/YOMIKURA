@@ -32,7 +32,7 @@ export function CatalogHeader({search,onSearchChange}:{search:string;onSearchCha
     </Link>
     <nav id="ym-primary-navigation" className={open?"ym-navlinks is-open":"ym-navlinks"} aria-label="Main navigation">
       {destinations.map(({href,label,Icon})=><Link
-        data-sakuga-ink="tab" key={href} href={href} onClick={()=>setOpen(false)}
+        data-sakuga-ink="tab" key={href} href={href} prefetch={href==="/library"?false:undefined} onClick={()=>setOpen(false)}
         className={pathname===href?"ym-nav-selected":undefined}
         aria-current={pathname===href?"page":undefined}
       ><Icon size={17}/><span>{label}</span></Link>)}
@@ -47,7 +47,7 @@ export function CatalogHeader({search,onSearchChange}:{search:string;onSearchCha
     </div>
 
   </header>
-    <nav className="ym-public-mobile-tabs" aria-label="Guest mobile navigation">
+    <nav className="ym-public-mobile-tabs" aria-label="Mobile navigation">
       <Link href="/" aria-current={pathname==="/"?"page":undefined} className={pathname==="/"?"is-active":""}><House size={19}/><span>Home</span></Link>
       <Link href="/explore" aria-current={pathname==="/explore"?"page":undefined} className={pathname==="/explore"?"is-active":""}><Compass size={19}/><span>Discover</span></Link>
       <Link href="/genres" aria-current={pathname==="/genres"?"page":undefined} className={pathname==="/genres"?"is-active":""}><Layers size={19}/><span>Genres</span></Link>

@@ -14,6 +14,7 @@ import "@/app/sakuga-theme-toggle.css";
 import "@/app/login-shortcut.css";
 import "@/app/mobile-public.css";
 import "@/app/auth-session.css";
+import "@/app/live-motion.css";
 import { SakugaInteractionLayer } from "@/components/sakuga-interaction-layer";
 
 export const metadata: Metadata = {
@@ -42,8 +43,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <Script src="/sakuga-vfx/toggle.js" strategy="afterInteractive" />
         <Script src="/sakuga-vfx/input.js" strategy="afterInteractive" />
         <Script src="/sakuga-vfx/tabs.js" strategy="afterInteractive" />
-        <Script src="/sakuga-vfx/rating.js" strategy="afterInteractive" />
-        <Script src="/sakuga-vfx/toast.js" strategy="afterInteractive" />
+        <Script src="/sakuga-vfx/rating.js" strategy="lazyOnload" />
+        <Script src="/sakuga-vfx/toast.js" strategy="lazyOnload" />
       </body>
     </html>
   );

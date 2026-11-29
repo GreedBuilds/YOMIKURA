@@ -62,15 +62,15 @@ export function SakugaSearch({
       ref: elementRef,
       className: "ym-sakuga-search",
       type: "search",
-      label: "Search manga, light novels, or authors",
-      placeholder: "Search manga, light novels, authors...",
+      label: "Search manga and light novel titles",
+      placeholder: "Search story titles…",
       value,
     })}
     <input
       className="ym-search-fallback"
       type="search"
-      aria-label="Search manga, light novels, or authors"
-      placeholder="Search manga, light novels, authors..."
+      aria-label="Search manga and light novel titles"
+      placeholder="Search story titles…"
       value={value}
       onChange={(event) => onChange(event.target.value)}
     />

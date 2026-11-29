@@ -57,6 +57,7 @@ export function SakugaInteractionLayer(){
       const box=item.getBoundingClientRect(),width=box.width,height=box.height;
       if(width<12||height<12||width>5000)return;
       discard(item);
+      if(animating.size>=4){const oldest=animating.keys().next().value;if(oldest)discard(oldest);}
       const small=item.matches(".ym-navlinks a,.ym-theme,.ym-footer-col a,.password-toggle,.ym-hero-indicators button")
         || ["compact","tab"].includes(item.dataset.sakugaInk||"");
       const large=["panel","card"].includes(item.dataset.sakugaInk||"");
@@ -66,7 +67,7 @@ export function SakugaInteractionLayer(){
       const canvas=document.createElement("canvas");
       canvas.className="ym-sakuga-local-canvas";
       canvas.setAttribute("aria-hidden","true");
-      const dpr=Math.min(window.devicePixelRatio||1,2);
+      const dpr=Math.min(window.devicePixelRatio||1,1.5);
       canvas.width=Math.ceil(width*dpr);canvas.height=Math.ceil(height*dpr);
       const ctx=canvas.getContext("2d");
       if(!ctx)return;

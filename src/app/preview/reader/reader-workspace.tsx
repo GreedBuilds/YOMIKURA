@@ -26,18 +26,18 @@ export function ReaderWorkspace({account,initial,initialArea}:{account:Account;i
  const main=useRef<HTMLElement>(null);
  const items=useMemo(()=> (data?.library??[]).filter(x=>(filter==="all"||x.series.format===filter)&&x.series.title.toLowerCase().includes(query.trim().toLowerCase())),[data,filter,query]);
  const pageCount=Math.max(1,Math.ceil(items.length/4));const current=Math.min(page,pageCount);
- function go(next:Area){setArea(next);setPage(1);closeMobileMenu();main.current?.scrollTo({top:0});window.scrollTo({top:0});}
+ function go(next:Area){if(next!==area){setArea(next);setPage(1);main.current?.scrollTo({top:0,behavior:"instant"});window.scrollTo({top:0,behavior:"instant"});}closeMobileMenu();}
  async function remove(id:string){
   if(busy)return;setBusy(id);setError("");
   try{const r=await fetch("/api/reader/library",{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({seriesId:id})});if(!r.ok)throw Error("Unable to remove title. Please retry.");setData(v=>v?{...v,library:v.library.filter(x=>x.series_id!==id),savedCount:Math.max(0,v.savedCount-1)}:v);router.refresh();}
   catch(e){setError(e instanceof Error?e.message:"Unable to remove title");}finally{setBusy("");}
  }
  const latest=data?.history[0];
- return <div className="ym-home ym-role-preview rp-reader">
+ return <div className="ym-home ym-role-preview rp-reader rp-live-workspace">
  <RolePreviewHeader role="reader" mobileMenuOpen={mobileMenuOpen} onMobileMenuToggle={()=>setMobileMenuOpen(v=>!v)}/>
  <div className="rp-workspace"><button type="button" className={"ym-workspace-scrim"+(mobileMenuOpen?" is-open":"")} onClick={closeMobileMenu} aria-label="Close Reader navigation" tabIndex={mobileMenuOpen?0:-1}/>
  <aside id="reader-mobile-navigation" className={"rp-sidebar"+(mobileMenuOpen?" is-mobile-open":"")} aria-label="Reader navigation"><div className="rp-sidebar-label">READER SPACE <span lang="ja">読書室</span></div><div className="rp-profile"><div className="rp-avatar"><BookOpenText size={22}/></div><div><strong>{account.user.name||account.user.email||"Reader"}</strong><small>Your reading space</small></div><span className="rp-profile-dot"/></div><div className="rp-sidebar-section">YOUR SPACE</div><nav className="rp-side-links">{nav.map(({id,label,Icon})=><button type="button" key={id} className={area===id?"is-active":""} aria-current={area===id?"page":undefined} onClick={()=>go(id)}><Icon size={18}/><span>{label}</span>{area===id&&<span className="rp-active-pip"/>}</button>)}<ReturnToYomikura/></nav><div className="rp-sidebar-bottom"><span className="rp-sidebar-mini-art" aria-hidden="true"/><strong>Stories stay with you.</strong><small>Your library, a chapter at a time.</small></div></aside>
- <main className="rp-main" ref={main}>
+ <main className="rp-main" ref={main}><div className="live-area-enter" key={area}>
  {error&&<p className="rp-panel" role="alert">{error}</p>}
  {!data?<section className="rp-panel" role="alert"><h2>Unable to load your reading space</h2><p>Your reading data could not be retrieved. Please try again.</p><button type="button" className="rp-secondary" onClick={()=>window.location.reload()}>Try again</button></section>:<>
  {area==="home"&&<><div className="rp-heading"><div><span className="rp-eyebrow">YOUR PERSONAL LIBRARY · 私の本棚</span><h1>A little more story,<br/><em>every day.</em></h1><p>Pick up where you left off, or discover a new story.</p></div><span className="rp-heading-stamp">読</span></div>
@@ -51,5 +51,5 @@ export function ReaderWorkspace({account,initial,initialArea}:{account:Account;i
  {pageCount>1&&<nav className="rp-library-pagination" aria-label="Library pages"><span>Page {current} of {pageCount}</span><div className="rp-library-page-controls"><button type="button" disabled={current<=1} onClick={()=>setPage(current-1)}><ChevronLeft size={15}/> Previous</button><button type="button" disabled={current>=pageCount} onClick={()=>setPage(current+1)}>Next <ChevronRight size={15}/></button></div></nav>}{data.savedCount>data.library.length&&<p>Showing the 100 most recently saved titles.</p>}</>}
  {(area==="reading"||area==="history")&&<><div className="rp-heading"><div><span className="rp-eyebrow">{area==="reading"?"READING ROOM · 閲覧室":"READING HISTORY · 履歴"}</span><h1>{area==="reading"?"Your reading room":"Reading History"}</h1><p>{area==="reading"?"Select a chapter to continue reading.":"Your recorded reading progress."}</p></div></div>{data.history.length?<section className="rp-panel">{data.history.map(x=><ProgressRow key={x.chapter_id} entry={x}/>)}</section>:<Empty title="No chapters started" detail="Open a published story to begin reading."/>}{data.historyCount>data.history.length&&<p>Showing the 100 most recent reading records.</p>}</>}
  </>}
- </main></div><RoleMobileBottomNav role="reader" active={area} onSelect={id=>go(id as Area)} onMore={()=>setMobileMenuOpen(true)}/><RolePreviewFooter role="reader"/></div>;
+ </div></main></div><RoleMobileBottomNav role="reader" active={area} onSelect={id=>go(id as Area)} onMore={()=>setMobileMenuOpen(true)}/><RolePreviewFooter role="reader"/></div>;
 }

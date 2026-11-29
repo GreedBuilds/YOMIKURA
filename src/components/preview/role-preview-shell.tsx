@@ -5,6 +5,7 @@ import { ArrowLeft, Menu, X } from "lucide-react";
 import { useAccount } from "@/lib/auth/use-account";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { BrandMark } from "@/components/brand-mark";
+import { ReaderSakugaVFX } from "@/components/preview/reader-sakuga-vfx";
 import { SakugaThemeToggle } from "@/components/sakuga-theme-toggle";
 
 export function RolePreviewHeader({ role, mobileMenuOpen = false, onMobileMenuToggle }: {
@@ -13,7 +14,7 @@ export function RolePreviewHeader({ role, mobileMenuOpen = false, onMobileMenuTo
   onMobileMenuToggle?: () => void;
 }) {
   return (
-    <header className="rp-topbar">
+    <><ReaderSakugaVFX role={role}/><header className="rp-topbar">
       <Link href="/" className="rp-logo" aria-label="Yomikura home">
         <span className="ym-brand-icon rp-logo-mark"><BrandMark size={51}/></span>
         <span className="rp-logo-copy"><strong>YOMIKURA <i lang="ja">読み蔵</i></strong><small>Manga & Light Novel Platform</small></span>
@@ -26,7 +27,7 @@ export function RolePreviewHeader({ role, mobileMenuOpen = false, onMobileMenuTo
           {mobileMenuOpen ? <X size={23} aria-hidden="true"/> : <Menu size={23} aria-hidden="true"/>}
         </button>}
       </div>
-    </header>
+    </header></>
   );
 }
 

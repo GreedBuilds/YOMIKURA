@@ -1,0 +1,9 @@
+/* Transition only the changed content, not the fixed workspace shell. */
+@keyframes ym-area-enter{from{opacity:.74;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.live-area-enter{min-width:0;animation:ym-area-enter .18s cubic-bezier(.2,.65,.3,1) both}
+.ym-loading-mark{display:inline-block;width:20px;height:20px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ym-loading-spin .8s linear infinite;vertical-align:middle;opacity:.75}
+@keyframes ym-loading-spin{to{transform:rotate(360deg)}}
+.ym-catalog-loading{display:flex;gap:10px;align-items:center;justify-content:center;min-height:126px}
+.ym-route-loading{min-height:55vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:32px;color:var(--ym-theme-ink);background:var(--ym-theme-bg)}
+.ym-route-loading p{margin:0;font-size:14px}
+@media(prefers-reduced-motion:reduce){.live-area-enter,.ym-loading-mark{animation:none!important}.ym-role-preview :is(button,a){transition:none!important;transform:none!important}}
