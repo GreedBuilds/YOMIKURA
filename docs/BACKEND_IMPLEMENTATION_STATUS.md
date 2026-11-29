@@ -1,5 +1,14 @@
 # Yomikura Backend Implementation Status
 
+## November 29, 2026 — verified workflow and dashboard integration
+
+- Reconciled all three original migration filenames with live history in commit dae2f283; SQL matched the applied migration contents exactly.
+- Applied `20261129114609_authorized_workflow_rpc` and committed the migration and five revised routes in 4ec3bcdca679d817e925b8b167ac50af3ade42cb. The five endpoints now use the caller's authenticated identity and a narrowly scoped private database function behind a public SECURITY INVOKER wrapper. Application approval and content-review audit writes are atomic. This removes the server secret dependency for those five actions; operator provisioning remains separate.
+- Live PostgreSQL transaction tests passed for application approval, story and chapter submission, story and chapter review, unauthorized review denial, cross-owner submission denial, duplicate approval denial, author self-publication denial, suspension enforcement and audit presence. Test fixtures were rolled back; subsequent query verified no QA workflow accounts or story remained and anon cannot execute the RPC.
+- Applied `20261129114816_admin_dashboard_snapshot` and committed the dashboard API and UI integration in 50b320fb66a6dd61f373da68b6accbf440fbb90b. Dashboard now reads actual counts, recent reading-progress records (not sessions), chapter submissions, schedules, rated stories and audit activity. No fabricated sample metrics in the dashboard component. A transactional test verified an Admin receives the expected aggregate response, a Reader is denied, and anon has no EXECUTE privilege. Latest security advisor returned zero findings.
+- Vercel preview deployment `dpl_ADpWfdW4CgCzUM8hhAXV3x4pdMUX` READY for exact runtime commit 50b320fb66a6dd61f373da68b6accbf440fbb90b, URL https://yomikura-eb1yasgxd-abaradoaj-2572.vercel.app. Public /api/catalog returned the expected JSON shape. Fetches of protected APIs returned HTTP 401 through the deployment-protection fetch helper; these are not authenticated app E2E tests and must not be reported as successful role tests. No production deployment or main merge.
+- Still required: real browser signup/email confirmation/login/recovery/logout tests, authenticated API calls for each role, operational UI integration beyond the Admin dashboard (especially author chapter/PDF storage, reader library/progress/content, admin review queues and management screens), publication worker, feedback/analytics/moderation/settings persistence, lockfile/CI, full regression and production configuration. No public launch before validation.
+
 ## Live Supabase integration checkpoint — November 28, 2026
 
 - **Connected project verified**: `Yomikura` (`ifdefxmtphmnwfzgawcg`), `ACTIVE_HEALTHY`, in separate organization `yomikura-production`. This is **not** `gabayiskolar-dev`.
