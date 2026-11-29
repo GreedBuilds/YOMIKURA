@@ -3,7 +3,9 @@ import { createContext,useContext,useEffect,useState,useRef,type ReactNode } fro
 import type { AccountResult,Account } from "./account-types";
 const AccountContext=createContext<AccountResult>({kind:"unavailable"});
 export function AccountProvider({initial,children}:{initial:AccountResult;children:ReactNode}){
- const [state,setState]=useState(initial);
+ const [snapshot,setSnapshot]=useState({initial,state:initial});
+ const state=snapshot.initial===initial?snapshot.state:initial;
+ const setState=(update:(previous:AccountResult)=>AccountResult)=>setSnapshot(previous=>({initial,state:update(previous.initial===initial?previous.state:initial)}));
  const lastChecked=useRef(Date.now());
  useEffect(()=>{
   let alive=true;let latest=0;let active:AbortController|undefined;
@@ -30,7 +32,7 @@ export function AccountProvider({initial,children}:{initial:AccountResult;childr
   if(initial.kind==="unavailable")void refresh(true);
   window.addEventListener("focus",focus);window.addEventListener("pageshow",show);document.addEventListener("visibilitychange",visible);
   return ()=>{alive=false;active?.abort();window.clearInterval(interval);window.removeEventListener("focus",focus);window.removeEventListener("pageshow",show);document.removeEventListener("visibilitychange",visible);};
- },[initial.kind]);
+ },[initial]);
  return <AccountContext.Provider value={state}>{children}</AccountContext.Provider>;
 }
 export function useAccount(){const a=useContext(AccountContext);return a.kind==="authenticated"?a.account:a.kind==="guest"||a.kind==="denied"?null:undefined;}

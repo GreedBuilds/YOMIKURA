@@ -50,6 +50,11 @@ export async function updateSession(request: NextRequest) {
     return redirect;
   }
 
+  if (needed && Object.prototype.hasOwnProperty.call(routes, pathname)) {
+    response.headers.set("Cache-Control", "private, no-store");
+    return response; // Exact workspace pages perform readAccount() and enforce their roles server-side.
+  }
+
   const { data: profile, error: profileError } = await supabase
     .from("profiles").select("role,status,onboarding_choice").eq("id", claims.sub).single();
   if (profileError || !profile || profile.status !== "active") {

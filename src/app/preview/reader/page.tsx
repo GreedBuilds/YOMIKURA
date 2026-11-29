@@ -5,6 +5,7 @@ import {ReaderWorkspace} from "./reader-workspace";
 import "../role-preview.css";
 import "../mobile-role.css";
 import "./reader-live.css";
+import "../live-workspace.css";
 export default async function ReaderPage({searchParams}:{searchParams:Promise<{area?:string}>}){
  const result=await readAccount();
  if(result.kind==="guest")redirect("/login?next=/preview/reader");
@@ -15,5 +16,5 @@ export default async function ReaderPage({searchParams}:{searchParams:Promise<{a
  const {area}=await searchParams;
  let data:ReaderData|null=null;
  try{data=await readReaderData(result.account.user.id);}catch{}
- return <ReaderWorkspace account={result.account} initial={data} initialArea={area==="library"||area==="history"||area==="reading"?area:"home"}/>;
+ return <ReaderWorkspace key={area||"home"} account={result.account} initial={data} initialArea={area==="library"||area==="history"||area==="reading"?area:"home"}/>;
 }

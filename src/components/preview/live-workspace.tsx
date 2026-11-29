@@ -22,10 +22,11 @@ export function EmptyPanel({text}:{text:string}){return <div className="rp-panel
 export function Status({value}:{value:string}){return <span className={"live-status live-"+value}>{value.replaceAll("_"," ")}</span>}
 export function useOperation(){
  const [busy,setBusy]=useState(false),[message,setMessage]=useState(""),[failed,setFailed]=useState(false);
- async function run(task:()=>Promise<void>){if(busy)return;setBusy(true);setMessage("");setFailed(false);try{await task();setMessage("Changes saved.");}catch(e){setFailed(true);setMessage(e instanceof Error?e.message:"Operation failed.");}finally{setBusy(false)}}
+ async function run(task:()=>Promise<void>){if(busy)return;setBusy(true);setMessage("Saving changes…");setFailed(false);try{await task();setMessage("Changes saved.");}catch(e){setFailed(true);setMessage(e instanceof Error?e.message:"Operation failed.");}finally{setBusy(false)}}
  return {busy,message,failed,run};
 }
 export async function requestJSON<T=unknown>(url:string,method="GET",body?:unknown):Promise<T>{
- const r=await fetch(url,{method,cache:"no-store",signal:AbortSignal.timeout(20000),headers:body===undefined?undefined:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
- const d=await r.json().catch(()=>null);if(!r.ok)throw Error(d?.error||"Request failed ("+r.status+").");return d as T;
+ const controller=new AbortController();const timer=window.setTimeout(()=>controller.abort(),20000);
+ try{const r=await fetch(url,{method,cache:"no-store",signal:controller.signal,headers:body===undefined?undefined:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
+ const d=await r.json().catch(()=>null);if(!r.ok)throw Error(d?.error||"Request failed ("+r.status+").");return d as T;}catch(e){if(controller.signal.aborted)throw Error(method==="GET"?"Request timed out. Please retry.":"The request timed out. Refresh to check whether your changes were saved.");throw e;}finally{window.clearTimeout(timer);}
 }
