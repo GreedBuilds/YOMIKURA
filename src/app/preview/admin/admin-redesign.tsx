@@ -236,15 +236,7 @@ export default function AdminRedesign(){
     {message&&<div className="ya-toast" role="status"><CheckCircle2 size={16}/>{message}<button type="button" aria-label="Dismiss" onClick={()=>setMessage("")}><X size={15}/></button></div>}
     {page==="homepage"&&<HomepageManager featured={featured} setFeatured={setFeatured} categories={categories} setCategories={setCategories} excluded={excluded} setExcluded={setExcluded} communityVisible={communityVisible} setCommunityVisible={setCommunityVisible} reviews={reviews} onRecord={act} onNavigate={p=>go(p==="reviews"?"reviews":"schedule")}/>}
 
-    {page==="dashboard"&&<AdminDashboard
-      onNavigate={go}
-      releases={releases}
-      submissions={submissions}
-      alerts={countAlerts}
-      audit={audit}
-      protect={protect[0]}
-      publishing={publishing}
-    />}
+    {page==="dashboard"&&<AdminDashboard onNavigate={go} />}
 
     {page==="series"&&<AdminSeries
       active={chosenSeries}
