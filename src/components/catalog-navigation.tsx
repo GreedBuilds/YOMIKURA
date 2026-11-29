@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { useAccount } from "@/lib/auth/use-account";
+import { homeForRole } from "@/lib/auth/roles";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, House, Compass, Layers, Zap, Menu, X, Search, LogIn } from "lucide-react";
@@ -18,6 +20,8 @@ const destinations = [
 /** Site navigation always routes to pages, never surprise-scrolls. */
 export function CatalogHeader({search,onSearchChange}:{search:string;onSearchChange:(next:string)=>void}) {
   const pathname=usePathname();
+  const account=useAccount();
+  const destination=account?.role==="reader"&&!account.onboardingChoice?"/onboarding":account?homeForRole(account.role):"/login";
   const [open,setOpen]=useState(false);
   return <>
   <header className="ym-nav">
@@ -34,12 +38,11 @@ export function CatalogHeader({search,onSearchChange}:{search:string;onSearchCha
     </nav>
     <label className="ym-search"><Search size={18}/><SakugaSearch value={search} onChange={onSearchChange}/></label>
     <SakugaThemeToggle placement="catalog" />
-    <Link className="ym-user ym-login-link" href="/login" aria-label="Log in to Yomikura"><LogIn size={17} aria-hidden="true"/><span>Log in</span></Link>
+    {account!==undefined&&<Link className="ym-user ym-login-link" href={destination} aria-label={account?"Open your account":"Log in to Yomikura"}><LogIn size={17} aria-hidden="true"/><span>{account?"My Account":"Log in"}</span></Link>}
     <button data-sakuga-ink="compact" className="ym-mobile-menu" type="button" onClick={()=>setOpen(!open)} aria-label={open?"Close navigation":"Open navigation"}
       aria-controls="ym-primary-navigation" aria-expanded={open}>{open?<X size={23}/>:<Menu size={23}/>}</button>
     <div className="ym-mobile-guest-actions" aria-label="Guest account actions">
-      <Link href="/login">Sign In</Link>
-      <Link href="/register">Sign Up</Link>
+      {account?<Link href={destination}>My Account</Link>:account===null?<><Link href="/login">Sign In</Link><Link href="/register">Sign Up</Link></>:null}
     </div>
 
   </header>

@@ -36,9 +36,13 @@ export async function updateSession(request: NextRequest) {
   // Verified server-side JWT; never authorize using localStorage or user_metadata.
   const { data, error } = await supabase.auth.getClaims();
   const claims = data?.claims;
-  if (!needed) return response;
+  const authEntry = pathname === "/login" || pathname === "/register";
+  const onboarding = pathname === "/onboarding";
+  const application = pathname === "/author/apply";
+  if (!needed && !authEntry && !onboarding && !application) return response;
 
   if (error || !claims?.sub) {
+    if (authEntry) return response;
     const target = new URL("/login", request.url);
     target.searchParams.set("next", pathname);
     const redirect = NextResponse.redirect(target);
@@ -47,14 +51,24 @@ export async function updateSession(request: NextRequest) {
   }
 
   const { data: profile, error: profileError } = await supabase
-    .from("profiles").select("role,status").eq("id", claims.sub).single();
+    .from("profiles").select("role,status,onboarding_choice").eq("id", claims.sub).single();
   if (profileError || !profile || profile.status !== "active") {
     const redirect = NextResponse.redirect(new URL("/account-unavailable", request.url));
     response.cookies.getAll().forEach(cookie => redirect.cookies.set(cookie));
     return redirect;
   }
 
-  if (!mayEnterWorkspace(profile.role as AccountRole, needed)) {
+  const role = profile.role as AccountRole;
+  function go(path: string) {
+    const redirect = NextResponse.redirect(new URL(path, request.url));
+    response.cookies.getAll().forEach(cookie => redirect.cookies.set(cookie));
+    redirect.headers.set("Cache-Control", "private, no-store");
+    return redirect;
+  }
+  if (role === "reader" && !profile.onboarding_choice && !onboarding) return go("/onboarding");
+  if (authEntry || (onboarding && (role !== "reader" || profile.onboarding_choice))) return go(homeForRole(role));
+  if (application && role !== "reader") return go(homeForRole(role));
+  if (needed && !mayEnterWorkspace(role, needed)) {
     const redirect = NextResponse.redirect(new URL(homeForRole(profile.role as AccountRole), request.url));
     response.cookies.getAll().forEach(cookie => redirect.cookies.set(cookie));
     return redirect;

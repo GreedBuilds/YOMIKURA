@@ -6,6 +6,7 @@ import {
   ArrowRight, BookOpenText, Bookmark, Check, ChevronLeft, ChevronRight,
   ChevronDown, Clock3, Compass, LibraryBig, Maximize2, Minimize2, Minus, PanelLeft, Play, Plus, Search, Sparkles, Type,
 } from "lucide-react";
+import { useAccount } from "@/lib/auth/use-account";
 import { RolePreviewHeader, RolePreviewFooter, ReturnToYomikura } from "@/components/preview/role-preview-shell";
 import { RoleMobileBottomNav, useMobileWorkspaceMenu } from "@/components/preview/role-mobile-navigation";
 import { BrandMark } from "@/components/brand-mark";
@@ -78,6 +79,7 @@ const readerPages = [
 ];
 
 export default function ReaderPreview() {
+  const account = useAccount();
   const [area, setArea] = useState<Area>("home");
   const [format, setFormat] = useState<Format>("manga");
   const [page, setPage] = useState(1);
@@ -215,7 +217,7 @@ export default function ReaderPreview() {
         onClick={closeMobileMenu} aria-label="Close Reader navigation" tabIndex={mobileMenuOpen?0:-1}/>
       <aside id="reader-mobile-navigation" className={"rp-sidebar"+(mobileMenuOpen?" is-mobile-open":"")} aria-label="Reader navigation">
         <div className="rp-sidebar-label">READER SPACE <span lang="ja">読書室</span></div>
-        <div className="rp-profile"><div className="rp-avatar"><BookOpenText size={22}/></div><div><strong>Guest Reader</strong><small>Your reading space</small></div><span className="rp-profile-dot"/></div>
+        <div className="rp-profile"><div className="rp-avatar"><BookOpenText size={22}/></div><div><strong>{account?.user.name || account?.user.email || "Reader"}</strong><small>Your reading space</small></div><span className="rp-profile-dot"/></div>
         <div className="rp-sidebar-section">YOUR SPACE</div>
         <nav className="rp-side-links">
           {nav.map(({id,label,Icon}) => <button type="button" key={id} className={area === id ? "is-active" : ""} aria-current={area === id ? "page" : undefined} onClick={() => {showArea(id);closeMobileMenu();}}><Icon size={18}/><span>{label}</span>{area === id && <span className="rp-active-pip"/>}</button>)}

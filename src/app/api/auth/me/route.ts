@@ -12,11 +12,12 @@ export async function GET() {
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user) return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
   const { data: profile, error: profileError } = await supabase.from("profiles")
-    .select("role,status,display_name").eq("id", user.id).single();
+    .select("role,status,display_name,onboarding_choice").eq("id", user.id).single();
   if (profileError || !profile) return NextResponse.json({ error: "Account profile unavailable" }, { status: 403 });
   if (profile.status !== "active") return NextResponse.json({ error: "Account suspended" }, { status: 403 });
   return NextResponse.json({
-    user: { id: user.id, email: user.email, name: profile.display_name },
+    user: { id: user.id, email: user.email, name: profile.display_name || (typeof user.user_metadata?.full_name === "string" ? user.user_metadata.full_name.slice(0,100) : null) },
     role: profile.role as AccountRole,
+    onboardingChoice: profile.onboarding_choice,
   }, { headers: { "Cache-Control": "private, no-store" } });
 }

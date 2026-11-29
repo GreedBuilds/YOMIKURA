@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, BookOpenText, LayoutDashboard, Menu, PenLine, X } from "lucide-react";
+import { ArrowLeft, Menu, X } from "lucide-react";
+import { useAccount } from "@/lib/auth/use-account";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { BrandMark } from "@/components/brand-mark";
 import { SakugaThemeToggle } from "@/components/sakuga-theme-toggle";
@@ -17,13 +18,6 @@ export function RolePreviewHeader({ role, mobileMenuOpen = false, onMobileMenuTo
         <span className="ym-brand-icon rp-logo-mark"><BrandMark size={51}/></span>
         <span className="rp-logo-copy"><strong>YOMIKURA <i lang="ja">読み蔵</i></strong><small>Manga & Light Novel Platform</small></span>
       </Link>
-      {role !== "admin" && (
-        <nav className="rp-role-switch" aria-label="Switch design preview">
-          <Link href="/preview/reader" aria-current={role === "reader" ? "page" : undefined} className={role === "reader" ? "is-current" : ""}><BookOpenText size={16}/> Reader</Link>
-          <Link href="/preview/creator" aria-label="Creator (Author) preview" title="Creator (Author)" aria-current={role === "creator" ? "page" : undefined} className={role === "creator" ? "is-current" : ""}><PenLine size={16}/> Creator</Link>
-          <Link href="/preview/admin"><LayoutDashboard size={16}/> Admin</Link>
-        </nav>
-      )}
       <div className="rp-top-actions">
         <SakugaThemeToggle placement="catalog" />
         {onMobileMenuToggle && <button type="button" className="rp-mobile-menu-toggle"
@@ -38,12 +32,14 @@ export function RolePreviewHeader({ role, mobileMenuOpen = false, onMobileMenuTo
 
 /** A visible exit to the public landing page, shared by every role sidebar. */
 export function ReturnToYomikura() {
+  const account = useAccount();
   return (
     <div className="rp-return-wrap">
       <Link href="/" className="rp-return-link" aria-label="Return to Yomikura" title="Return to Yomikura">
         <ArrowLeft size={18} aria-hidden="true"/>
         <span>Return to Yomikura</span>
       </Link>
+      {account?.role === "reader" && <Link href="/author/apply" className="rp-return-link">Apply as Author</Link>}
       <SignOutButton/>
     </div>
   );

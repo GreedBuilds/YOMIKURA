@@ -112,7 +112,8 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
           await supabase.auth.signOut();
           throw new Error("This account is not available for sign-in. Please contact support.");
         }
-        const data: { role: AccountRole } = await response.json();
+        const data: { role: AccountRole; onboardingChoice: string | null } = await response.json();
+        if (data.role === "reader" && !data.onboardingChoice) { window.location.assign("/onboarding"); return; }
         const next = new URLSearchParams(window.location.search).get("next");
         const safeNext = next && next.startsWith("/preview/") && !next.startsWith("//") && !next.includes("\\") ? next : null;
         window.location.assign(safeNext ?? homeForRole(data.role));
@@ -129,7 +130,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
         });
         if (error) throw new Error(error.message);
         if (data.session) {
-          window.location.assign("/preview/reader");
+          window.location.assign("/onboarding");
         } else {
           setNotice({ kind: "info", message: "Check your email for the verification link before signing in." });
         }

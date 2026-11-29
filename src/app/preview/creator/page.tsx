@@ -8,6 +8,7 @@ import {
   PenLine, Plus, RefreshCw, Search, SlidersHorizontal, Sparkles,
   TrendingUp, UsersRound
 } from "lucide-react";
+import { useAccount } from "@/lib/auth/use-account";
 import { RolePreviewHeader, RolePreviewFooter, ReturnToYomikura } from "@/components/preview/role-preview-shell";
 import { RoleMobileBottomNav, useMobileWorkspaceMenu } from "@/components/preview/role-mobile-navigation";
 import { ReaderSakugaVFX } from "@/components/preview/reader-sakuga-vfx";
@@ -118,6 +119,7 @@ function Status({value}:{value:StoryStatus}){
 }
 
 export default function CreatorPreview(){
+  const account = useAccount();
   const [area,setArea]=useState<Area>("overview");
   const [stories,setStories]=useState<Story[]>(initialStories);
   const [filter,setFilter]=useState<"all"|"published"|"in-progress"|"draft">("all");
@@ -189,7 +191,7 @@ export default function CreatorPreview(){
         <div className="rp-sidebar-label">CREATOR STUDIO <span lang="ja">創作室</span></div>
         <div className="rp-profile">
           <div className="rp-avatar rc-avatar"><Feather size={22}/></div>
-          <div><strong>Guest Creator</strong><small>Creative workspace</small></div>
+          <div><strong>{account?.user.name || account?.user.email || "Creator"}</strong><small>Creative workspace</small></div>
           <span className="rp-profile-dot"/>
         </div>
         <div className="rp-sidebar-section">YOUR WORKSPACE</div>
