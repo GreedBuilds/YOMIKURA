@@ -18,7 +18,7 @@ export function ReaderSakugaVFX({role="reader"}:{role?:"reader"|"creator"|"admin
     if(!root)return;
     const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
     // Author controls use more legible, bounded feedback; Reader motion is unchanged.
-    const creatorMotion=role==="creator";
+    const creatorMotion=role==="creator"||role==="admin";
     const durations=creatorMotion?{hover:410,click:590,type:395,switch:610}:lifetime;
     const canvas=document.createElement("canvas");
     canvas.className="rp-reader-fx-canvas";
@@ -141,7 +141,7 @@ export function ReaderSakugaVFX({role="reader"}:{role?:"reader"|"creator"|"admin
     function down(event:PointerEvent){
       if(event.button!==0)return;
       const target=control(event);
-      if(target)trigger(target,target.closest(".rp-tabgroup,.rp-library-page-controls,.rp-side-links,.rp-role-switch")?"switch":"click",event.clientX,event.clientY);
+      if(target)trigger(target,target.closest(".rp-tabgroup,.rp-library-page-controls,.rp-side-links,.rp-role-switch,.ys-filter-group")?"switch":"click",event.clientX,event.clientY);
     }
     function over(event:PointerEvent){
       if(event.pointerType!=="mouse"&&event.pointerType!=="pen")return;
@@ -161,7 +161,7 @@ export function ReaderSakugaVFX({role="reader"}:{role?:"reader"|"creator"|"admin
     function key(event:KeyboardEvent){
       if(event.repeat||!["Enter"," "].includes(event.key))return;
       const target=control(event);
-      if(target&&target.matches("button,a[href]"))trigger(target,target.closest(".rp-tabgroup,.rp-side-links,.rp-library-page-controls")?"switch":"click");
+      if(target&&target.matches("button,a[href]"))trigger(target,target.closest(".rp-tabgroup,.rp-side-links,.rp-library-page-controls,.ys-filter-group")?"switch":"click");
     }
     function focus(event:FocusEvent){
       const target=control(event);
