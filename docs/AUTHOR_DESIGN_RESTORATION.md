@@ -7,3 +7,6 @@
 - Insights retains chart, rankings with original rank emblems, distribution and activity using real ratings. Views and unique readership are unavailable; no fabricated growth or engagement.
 - Keep central theme palette, Sakuga interaction layer, profile settings, secure workspace switching, role guards. No database change.
 - Visual comparison and authenticated functional testing remain separate from build checks.
+
+## Approved illustrated sidebar card
+Restored the Reader-style illustrated card above Sign out in Author Studio only, retaining the owner-approved wording. Reuses the existing light/dark Yomikura hero artwork and shared palette, with live HTML text rather than a rasterized screenshot. Decorative card is hidden on compact desktop rails and short desktop viewports, following the existing Reader layout rule, to prioritize navigation and Sign out. No new image generation or backend changes.
