@@ -20,7 +20,6 @@ type Props={
 };
 type Period="7"|"30"|"90";
 const N=7;
-const avatarPalette=["#a972bf","#8583c6","#b37a9c","#7897bb","#c884b7","#8d799f","#a77ca2"];
 const getDate=(text:string)=>{
  const d=new Date(text);
  return Number.isNaN(d.getTime())?new Date(0):d;
@@ -35,7 +34,7 @@ function calculateStats(items:Review[]){
 function Wreath(){
  const leaves=Array.from({length:9},(_,i)=>i);
  return <svg className="ar-wreath" viewBox="0 0 248 156" role="presentation" aria-hidden="true">
-  <defs><linearGradient id="ar-leaves" x1="0" x2="1" y1="1" y2="0"><stop stopColor="#9b5eaf"/><stop offset=".5" stopColor="#d88ce7"/><stop offset="1" stopColor="#f3beee"/></linearGradient></defs>
+  <defs><linearGradient id="ar-leaves" x1="0" x2="1" y1="1" y2="0"><stop stopColor="var(--ym-violet)"/><stop offset=".5" stopColor="var(--ym-pink)"/><stop offset="1" stopColor="var(--ym-pink)"/></linearGradient></defs>
   <g fill="none" stroke="url(#ar-leaves)" strokeWidth="2.4">
    <path d="M68 143 C26 113 25 53 72 17"/>
    <path d="M180 143 C222 113 223 53 176 17"/>
@@ -68,12 +67,12 @@ function Sparkline({items,days}:{items:Review[];days:number}){
  const last=active[active.length-1];
  return <div className="ar-chart-wrap">
   <svg className="ar-chart" viewBox="0 0 615 245" preserveAspectRatio="none" role="img" aria-label="Average published rating activity based on available review dates">
-   <defs><linearGradient id="ar-chart-area" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#c57ce4" stopOpacity=".43"/><stop offset="1" stopColor="#8b4fb3" stopOpacity="0"/></linearGradient><linearGradient id="ar-chart-line" x1="0" x2="1"><stop stopColor="#c385e2"/><stop offset="1" stopColor="#f0aaf2"/></linearGradient></defs>
-   {[1,2,3,4,5].map(num=><g key={num}><line x1="41" x2="582" y1={196-(num-1)*38} y2={196-(num-1)*38} stroke="#775580" strokeOpacity=".44"/><text x="4" y={200-(num-1)*38} fill="#cbb4d4" fontSize="13">{num.toFixed(1)}</text></g>)}
+   <defs><linearGradient id="ar-chart-area" x1="0" x2="0" y1="0" y2="1"><stop stopColor="var(--ym-pink)" stopOpacity=".43"/><stop offset="1" stopColor="var(--ym-violet)" stopOpacity="0"/></linearGradient><linearGradient id="ar-chart-line" x1="0" x2="1"><stop stopColor="var(--ym-violet)"/><stop offset="1" stopColor="var(--ym-pink)"/></linearGradient></defs>
+   {[1,2,3,4,5].map(num=><g key={num}><line x1="41" x2="582" y1={196-(num-1)*38} y2={196-(num-1)*38} stroke="var(--ym-line-strong)" strokeOpacity=".44"/><text x="4" y={200-(num-1)*38} fill="var(--ym-soft)" fontSize="13">{num.toFixed(1)}</text></g>)}
    {active.length>1&&<polygon points={"43,204 "+polyline+" "+last.x+",204"} fill="url(#ar-chart-area)"/>}
    {active.length>1&&<polyline points={polyline} fill="none" stroke="url(#ar-chart-line)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>}
-   {active.map((point,i)=><circle key={i} cx={point.x} cy={point.y??0} r="5.5" fill="#fff2ff" stroke="#dc91e8" strokeWidth="2" vectorEffect="non-scaling-stroke"/>)}
-   {last&&<g><rect x={Math.min(last.x-36,521)} y={Math.max((last.y??0)-45,5)} width="71" height="30" rx="8" fill="#372145" stroke="#d295ea"/><text x={Math.min(last.x,557)} y={Math.max((last.y??0)-25,25)} textAnchor="middle" fill="#f8dffa" fontWeight="bold" fontSize="16">{last.average?.toFixed(2)}</text></g>}
+   {active.map((point,i)=><circle key={i} cx={point.x} cy={point.y??0} r="5.5" fill="var(--ym-paper)" stroke="var(--ym-violet)" strokeWidth="2" vectorEffect="non-scaling-stroke"/>)}
+   {last&&<g><rect x={Math.min(last.x-36,521)} y={Math.max((last.y??0)-45,5)} width="71" height="30" rx="8" fill="var(--ym-panel)" stroke="var(--ym-line-strong)"/><text x={Math.min(last.x,557)} y={Math.max((last.y??0)-25,25)} textAnchor="middle" fill="var(--ym-ink)" fontWeight="bold" fontSize="16">{last.average?.toFixed(2)}</text></g>}
   </svg>
   <div className="ar-chart-labels">{plotted.map((p,i)=><span key={i}>{shortLabel(p.date)}</span>)}</div>
   {active.length===0&&<p className="ar-no-chart">No ratings recorded during this period.</p>}
@@ -156,7 +155,7 @@ export default function AdminReviews({reviews,onStatusChange,readOnly=false}:Pro
     </header>
     <div className="ar-reviews">
      {listed.map((r,i)=><article className="ar-review" key={r.id}>
-       <span className="ar-avatar" style={{backgroundColor:avatarPalette[(r.id-1)%avatarPalette.length]}} aria-hidden="true">{r.user.slice(0,1)}</span>
+       <span className="ar-avatar" aria-hidden="true">{r.user.slice(0,1)}</span>
        <div className="ar-review-main">
         <div className="ar-review-identity"><strong>{r.user}</strong><span>{r.date}</span></div>
         <div className="ar-review-work"><BookOpen size={14}/>{r.title}</div>
