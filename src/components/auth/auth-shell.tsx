@@ -9,7 +9,7 @@ import "@/app/home-experience.css";
 import "@/app/qa-readability.css";
 import type { ReactNode } from "react";
 
-export type AuthMode = "login" | "register" | "forgot" | "verify" | "reset" | "author";
+export type AuthMode = "admin" | "login" | "register" | "forgot" | "verify" | "reset" | "author";
 
 const adornments = [
   { icon: BookOpenText, title: "Read", caption: "Discover manga and light novels." },
@@ -32,7 +32,7 @@ export function AuthShell({
   children: ReactNode;
 }) {
   return (
-    <div className={`site-page auth-page auth-page--${mode}`}>
+    <div className={`site-page auth-page auth-page--${mode}${mode==="admin"?" auth-page--login":""}`}>
       <SiteHeader />
       <div className="auth-body">
         <aside className="story-pane" aria-label="Yomikura story illustration">

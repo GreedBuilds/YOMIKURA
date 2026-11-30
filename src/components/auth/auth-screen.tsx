@@ -19,6 +19,7 @@ type Fields = { fullName: string; email: string; password: string; confirm: stri
 const initialFields: Fields = { fullName: "", email: "", password: "", confirm: "", penName: "", portfolio: "", bio: "", message: "" };
 
 const pageCopy: Record<AuthMode, { label: string; title: string; subtitle: string }> = {
+  admin: { label: "管理者 · ADMIN ACCESS", title: "Administrator Sign In", subtitle: "Sign in with your assigned administrator username and password." },
   login: { label: "ログイン · SIGN IN", title: "Welcome Back", subtitle: "Log in to your YOMIKURA account." },
   register: { label: "アカウント作成 · CREATE ACCOUNT", title: "Create an Account", subtitle: "Join YOMIKURA 読み蔵 and be part of a community that reads, follows, and creates." },
   forgot: { label: "パスワード再設定 · ACCOUNT RECOVERY", title: "Forgot Your Password?", subtitle: "Enter your email and we’ll send you a secure password reset link." },
@@ -116,6 +117,18 @@ export function AuthScreen({ mode, initialAuthorState = "idle", authorAuthentica
         setAuthorState("pending"); setJustSubmitted(true);
         return;
       }
+      if (mode === "admin") {
+        const response = await fetch("/api/auth/admin-login", {
+          method: "POST", headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({username: fields.fullName.trim(), password:fields.password})
+        });
+        if (!response.ok) {
+          const result = await response.json().catch(()=>null);
+          throw new Error(result?.error ?? "Unable to sign in. Please try again.");
+        }
+        window.location.assign("/preview/admin");
+        return;
+      }
       const supabase = createClient();
       if (mode === "login") {
         const { error } = await supabase.auth.signInWithPassword({ email: fields.email.trim(), password: fields.password });
@@ -194,7 +207,7 @@ export function AuthScreen({ mode, initialAuthorState = "idle", authorAuthentica
 
   const section = pageCopy[mode];
   const emailField = <Field label="Email address" name="email" type="email" placeholder="you@example.com" autoComplete="email" icon={<AtSign size={18}/>} required {...props("email")} />;
-  const passwordField = <Field label="Password" name="password" type="password" placeholder="Enter your password" autoComplete={mode === "login" ? "current-password" : "new-password"} icon={<LockKeyhole size={18}/>} required minLength={mode === "login" ? undefined : 8} {...props("password")} />;
+  const passwordField = <Field label="Password" name="password" type="password" placeholder="Enter your password" autoComplete={mode === "login" || mode === "admin" ? "current-password" : "new-password"} icon={<LockKeyhole size={18}/>} required minLength={mode === "login" || mode === "admin" ? undefined : 8} {...props("password")} />;
   const confirmField = <Field label="Confirm password" name="confirm" type="password" placeholder="Re-enter your password" autoComplete="new-password" icon={<KeyRound size={18}/>} required minLength={8} {...props("confirm")} />;
 
   return (
@@ -206,10 +219,11 @@ export function AuthScreen({ mode, initialAuthorState = "idle", authorAuthentica
         <p role="status">{authorState === "pending" ? "Your application is saved and awaiting an administrator’s review. You can continue using your Reader Space while you wait." : authorState === "approved" ? "Your account already has author access. Open your studio to manage your stories." : "Your application status could not be verified. Refresh this page before submitting again."}</p>
         {authorState === "unavailable" ? <button type="button" className="author-status-action" onClick={()=>window.location.reload()}>Check status again <ArrowRight size={18}/></button> : <Link className="author-status-action" data-sakuga-ink="compact" href={authorState === "approved" ? "/preview/creator" : "/preview/reader"}>{authorState === "approved" ? "Open Author Studio" : "Return to Reader Space"} <ArrowRight size={18}/></Link>}
       </section> : <form onSubmit={submit} className="auth-form" aria-busy={busy}>
+        {mode === "admin" && <Field label="Administrator username" name="fullName" placeholder="Enter your admin username" autoComplete="username" required icon={<UserRound size={18}/>} {...props("fullName")} />}
         {mode === "register" && <Field label="Full Name" name="fullName" placeholder="Enter your name" autoComplete="nickname" required icon={<UserRound size={18}/>} {...props("fullName")} />}
 
         {(mode === "login" || mode === "register" || mode === "forgot" || mode === "verify") && emailField}
-        {(mode === "login" || mode === "register" || mode === "reset") && passwordField}
+        {(mode === "login" || mode === "admin" || mode === "register" || mode === "reset") && passwordField}
         {(mode === "register" || mode === "reset") && confirmField}
 
         {mode === "login" && (
@@ -251,6 +265,7 @@ export function AuthScreen({ mode, initialAuthorState = "idle", authorAuthentica
         {mode === "author" && <div className="author-submit-feedback" role="status" aria-live="polite">{busy && <><span className="author-submit-line" aria-hidden="true"/><span>Submitting your application. Please keep this page open.</span></>}</div>}
         <div className="form-action">
           <SakugaAction type="submit" disabled={busy}>
+            {mode === "admin" && (busy ? <>Signing in <LoaderCircle className="author-submit-spinner" size={19} aria-hidden="true"/></> : <>Sign in <ShieldCheck size={19}/></>)}
             {mode === "login" && <>Log in <ArrowRight size={19}/></>}
             {mode === "register" && <>Create account <ArrowRight size={19}/></>}
             {mode === "forgot" && <>Send reset link <Send size={18}/></>}
@@ -268,6 +283,7 @@ export function AuthScreen({ mode, initialAuthorState = "idle", authorAuthentica
         )}
       </form>}
 
+      {mode === "admin" && <p className="auth-switch">Restricted administrator access. <Link href="/login">Reader / Author sign in <ArrowRight size={15}/></Link></p>}
       {mode === "login" && <p className="auth-switch">Don’t have an account? <Link href="/register">Create an account <ArrowRight size={15}/></Link></p>}
       {mode === "register" && <p className="auth-switch">Already have an account? <Link href="/login">Log in <ArrowRight size={15}/></Link></p>}
       {(mode === "forgot" || mode === "verify" || mode === "reset") && <p className="auth-switch"><Link href="/login"><ArrowLeft size={15}/> Return to login</Link></p>}
