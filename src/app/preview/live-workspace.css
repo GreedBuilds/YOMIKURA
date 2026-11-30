@@ -51,3 +51,40 @@
  .ym-role-preview.rp-live-workspace .rp-session-footer{margin-bottom:12px}
  .ym-role-preview .rp-settings-panel{padding:18px}
 }
+
+/* Author accounts may enter both workspaces with the same authenticated identity.
+   Switch the view, not the stored role. Keep compact navigation accessible. */
+.ym-role-preview.rp-live-workspace .rp-profile-identity .rp-workspace-switch{
+ position:relative;display:inline-flex;align-items:center;justify-content:center;
+ flex:0 0 32px;width:32px;height:36px;border:1px solid var(--ym-line-strong);
+ border-radius:9px;color:var(--ym-violet);background:var(--ym-wash);text-decoration:none;
+ transition:background .18s,color .18s,border-color .18s,transform .18s;
+}
+.ym-role-preview.rp-live-workspace .rp-profile-identity .rp-workspace-switch:hover,
+.ym-role-preview.rp-live-workspace .rp-profile-identity .rp-workspace-switch:focus-visible{
+ color:var(--ym-ink);background:var(--ym-panel);border-color:var(--ym-violet);
+}
+.ym-role-preview.rp-live-workspace .rp-profile-identity .rp-workspace-switch:active{transform:scale(.94)}
+.ym-role-preview.rp-live-workspace .rp-workspace-switch-tip{
+ position:absolute;right:0;top:calc(100% + 5px);z-index:15;
+ width:max-content;max-width:174px;padding:7px 9px;border-radius:7px;
+ background:var(--ym-panel);border:1px solid var(--ym-line-strong);box-shadow:var(--ym-shadow);
+ color:var(--ym-ink);font:650 11px/1.35 system-ui,sans-serif;white-space:normal;
+ opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-3px);
+ transition:opacity .16s,transform .16s,visibility .16s;
+}
+.ym-role-preview.rp-live-workspace .rp-workspace-switch:hover .rp-workspace-switch-tip,
+.ym-role-preview.rp-live-workspace .rp-workspace-switch:focus-visible .rp-workspace-switch-tip{
+ opacity:1;visibility:visible;transform:translateY(0);
+}
+.ym-role-preview.rp-live-workspace .rp-account-group .rp-workspace-switch-compact{display:none}
+@media(min-width:801px) and (max-width:1080px){
+ .ym-role-preview.rp-live-workspace .rp-account-group .rp-workspace-switch-compact{display:flex}
+}
+@media(max-width:800px){
+ .ym-role-preview.rp-live-workspace .rp-profile-identity .rp-workspace-switch{flex-basis:44px;width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ym-role-preview.rp-live-workspace .rp-profile-identity .rp-workspace-switch,
+ .ym-role-preview.rp-live-workspace .rp-workspace-switch-tip{transition:none;transform:none}
+}

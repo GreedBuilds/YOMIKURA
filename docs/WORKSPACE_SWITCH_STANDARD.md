@@ -1,0 +1,3 @@
+# Reader / Author workspace switch
+
+Approved 2026-11-30: replace the decorative profile dot with a bidirectional switch for approved author accounts. Hover/focus shows the destination; activation uses the existing protected Reader Space or Author Studio route. The current workspace label changes, not the assigned role. No account creation, sign-out, role mutation, or permission escalation. Keep ordinary readers and administrators excluded from the switch. Remove redundant full-sidebar account links, retaining a compact-rail fallback where the profile header is hidden. Reuse shared Washi/Sumi theme tokens and bounded Sakuga interaction effects. Verify both directions, session continuity, keyboard and mobile access before visual sign-off.
