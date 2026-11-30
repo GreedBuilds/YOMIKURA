@@ -324,3 +324,5 @@
   .ym-home .ym-public-mobile-tabs a,
   .ym-home .ym-mobile-welcome-cta{transition:none!important;animation:none!important;}
 }
+
+@media(max-width:800px){.ym-public-mobile-tabs{grid-template-columns:repeat(5,minmax(0,1fr));}}

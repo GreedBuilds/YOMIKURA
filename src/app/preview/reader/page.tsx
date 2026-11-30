@@ -14,7 +14,8 @@ export default async function ReaderPage({searchParams}:{searchParams:Promise<{a
  if(result.account.role==="admin")redirect("/preview/admin");
  if(result.account.role==="reader"&&!result.account.onboardingChoice)redirect("/onboarding");
  const {area}=await searchParams;
+ if(area==="library")redirect("/library");
  let data:ReaderData|null=null;
  try{data=await readReaderData(result.account.user.id);}catch{}
- return <ReaderWorkspace key={area||"home"} account={result.account} initial={data} initialArea={area==="library"||area==="history"||area==="reading"?area:"home"}/>;
+ return <ReaderWorkspace key={area||"home"} account={result.account} initial={data} initialArea={area==="history"||area==="reading"?area:"home"}/>;
 }

@@ -21,7 +21,7 @@ export function CatalogHeader({search="",onSearchChange,hideSearch=false}:{searc
   const pathname=usePathname();
   const account=useAccount();
   const accountStatus=useAccountStatus();
-  const destination=account?"/account":"/login?next=/account";
+  const destination=account?"/account":"/login";
   const [open,setOpen]=useState(false);
   return <>
   <header className="ym-nav">
@@ -42,7 +42,7 @@ export function CatalogHeader({search="",onSearchChange,hideSearch=false}:{searc
     <button data-sakuga-ink="compact" className="ym-mobile-menu" type="button" onClick={()=>setOpen(!open)} aria-label={open?"Close navigation":"Open navigation"}
       aria-controls="ym-primary-navigation" aria-expanded={open}>{open?<X size={23}/>:<Menu size={23}/>}</button>
     <div className="ym-mobile-guest-actions" aria-label="Account actions">
-      {account?<Link href={destination} prefetch={false}>My Account</Link>:accountStatus==="guest"?<><Link href="/login?next=/account" prefetch={false}>Sign In</Link><Link href="/register" prefetch={false}>Sign Up</Link></>:<Link href={accountStatus==="denied"?"/account-unavailable":"/login"} prefetch={false}>Account</Link>}
+      {account?<Link href={destination} prefetch={false}>My Account</Link>:accountStatus==="guest"?<><Link href="/login" prefetch={false}>Sign In</Link><Link href="/register" prefetch={false}>Sign Up</Link></>:<Link href={accountStatus==="denied"?"/account-unavailable":"/login"} prefetch={false}>Account</Link>}
     </div>
 
   </header>
