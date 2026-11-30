@@ -22,7 +22,7 @@ class SakugaTabs extends fx.Base {
     @media(max-width: 380px) { button { font-size: 13px; padding-inline: 9px; } }
     @media(prefers-reduced-motion: reduce) { button { transition: none; } }`;
   get selected() { return this.tabs ? this.tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true') : +(this.getAttribute('selected') || 0); }
-  set selected(i) { if (this.tabs) this.go(+i, true); else this.setAttribute('selected', i); }
+  set selected(i) { if (this.tabs) { if (+i !== this.selected) this.go(+i, true); } else this.setAttribute('selected', i); }
   get value() { const t = this.tabs?.[this.selected]; return t ? t.dataset.value : ''; }
   attributeChangedCallback(_, __, v) { if (this.tabs && +v !== this.selected) this.go(+v || 0, true); }
   render() {
@@ -35,16 +35,15 @@ class SakugaTabs extends fx.Base {
     tabs.forEach((t, n) => { t.setAttribute('aria-selected', String(n === i)); t.tabIndex = n === i ? 0 : -1; });
     const t = tabs[i], box = this.$('.tabs'), r = box.getBoundingClientRect(), b = t.getBoundingClientRect();
     const leftBorder = parseFloat(getComputedStyle(box).borderLeftWidth) || 0;
-    const rightBorder = parseFloat(getComputedStyle(box).borderRightWidth) || 0;
     this.minX = -leftBorder; this.maxX = r.width - leftBorder;
     const left = i === 0 ? this.minX : b.left - r.left - leftBorder;
     const right = i === tabs.length - 1 ? this.maxX : b.right - r.left - leftBorder;
     this.dir = Math.sign(left - this.sx.to) || 1; this.sx.to = left; this.sw.to = Math.max(0, right - left);
-    if (quiet || fx.calm) { this.sx.x = this.sx.to; this.sw.x = this.sw.to; this.sx.v = this.sw.v = 0; }
+    if (quiet || fx.calm) { this.sx.x = this.sx.to; this.sw.x = this.sw.to; this.sx.v = this.sw.v = 0; this.up.x = this.up.v = 0; }
     if (quiet) { this.pending = false; this.paint(this.sx.x, this.sw.x); }
-    else { this.pending = !fx.calm; this.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { index: i, value: t.dataset.value, label: t.textContent } })); if(fx.calm)this.paint(this.sx.x,this.sw.x); }
+    else { this.pending = !fx.calm; if(this.pending)this.up.x = -4; this.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { index: i, value: t.dataset.value, label: t.textContent } })); if(fx.calm)this.paint(this.sx.x,this.sw.x); }
   }
-  paint(x, w) {
+  paint(x, w, lift = 0) {
     // Constrain the moving border-box to the exact outer frame, including both edge borders.
     const left = Math.max(this.minX, Math.min(x, this.maxX));
     const right = Math.max(left, Math.min(x + w, this.maxX));
@@ -54,32 +53,35 @@ class SakugaTabs extends fx.Base {
     if(this.ind.style.transform !== transform)this.ind.style.transform = transform;
     if(this.ind.style.width !== size)this.ind.style.width = size;
     if(this.ind.style.borderRadius !== radius)this.ind.style.borderRadius = radius;
+    const top = (-11 + Math.max(-6,Math.min(2,lift))) + 'px';
+    if(this.ind.style.top !== top)this.ind.style.top = top;
     this.ind.style.visibility = width > 0 ? 'visible' : 'hidden';
   }
   setup() {
     this.ind = this.$('.ind'); this.tabs = this.$$('button[role=tab]');
-    this.sx = new Spring(0, 320, 23); this.sw = new Spring(10, 320, 26); this.pending = false; this.dir = 1;
+    this.sx = new Spring(0, 320, 23); this.sw = new Spring(10, 320, 26); this.up = new Spring(0,420,13); this.pending = false; this.dir = 1;
     this.tabs.forEach((t, i) => {
       t.addEventListener('click', () => this.go(i));
       t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1, Home: -99, End: 99 }[e.key]; if (!d) return; e.preventDefault(); const n = Math.abs(d) > 1 ? (d < 0 ? 0 : this.tabs.length - 1) : (i + d + this.tabs.length) % this.tabs.length; this.go(n); this.tabs[n].focus(); });
     });
     this.go(+(this.getAttribute('selected') || 0), true);
-    this.resize = new ResizeObserver(() => this.go(this.selected, true));
+    this.layoutWidth = this.$('.tabs').getBoundingClientRect().width;
+    this.resize = new ResizeObserver(() => { const width = this.$('.tabs').getBoundingClientRect().width; if(Math.abs(width-this.layoutWidth)>.25){this.layoutWidth=width;this.go(this.selected,true);} });
     this.resize.observe(this.$('.tabs'));
   }
   connectedCallback() { super.connectedCallback(); if(this.resize){this.resize.observe(this.$('.tabs'));this.go(this.selected,true);} }
   disconnectedCallback() { this.resize?.disconnect(); super.disconnectedCallback(); }
   frame(dt) {
-    if (!this.pending && Math.abs(this.sx.x-this.sx.to)<.05 && Math.abs(this.sw.x-this.sw.to)<.05 && Math.abs(this.sx.v)<.05 && Math.abs(this.sw.v)<.05) {
+    if (!this.pending && Math.abs(this.sx.x-this.sx.to)<.05 && Math.abs(this.sw.x-this.sw.to)<.05 && Math.abs(this.sx.v)<.05 && Math.abs(this.sw.v)<.05 && Math.abs(this.up.x)<.05 && Math.abs(this.up.v)<.05) {
       this.paint(this.sx.to,this.sw.to); return;
     }
     if (fx.calm) { this.go(this.selected,true); return; }
     const sx = this.sx, x = sx.step(dt), width = this.sw.step(dt), stretch = Math.min(18, Math.abs(sx.v)*.035);
-    this.paint(x - (sx.v > 0 ? stretch : 0), width + stretch);
+    this.paint(x - (sx.v > 0 ? stretch : 0), width + stretch, this.up.step(dt));
     if (this.pending && Math.abs(x - sx.to) < 3) {   // it has landed
-      this.pending = false; const c = at(this.tabs[this.selected]), dir = this.dir;
+      this.pending = false; this.up.x = -6; const c = at(this.tabs[this.selected]), dir = this.dir;
       ticks(c.x, c.y - c.h / 2 - 12, { dir: -Math.PI / 2, n: 3, r: 4, len: 15, fan: 0.5, life: 0.5 }); puff(c.x - dir * (c.w / 2 + 12), c.y - 6, { size: 9, n: 4, vx: -dir * 20, vy: -12, life: 0.7 });
-      later(90, () => puff(c.x - dir * (c.w / 2 + 20), c.y + 14, { size: 6, n: 3, vx: -dir * 14, life: 0.55 })); lines(c.x - dir * c.w / 2, c.y, { n: 4, dir: dir > 0 ? Math.PI : 0, len: 34, spread: 10 });
+      later(90, () => { if(this.isConnected) puff(c.x - dir * (c.w / 2 + 20), c.y + 14, { size: 6, n: 3, vx: -dir * 14, life: 0.55 }); }); lines(c.x - dir * c.w / 2, c.y, { n: 4, dir: dir > 0 ? Math.PI : 0, len: 34, spread: 10 });
     }
   }
 }
