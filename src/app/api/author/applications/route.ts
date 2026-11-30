@@ -37,9 +37,10 @@ export async function POST(request: NextRequest) {
   if (!profile || profile.status !== "active" || profile.role !== "reader") {
     return NextResponse.json({ error: "Only active Reader accounts can apply." }, { status: 403 });
   }
-  const { data: pending } = await supabase.from("author_applications").select("id")
+  const { data: pending, error: pendingError } = await supabase.from("author_applications").select("id")
     .eq("user_id",user.id).eq("status","pending").limit(1);
-  if (pending?.length) return NextResponse.json({ error: "You already have a pending application." }, { status: 409 });
+  if (pendingError) return NextResponse.json({ error: "Unable to verify application status. Please try again." }, { status: 503 });
+  if (pending?.length) return NextResponse.json({ error: "You already have a pending application.", code: "application_pending" }, { status: 409 });
   const { error: insertError } = await supabase.from("author_applications").insert({
     user_id:user.id,pen_name:penName,bio,statement,portfolio_url:portfolioUrl || null
   });

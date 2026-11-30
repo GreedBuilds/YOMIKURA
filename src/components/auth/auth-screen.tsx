@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, useRef, useEffect, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import {
   ArrowLeft, ArrowRight, AtSign, BookOpenText, CheckCircle2, CircleHelp,
   Eye, EyeOff, Feather, FileImage, KeyRound, LockKeyhole, Mail,
-  PenLine, Send, ShieldCheck, Sparkles, UserRound,
+  PenLine, Send, ShieldCheck, Sparkles, UserRound, Clock3, LoaderCircle,
 } from "lucide-react";
 import { AuthShell, type AuthMode } from "@/components/auth/auth-shell";
 import { SakugaAction } from "@/components/sakuga-action";
@@ -59,20 +59,28 @@ function GoogleMark() {
   return <span className="google-mark" aria-hidden="true">G</span>;
 }
 
-export function AuthScreen({ mode }: { mode: AuthMode }) {
+type AuthorState = "idle" | "pending" | "approved" | "unavailable";
+
+export function AuthScreen({ mode, initialAuthorState = "idle", authorAuthenticated = false }: { mode: AuthMode; initialAuthorState?: AuthorState; authorAuthenticated?: boolean }) {
   const [fields, setFields] = useState<Fields>(initialFields);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [remember, setRemember] = useState(false);
   const [selectedFiles, setSelectedFiles] = useState<string[]>([]);
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [authorState, setAuthorState] = useState<AuthorState>(initialAuthorState);
+  const [justSubmitted, setJustSubmitted] = useState(false);
+  const submitLock = useRef(false);
+  const statusHeading = useRef<HTMLHeadingElement>(null);
+  const authorResolved = mode === "author" && authorState !== "idle";
+  useEffect(() => { if (justSubmitted && authorState === "pending") statusHeading.current?.focus(); }, [justSubmitted, authorState]);
 
   const set = (name: FieldName, value: string) => { setFields(previous => ({ ...previous, [name]: value })); setNotice(null); };
   const props = (name: FieldName) => ({ value: fields[name], onChange: (value: string) => set(name, value) });
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (busy) return;
+    if (submitLock.current || busy || authorResolved) return;
     if ((mode === "register" || mode === "reset") && fields.password !== fields.confirm) {
       setNotice({ kind: "error", message: "Your passwords do not match." }); return;
     }
@@ -82,6 +90,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
     if (mode === "author" && !agreed) {
       setNotice({ kind: "error", message: "Please confirm that you own or have permission to publish the work." }); return;
     }
+    submitLock.current = true;
     setBusy(true);
     setNotice(null);
     try {
@@ -100,8 +109,11 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
           }),
         });
         const result = await response.json();
-        if (!response.ok) throw new Error(result.error ?? "Application could not be submitted.");
-        setNotice({ kind: "info", message: "Your author application was submitted for review." });
+        if (response.status === 409 && result.code === "application_pending") {
+          setAuthorState("pending"); setJustSubmitted(true); return;
+        }
+        if (!response.ok || result.submitted !== true) throw new Error(result.error ?? "Application could not be submitted.");
+        setAuthorState("pending"); setJustSubmitted(true);
         return;
       }
       const supabase = createClient();
@@ -160,6 +172,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
     } catch (error) {
       setNotice({ kind: "error", message: error instanceof Error ? error.message : "An unexpected error occurred." });
     } finally {
+      submitLock.current = false;
       setBusy(false);
     }
   }
@@ -186,7 +199,13 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
 
   return (
     <AuthShell mode={mode} {...section}>
-      <form onSubmit={submit} className="auth-form">
+      {authorResolved ? <section className="author-application-status" aria-labelledby="author-status-heading">
+        <div className="author-status-symbol" aria-hidden="true">{authorState === "pending" ? <Clock3 size={31}/> : authorState === "approved" ? <CheckCircle2 size={31}/> : <CircleHelp size={31}/>}</div>
+        <span className="author-status-label">{authorState === "pending" ? "UNDER REVIEW" : authorState === "approved" ? "APPROVED" : "STATUS UNAVAILABLE"}</span>
+        <h2 id="author-status-heading" ref={statusHeading} tabIndex={-1}>{authorState === "pending" ? "Application received" : authorState === "approved" ? "Your Author Studio is ready" : "Unable to check your application"}</h2>
+        <p role="status">{authorState === "pending" ? "Your application is saved and awaiting an administrator’s review. You can continue using your Reader Space while you wait." : authorState === "approved" ? "Your account already has author access. Open your studio to manage your stories." : "Your application status could not be verified. Refresh this page before submitting again."}</p>
+        {authorState === "unavailable" ? <button type="button" className="author-status-action" onClick={()=>window.location.reload()}>Check status again <ArrowRight size={18}/></button> : <Link className="author-status-action" data-sakuga-ink="compact" href={authorState === "approved" ? "/preview/creator" : "/preview/reader"}>{authorState === "approved" ? "Open Author Studio" : "Return to Reader Space"} <ArrowRight size={18}/></Link>}
+      </section> : <form onSubmit={submit} className="auth-form" aria-busy={busy}>
         {mode === "register" && <Field label="Full Name" name="fullName" placeholder="Enter your name" autoComplete="nickname" required icon={<UserRound size={18}/>} {...props("fullName")} />}
 
         {(mode === "login" || mode === "register" || mode === "forgot" || mode === "verify") && emailField}
@@ -208,7 +227,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
         )}
 
         {mode === "author" && (
-          <>
+          <fieldset className="author-fields" disabled={busy}>
             <div className="form-section-title"><span>01</span> Creator profile</div>
             <Field label="Pen name" name="penName" placeholder="Your publishing name" icon={<PenLine size={18}/>} required {...props("penName")} />
             <Field label="Creator bio" name="bio" placeholder="A little about you and your writing..." multiline required minLength={40} {...props("bio")} />
@@ -224,11 +243,12 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
             <div className="form-section-title"><span>03</span> Creator statement</div>
             <Field label="Why do you want to publish on YOMIKURA?" name="message" placeholder="Tell us about your original manga or light novel..." multiline required minLength={50} {...props("message")} />
             <label className="check-line author-agreement"><input type="checkbox" checked={agreed} onChange={e=>setAgreed(e.target.checked)}/><span>I own the rights to my submissions or have permission to publish them.</span></label>
-          </>
+          </fieldset>
         )}
 
         {notice && <p className={"form-notice " + notice.kind} role={notice.kind === "error" ? "alert" : "status"} aria-live="polite">{notice.kind === "error" ? <CircleHelp size={17}/> : <ShieldCheck size={17}/>}<span>{notice.message}</span></p>}
 
+        {mode === "author" && <div className="author-submit-feedback" role="status" aria-live="polite">{busy && <><span className="author-submit-line" aria-hidden="true"/><span>Submitting your application. Please keep this page open.</span></>}</div>}
         <div className="form-action">
           <SakugaAction type="submit" disabled={busy}>
             {mode === "login" && <>Log in <ArrowRight size={19}/></>}
@@ -236,7 +256,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
             {mode === "forgot" && <>Send reset link <Send size={18}/></>}
             {mode === "verify" && <>Resend verification <Mail size={18}/></>}
             {mode === "reset" && <>Set new password <CheckCircle2 size={18}/></>}
-            {mode === "author" && <>Submit application <Feather size={18}/></>}
+            {mode === "author" && (busy ? <>Submitting application <LoaderCircle className="author-submit-spinner" size={19} aria-hidden="true"/></> : <>Submit application <Feather size={18}/></>)}
           </SakugaAction>
         </div>
 
@@ -246,14 +266,14 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
             <button type="button" data-sakuga-ink="compact" className="google-button" onClick={continueWithGoogle}><GoogleMark/> Continue with Google</button>
           </>
         )}
-      </form>
+      </form>}
 
       {mode === "login" && <p className="auth-switch">Don’t have an account? <Link href="/register">Create an account <ArrowRight size={15}/></Link></p>}
       {mode === "register" && <p className="auth-switch">Already have an account? <Link href="/login">Log in <ArrowRight size={15}/></Link></p>}
       {(mode === "forgot" || mode === "verify" || mode === "reset") && <p className="auth-switch"><Link href="/login"><ArrowLeft size={15}/> Return to login</Link></p>}
-      {mode === "author" && <p className="auth-switch">Not registered yet? <Link href="/register">Create a reader account <ArrowRight size={15}/></Link></p>}
+      {mode === "author" && !authorAuthenticated && !authorResolved && <p className="auth-switch">Not registered yet? <Link href="/register">Create a reader account <ArrowRight size={15}/></Link></p>}
 
-      {mode === "author" && (
+      {mode === "author" && !authorResolved && (
         <div className="process-note">
           <div><span>1</span><strong>Apply</strong><small>Tell your story</small></div>
           <div><span>2</span><strong>Review</strong><small>Our team checks it</small></div>
