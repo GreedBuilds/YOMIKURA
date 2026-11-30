@@ -55,7 +55,7 @@ export default function AdminDashboard({onNavigate,snapshot,onRefresh,refreshing
       <div className="yd-plot-bars" style={{gridTemplateColumns:"repeat("+points.length+",minmax(0,1fr))"}}>{points.map(point=><div className="yd-bar" key={point.date}><span style={{height:point.count/max*100+"%",minHeight:point.count?undefined:0}} title={day(point.date)+": "+fmt(point.count)}/></div>)}</div>
      </div>
      <div className="yd-plot-days">{points.filter((_,i)=>period==="7"||i%7===0||i===points.length-1).map(p=><span key={p.date}>{day(p.date)}</span>)}</div>
-     <div className="yd-engagement-footer"><span><span className="yd-indicator"/> Recorded reading activity</span><Destination label="Explore Analytics" action={()=>onNavigate("analytics")}/></div>
+     <div className="yd-engagement-footer"><span><span className="yd-indicator"/> Recorded reading activity</span>{!analyticsOnly&&<Destination label="Explore Analytics" action={()=>onNavigate("analytics")}/>}</div>
     </Panel>
     {!analyticsOnly&&<Panel Icon={ShieldCheck} title="Needs Attention" description="Items requiring an administrator decision" className="yd-queue" action={<span className="yd-alert-count">{fmt(pending+m.pendingReports)} pending</span>}>
      <div className="yd-queue-tabs"><button type="button" className={queueTab==="submissions"?"active":""} onClick={()=>setQueueTab("submissions")}><FileCheck2 size={16}/> Submissions <span>{fmt(pending)}</span></button><button type="button" className={queueTab==="reports"?"active":""} onClick={()=>setQueueTab("reports")}><ShieldAlert size={16}/> Reports <span>{fmt(m.pendingReports)}</span></button></div>

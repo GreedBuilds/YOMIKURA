@@ -23,7 +23,7 @@ import AdminChapters from "./admin-chapters";
 import AdminScheduling from "./admin-scheduling";
 import AdminSubmissions from "./admin-submissions";
 import AdminReviews from "./admin-reviews";
-import AdminDashboard from "./admin-dashboard";
+
 import "../role-preview.css";
 import "./admin-redesign.css";
 import "./admin-dashboard.css";
@@ -236,7 +236,7 @@ export default function AdminRedesign(){
     {message&&<div className="ya-toast" role="status"><CheckCircle2 size={16}/>{message}<button type="button" aria-label="Dismiss" onClick={()=>setMessage("")}><X size={15}/></button></div>}
     {page==="homepage"&&<HomepageManager featured={featured} setFeatured={setFeatured} categories={categories} setCategories={setCategories} excluded={excluded} setExcluded={setExcluded} communityVisible={communityVisible} setCommunityVisible={setCommunityVisible} reviews={reviews} onRecord={act} onNavigate={p=>go(p==="reviews"?"reviews":"schedule")}/>}
 
-    {page==="dashboard"&&<AdminDashboard onNavigate={go} />}
+    {page==="dashboard"&&<Link href="/preview/admin">Open live administrator dashboard</Link>}
 
     {page==="series"&&<AdminSeries
       active={chosenSeries}
