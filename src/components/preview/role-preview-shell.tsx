@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import {usePathname} from "next/navigation";
+import {homeForRole} from "@/lib/auth/roles";
 import { ArrowLeft, Menu, X, UserRound } from "lucide-react";
 import { useAccount } from "@/lib/auth/use-account";
 import { SignOutButton } from "@/components/auth/sign-out-button";
@@ -34,13 +36,15 @@ export function RolePreviewHeader({ role, mobileMenuOpen = false, onMobileMenuTo
 /** A visible exit to the public landing page, shared by every role sidebar. */
 export function ReturnToYomikura() {
   const account = useAccount();
+  const pathname=usePathname();
+  const dashboard=account?homeForRole(account.role):null;
   return (
     <div className="rp-return-wrap">
       <Link href="/" className="rp-return-link" aria-label="Return to Yomikura" title="Return to Yomikura">
         <ArrowLeft size={18} aria-hidden="true"/>
         <span>Return to Yomikura</span>
       </Link>
-      {account&&<Link href="/account" className="rp-return-link" title="My Account"><UserRound size={18} aria-hidden="true"/><span>My Account</span></Link>}
+      {account?.role==="author"&&dashboard&&pathname!==dashboard&&<Link href={dashboard} className="rp-return-link" title="Author Studio"><UserRound size={18} aria-hidden="true"/><span>Author Studio</span></Link>}
       {account?.role === "reader" && <Link href="/author/apply" className="rp-return-link">Apply as Author</Link>}
       <SignOutButton/>
     </div>

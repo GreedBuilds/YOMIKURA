@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useAccount, useAccountStatus } from "@/lib/auth/use-account";
+import { homeForRole } from "@/lib/auth/roles";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, House, Compass, Layers, Zap, Menu, X, Search, LogIn, UserRound } from "lucide-react";
@@ -21,7 +22,7 @@ export function CatalogHeader({search="",onSearchChange,hideSearch=false}:{searc
   const pathname=usePathname();
   const account=useAccount();
   const accountStatus=useAccountStatus();
-  const destination=account?"/account":"/login";
+  const destination=account?(account.role==="reader"&&!account.onboardingChoice?"/onboarding":homeForRole(account.role)):"/login";
   const [open,setOpen]=useState(false);
   return <>
   <header className="ym-nav">
@@ -38,7 +39,7 @@ export function CatalogHeader({search="",onSearchChange,hideSearch=false}:{searc
     </nav>
     {!hideSearch&&onSearchChange&&<label className="ym-search"><Search size={18}/><SakugaSearch value={search} onChange={onSearchChange}/></label>}
     <SakugaThemeToggle placement="catalog" />
-    <Link data-sakuga-ink="compact" aria-current={pathname==="/account"?"page":undefined} className="ym-user ym-login-link" href={accountStatus==="denied"?"/account-unavailable":destination} prefetch={false} aria-label={account?"Open your account":accountStatus==="guest"?"Log in to Yomikura":"Open account"}>{account?<UserRound size={17} aria-hidden="true"/>:<LogIn size={17} aria-hidden="true"/>}<span>{account?"My Account":accountStatus==="guest"?"Log in":"Account"}</span></Link>
+    <Link data-sakuga-ink="compact" className="ym-user ym-login-link" href={accountStatus==="denied"?"/account-unavailable":destination} prefetch={false} aria-label={account?"Open your dashboard":accountStatus==="guest"?"Log in to Yomikura":"Open account"}>{account?<UserRound size={17} aria-hidden="true"/>:<LogIn size={17} aria-hidden="true"/>}<span>{account?"My Account":accountStatus==="guest"?"Log in":"Account"}</span></Link>
     <button data-sakuga-ink="compact" className="ym-mobile-menu" type="button" onClick={()=>setOpen(!open)} aria-label={open?"Close navigation":"Open navigation"}
       aria-controls="ym-primary-navigation" aria-expanded={open}>{open?<X size={23}/>:<Menu size={23}/>}</button>
     <div className="ym-mobile-guest-actions" aria-label="Account actions">
