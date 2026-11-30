@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { homeForRole, mayEnterWorkspace, type AccountRole } from "@/lib/auth/roles";
+import {safeAccountDestination} from "@/lib/auth/account-navigation";
 
 const routes = {
   "/preview/admin": "admin",
@@ -71,7 +72,8 @@ export async function updateSession(request: NextRequest) {
     return redirect;
   }
   if (role === "reader" && !profile.onboarding_choice && !onboarding) return go("/onboarding");
-  if (authEntry || (onboarding && (role !== "reader" || profile.onboarding_choice))) return go(homeForRole(role));
+  if (authEntry) return go(safeAccountDestination(request.nextUrl.searchParams.get("next"),role)??homeForRole(role));
+  if (onboarding && (role !== "reader" || profile.onboarding_choice)) return go(homeForRole(role));
   if (application && role !== "reader") return go(homeForRole(role));
   if (needed && !mayEnterWorkspace(role, needed)) {
     const redirect = NextResponse.redirect(new URL(homeForRole(profile.role as AccountRole), request.url));

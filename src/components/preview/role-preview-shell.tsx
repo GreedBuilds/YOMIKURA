@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Menu, X } from "lucide-react";
+import { ArrowLeft, Menu, X, UserRound } from "lucide-react";
 import { useAccount } from "@/lib/auth/use-account";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { BrandMark } from "@/components/brand-mark";
@@ -40,6 +40,7 @@ export function ReturnToYomikura() {
         <ArrowLeft size={18} aria-hidden="true"/>
         <span>Return to Yomikura</span>
       </Link>
+      {account&&<Link href="/account" className="rp-return-link" title="My Account"><UserRound size={18} aria-hidden="true"/><span>My Account</span></Link>}
       {account?.role === "reader" && <Link href="/author/apply" className="rp-return-link">Apply as Author</Link>}
       <SignOutButton/>
     </div>

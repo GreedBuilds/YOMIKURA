@@ -13,7 +13,7 @@ export const config = {
     "/api/auth/:path*",
     "/api/author/:path*",
     "/auth/:path*",
-    "/account-unavailable",
+    "/account-unavailable", "/account",
     "/login", "/register", "/onboarding", "/author/apply",
     "/", "/explore/:path*", "/library/:path*", "/latest/:path*", "/genres/:path*",
   ],

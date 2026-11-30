@@ -12,6 +12,7 @@ import { SakugaAction } from "@/components/sakuga-action";
 import { SakugaCheckbox } from "@/components/sakuga-checkbox";
 import { createClient } from "@/lib/supabase/client";
 import { homeForRole, type AccountRole } from "@/lib/auth/roles";
+import { safeAccountDestination,LOGIN_DESTINATION_COOKIE } from "@/lib/auth/account-navigation";
 
 type Notice = { kind: "info" | "error"; message: string };
 type Fields = { fullName: string; email: string; password: string; confirm: string; penName: string; portfolio: string; bio: string; message: string };
@@ -115,7 +116,7 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
         const data: { role: AccountRole; onboardingChoice: string | null } = await response.json();
         if (data.role === "reader" && !data.onboardingChoice) { window.location.assign("/onboarding"); return; }
         const next = new URLSearchParams(window.location.search).get("next");
-        const safeNext = next && next.startsWith("/preview/") && !next.startsWith("//") && !next.includes("\\") ? next : null;
+        const safeNext = safeAccountDestination(next,data.role);
         window.location.assign(safeNext ?? homeForRole(data.role));
         return;
       }
@@ -166,6 +167,9 @@ export function AuthScreen({ mode }: { mode: AuthMode }) {
   async function continueWithGoogle() {
     try {
       const supabase = createClient();
+      const next = new URLSearchParams(window.location.search).get("next");
+      const destination = next==="/library"||next==="/account"?next:"";
+      document.cookie=LOGIN_DESTINATION_COOKIE+"="+encodeURIComponent(destination)+"; Path=/auth/callback; Max-Age="+(destination?600:0)+"; SameSite=Lax"+(window.location.protocol==="https:"?"; Secure":"");
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google", options: { redirectTo: window.location.origin + "/auth/callback" },
       });

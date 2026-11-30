@@ -13,7 +13,7 @@ const nav=[{id:"home",label:"Overview",Icon:Compass},{id:"library",label:"My Lib
 function Cover({series}:{series:Series}){const url=safeCover(series.cover_url);return <span className="rp-cover rp-live-cover">{url?<img src={url} alt={"Cover of "+series.title} loading="lazy" referrerPolicy="no-referrer"/>:<BookOpenText size={25} aria-label="No cover available"/>}</span>}
 function Empty({title,detail}:{title:string;detail:string}){return <div className="rp-panel rp-live-empty"><BookOpenText size={28}/><h3>{title}</h3><p>{detail}</p><Link href="/explore" className="rp-secondary">Explore stories <ArrowRight size={15}/></Link></div>}
 function ProgressRow({entry}:{entry:ReadingEntry}){return <Link className="rp-queue-row" href={"/read/"+entry.chapter_id}><Cover series={entry.chapter.series}/><span><strong>{entry.chapter.series.title}</strong><small>Chapter {entry.chapter.chapter_number} — {entry.chapter.title}</small><small>{new Date(entry.updated_at).toLocaleDateString("en-PH",{timeZone:"Asia/Manila"})}</small><i className="rp-mini-progress"><b style={{width:entry.progress_percent+"%"}}/></i></span><em>{entry.progress_percent}%</em><ArrowRight size={15}/></Link>}
-export function ReaderWorkspace({account,initial,initialArea}:{account:Account;initial:ReaderData|null;initialArea:Area}){
+export function ReaderWorkspace({account,initial,initialArea,libraryEntry=false}:{account:Account;initial:ReaderData|null;initialArea:Area;libraryEntry?:boolean}){
  const router=useRouter();
  const [area,setArea]=useState<Area>(initialArea);
  const [data,setData]=useState(initial);
@@ -26,7 +26,7 @@ export function ReaderWorkspace({account,initial,initialArea}:{account:Account;i
  const main=useRef<HTMLElement>(null);
  const items=useMemo(()=> (data?.library??[]).filter(x=>(filter==="all"||x.series.format===filter)&&x.series.title.toLowerCase().includes(query.trim().toLowerCase())),[data,filter,query]);
  const pageCount=Math.max(1,Math.ceil(items.length/4));const current=Math.min(page,pageCount);
- function go(next:Area){if(next!==area){setArea(next);setPage(1);main.current?.scrollTo({top:0,behavior:"instant"});window.scrollTo({top:0,behavior:"instant"});}closeMobileMenu();}
+ function go(next:Area){if(libraryEntry&&next!=="library"){router.push(next==="home"?"/preview/reader":"/preview/reader?area="+next);closeMobileMenu();return;}if(!libraryEntry&&next==="library"){router.push("/library");closeMobileMenu();return;}if(next!==area){setArea(next);setPage(1);main.current?.scrollTo({top:0,behavior:"instant"});window.scrollTo({top:0,behavior:"instant"});}closeMobileMenu();}
  async function remove(id:string){
   if(busy)return;setBusy(id);setError("");
   try{const r=await fetch("/api/reader/library",{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({seriesId:id})});if(!r.ok)throw Error("Unable to remove title. Please retry.");setData(v=>v?{...v,library:v.library.filter(x=>x.series_id!==id),savedCount:Math.max(0,v.savedCount-1)}:v);router.refresh();}
