@@ -88,3 +88,16 @@
  .ym-role-preview.rp-live-workspace .rp-profile-identity .rp-workspace-switch,
  .ym-role-preview.rp-live-workspace .rp-workspace-switch-tip{transition:none;transform:none}
 }
+
+/* Keep the name on one line in Reader/Author; its complete value remains in title and Profile Settings. */
+.ym-role-preview.rp-live-workspace:is(.rp-creator,.rp-reader) .rp-profile-identity{gap:7px;padding-inline:2px}
+.ym-role-preview.rp-live-workspace:is(.rp-creator,.rp-reader) .rp-profile-identity .rp-avatar{width:36px;height:36px;flex-basis:36px}
+.ym-role-preview.rp-live-workspace:is(.rp-creator,.rp-reader) .rp-profile-identity strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;display:block;max-width:100%}
+.ym-role-preview.rp-live-workspace:is(.rp-creator,.rp-reader) .rp-profile-identity small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ym-role-preview.rp-live-workspace .rp-profile-identity .rp-workspace-switch{padding:0;cursor:pointer;font:inherit;flex-shrink:0}
+.ym-role-preview.rp-live-workspace :is(.rp-workspace-switch,.rp-workspace-switch-compact)[aria-busy="true"]{cursor:wait;color:var(--ym-violet);border-color:var(--ym-violet)}
+.ym-role-preview.rp-live-workspace .rp-workspace-switch-tip.is-pending{opacity:1;visibility:visible;transform:none}
+.ym-role-preview.rp-live-workspace .rp-workspace-switch-spinner{animation:rp-workspace-switch-spin .8s linear infinite;flex-shrink:0}
+.ym-role-preview.rp-live-workspace .rp-workspace-switch-announcement{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@keyframes rp-workspace-switch-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ym-role-preview.rp-live-workspace .rp-workspace-switch-spinner{animation:none}}

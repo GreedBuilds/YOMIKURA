@@ -1,8 +1,8 @@
 "use client";
-import {useState,type FormEvent} from "react";
+import {useState,useTransition,type FormEvent} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
-import {ArrowLeft,BookOpenText,PenLine,Settings,ShieldCheck,KeyRound,UserRound,ArrowLeftRight} from "lucide-react";
+import {ArrowLeft,BookOpenText,PenLine,Settings,ShieldCheck,KeyRound,UserRound,ArrowLeftRight,LoaderCircle} from "lucide-react";
 import type {Account} from "@/lib/auth/account-types";
 import {SignOutButton} from "@/components/auth/sign-out-button";
 import {createClient} from "@/lib/supabase/client";
@@ -10,18 +10,28 @@ import {createClient} from "@/lib/supabase/client";
 type Role="reader"|"creator"|"admin";
 const labels={reader:"Reader",author:"Author",admin:"Administrator"};
 function workspaceDestination(role:Role){return role==="creator"?{href:"/preview/reader",label:"Switch to Reader Space"}:{href:"/preview/creator",label:"Switch to Author Studio"}}
+function WorkspaceSwitch({role,compact=false}:{role:Role;compact?:boolean}){
+ const router=useRouter();
+ const [pending,startTransition]=useTransition();
+ const destination=workspaceDestination(role);
+ const pendingLabel=role==="creator"?"Switching to Reader Space…":"Switching to Author Studio…";
+ const label=pending?pendingLabel:destination.label;
+ return <><button type="button" className={compact?"rp-return-link rp-workspace-switch-compact":"rp-workspace-switch"} aria-label={label} aria-busy={pending} disabled={pending} title={compact?label:undefined} onClick={()=>{if(!pending)startTransition(()=>router.push(destination.href))}}>
+ {pending?<LoaderCircle className="rp-workspace-switch-spinner" size={18} aria-hidden="true"/>:<ArrowLeftRight size={18} aria-hidden="true"/>}
+ {compact?<span>{label}</span>:<span className={"rp-workspace-switch-tip"+(pending?" is-pending":"")} aria-hidden="true">{label}</span>}
+ </button><span className="rp-workspace-switch-announcement" role="status" aria-live="polite">{pending?pendingLabel:""}</span></>
+}
 export function SidebarIdentity({account,name,role}:{account:Account;name:string|null;role:Role}){
  const display=name?.trim()||"Yomikura member";
  const canSwitch=account.role==="author"&&role!=="admin";
- const destination=workspaceDestination(role);
- return <div className="rp-profile rp-profile-identity"><div className="rp-avatar">{role==="creator"?<PenLine size={22} aria-hidden="true"/>:<BookOpenText size={22} aria-hidden="true"/>}</div><div className="rp-profile-copy"><strong title={display}>{display}</strong><small>{role==="reader"?"Reader account":role==="creator"?"Author account":labels[account.role]+" account"}</small></div>{canSwitch?<Link href={destination.href} className="rp-workspace-switch" aria-label={destination.label}><ArrowLeftRight size={18} aria-hidden="true"/><span className="rp-workspace-switch-tip" aria-hidden="true">{destination.label}</span></Link>:<span className="rp-profile-dot" aria-hidden="true"/>}</div>
+ return <div className="rp-profile rp-profile-identity"><div className="rp-avatar">{role==="creator"?<PenLine size={22} aria-hidden="true"/>:<BookOpenText size={22} aria-hidden="true"/>}</div><div className="rp-profile-copy"><strong title={display}>{display}</strong><small>{role==="reader"?"Reader account":role==="creator"?"Author account":labels[account.role]+" account"}</small></div>{canSwitch?<WorkspaceSwitch role={role}/>:<span className="rp-profile-dot" aria-hidden="true"/>}</div>
 }
 export function SidebarAccountActions({role,account,profileActive,onProfile}:{role:Role;account:Account;profileActive:boolean;onProfile:()=>void}){
  return <div className="rp-account-group">
  <span className="rp-account-label">ACCOUNT</span>
  <button type="button" title="Profile Settings" aria-label="Profile Settings" aria-current={profileActive?"page":undefined} className={"rp-return-link"+(profileActive?" is-active":"")} onClick={onProfile}><Settings size={18} aria-hidden="true"/><span>Profile Settings</span>{profileActive&&<span className="rp-active-pip"/>}</button>
  {account.role==="reader"&&<Link href="/author/apply" className="rp-return-link" title="Apply as Author" aria-label="Apply as Author"><PenLine size={18} aria-hidden="true"/><span>Apply as Author</span></Link>}
- {account.role==="author"&&role!=="admin"&&<Link href={workspaceDestination(role).href} className="rp-return-link rp-workspace-switch-compact" title={workspaceDestination(role).label} aria-label={workspaceDestination(role).label}><ArrowLeftRight size={18} aria-hidden="true"/><span>{workspaceDestination(role).label}</span></Link>}
+ {account.role==="author"&&role!=="admin"&&<WorkspaceSwitch role={role} compact/>}
  <div className="rp-account-return"><Link href="/" className="rp-return-link" title="Return to Yomikura" aria-label="Return to Yomikura"><ArrowLeft size={18} aria-hidden="true"/><span>Return to Yomikura</span></Link></div></div>
 }
 export function SidebarSession(){return <div className="rp-session-footer"><SignOutButton/></div>}
