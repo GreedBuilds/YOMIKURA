@@ -15,6 +15,7 @@ type Review={
 };
 type Props={
  reviews:Review[];
+ readOnly?:boolean;
  onStatusChange:(id:number,status:ReviewStatus)=>void;
 };
 type Period="7"|"30"|"90";
@@ -83,7 +84,7 @@ function ReviewStars({rating}:{rating:number}){
   {Array.from({length:5},(_,i)=><Star key={i} size={15} fill={i<rating?"currentColor":"none"} strokeWidth={1.8}/>)}
  </span>;
 }
-export default function AdminReviews({reviews,onStatusChange}:Props){
+export default function AdminReviews({reviews,onStatusChange,readOnly=false}:Props){
  const [filter,setFilter]=useState<ReviewStatus>("Published");
  const [period,setPeriod]=useState<Period>("30");
  const [sort,setSort]=useState<"newest"|"oldest"|"rating">("newest");
@@ -161,14 +162,14 @@ export default function AdminReviews({reviews,onStatusChange}:Props){
         <div className="ar-review-work"><BookOpen size={14}/>{r.title}</div>
         <p>{r.body}</p>
        </div>
-       <div className="ar-review-right"><ReviewStars rating={r.rating}/><div className="ar-menu-anchor">
+       <div className="ar-review-right"><ReviewStars rating={r.rating}/>{!readOnly&&<div className="ar-menu-anchor">
         <button type="button" className="ar-more" aria-label={"Review actions for "+r.user} aria-expanded={openMenu===r.id} onClick={()=>setOpenMenu(openMenu===r.id?null:r.id)}><MoreHorizontal size={18}/></button>
         {openMenu===r.id&&<div className="ar-menu">
          {r.status!=="Published"&&<button type="button" onClick={()=>moveReview(r.id,"Published")}><Check size={15}/> Publish Review</button>}
          {r.status!=="Flagged"&&<button type="button" onClick={()=>moveReview(r.id,"Flagged")}><Flag size={15}/> Flag for Review</button>}
          {r.status!=="Hidden"&&<button type="button" onClick={()=>moveReview(r.id,"Hidden")}><EyeOff size={15}/> Hide Review</button>}
         </div>}
-       </div></div>
+       </div>}</div>
       </article>)}
      {!listed.length&&<div className="ar-empty">{filter==="Published"?"No published reviews match the selected filters.":"No "+filter.toLowerCase()+" reviews match the selected filters."}</div>}
     </div>
@@ -180,14 +181,14 @@ export default function AdminReviews({reviews,onStatusChange}:Props){
      {flagged.slice(0,4).map(r=>{
       const book=books.find(b=>b.title===r.title)||books[0];
       return <article className="ar-flag" key={r.id}>
-       <span className={"ar-cover rp-cover rp-cover--"+book.art} role="img" aria-label={book.title+" cover"}/>
+       {readOnly?<span className="ar-cover" aria-hidden="true"><BookOpen size={20}/></span>:<span className={"ar-cover rp-cover rp-cover--"+book.art} role="img" aria-label={book.title+" cover"}/>}
        <div className="ar-flag-main"><div className="ar-flag-name"><strong>{r.title}</strong><span>{r.date}</span></div>
         <p className="ar-flag-status"><Flag size={14}/>{r.status}<span>·</span>{r.user}</p>
         <p className="ar-flag-text">{r.body}</p>
        </div>
-       <div className="ar-flag-actions"><button type="button" title="Restore review" aria-label={"Restore review by "+r.user} onClick={()=>moveReview(r.id,"Published")}><Check size={17}/></button>
+       {!readOnly&&<div className="ar-flag-actions"><button type="button" title="Restore review" aria-label={"Restore review by "+r.user} onClick={()=>moveReview(r.id,"Published")}><Check size={17}/></button>
         {r.status==="Flagged"?<button type="button" title="Hide review" aria-label={"Hide review by "+r.user} onClick={()=>moveReview(r.id,"Hidden")}><EyeOff size={17}/></button>:<button type="button" title="Flag for review" aria-label={"Flag review by "+r.user} onClick={()=>moveReview(r.id,"Flagged")}><Flag size={17}/></button>}
-       </div>
+       </div>}
       </article>;
      })}
      {!flagged.length&&<div className="ar-empty"><Check size={21}/> No flagged or hidden reviews in this period.</div>}

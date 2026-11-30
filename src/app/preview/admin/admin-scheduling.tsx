@@ -18,6 +18,7 @@ type Release={
 };
 type Props={
   releases:Release[];
+  readOnly?:boolean;
   scheduleBook:string;
   setScheduleBook:Dispatch<SetStateAction<string>>;
   scheduleChapter:string;
@@ -71,7 +72,7 @@ function Card({title,Icon,action,children,className=""}:{
 
 export default function AdminScheduling({
   releases,scheduleBook,setScheduleBook,scheduleChapter,setScheduleChapter,
-  automaticPublishing,onCreate,onChangeStatus
+  automaticPublishing,onCreate,onChangeStatus,readOnly=false
 }:Props){
   const initialDay=()=>releases
     .filter(row=>row.status!=="Published"&&row.date>=todayManila())
@@ -142,6 +143,7 @@ export default function AdminScheduling({
   };
   const submit=(e:FormEvent<HTMLFormElement>)=>{
     e.preventDefault();
+    if(readOnly)return;
     const chapter=scheduleChapter.trim();
     if(!chapter||!scheduleBook||!releaseDate||!releaseTime){
       setError("Complete the series, chapter, date, and release time.");return;
@@ -213,7 +215,7 @@ export default function AdminScheduling({
             <span><CalendarDays size={15}/> {displayDate(selected)}</span>
             <strong>{selectedReleases.length===0?"No releases scheduled":selectedReleases.length+" "+(selectedReleases.length===1?"release":"releases")}</strong>
           </div>
-          <span>Select a date to set the release date.</span>
+          <span>{readOnly?"Select a date to inspect its releases.":"Select a date to set the release date."}</span>
         </div>
         <div className="sc-calendar-landscape" aria-hidden="true"/>
       </Card>
@@ -227,21 +229,21 @@ export default function AdminScheduling({
                 aria-label={"Select "+row.title+" release on "+displayDate(row.date)}>
                 <span className="sc-date-box"><small>{asDate(row.date).toLocaleDateString("en-PH",{month:"short"})}</small><strong>{asDate(row.date).getDate()}</strong></span>
                 <span className="sc-release-cover rp-cover rp-cover--" aria-hidden="true" style={{display:"none"}}/>
-                <span className={"sc-publication-thumb rp-cover rp-cover--"+(books.find(b=>b.title===row.title)?.art||books[0].art)} aria-hidden="true"/>
+                {readOnly?<span className="sc-publication-thumb" aria-hidden="true"><BookOpen size={20}/></span>:<span className={"sc-publication-thumb rp-cover rp-cover--"+(books.find(b=>b.title===row.title)?.art||books[0].art)} aria-hidden="true"/>}
                 <span className="sc-publication-text"><strong>{row.title}</strong><small>{row.chapter}</small><span><Clock3 size={13}/>{timeLabel(row.time)} PHT {row.status==="Paused"&&<em>Paused</em>}</span></span>
               </button>
-              <button type="button" className="sc-release-control"
+              {!readOnly&&<button type="button" className="sc-release-control"
                 aria-label={(row.status==="Paused"?"Resume":"Pause")+" "+row.title+" release"}
                 title={row.status==="Paused"?"Resume release":"Pause release"}
                 onClick={()=>onChangeStatus(row.id,row.status==="Paused"?"Scheduled":"Paused")}>
                 {row.status==="Paused"?<PlayCircle size={19}/>:<PauseCircle size={19}/>}
-              </button>
+              </button>}
             </div>)}
             {pending.length===0&&<p className="sc-no-releases">No upcoming publications.</p>}
           </div>
         </Card>
         <Card title="Schedule a Chapter" Icon={CalendarClock} className="sc-schedule">
-          <form onSubmit={submit} className="sc-form">
+          {readOnly?<div className="sc-form"><p>Automatic scheduling is not configured. Approved text chapters can be published manually from Chapters.</p><div className="sc-timezone"><Globe2 size={17}/> Asia/Manila (UTC+8)</div></div>:<form onSubmit={submit} className="sc-form">
             <label className="sc-field"><span>Series</span><select aria-label="Series" value={scheduleBook} onChange={e=>setScheduleBook(e.target.value)}>{books.map(book=><option key={book.title}>{book.title}</option>)}</select></label>
             <label className="sc-field"><span>Chapter</span><input required value={scheduleChapter} onChange={e=>setScheduleChapter(e.target.value)}
               placeholder="Chapter number and title"/></label>
@@ -254,7 +256,7 @@ export default function AdminScheduling({
               <button type="button" className="sc-clear" onClick={()=>{setScheduleChapter("");setReleaseDate("");setReleaseTime("20:00");setError("")}}>Clear</button>
               <button type="submit" className="sc-submit"><CalendarCheck2 size={17}/> Schedule Release <ArrowRight size={17}/></button>
             </div>
-          </form>
+          </form>}
         </Card>
       </div>
     </div>

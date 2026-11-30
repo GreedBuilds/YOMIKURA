@@ -17,7 +17,7 @@ export function LiveWorkspace({account,role,sections,active,onSelect,children}:{
  function openProfile(){setProfileOpen(true);closeMobileMenu();main.current?.scrollTo({top:0,behavior:"instant"});window.scrollTo({top:0,behavior:"instant"});}
  function select(id:Area){if(profileOpen)setProfileOpen(false);if(id!==active||profileOpen){onSelect(id);main.current?.scrollTo({top:0,behavior:"instant"});window.scrollTo({top:0,behavior:"instant"});}closeMobileMenu();}
  const groups=role==="admin"?adminGroups:[{label:"YOUR STUDIO",ids:sections.map(s=>s.id)}];
- return <div className={"ym-home ym-role-preview rp-"+role+" rp-live-workspace"}><RolePreviewHeader role={role} mobileMenuOpen={mobileMenuOpen} onMobileMenuToggle={()=>setMobileMenuOpen(v=>!v)}/><div className="rp-workspace">
+ return <div className={"ym-home ym-role-preview rp-"+role+" rp-live-workspace"+(role==="admin"?" ya-app ya-"+active+"-active":"")}><RolePreviewHeader role={role} mobileMenuOpen={mobileMenuOpen} onMobileMenuToggle={()=>setMobileMenuOpen(v=>!v)}/><div className="rp-workspace">
  <button type="button" className={"ym-workspace-scrim"+(mobileMenuOpen?" is-open":"")} onClick={closeMobileMenu} tabIndex={mobileMenuOpen?0:-1} aria-label="Close navigation"/>
  <aside id={role+"-mobile-navigation"} className={"rp-sidebar"+(mobileMenuOpen?" is-mobile-open":"")}><div className="rp-sidebar-label">{role==="admin"?"ADMIN CONSOLE":"AUTHOR STUDIO"}</div><SidebarIdentity account={account} name={name}/><nav className="rp-side-links live-side-nav" aria-label="Workspace navigation">{groups.map(group=><div className="live-nav-group" key={group.label}>{group.label&&<span className="live-nav-label">{group.label}</span>}{sections.filter(s=>group.ids.includes(s.id)).map(({id,label})=>{const Icon=icons[id];return <button key={id} title={label} type="button" className={!profileOpen&&active===id?"is-active":""} aria-current={!profileOpen&&active===id?"page":undefined} onClick={()=>select(id)}><Icon size={18}/><span>{label}</span>{!profileOpen&&active===id&&<span className="rp-active-pip"/>}</button>})}</div>)}<SidebarAccountActions role={role} account={account} profileActive={profileOpen} onProfile={openProfile}/></nav><SidebarSession/></aside>
  <main className="rp-main" ref={main}><div className="live-area-enter" key={profileOpen?"profile":active}>{profileOpen?<WorkspaceProfileSettings account={account} name={name} onNameSaved={setSavedName}/>:children}</div></main></div><RoleMobileBottomNav role={role} active={profileOpen?"profile":active} onSelect={id=>{if(sections.some(x=>x.id===id))select(id as Area)}} onMore={()=>setMobileMenuOpen(true)}/><RolePreviewFooter role={role}/></div>;
@@ -26,9 +26,9 @@ export function WorkspaceHeading({title,detail}:{title:string;detail:string}){re
 export function EmptyPanel({text}:{text:string}){return <div className="rp-panel live-empty" role={text.startsWith("Loading")?"status":undefined}>{text.startsWith("Loading")&&<span className="ym-loading-mark" aria-hidden="true"/>}{text}</div>}
 export function Status({value}:{value:string}){return <span className={"live-status live-"+value}>{value.replaceAll("_"," ")}</span>}
 export function useOperation(){
- const [busy,setBusy]=useState(false),[message,setMessage]=useState(""),[failed,setFailed]=useState(false);
- async function run(task:()=>Promise<void>){if(busy)return;setBusy(true);setMessage("Saving changes…");setFailed(false);try{await task();setMessage("Changes saved.");}catch(e){setFailed(true);setMessage(e instanceof Error?e.message:"Operation failed.");}finally{setBusy(false)}}
- return {busy,message,failed,run};
+ const [busy,setBusy]=useState(false),[message,setMessage]=useState(""),[failed,setFailed]=useState(false);const lock=useRef(false);
+ async function run(task:()=>Promise<void>){if(lock.current)return;lock.current=true;setBusy(true);setMessage("Saving changes…");setFailed(false);try{await task();setMessage("Changes saved.");}catch(e){setFailed(true);setMessage(e instanceof Error?e.message:"Operation failed.");}finally{lock.current=false;setBusy(false)}}
+ return {busy,message,failed,run,clear:()=>{if(!lock.current){setMessage("");setFailed(false)}}};
 }
 export async function requestJSON<T=unknown>(url:string,method="GET",body?:unknown):Promise<T>{
  const controller=new AbortController();const timer=window.setTimeout(()=>controller.abort(),20000);

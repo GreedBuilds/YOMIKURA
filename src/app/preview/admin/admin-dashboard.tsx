@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Activity, ArrowRight, BookOpenText, CalendarClock, CheckCircle2,
   ChevronRight, Clock3, FileCheck2, Flame, Layers3, ShieldAlert,
@@ -9,7 +9,7 @@ import {
 import "./admin-dashboard.css";
 
 type DashboardArea="series"|"chapters"|"homepage"|"schedule"|"submissions"|"reviews"|"moderation"|"users"|"analytics"|"settings"|"audit";
-type Snapshot={
+export type DashboardSnapshot={
  metrics:{readers:number;authors:number;publishedSeries:number;publishedChapters:number;pendingAuthorApplications:number;pendingChapters:number;pendingStories:number;pendingReports:number;scheduledReleases:number};
  activity:{date:string;count:number}[];
  submissions:{id:string;title:string;chapter:string;creator:string;updatedAt:string}[];
@@ -31,28 +31,13 @@ function Destination({label,action}:{label:string;action:()=>void}){
  return <button type="button" className="yd-header-action" onClick={action}>{label}<ArrowRight size={15}/></button>;
 }
 function Empty({children}:{children:ReactNode}){return <div className="yd-queue-empty"><CheckCircle2 size={20}/>{children}</div>;}
-export default function AdminDashboard({onNavigate}:{onNavigate:(page:DashboardArea)=>void}){
+export default function AdminDashboard({onNavigate,snapshot,onRefresh,refreshing=false,analyticsOnly=false}:{onNavigate:(page:DashboardArea)=>void;snapshot:DashboardSnapshot;onRefresh:()=>void;refreshing?:boolean;analyticsOnly?:boolean}){
  const [period,setPeriod]=useState<"7"|"30">("7");
  const [queueTab,setQueueTab]=useState<"submissions"|"reports">("submissions");
- const [snapshot,setSnapshot]=useState<Snapshot|null>(null);
- const [failure,setFailure]=useState("");
- const [attempt,setAttempt]=useState(0);
- useEffect(()=>{
-  const controller=new AbortController();
-  fetch("/api/admin/dashboard",{cache:"no-store",signal:controller.signal})
-   .then(async response=>{
-    if(!response.ok)throw new Error(response.status===401||response.status===403?"Your administrator session is unavailable.":"Unable to load dashboard data.");
-    return await response.json() as Snapshot;
-   })
-   .then(data=>{if(!controller.signal.aborted){setSnapshot(data);setFailure("");}})
-   .catch(error=>{if(!controller.signal.aborted){setSnapshot(null);setFailure(error instanceof Error?error.message:"Unable to load dashboard data.");}});
-  return ()=>controller.abort();
- },[attempt]);
- const refresh=()=>{setFailure("");setSnapshot(null);setAttempt(value=>value+1);};
- if(!snapshot)return <div className="yd-dashboard"><Panel Icon={Activity} title="Platform Dashboard"><div className="yd-queue-empty" role={failure?"alert":"status"}>{failure||"Loading dashboard data…"}</div>{failure&&<Destination label="Try again" action={refresh}/>}</Panel></div>;
+ const refresh=onRefresh;
  const m=snapshot.metrics;
  const points=snapshot.activity.slice(-Number(period));
- const max=Math.max(1,...points.map(p=>p.count));
+ const max=Math.max(4,Math.ceil(Math.max(0,...points.map(p=>p.count))/4)*4);
  const total=points.reduce((sum,p)=>sum+p.count,0);
  const pending=m.pendingChapters+m.pendingStories+m.pendingAuthorApplications;
  return <div className="yd-dashboard">
@@ -62,24 +47,24 @@ export default function AdminDashboard({onNavigate}:{onNavigate:(page:DashboardA
     <Stat Icon={Layers3} label="Published Chapters" value={fmt(m.publishedChapters)} detail="Available to readers" onClick={()=>onNavigate("chapters")}/>
     <Stat Icon={CalendarClock} label="Upcoming Releases" value={fmt(m.scheduledReleases)} detail="Scheduled publications" onClick={()=>onNavigate("schedule")}/>
    </div>
-   <div className="yd-main-grid">
+   <div className={"yd-main-grid"+(analyticsOnly?" yd-analytics-only":"")}>
     <Panel Icon={TrendingUp} title="Reading Engagement" description="Reading-progress records by last update" className="yd-engagement" action={<div className="yd-period" aria-label="Activity period"><button type="button" className={period==="7"?"active":""} onClick={()=>setPeriod("7")}>7 Days</button><button type="button" className={period==="30"?"active":""} onClick={()=>setPeriod("30")}>30 Days</button></div>}>
      <div className="yd-engagement-summary"><div><strong>{fmt(total)}</strong><span>Reading progress records</span></div></div>
      <div className="yd-activity-plot">
       <div className="yd-plot-axis">{[1,.75,.5,.25].map(v=><span key={v}>{fmt(Math.round(max*v))}</span>)}</div>
-      <div className="yd-plot-bars" style={{gridTemplateColumns:"repeat("+points.length+",minmax(0,1fr))"}}>{points.map(point=><div className="yd-bar" key={point.date}><span style={{height:point.count/max*100+"%"}} title={day(point.date)+": "+fmt(point.count)}/></div>)}</div>
+      <div className="yd-plot-bars" style={{gridTemplateColumns:"repeat("+points.length+",minmax(0,1fr))"}}>{points.map(point=><div className="yd-bar" key={point.date}><span style={{height:point.count/max*100+"%",minHeight:point.count?undefined:0}} title={day(point.date)+": "+fmt(point.count)}/></div>)}</div>
      </div>
      <div className="yd-plot-days">{points.filter((_,i)=>period==="7"||i%7===0||i===points.length-1).map(p=><span key={p.date}>{day(p.date)}</span>)}</div>
      <div className="yd-engagement-footer"><span><span className="yd-indicator"/> Recorded reading activity</span><Destination label="Explore Analytics" action={()=>onNavigate("analytics")}/></div>
     </Panel>
-    <Panel Icon={ShieldCheck} title="Needs Attention" description="Items requiring an administrator decision" className="yd-queue" action={<span className="yd-alert-count">{fmt(pending+m.pendingReports)} pending</span>}>
+    {!analyticsOnly&&<Panel Icon={ShieldCheck} title="Needs Attention" description="Items requiring an administrator decision" className="yd-queue" action={<span className="yd-alert-count">{fmt(pending+m.pendingReports)} pending</span>}>
      <div className="yd-queue-tabs"><button type="button" className={queueTab==="submissions"?"active":""} onClick={()=>setQueueTab("submissions")}><FileCheck2 size={16}/> Submissions <span>{fmt(pending)}</span></button><button type="button" className={queueTab==="reports"?"active":""} onClick={()=>setQueueTab("reports")}><ShieldAlert size={16}/> Reports <span>{fmt(m.pendingReports)}</span></button></div>
      {queueTab==="submissions"?<div className="yd-queue-list">
       {snapshot.submissions.map(s=><button type="button" className="yd-queue-entry" key={s.id} onClick={()=>onNavigate("submissions")}><span className="yd-cover"><BookOpenText size={18}/></span><span><strong>{s.title}</strong><small>{s.chapter}</small><small>{s.creator} · {local(s.updatedAt)}</small></span><ChevronRight size={17}/></button>)}
       {pending===0?<Empty>No submissions pending</Empty>:<p>{fmt(m.pendingAuthorApplications)} author applications · {fmt(m.pendingStories)} story reviews · {fmt(m.pendingChapters)} chapter reviews</p>}
      </div>:<div className="yd-review-notice"><ShieldAlert size={28}/><strong>{fmt(m.pendingReports)} content reports</strong><p>Flagged content waiting for review or an account action.</p><button type="button" onClick={()=>onNavigate("moderation")}>Open moderation queue <ArrowRight size={15}/></button></div>}
      <div className="yd-queue-footer"><Destination label={queueTab==="submissions"?"Open Submissions":"Review Moderation"} action={()=>onNavigate(queueTab==="submissions"?"submissions":"moderation")}/></div>
-    </Panel>
+    </Panel>}
    </div>
    <div className="yd-bottom-grid">
     <Panel Icon={CalendarClock} title="Upcoming Publications" description="Approved chapter releases" action={<Destination label="Calendar" action={()=>onNavigate("schedule")}/>}>
@@ -93,6 +78,6 @@ export default function AdminDashboard({onNavigate}:{onNavigate:(page:DashboardA
       <div className="yd-activity-list">{snapshot.audit.map(item=><div className="yd-event" key={item.id}><span className="yd-event-symbol"><Activity size={15}/></span><span><strong>{item.kind.replaceAll("_"," ")}</strong></span><time>{local(item.createdAt)}</time></div>)}{snapshot.audit.length===0&&<Empty>No recorded events</Empty>}</div>
     </Panel>
    </div>
-   <div className="yd-system-line"><div><ShieldCheck size={18}/><span>Last synchronized</span></div><span className="yd-system">{local(snapshot.checkedAt)}</span><Destination label="Refresh" action={refresh}/></div>
+   <div className="yd-system-line"><div><ShieldCheck size={18}/><span>Last synchronized</span></div><span className="yd-system">{local(snapshot.checkedAt)}</span><button type="button" className="yd-header-action" disabled={refreshing} onClick={refresh}>{refreshing?"Refreshing…":"Refresh"}</button></div>
  </div>;
 }
