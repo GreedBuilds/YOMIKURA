@@ -5,6 +5,7 @@ import {useRouter} from "next/navigation";
 import {ArrowLeft,BookOpenText,Bookmark,Check,ChevronDown,ChevronLeft,ChevronRight,LoaderCircle,Maximize2,Minimize2,PanelLeft,Type} from "lucide-react";
 import {RolePreviewHeader,RolePreviewFooter} from "@/components/preview/role-preview-shell";
 import edition from "@/lib/catalog/alice-illustrations.json";
+import {useReaderFullscreen} from "../reader-fullscreen";
 import "./illustrated-reader.css";
 
 const FONT_KEY="yomikura.reader.font-size.v1";
@@ -38,7 +39,8 @@ function CurrentCover({url,title}:{url?:string|null;title:string}){
 }
 export function ChapterReader({id,title,number,story,body,chapters,listFailed}:{id:string;title:string;number:number;story:Story;body:string;chapters:Chapter[];listFailed:boolean}){
  const font=useSyncExternalStore(subscribeFont,readFont,serverFont);
- const [busy,setBusy]=useState(false),[message,setMessage]=useState(""),[full,setFull]=useState(false),[fallback,setFallback]=useState(false),[menu,setMenu]=useState(false),[pending,startTransition]=useTransition();
+ const {full,open:openMode,close:closeMode}=useReaderFullscreen();
+ const [busy,setBusy]=useState(false),[message,setMessage]=useState(""),[menu,setMenu]=useState(false),[pending,startTransition]=useTransition();
  const panel=useRef<HTMLElement>(null),article=useRef<HTMLElement>(null),main=useRef<HTMLElement>(null),content=useRef<HTMLDivElement>(null),picker=useRef<HTMLDivElement>(null),trigger=useRef<HTMLButtonElement>(null),exit=useRef<HTMLButtonElement>(null),enter=useRef<HTMLButtonElement>(null),lock=useRef(false);
  const router=useRouter(),index=chapters.findIndex(c=>c.id===id),previous=index>0?chapters[index-1]:null,next=index>=0?chapters[index+1]:null;
  const previousId=previous?.id,nextId=next?.id;
@@ -52,26 +54,24 @@ export function ChapterReader({id,title,number,story,body,chapters,listFailed}:{
  const source=story.slug===edition.slug&&story.import_revision===edition.revision?edition.chapters.find(c=>c.number===Number(number)):undefined;
  const figures=source&&source.paragraphs===paragraphs.length?source.figures:[];
  const figureMap=useMemo(()=>{const result=new Map<number,typeof figures>();for(const figure of figures){const list=result.get(figure.before)??[];list.push(figure);result.set(figure.before,list)}return result},[figures]);
- useEffect(()=>{const sync=()=>{if(document.fullscreenElement===panel.current)setFull(true);else if(!fallback){setFull(false);setMenu(false);enter.current?.focus()}};document.addEventListener("fullscreenchange",sync);return()=>document.removeEventListener("fullscreenchange",sync)},[fallback]);
- useEffect(()=>{if(!fallback)return;const previousOverflow=document.body.style.overflow;document.body.style.overflow="hidden";return()=>{document.body.style.overflow=previousOverflow}},[fallback]);
- useEffect(()=>{if(full){exit.current?.focus()}},[full]);
+ useEffect(()=>{if(full){exit.current?.focus({preventScroll:true})}},[full]);
  useEffect(()=>{if(!menu)return;const outside=(event:PointerEvent)=>{if(event.target instanceof Node&&!picker.current?.contains(event.target))setMenu(false)};document.addEventListener("pointerdown",outside);return()=>document.removeEventListener("pointerdown",outside)},[menu]);
  useEffect(()=>{if(content.current)content.current.scrollTop=0;if(!full){main.current?.scrollTo({top:0,behavior:"instant"});window.scrollTo({top:0,behavior:"instant"})}},[id,full]);
  function go(to:string){if(to===id||pending||lock.current)return;setMenu(false);setMessage("");startTransition(()=>router.push("/read/"+to,{scroll:false}))}
  function position(){const rect=article.current?.getBoundingClientRect();if(!rect)return 0;const bottom=full?content.current?.getBoundingClientRect().bottom:Math.min(window.innerHeight,main.current?.getBoundingClientRect().bottom??window.innerHeight);return Math.max(0,Math.min(100,Math.round(((bottom??window.innerHeight)-rect.top)/Math.max(1,rect.height)*100)))}
  async function mark(percent:number){if(lock.current||!readable||pending)return;lock.current=true;setBusy(true);setMessage("");try{const r=await fetch("/api/reader/progress",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({chapterId:id,pageNumber:1,progressPercent:percent})});if(!r.ok)throw Error("Unable to save reading progress.");setMessage(percent===100?"Chapter marked as read.":"Reading progress saved.")}catch(e){setMessage(e instanceof Error?e.message:"Unable to save reading progress.")}finally{lock.current=false;setBusy(false)}}
- async function openFullscreen(){const stage=panel.current;if(!stage)return;if(stage.requestFullscreen){try{await stage.requestFullscreen();setFull(true);return}catch{/* Use the approved immersive fallback. */}}setFallback(true);setFull(true)}
- async function closeFullscreen(){setMenu(false);if(document.fullscreenElement===panel.current){try{await document.exitFullscreen()}catch{setMessage("Unable to exit fullscreen. Use your browser’s fullscreen shortcut.");return}}setFallback(false);setFull(false);requestAnimationFrame(()=>enter.current?.focus())}
+ async function openFullscreen(){await openMode()}
+ async function closeFullscreen(){setMenu(false);try{await closeMode()}catch{setMessage("Unable to exit fullscreen. Use your browser’s fullscreen shortcut.");return}requestAnimationFrame(()=>enter.current?.focus({preventScroll:true}))}
  const disabled=pending||busy;
  const sizeControls=<><button type="button" className="rp-icon-btn" aria-label="Smaller text" disabled={font<=15} onClick={()=>changeFont(-1)}><Type size={15}/>−</button><button type="button" className="rp-icon-btn" aria-label="Larger text" disabled={font>=24} onClick={()=>changeFont(1)}><Type size={18}/>+</button></>;
- return <div className="ym-home ym-role-preview rp-reader yr-root">
+ return <div className={"ym-home ym-role-preview rp-reader yr-root"+(full?" yr-immersive":"")}>
   <RolePreviewHeader role="reader"/>
   <main className="rp-main yr-main" ref={main}>
    <Link href={"/series/"+story.slug} className="rp-secondary yr-back"><ArrowLeft size={16}/> Back to story</Link>
    <div className="rp-heading rp-heading-inline"><div><span className="rp-eyebrow">READING ROOM · 閲覧室</span><h1>Your reading room</h1><p>Immerse yourself in your next chapter.</p></div><span className="rp-heading-stamp" aria-hidden="true">読</span></div>
    <div className="rp-reading-toolbar"><div className="rp-tabgroup" aria-label="Current reading format"><span className="yr-format-active">{novel?<Type size={16}/>:<PanelLeft size={16}/>} {label}</span></div><div className="rp-reader-tools">{novel&&sizeControls}<button ref={enter} type="button" className="rp-secondary rp-enter-fullscreen" onClick={()=>void openFullscreen()}><Maximize2 size={16}/> Fullscreen Reader</button></div></div>
    <div className="rp-reading-layout">
-    <section ref={panel} className={"rp-chapter-stage"+(fallback?" rp-fullscreen-fallback":"")} aria-busy={pending} onKeyDown={e=>{if(e.key==="Escape"&&menu){e.stopPropagation();setMenu(false);trigger.current?.focus()}else if(e.key==="Escape"&&fallback){e.preventDefault();void closeFullscreen()}}}>
+    <section ref={panel} className={"rp-chapter-stage"+(full?" rp-fullscreen-fallback":"")} aria-busy={pending} onKeyDown={e=>{if(e.key==="Escape"&&menu){e.stopPropagation();setMenu(false);trigger.current?.focus()}else if(e.key==="Escape"&&full){e.preventDefault();void closeFullscreen()}}}>
      {full&&<div className="rp-fullscreen-toolbar" role="toolbar" aria-label="Fullscreen reader controls">
       <div className="rp-fullscreen-story"><BookOpenText size={20} aria-hidden="true"/><span><strong title={story.title}>{story.title}</strong><small>{label} · Chapter {number}</small></span></div>
       <div className="rp-fullscreen-navigation">
