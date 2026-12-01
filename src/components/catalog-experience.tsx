@@ -24,8 +24,8 @@ const config={
  genres:{eyebrow:"STORY CATEGORIES · ジャンル",title:"Explore by Genre",sub:"Choose what you enjoy reading."},
 };
 export function SeriesCover({series,className=""}:{series:Pick<Series,"title"|"cover_url">;className?:string}){
- const url=safeCover(series.cover_url);
- return <span className={className+" ym-live-cover"}>{url?<img src={url} alt={"Cover of "+series.title} loading="lazy" referrerPolicy="no-referrer" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<span className="ym-live-cover-placeholder" aria-label="No cover available"><BookOpen size={38}/></span>}</span>;
+ const url=safeCover(series.cover_url);const [failedUrl,setFailedUrl]=useState<string|null>(null);
+ return <span className={className+" ym-live-cover"}>{url&&failedUrl!==url?<img onError={()=>setFailedUrl(url)} src={url} alt={"Cover of "+series.title} loading="lazy" referrerPolicy="no-referrer" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<span className="ym-live-cover-placeholder" aria-label="No cover available"><BookOpen size={38}/></span>}</span>;
 }
 export function CatalogExperience({section,initialSearch=""}:{section:Section;initialSearch?:string}){
  const [search,setSearch]=useState(initialSearch);

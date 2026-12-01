@@ -9,12 +9,12 @@ import edition from "@/lib/catalog/alice-illustrations.json";
 import "./illustrated-reader.css";
 type Chapter={id:string;title:string;chapter_number:number};
 function Illustration({file,alt}:{file:string;alt:string}){const [failed,setFailed]=useState(false);return <figure className="yr-figure">{failed?<p role="status">Illustration unavailable. <a href={edition.base+file} target="_blank" rel="noopener noreferrer">Open source image</a></p>:<img src={edition.base+file} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>}<figcaption>Illustration by {edition.illustrator}</figcaption></figure>}
-export function ChapterReader({id,title,number,story,body,chapters,listFailed}:{id:string;title:string;number:number;story:{id:string;title:string;slug:string;format:string};body:string;chapters:Chapter[];listFailed:boolean}){
+export function ChapterReader({id,title,number,story,body,chapters,listFailed}:{id:string;title:string;number:number;story:{id:string;title:string;slug:string;format:string;import_revision?:string|null};body:string;chapters:Chapter[];listFailed:boolean}){
  const [font,setFont]=useState(19),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[full,setFull]=useState(false),[pending,startTransition]=useTransition();
  const panel=useRef<HTMLElement>(null),article=useRef<HTMLElement>(null),lock=useRef(false);const router=useRouter();
  const index=chapters.findIndex(c=>c.id===id),previous=index>0?chapters[index-1]:null,next=index>=0?chapters[index+1]:null;
  const readable=story.format==="light_novel"&&!!body.trim();const paragraphs=body.split(/\n\n+/).filter(p=>p.trim());
- const source=story.slug===edition.slug?edition.chapters.find(c=>c.number===number):undefined;
+ const source=story.slug===edition.slug&&story.import_revision===edition.revision?edition.chapters.find(c=>c.number===Number(number)):undefined;
  const figures=source&&source.paragraphs===paragraphs.length?source.figures:[];
  useEffect(()=>{const sync=()=>setFull(document.fullscreenElement===panel.current);document.addEventListener("fullscreenchange",sync);return()=>document.removeEventListener("fullscreenchange",sync)},[]);
  function go(to:string){if(to!==id&&!pending)startTransition(()=>router.push("/read/"+to))}

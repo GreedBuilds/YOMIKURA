@@ -48,7 +48,15 @@
       "rights": "Original English text published 1865; Lewis Carroll died 1898. Public-domain basis in the US and Philippines (RA 8293 sec. 213); Standard Ebooks contributions CC0 1.0. Text-only adaptation, illustrations omitted. Other territories may differ.",
       "authorEvidence": "https://www.britishlibrary.cn/en/works/alice-in-wonderland/",
       "rightsEvidence": "https://standardebooks.org/about/standard-ebooks-and-the-public-domain",
-      "territoryEvidence": "https://www.ipophil.gov.ph/copyright/"
+      "territoryEvidence": "https://www.ipophil.gov.ph/copyright/",
+      "artwork": {
+        "cover": "https://raw.githubusercontent.com/standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel/22e95777836f210049106f953983af7fc13cf40a/src/epub/images/cover.svg",
+        "illustrator": "John Tenniel",
+        "coverArtist": "Ivan Ivanovich Shishkin",
+        "illustrationCount": 42,
+        "delivery": "revision-pinned external image references",
+        "manifest": "src/lib/catalog/alice-illustrations.json"
+      }
     }
   ]
 }
