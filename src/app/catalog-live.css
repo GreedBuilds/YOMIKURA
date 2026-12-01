@@ -4,3 +4,13 @@
 /* Match portrait artwork to the card instead of letterboxing it in a landscape slot. */
 .ym-home .ym-catalog-book-art.ym-live-cover{height:auto;aspect-ratio:2/3;width:100%;min-height:0}
 .ym-home .ym-catalog-book-art.ym-live-cover img{display:block;width:100%;height:100%;object-fit:contain!important;object-position:center}
+
+/* Compact portrait cards: cap the grid track, not the artwork. The full 2:3
+   cover remains visible, and a single result cannot grow into a large poster. */
+.ym-home .ym-catalog-book-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),190px));justify-content:start;align-items:start;gap:18px}
+.ym-home .ym-catalog-book{width:100%;max-width:190px}
+.ym-home .ym-catalog-book-body{min-height:144px;padding:12px;gap:6px}
+.ym-home .ym-catalog-book-body strong{font-size:17px;line-height:1.2;overflow-wrap:anywhere}
+.ym-home .ym-catalog-book-tags{margin-top:8px}
+@media(max-width:620px){.ym-home .ym-catalog-book-grid{grid-template-columns:repeat(2,minmax(0,190px));gap:12px}.ym-home .ym-catalog-book-body{padding:10px;min-height:128px}.ym-home .ym-catalog-book-body strong{font-size:16px}}
+@media(max-width:320px){.ym-home .ym-catalog-book-grid{grid-template-columns:minmax(0,190px)}}
