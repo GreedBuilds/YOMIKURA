@@ -1,12 +1,12 @@
 "use client";
 import {useState,useEffect} from "react";
 import Link from "next/link";
-import {ArrowRight,BookOpen,Layers,ChevronLeft,ChevronRight} from "lucide-react";
+import {ArrowRight,BookOpen,Layers,ChevronLeft,ChevronRight,Star} from "lucide-react";
 import {CatalogHeader,CatalogFooter} from "@/components/catalog-navigation";
 import {SakugaFormatTabs,type FormatFilter} from "@/components/sakuga-experiences";
 import {genres} from "@/lib/catalog-preview";
 import {useCatalog} from "@/lib/catalog/use-catalog";
-import {formatLabel,safeCover,type Series,type ChapterSummary} from "@/lib/catalog/live-types";
+import {formatLabel,safeCover,type Series,type ChapterSummary,type RatingSummary} from "@/lib/catalog/live-types";
 import "@/app/home-experience.css";
 import "@/app/qa-readability.css";
 import "@/app/qa-clean-art-and-sakuga.css";
@@ -23,9 +23,12 @@ const config={
  latest:{eyebrow:"CHAPTER UPDATES · 最新の更新",title:"Latest Chapters",sub:"Find the most recent published chapters."},
  genres:{eyebrow:"STORY CATEGORIES · ジャンル",title:"Explore by Genre",sub:"Choose what you enjoy reading."},
 };
+export function RatingLabel({rating}:{rating?:RatingSummary|null}){
+ return <span className="ym-catalog-book-rating"><Star size={14} aria-hidden="true" fill={rating?.count?"currentColor":"none"}/><span>{!rating?"Ratings unavailable":rating.count&&rating.average!==null?rating.average.toFixed(1)+" / 5":"Not rated yet"}</span>{rating&&<small>({rating.count})</small>}</span>
+}
 export function SeriesCover({series,className=""}:{series:Pick<Series,"title"|"cover_url">;className?:string}){
  const url=safeCover(series.cover_url);const [failedUrl,setFailedUrl]=useState<string|null>(null);
- return <span className={className+" ym-live-cover"}>{url&&failedUrl!==url?<img onError={()=>setFailedUrl(url)} src={url} alt={"Cover of "+series.title} loading="lazy" referrerPolicy="no-referrer" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:<span className="ym-live-cover-placeholder" aria-label="No cover available"><BookOpen size={38}/></span>}</span>;
+ return <span className={className+" ym-live-cover"}>{url&&failedUrl!==url?<>{className.includes("ym-catalog-book-art")&&<img className="ym-catalog-cover-backdrop" src={url} alt="" aria-hidden="true" loading="lazy" referrerPolicy="no-referrer"/>}<img onError={()=>setFailedUrl(url)} src={url} alt={"Cover of "+series.title} loading="lazy" referrerPolicy="no-referrer" style={{width:"100%",height:"100%",objectFit:"cover"}}/></>:<span className="ym-live-cover-placeholder" aria-label="No cover available"><BookOpen size={38}/></span>}</span>;
 }
 export function CatalogExperience({section,initialSearch=""}:{section:Section;initialSearch?:string}){
  const [search,setSearch]=useState(initialSearch);
@@ -55,7 +58,7 @@ export function CatalogExperience({section,initialSearch=""}:{section:Section;in
  <div className="ym-catalog-subhead"><h2 id="catalog-results-label">{isLatest?"Recent Chapters":section==="home"?"Discover the Collection":"Matching Stories"} <span lang="ja">作品</span></h2><span role="status">{data?data.total+" "+(isLatest?"chapters":"titles"):""}</span></div>
  <SakugaFormatTabs value={format} onChange={value=>{setFormat(value);setOffset(0)}}/>
  {(genre!=="All"||format!=="all"||search)&&<div className="ym-catalog-current"><span>Filtered results</span><button type="button" onClick={()=>{setGenre("All");setFormat("all");setSearch("");setOffset(0)}}>Clear filters</button></div>}
- {error?<div className="ym-catalog-empty" role="alert">Unable to load the catalog. <button type="button" onClick={retry}>Try again</button></div>:!data?<div className="ym-catalog-empty ym-catalog-loading" role="status"><span className="ym-loading-mark" aria-hidden="true"/>Loading {isLatest?"chapters":"stories"}…</div>:data.items.length===0?<div className="ym-catalog-empty">{search||genre!=="All"||format!=="all"?"No published stories match these filters.":isLatest?"No chapters have been published yet.":"No stories have been published yet. Check back for new releases."}</div>:isLatest?<div className="ym-catalog-chapters">{(data.items as ChapterSummary[]).map(ch=><Link href={"/series/"+encodeURIComponent(ch.series.slug)} className="ym-catalog-chapter" key={ch.id}><SeriesCover series={ch.series} className="ym-catalog-cover ym-cover"/><span className="ym-catalog-chapter-info"><strong>{ch.series.title}</strong><em>Chapter {ch.chapter_number} — {ch.title}</em></span><ArrowRight size={19}/></Link>)}</div>:<div className="ym-catalog-book-grid">{(data.items as Series[]).map(b=><Link href={"/series/"+encodeURIComponent(b.slug)} className="ym-catalog-book" key={b.id}><SeriesCover series={b} className="ym-catalog-book-art ym-cover"/><span className="ym-catalog-book-body"><span className="ym-catalog-book-type"><BookOpen size={14}/>{formatLabel(b.format,b.external_creator)}</span><strong>{b.title}</strong>{b.external_creator&&<small>{b.external_creator}</small>}<span className="ym-catalog-book-tags">{(b.genres??[]).map(t=><em key={t}>{t}</em>)}</span></span></Link>)}</div>}
+ {error?<div className="ym-catalog-empty" role="alert">Unable to load the catalog. <button type="button" onClick={retry}>Try again</button></div>:!data?<div className="ym-catalog-empty ym-catalog-loading" role="status"><span className="ym-loading-mark" aria-hidden="true"/>Loading {isLatest?"chapters":"stories"}…</div>:data.items.length===0?<div className="ym-catalog-empty">{search||genre!=="All"||format!=="all"?"No published stories match these filters.":isLatest?"No chapters have been published yet.":"No stories have been published yet. Check back for new releases."}</div>:isLatest?<div className="ym-catalog-chapters">{(data.items as ChapterSummary[]).map(ch=><Link href={"/series/"+encodeURIComponent(ch.series.slug)} className="ym-catalog-chapter" key={ch.id}><SeriesCover series={ch.series} className="ym-catalog-cover ym-cover"/><span className="ym-catalog-chapter-info"><strong>{ch.series.title}</strong><em>Chapter {ch.chapter_number} — {ch.title}</em></span><ArrowRight size={19}/></Link>)}</div>:<div className="ym-catalog-book-grid">{(data.items as Series[]).map(b=><Link href={"/series/"+encodeURIComponent(b.slug)} className="ym-catalog-book" key={b.id}><SeriesCover series={b} className="ym-catalog-book-art ym-cover"/><span className="ym-catalog-book-body"><span className="ym-catalog-book-type"><BookOpen size={14}/>{formatLabel(b.format,b.external_creator)}</span><strong>{b.title}</strong>{b.external_creator&&<small>{b.external_creator}</small>}<RatingLabel rating={b.rating}/><span className="ym-catalog-book-tags">{(b.genres??[]).map(t=><em key={t}>{t}</em>)}</span></span></Link>)}</div>}
  {data&&data.total>pageSize&&<nav aria-label="Catalog pages" className="ym-catalog-current"><button type="button" disabled={offset===0} onClick={()=>setOffset(n=>Math.max(0,n-pageSize))}><ChevronLeft size={15}/> Previous</button><span>Page {Math.floor(offset/pageSize)+1} of {Math.ceil(data.total/pageSize)}</span><button type="button" disabled={offset+pageSize>=data.total} onClick={()=>setOffset(n=>n+pageSize)}>Next <ChevronRight size={15}/></button></nav>}
  </section></main><CatalogFooter/></div>;
 }
