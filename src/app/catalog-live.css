@@ -7,10 +7,10 @@
 
 /* Compact portrait cards: cap the grid track, not the artwork. The full 2:3
    cover remains visible, and a single result cannot grow into a large poster. */
-.ym-home .ym-catalog-book-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),220px));justify-content:start;align-items:start;gap:18px}
-.ym-home .ym-catalog-book{width:100%;max-width:220px}
+.ym-home .ym-catalog-book-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),260px));justify-content:start;align-items:start;gap:18px}
+.ym-home .ym-catalog-book{width:100%;max-width:260px}
 .ym-home .ym-catalog-book-body{min-height:144px;padding:12px;gap:6px}
 .ym-home .ym-catalog-book-body strong{font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 .ym-home .ym-catalog-book-tags{margin-top:8px}
-@media(max-width:620px){.ym-home .ym-catalog-book-grid{grid-template-columns:repeat(2,minmax(0,220px));gap:12px}.ym-home .ym-catalog-book-body{padding:10px;min-height:128px}.ym-home .ym-catalog-book-body strong{font-size:16px}}
-@media(max-width:320px){.ym-home .ym-catalog-book-grid{grid-template-columns:minmax(0,220px)}}
+@media(max-width:620px){.ym-home .ym-catalog-book-grid{grid-template-columns:repeat(2,minmax(0,230px));gap:12px}.ym-home .ym-catalog-book-body{padding:10px;min-height:128px}.ym-home .ym-catalog-book-body strong{font-size:16px}}
+@media(max-width:320px){.ym-home .ym-catalog-book-grid{grid-template-columns:minmax(0,230px)}}
