@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import {readRatingSummaries} from "@/lib/catalog/rating-summary";
 
 export const dynamic = "force-dynamic";
 export async function GET(request: NextRequest) {
@@ -22,6 +23,8 @@ export async function GET(request: NextRequest) {
   if (query) builder = builder.ilike("title","%" + query.replace(/[%_,]/g, " ") + "%");
   const { data, count, error } = await builder;
   if (error) return NextResponse.json({ error: "Catalog query failed" }, { status: 503 });
-  return NextResponse.json({ items: data ?? [], total: count ?? 0, offset, limit },
+  const summaries=await readRatingSummaries(supabase,(data??[]).map(row=>row.id));
+  const items=(data??[]).map(row=>({...row,rating:summaries?.get(row.id)??null}));
+  return NextResponse.json({ items, total: count ?? 0, offset, limit },
     { headers: { "Cache-Control": "private, no-store" } });
 }
