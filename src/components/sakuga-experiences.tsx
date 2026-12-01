@@ -218,3 +218,41 @@ export function SakugaRatingDemo() {
     )}
   </div>;
 }
+
+
+/** Live controlled rating: retain the original Sakuga animation and keyboard handling.
+ * Never reset the host value on a matching change event (that would cancel the burst).
+ */
+export function SakugaRating({value,onChange,disabled=false}:{value:number;onChange:(value:number)=>void;disabled?:boolean}){
+ const hostRef=useRef<(SakugaRatingHost & {disabled:boolean})|null>(null);
+ const latest=useRef({value,onChange,disabled});
+ useEffect(()=>{latest.current={value,onChange,disabled}},[value,onChange,disabled]);
+ useEffect(()=>{
+  let active=true;
+  let cleanup:(()=>void)|undefined;
+  const attach=()=>{
+   const host=hostRef.current;if(!active||!host)return;
+   const {value,disabled}=latest.current;
+   host.value=value;host.disabled=disabled;
+   const changed=()=>{const next=Number(host.value);if(!latest.current.disabled&&Number.isInteger(next)&&next>=0&&next<=5)latest.current.onChange(next)};
+   host.addEventListener("change",changed);
+   host.setAttribute("data-rating-ready","true");
+   cleanup=()=>{host.removeEventListener("change",changed);host.removeAttribute("data-rating-ready")};
+  };
+  if(customElements.get("sakuga-rating"))attach();
+  else void customElements.whenDefined("sakuga-rating").then(attach);
+  return()=>{active=false;cleanup?.()};
+ },[]);
+ useEffect(()=>{
+  const host=hostRef.current;
+  if(!host||!customElements.get("sakuga-rating"))return;
+  if(host.value!==value)host.value=value;
+  host.disabled=disabled;
+ },[value,disabled]);
+ return <div className="ys-live-rating-control">
+  {createElement("sakuga-rating",{ref:hostRef,className:"ym-sakuga-rating ys-live-sakuga-rating",label:"Your story rating"})}
+  <div className="ys-rating-stars ys-rating-native" role="group" aria-label="Your story rating">
+   {[1,2,3,4,5].map(n=><button key={n} type="button" aria-label={n+" out of 5 stars"} aria-pressed={value===n} disabled={disabled} onClick={()=>onChange(value===n?0:n)}>{n<=value?"★":"☆"}</button>)}
+  </div>
+ </div>;
+}
