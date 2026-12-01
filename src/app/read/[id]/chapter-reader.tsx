@@ -1,11 +1,31 @@
 "use client";
-import {useState,useRef,useEffect,useTransition,useMemo} from "react";
+import {useState,useRef,useEffect,useTransition,useMemo,useSyncExternalStore} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {ArrowLeft,BookOpenText,Bookmark,Check,ChevronDown,ChevronLeft,ChevronRight,LoaderCircle,Maximize2,Minimize2,PanelLeft,Type} from "lucide-react";
 import {RolePreviewHeader,RolePreviewFooter} from "@/components/preview/role-preview-shell";
 import edition from "@/lib/catalog/alice-illustrations.json";
 import "./illustrated-reader.css";
+
+const FONT_KEY="yomikura.reader.font-size.v1";
+const FONT_EVENT="yomikura:reader-font-size";
+const DEFAULT_FONT=18;
+let fallbackFont=DEFAULT_FONT;
+function readFont(){
+ try{const stored=window.localStorage.getItem(FONT_KEY);if(stored!==null){const value=Number(stored);if(Number.isInteger(value)&&value>=15&&value<=24)return value}}catch{/* Storage may be unavailable. */}
+ return fallbackFont;
+}
+function subscribeFont(listener:()=>void){
+ const onStorage=(event:StorageEvent)=>{if(event.key===FONT_KEY||event.key===null){fallbackFont=DEFAULT_FONT;listener()}};
+ window.addEventListener("storage",onStorage);window.addEventListener(FONT_EVENT,listener);
+ return()=>{window.removeEventListener("storage",onStorage);window.removeEventListener(FONT_EVENT,listener)};
+}
+function changeFont(delta:number){
+ fallbackFont=Math.max(15,Math.min(24,readFont()+delta));
+ try{window.localStorage.setItem(FONT_KEY,String(fallbackFont))}catch{/* Retain the preference for this browser session. */}
+ window.dispatchEvent(new Event(FONT_EVENT));
+}
+function serverFont(){return DEFAULT_FONT}
 
 type Chapter={id:string;title:string;chapter_number:number};
 type Story={id:string;title:string;slug:string;format:string;import_revision?:string|null;cover_url?:string|null;external_creator?:string|null;genres?:string[]|null};
@@ -17,9 +37,15 @@ function CurrentCover({url,title}:{url?:string|null;title:string}){
  return <div className="rp-cover yr-current-cover">{safe&&!failed?<img src={url!} alt={title+" cover"} decoding="async" onError={()=>setFailed(true)}/>:<BookOpenText size={32} aria-label="Cover unavailable"/>}</div>
 }
 export function ChapterReader({id,title,number,story,body,chapters,listFailed}:{id:string;title:string;number:number;story:Story;body:string;chapters:Chapter[];listFailed:boolean}){
- const [font,setFont]=useState(18),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[full,setFull]=useState(false),[fallback,setFallback]=useState(false),[menu,setMenu]=useState(false),[pending,startTransition]=useTransition();
+ const font=useSyncExternalStore(subscribeFont,readFont,serverFont);
+ const [busy,setBusy]=useState(false),[message,setMessage]=useState(""),[full,setFull]=useState(false),[fallback,setFallback]=useState(false),[menu,setMenu]=useState(false),[pending,startTransition]=useTransition();
  const panel=useRef<HTMLElement>(null),article=useRef<HTMLElement>(null),main=useRef<HTMLElement>(null),content=useRef<HTMLDivElement>(null),picker=useRef<HTMLDivElement>(null),trigger=useRef<HTMLButtonElement>(null),exit=useRef<HTMLButtonElement>(null),enter=useRef<HTMLButtonElement>(null),lock=useRef(false);
  const router=useRouter(),index=chapters.findIndex(c=>c.id===id),previous=index>0?chapters[index-1]:null,next=index>=0?chapters[index+1]:null;
+ const previousId=previous?.id,nextId=next?.id;
+ useEffect(()=>{
+  if(nextId)router.prefetch("/read/"+nextId);
+  if(previousId)router.prefetch("/read/"+previousId);
+ },[router,nextId,previousId]);
  const novel=story.format==="light_novel",readable=novel&&!!body.trim();
  const label=novel?(story.external_creator?"Classic Novel":"Light Novel"):"Manga";
  const paragraphs=useMemo(()=>body.split(/\n\n+/).filter(p=>p.trim()),[body]);
@@ -37,7 +63,7 @@ export function ChapterReader({id,title,number,story,body,chapters,listFailed}:{
  async function openFullscreen(){const stage=panel.current;if(!stage)return;if(stage.requestFullscreen){try{await stage.requestFullscreen();setFull(true);return}catch{/* Use the approved immersive fallback. */}}setFallback(true);setFull(true)}
  async function closeFullscreen(){setMenu(false);if(document.fullscreenElement===panel.current){try{await document.exitFullscreen()}catch{setMessage("Unable to exit fullscreen. Use your browser’s fullscreen shortcut.");return}}setFallback(false);setFull(false);requestAnimationFrame(()=>enter.current?.focus())}
  const disabled=pending||busy;
- const sizeControls=<><button type="button" className="rp-icon-btn" aria-label="Smaller text" disabled={font<=15} onClick={()=>setFont(v=>Math.max(15,v-1))}><Type size={15}/>−</button><button type="button" className="rp-icon-btn" aria-label="Larger text" disabled={font>=24} onClick={()=>setFont(v=>Math.min(24,v+1))}><Type size={18}/>+</button></>;
+ const sizeControls=<><button type="button" className="rp-icon-btn" aria-label="Smaller text" disabled={font<=15} onClick={()=>changeFont(-1)}><Type size={15}/>−</button><button type="button" className="rp-icon-btn" aria-label="Larger text" disabled={font>=24} onClick={()=>changeFont(1)}><Type size={18}/>+</button></>;
  return <div className="ym-home ym-role-preview rp-reader yr-root">
   <RolePreviewHeader role="reader"/>
   <main className="rp-main yr-main" ref={main}>
