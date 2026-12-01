@@ -6,7 +6,7 @@ export async function GET(request:NextRequest){
  const limit=Math.max(1,Math.min(30,Number.parseInt(request.nextUrl.searchParams.get("limit")||"12",10)||12));
  try{
   const supabase=await createClient();
-  let q=supabase.from("chapters").select("id,title,chapter_number,published_at,series!inner(id,slug,title,synopsis,format,genres,cover_url,published_at,status)",{count:"exact"}).eq("status","published").eq("series.status","published").order("published_at",{ascending:false}).order("id").range(offset,offset+limit-1);
+  let q=supabase.from("chapters").select("id,title,chapter_number,published_at,series!inner(id,slug,title,synopsis,format,genres,cover_url,external_creator,import_source_url,import_rights,published_at,status)",{count:"exact"}).eq("status","published").eq("series.status","published").order("published_at",{ascending:false}).order("id").range(offset,offset+limit-1);
   const format=request.nextUrl.searchParams.get("format");const genre=request.nextUrl.searchParams.get("genre");const term=request.nextUrl.searchParams.get("q")?.trim().slice(0,120);
   if(format==="manga"||format==="light_novel")q=q.eq("series.format",format);
   if(genre)q=q.contains("series.genres",[genre.slice(0,60)]);

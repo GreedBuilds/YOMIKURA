@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
   const genre = request.nextUrl.searchParams.get("genre")?.trim().slice(0,60);
   const supabase = await createClient();
   let builder = supabase.from("series")
-    .select("id,slug,title,synopsis,format,genres,cover_url,published_at", { count: "exact" })
+    .select("id,slug,title,synopsis,format,genres,cover_url,external_creator,import_source_url,import_rights,published_at", { count: "exact" })
     .eq("status","published")
     .order("published_at", { ascending: false }).order("id", { ascending: true }).range(offset, offset + limit - 1);
   if (format === "manga" || format === "light_novel") builder = builder.eq("format",format);

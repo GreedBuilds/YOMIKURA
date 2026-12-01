@@ -6,7 +6,7 @@ import {SeriesDetail} from "./series-detail";
 export default async function Page({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||slug.length>190)notFound();
  const supabase=await createClient();
- const {data:series,error}=await supabase.from("series").select("id,slug,title,synopsis,format,genres,cover_url,published_at").eq("slug",slug).eq("status","published").maybeSingle();
+ const {data:series,error}=await supabase.from("series").select("id,slug,title,synopsis,format,genres,cover_url,external_creator,import_source_url,import_rights,published_at").eq("slug",slug).eq("status","published").maybeSingle();
  if(error)return <main style={{padding:32}}><h1>Story unavailable</h1><Link href="/explore">Return to collection</Link></main>;
  if(!series)notFound();
  const account=await readAccount();

@@ -6,7 +6,7 @@ export async function GET(){
  const [snapshot,applications,stories,chapters,users,ratings,comments,reports,schedules,audit,features]=await Promise.all([
  s.rpc("admin_dashboard_snapshot"),
  s.from("author_applications").select("id,user_id,pen_name,bio,statement,portfolio_url,status,created_at").order("created_at",{ascending:false}).limit(100),
- s.from("series").select("id,slug,title,synopsis,format,status,author_id,genres,updated_at").order("updated_at",{ascending:false}).limit(100),
+ s.from("series").select("id,slug,title,synopsis,format,status,author_id,external_creator,import_source_url,import_rights,genres,updated_at").order("updated_at",{ascending:false}).limit(100),
  s.from("chapters").select("id,series_id,title,chapter_number,body,status,submission_note,published_at,series(title,format,status)").order("updated_at",{ascending:false}).limit(200),
  s.from("profiles").select("id,display_name,role,status,created_at").order("created_at",{ascending:false}).limit(100),
  s.from("ratings").select("id,user_id,series_id,stars,body,visibility,created_at,series(title)").order("created_at",{ascending:false}).limit(100),

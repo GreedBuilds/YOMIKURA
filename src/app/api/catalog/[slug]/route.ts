@@ -13,7 +13,7 @@ export async function GET(
     return NextResponse.json({ error: "Invalid series" }, { status: 400 });
   const supabase = await createClient();
   const { data: series, error } = await supabase.from("series").select(
-    "id,slug,title,synopsis,format,genres,cover_url,language,published_at,author_id"
+    "id,slug,title,synopsis,format,genres,cover_url,external_creator,import_source_url,import_rights,language,published_at,author_id"
   ).eq("slug",slug).eq("status","published").maybeSingle();
   if (error) return NextResponse.json({ error: "Catalog unavailable" }, { status: 503 });
   if (!series) return NextResponse.json({ error: "Series not found" }, { status: 404 });
