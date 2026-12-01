@@ -1,4 +1,6 @@
 .ym-live-cover{display:block;overflow:hidden;background:var(--ym-card,#282334);position:relative}.ym-live-cover-placeholder{display:grid;place-items:center;width:100%;height:100%;min-height:110px;color:var(--ym-violet,#bd94c8);opacity:.75}.ym-catalog-empty button{margin-left:8px;cursor:pointer}.ym-catalog-current button:disabled{opacity:.45;cursor:not-allowed}
 /* Real covers never inherit the demo sprite artwork. */
 .ym-home .ym-live-cover{background-image:none!important;background-color:var(--ym-theme-panel)}
-.ym-home .ym-catalog-book-art.ym-live-cover img{object-fit:contain!important}
+/* Match portrait artwork to the card instead of letterboxing it in a landscape slot. */
+.ym-home .ym-catalog-book-art.ym-live-cover{height:auto;aspect-ratio:2/3;width:100%;min-height:0}
+.ym-home .ym-catalog-book-art.ym-live-cover img{display:block;width:100%;height:100%;object-fit:contain!important;object-position:center}
