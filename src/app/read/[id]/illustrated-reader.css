@@ -50,3 +50,10 @@
     padding-bottom:max(13px,env(safe-area-inset-bottom,0px))!important;
   }
 }
+
+/* Native fullscreen now belongs to the document; the chapter stage remains an
+   immersive overlay across dynamic route changes. Hide the background controls. */
+.ym-home.ym-role-preview.rp-reader.yr-root.yr-immersive{position:fixed;inset:0;z-index:2147483000;width:100%;height:100dvh;min-height:0;overflow:hidden;background:var(--ym-bg)}
+.ym-role-preview.rp-reader.yr-root.yr-immersive>.yr-main{position:static;z-index:auto;overflow:visible}
+.ym-role-preview.rp-reader.yr-root.yr-immersive>:not(.yr-main),.ym-role-preview.rp-reader.yr-root.yr-immersive .yr-main>:not(.rp-reading-layout),.ym-role-preview.rp-reader.yr-root.yr-immersive .rp-chapter-aside{display:none!important}
+.ym-role-preview.rp-reader.yr-root .rp-novel-page p{font-size:inherit}
