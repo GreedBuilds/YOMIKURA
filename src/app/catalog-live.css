@@ -10,10 +10,14 @@
    cover remains visible, and a single result cannot grow into a large poster. */
 .ym-home .ym-catalog-book-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),260px));justify-content:start;align-items:start;gap:18px}
 .ym-home .ym-catalog-book{width:100%;max-width:260px}
-.ym-home .ym-catalog-book-body{min-height:0;padding:12px;gap:5px}
+.ym-home .ym-catalog-book-body{min-height:0;padding:12px;gap:5px;align-items:center;text-align:center}
 .ym-home .ym-catalog-book-body strong{font-size:17px;line-height:1.2;overflow-wrap:anywhere}
-.ym-home .ym-catalog-book-tags{margin-top:3px}
+.ym-home .ym-catalog-book-tags{margin-top:3px;justify-content:center}
 @media(max-width:620px){.ym-home .ym-catalog-book-grid{grid-template-columns:repeat(2,minmax(0,230px));gap:12px}.ym-home .ym-catalog-book-body{padding:10px;min-height:0}.ym-home .ym-catalog-book-body strong{font-size:16px}}
 @media(max-width:320px){.ym-home .ym-catalog-book-grid{grid-template-columns:minmax(0,230px)}}
 
 .ym-home .ym-catalog-book-rating{gap:5px;line-height:1.3;font-size:12px;display:flex;align-items:center;color:var(--ym-theme-soft)}.ym-home .ym-catalog-book-rating svg{color:var(--ym-theme-violet);flex:none}.ym-home .ym-catalog-book-rating small{font-size:11px;color:inherit}
+
+/* Center card metadata only; preserve alignment on the story detail page. */
+.ym-home .ym-catalog-book-body>.ym-catalog-book-type,.ym-home .ym-catalog-book-body>.ym-catalog-book-rating{justify-content:center;flex-wrap:wrap}
+.ym-home .ym-catalog-book-body>strong{max-width:100%;text-align:center}
