@@ -79,7 +79,7 @@
   }
   :root[data-theme="dark"] .ym-home .ym-mobile-guest-actions a:last-child{color:#271a32;}
   .ym-home .ym-public-mobile-tabs{
-    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
     position:fixed;bottom:0;left:0;right:0;
     min-height:var(--public-bottom-h);
     padding:6px 5px calc(7px + env(safe-area-inset-bottom,0px));

@@ -1,0 +1,23 @@
+/* Dedicated account screen. All surfaces inherit the approved Yomikura theme. */
+.ym-account-page{--ym-account-gap:18px}
+.ym-account-page .ym-nav>.ym-theme{margin-left:auto}
+.ym-account-page .ym-nav .ym-login-link[aria-current="page"]{border-color:var(--ym-violet);background:var(--ym-wash)}
+.ym-account-main{max-width:1180px;margin:0 auto;padding:34px clamp(16px,4vw,48px) 68px;min-height:70vh}
+.ym-account-intro{position:relative;overflow:hidden;isolation:isolate;border:1px solid var(--ym-line-strong);border-radius:14px;padding:clamp(25px,4vw,45px);margin-bottom:24px;background:radial-gradient(ellipse at 93% 75%,var(--ym-wash),transparent 60%),var(--ym-paper)}
+.ym-account-intro h1,.ym-account-panel h1{font:750 clamp(32px,4vw,48px)/1.12 var(--ym-serif);margin:10px 0;color:var(--ym-ink)}
+.ym-account-intro p,.ym-account-description{color:var(--ym-soft);margin:0;line-height:1.65}
+.ym-account-eyebrow{font-size:11px;letter-spacing:.14em;color:var(--ym-violet);font-weight:750}
+.ym-account-stamp{position:absolute;right:7%;bottom:-25px;z-index:-1;opacity:.1;font:800 150px/1 serif;color:var(--ym-violet)}
+.ym-account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ym-account-gap);align-items:start}
+.ym-account-panel{min-width:0;background:var(--ym-paper);border:1px solid var(--ym-line);border-radius:14px;padding:clamp(18px,2.4vw,28px);box-shadow:var(--ym-shadow)}
+.ym-account-section-title{display:flex;align-items:center;gap:10px;margin-bottom:20px;color:var(--ym-violet)}
+.ym-account-section-title h2{font:750 22px/1.2 var(--ym-serif);color:var(--ym-ink);margin:0}
+.ym-account-identity{display:flex;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--ym-line);margin-bottom:20px;flex-wrap:wrap}
+.ym-account-avatar{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:var(--ym-wash);border:1px solid var(--ym-line-strong);color:var(--ym-violet);flex:none}
+.ym-account-identity>div:nth-child(2){min-width:0;flex:1;overflow-wrap:anywhere}
+.ym-account-identity strong,.ym-account-identity small{display:block}.ym-account-identity small{color:var(--ym-soft);margin-top:4px}
+.ym-account-role{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid var(--ym-line);border-radius:6px;font-size:11px;color:var(--ym-violet)}
+.ym-account-form{display:grid;gap:9px}.ym-account-form label{font-weight:650;font-size:13px}.ym-account-form input{width:100%;min-width:0;box-sizing:border-box;padding:12px;min-height:43px;background:var(--ym-panel);border:1px solid var(--ym-line-strong);border-radius:8px;color:var(--ym-ink);font:inherit;margin-bottom:6px}.ym-account-form input[readonly]{opacity:.8}.ym-account-form small{color:var(--ym-soft)}.ym-account-form .ym-btn{justify-self:start;margin-top:8px}.ym-account-form .ym-btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}.ym-account-notice{margin:4px 0;color:var(--ym-ink)}
+.ym-account-destination{border-top:1px solid var(--ym-line);margin-top:16px;padding-top:16px}.ym-account-destination h3{font:750 17px/1.3 var(--ym-serif);margin:0 0 6px}.ym-account-destination p{margin:0 0 12px;color:var(--ym-soft)}
+.ym-account-theme,.ym-account-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}.ym-account-theme{justify-content:space-between}.ym-account-actions .ym-session-signout{width:auto;padding:0}.ym-account-actions .ym-signout-action{width:auto}.ym-account-page .ym-btn{min-height:42px;white-space:normal;text-align:center}.ym-account-page :is(a,button,input):focus-visible{outline:2px solid var(--ym-violet);outline-offset:3px}
+@media(max-width:720px){.ym-account-grid{grid-template-columns:1fr}.ym-account-main{padding-bottom:90px}.ym-account-stamp{font-size:100px}.ym-account-section-title{margin-bottom:16px}}

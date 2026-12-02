@@ -9,7 +9,7 @@ import "@/app/home-experience.css";
 import "@/app/qa-readability.css";
 import type { ReactNode } from "react";
 
-export type AuthMode = "login" | "register" | "forgot" | "verify" | "reset" | "author";
+export type AuthMode = "admin" | "login" | "register" | "forgot" | "verify" | "reset" | "author";
 
 const adornments = [
   { icon: BookOpenText, title: "Read", caption: "Discover manga and light novels." },
@@ -32,7 +32,7 @@ export function AuthShell({
   children: ReactNode;
 }) {
   return (
-    <div className={`site-page auth-page auth-page--${mode}`}>
+    <div className={`site-page auth-page auth-page--${mode}${mode==="admin"?" auth-page--login":""}`}>
       <SiteHeader />
       <div className="auth-body">
         <aside className="story-pane" aria-label="Yomikura story illustration">
@@ -69,7 +69,7 @@ export function AuthShell({
           <div className="auth-ambient halftone-ambient" aria-hidden="true" />
           <div className="auth-topline">
             <Link href="/explore" className="back-link"><ArrowLeft size={16} /> Back to explore</Link>
-            <span className="preview-chip">DESIGN PREVIEW · v0.1</span>
+            <span className="preview-chip">YOMIKURA · 読み蔵</span>
           </div>
           <section className="paper-card" aria-labelledby="auth-title">
             <div className="paper-edge edge-nw" /><div className="paper-edge edge-se" />
@@ -79,7 +79,7 @@ export function AuthShell({
             <p className="auth-subtitle">{subtitle}</p>
             {children}
           </section>
-          {mode !== "author" && <p className="auth-trust">Preview interface · No credentials are transmitted or saved.</p>}
+          {mode !== "author" && <p className="auth-trust">Secure authentication for Yomikura readers, authors and administrators.</p>}
         </main>
       </div>
       <div className="ym-home ym-auth-footer-skin"><CatalogFooter/></div>

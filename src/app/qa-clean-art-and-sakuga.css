@@ -285,7 +285,7 @@
   .ym-theme-effect .sakuga-action > span,
   .ym-theme-effect .sakuga-fallback span { display: none; }
   .ym-theme-effect .sakuga-action { min-width: 42px; }
-  .ym-format-tools { overflow-x: auto; padding-bottom: 15px; }
+  .ym-format-tools { overflow: visible; padding-bottom: 15px; }
   .ym-home .ym-search { flex-basis: 100%; }
   .ym-home .ym-sakuga-search::part(input) { height: 37px; }
   .ym-sakuga-toast { left: 12px; bottom: 12px; }

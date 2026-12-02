@@ -1,0 +1,9 @@
+.ym-session-signout{width:100%;padding:5px 8px 8px}
+.ym-signout-action{display:flex;align-items:center;justify-content:flex-start;gap:9px;width:100%;
+  min-height:42px;border:1px solid var(--ym-line-strong,#685475);
+  border-radius:10px;background:transparent;color:var(--ym-ink,#b89dbd);
+  font:600 12px/1.4 system-ui,sans-serif;padding:10px 11px;cursor:pointer}
+.ym-signout-action:hover{background:var(--ym-wash,rgba(157,98,166,.1))}
+.ym-signout-action:disabled{opacity:.65;cursor:wait}
+.ym-signout-action:focus-visible{outline:3px solid var(--ym-violet,#a87cba);outline-offset:2px}
+.ym-signout-error{font-size:11px;color:#be5b72;margin:5px 0 0}

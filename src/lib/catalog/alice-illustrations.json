@@ -1,0 +1,292 @@
+{
+  "slug": "alice-adventures-in-wonderland",
+  "revision": "22e95777836f210049106f953983af7fc13cf40a",
+  "base": "https://raw.githubusercontent.com/standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel/22e95777836f210049106f953983af7fc13cf40a/src/epub/images/",
+  "cover": "cover.svg",
+  "illustrator": "John Tenniel",
+  "coverArtist": "Ivan Ivanovich Shishkin",
+  "chapters": [
+    {
+      "number": 1,
+      "paragraphs": 32,
+      "figures": [
+        {
+          "before": 0,
+          "file": "illustration-1.svg",
+          "alt": "The King and Queen of Hearts sit on their thrones in court, with the Knave of Hearts in the foreground."
+        },
+        {
+          "before": 11,
+          "file": "illustration-2.svg",
+          "alt": "A white rabbit wearing a waistcoat stands upright consulting a pocket-watch."
+        },
+        {
+          "before": 21,
+          "file": "illustration-3.svg",
+          "alt": "Alice pulls back a curtain to reveal a small door. She holds a tiny key in her right hand."
+        },
+        {
+          "before": 23,
+          "file": "illustration-4.svg",
+          "alt": "Alice stands at a small table, holding a bottle labelled “Drink Me.”"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "paragraphs": 26,
+      "figures": [
+        {
+          "before": 0,
+          "file": "illustration-5.svg",
+          "alt": "Alice stands with arms raised in surprise, as she grows taller and her neck stretches out."
+        },
+        {
+          "before": 8,
+          "file": "illustration-6.svg",
+          "alt": "Alice kneels in a low corridor, watching a white rabbit hurry away."
+        },
+        {
+          "before": 16,
+          "file": "illustration-7.svg",
+          "alt": "Alice is swept off her feet by a flood of water which reaches over her shoulders."
+        },
+        {
+          "before": 24,
+          "file": "illustration-8.svg",
+          "alt": "Alice is swimming in a pool watching a mouse as big as herself swim away."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "paragraphs": 48,
+      "figures": [
+        {
+          "before": 0,
+          "file": "illustration-9.svg",
+          "alt": "A large crowd of creatures stand around listening to a mouse. The creatures include an owl, a dodo, and a crab."
+        },
+        {
+          "before": 27,
+          "file": "illustration-10.svg",
+          "alt": "Alice accepts a humble handed to her by a dodo who is taller than herself. The dodo leans upon a stick."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "paragraphs": 42,
+      "figures": [
+        {
+          "before": 7,
+          "file": "illustration-11.svg",
+          "alt": "A gigantic Alice is crammed inside a small room, her arm of the window."
+        },
+        {
+          "before": 15,
+          "file": "illustration-12.svg",
+          "alt": "Alice’s giant hand comes down from above. A white rabbit in a waistcoat has fallen back into a cucumber-frame."
+        },
+        {
+          "before": 26,
+          "file": "illustration-13.svg",
+          "alt": "A lizard is being shot upwards out of a smoking chimney."
+        },
+        {
+          "before": 37,
+          "file": "illustration-14.svg",
+          "alt": "A tiny Alice hesitantly proffers a stick to a puppy dog which is far larger than herself."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "paragraphs": 75,
+      "figures": [
+        {
+          "before": 0,
+          "file": "illustration-15.svg",
+          "alt": "Alice peers over the edge of a mushroom as tall as herself to stare at an upright caterpillar smoking a hookah."
+        },
+        {
+          "before": 26,
+          "file": "illustration-16.svg",
+          "alt": "A young man in rural costume stares at an old fat man who is standing on his head."
+        },
+        {
+          "before": 28,
+          "file": "illustration-17.svg",
+          "alt": "A young man in rural costume backs away from a doorway as an old fat man somersaults through it."
+        },
+        {
+          "before": 30,
+          "file": "illustration-18.svg",
+          "alt": "A young man in rural costume lifts the covers from a empty plates and stares at a fat old man sitting by a fireplace."
+        },
+        {
+          "before": 32,
+          "file": "illustration-19.svg",
+          "alt": "A young man in rural costume stares in amazement at an old fat man who is balancing a wriggling eel on his nose."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "paragraphs": 80,
+      "figures": [
+        {
+          "before": 1,
+          "file": "illustration-20.svg",
+          "alt": "A frog dressed as a footman stands in a pillared doorway accepting a huge envelope from a fish also dressed as a footman."
+        },
+        {
+          "before": 18,
+          "file": "illustration-21.svg",
+          "alt": "The interior of a kitchen. A servant stirs a pot on the stove while an ugly woman dressed as a duchess sits nursing a squalling baby."
+        },
+        {
+          "before": 47,
+          "file": "illustration-22.svg",
+          "alt": "Alice stands in a garden holding a pig in her arms as though it were a baby."
+        },
+        {
+          "before": 65,
+          "file": "illustration-23.svg",
+          "alt": "Alice stands with her hands clasped behind her, looking up at a grinning cat on the branch of a tree."
+        },
+        {
+          "before": 77,
+          "file": "illustration-24.svg",
+          "alt": "A cat on a tree-branch is fading away, leaving only its grin."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "paragraphs": 105,
+      "figures": [
+        {
+          "before": 10,
+          "file": "illustration-25.svg",
+          "alt": "An outside table is set for tea. Alice sits at one end, looking cross. A hare and a hatter sit with a dormouse between them."
+        },
+        {
+          "before": 48,
+          "file": "illustration-26.svg",
+          "alt": "A hatter sits at a tea-table, singing. He seems to be elbowing a dormouse in the eye."
+        },
+        {
+          "before": 102,
+          "file": "illustration-27.svg",
+          "alt": "A hare and a hatter are stuffing a dormouse into the top of a teapot."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "paragraphs": 71,
+      "figures": [
+        {
+          "before": 7,
+          "file": "illustration-28.svg",
+          "alt": "Three playing-cards with heads, arms and legs stand around a rose-tree arguing."
+        },
+        {
+          "before": 17,
+          "file": "illustration-29.svg",
+          "alt": "The King and Queen of Hearts, surrounded by courtiers, stand in a garden. The Queen points accusingly at Alice. At right, a servant holds a cushion bearing a large crown."
+        },
+        {
+          "before": 41,
+          "file": "illustration-30.svg",
+          "alt": "Alice stands with one foot on a hedgehog, holding on to a flamingo which stares her in the face."
+        },
+        {
+          "before": 66,
+          "file": "illustration-31.svg",
+          "alt": "A large cat’s head floats above a crowd which includes the King and Queen of Hearts."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "paragraphs": 92,
+      "figures": [
+        {
+          "before": 6,
+          "file": "illustration-32.svg",
+          "alt": "Alice walks side-by-side with an ugly duchess. Alice is holding a flamingo under her arm."
+        },
+        {
+          "before": 42,
+          "file": "illustration-33.svg",
+          "alt": "A gryphon lies on the ground, asleep. It is a creature with the fore-parts of an eagle and the hind-parts of a lion."
+        },
+        {
+          "before": 54,
+          "file": "illustration-34.svg",
+          "alt": "A gryphon sits on the ground next to Alice. On a rock stands a turtle with the head of a calf, weeping."
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "paragraphs": 84,
+      "figures": [
+        {
+          "before": 21,
+          "file": "illustration-35.svg",
+          "alt": "A turtle with the head of a calf and a gryphon dance around Alice."
+        },
+        {
+          "before": 60,
+          "file": "illustration-36.svg",
+          "alt": "A lobster stands upright before a dressing-table, holding a hair-brush."
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "paragraphs": 74,
+      "figures": [
+        {
+          "before": 10,
+          "file": "illustration-37.svg",
+          "alt": "A white rabbit stands upright, dressed in livery patterned with hearts. With one hand he is blowing a small trumpet and holding a scroll in his other hand."
+        },
+        {
+          "before": 36,
+          "file": "illustration-38.svg",
+          "alt": "A hatter stands holding a cup of tea in one hand and a sandwich in the other. He is in his stockinged feet, with his shoes cast aside."
+        },
+        {
+          "before": 54,
+          "file": "illustration-39.svg",
+          "alt": "A hatter runs off to the right. He is holding a cup of tea and a sandwich."
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "paragraphs": 70,
+      "figures": [
+        {
+          "before": 0,
+          "file": "illustration-40.svg",
+          "alt": "Alice is in the process of standing up, and in doing so, upsetting a jury-box filled with small animals."
+        },
+        {
+          "before": 52,
+          "file": "illustration-41.svg",
+          "alt": "The King of Hearts is seated on a throne, wearing spectacles. Below him stands the Knave of Hearts and on a table is a plate of tarts."
+        },
+        {
+          "before": 62,
+          "file": "illustration-42.svg",
+          "alt": "Alice is standing, trying to fend off a cloud of playing-cards which swirl up around her. At her feet are many small animals."
+        }
+      ]
+    }
+  ]
+}

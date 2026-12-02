@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { RolePreviewHeader } from "@/components/preview/role-preview-shell";
 import { RoleMobileBottomNav, useMobileWorkspaceMenu } from "@/components/preview/role-mobile-navigation";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 import {useState,type ReactNode} from "react";
 import {
   Activity,ArrowDown,ArrowLeft,ArrowRight,ArrowUp,Ban,Bell,BookOpen,BookOpenText,
@@ -22,7 +23,7 @@ import AdminChapters from "./admin-chapters";
 import AdminScheduling from "./admin-scheduling";
 import AdminSubmissions from "./admin-submissions";
 import AdminReviews from "./admin-reviews";
-import AdminDashboard from "./admin-dashboard";
+
 import "../role-preview.css";
 import "./admin-redesign.css";
 import "./admin-dashboard.css";
@@ -222,6 +223,7 @@ export default function AdminRedesign(){
     </nav>
     <div className="ya-sidebar-footer">
      <Link className="ya-sidebar-return" href="/"><ArrowLeft size={18}/><span>Return to Yomikura</span></Link>
+     <SignOutButton/>
      <div className="ya-sidebar-feature">
       <span className="ya-sidebar-feature-art" aria-hidden="true"/>
       <strong>Every story matters.</strong>
@@ -234,15 +236,7 @@ export default function AdminRedesign(){
     {message&&<div className="ya-toast" role="status"><CheckCircle2 size={16}/>{message}<button type="button" aria-label="Dismiss" onClick={()=>setMessage("")}><X size={15}/></button></div>}
     {page==="homepage"&&<HomepageManager featured={featured} setFeatured={setFeatured} categories={categories} setCategories={setCategories} excluded={excluded} setExcluded={setExcluded} communityVisible={communityVisible} setCommunityVisible={setCommunityVisible} reviews={reviews} onRecord={act} onNavigate={p=>go(p==="reviews"?"reviews":"schedule")}/>}
 
-    {page==="dashboard"&&<AdminDashboard
-      onNavigate={go}
-      releases={releases}
-      submissions={submissions}
-      alerts={countAlerts}
-      audit={audit}
-      protect={protect[0]}
-      publishing={publishing}
-    />}
+    {page==="dashboard"&&<Link href="/preview/admin">Open live administrator dashboard</Link>}
 
     {page==="series"&&<AdminSeries
       active={chosenSeries}

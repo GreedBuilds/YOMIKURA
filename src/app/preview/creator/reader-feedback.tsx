@@ -5,33 +5,8 @@ import {BookOpen,Check,ChevronDown,ChevronLeft,ChevronRight,FileText,Filter,Mess
 import "./reader-feedback.css";
 
 type Format="Manga"|"Light Novel";
-type Rating={id:number;user:string;story:string;format:Format;score:number;date:string;comment:string};
-type Comment={id:number;user:string;story:string;format:Format;chapter:string;date:string;comment:string};
-// Local showcase records until feedback integration exists. Keep this development context in code only;
-// do not render temporary preview/demo disclaimers or backend-status placeholders in the Author UI.
-const reviews:Rating[]=[
-{id:1,user:"SakuraReader",story:"The Sakura Archive",format:"Manga",score:5,date:"Nov 22, 2026",comment:"Beautiful artwork and storytelling. The atmosphere of the library scenes really stayed with me."},
-{id:2,user:"MoonlitPages",story:"Echoes of the Last Library",format:"Light Novel",score:4,date:"Nov 21, 2026",comment:"The world-building is engaging, and I love how each chapter reveals a little more of the mystery."},
-{id:3,user:"HanaReads",story:"After School, Still You",format:"Manga",score:5,date:"Nov 20, 2026",comment:"Such a lovely balance of quiet moments, expressive artwork, and character development."},
-{id:4,user:"PaperCrane",story:"Re:World Craftsman",format:"Light Novel",score:5,date:"Nov 19, 2026",comment:"The crafting details make the world feel alive. Every new invention is a reason to keep reading."},
-{id:5,user:"Inkbound",story:"Nightbound Contract",format:"Manga",score:5,date:"Nov 17, 2026",comment:"The panel composition and action sequences are outstanding."},
-{id:6,user:"KuroNeko",story:"The Sakura Archive",format:"Manga",score:5,date:"Nov 15, 2026",comment:"I reread the ending twice. The emotional pacing is so well handled."},
-{id:7,user:"StarryShelf",story:"Echoes of the Last Library",format:"Light Novel",score:5,date:"Nov 13, 2026",comment:"A captivating fantasy with a memorable setting and an intriguing cast."},
-{id:8,user:"SeiReads",story:"Moonlit Contract",format:"Manga",score:4,date:"Nov 11, 2026",comment:"Beautifully drawn and full of suspense. Excited to see how the remaining questions connect."},
-{id:9,user:"BookLantern",story:"Rising Striker",format:"Manga",score:5,date:"Nov 08, 2026",comment:"The tournament arc is full of energy without losing sight of the characters."},
-{id:10,user:"SnowPetal",story:"Quiet Snowfall",format:"Manga",score:5,date:"Nov 05, 2026",comment:"Thoughtful storytelling, lovely backgrounds, and a satisfying ending."}
-];
-const comments:Comment[]=[
-{id:101,user:"SakuraReader",story:"The Sakura Archive",format:"Manga",chapter:"Chapter 42 — The Promise at the Old Library",date:"Nov 22, 2026",comment:"That final page was a perfect way to close the chapter."},
-{id:102,user:"MoonlitPages",story:"Echoes of the Last Library",format:"Light Novel",chapter:"Vol. 2 · Chapter 7 — The Broken Seal",date:"Nov 21, 2026",comment:"The reveal at the end changes how I see the earlier chapters."},
-{id:103,user:"Inkbound",story:"Nightbound Contract",format:"Manga",chapter:"Chapter 56 — The Night's Promise",date:"Nov 19, 2026",comment:"The visual storytelling here is especially strong."},
-{id:104,user:"PaperCrane",story:"Re:World Craftsman",format:"Light Novel",chapter:"Vol. 3 · Chapter 41 — The Workshop",date:"Nov 17, 2026",comment:"I hope we get more scenes with the new workshop team."},
-{id:105,user:"HanaReads",story:"After School, Still You",format:"Manga",chapter:"Chapter 24 — After the Festival",date:"Nov 15, 2026",comment:"I appreciated that the conversation felt natural and unhurried."},
-{id:106,user:"StarryShelf",story:"Echoes of the Last Library",format:"Light Novel",chapter:"Vol. 2 · Chapter 6 — Letters in the Dust",date:"Nov 12, 2026",comment:"The imagery in this chapter was wonderful."},
-{id:107,user:"BookLantern",story:"Rising Striker",format:"Manga",chapter:"Chapter 92 — One Final Play",date:"Nov 10, 2026",comment:"That last play had me on the edge of my seat."},
-{id:108,user:"SnowPetal",story:"Quiet Snowfall",format:"Manga",chapter:"Chapter 12 — First Snow",date:"Nov 07, 2026",comment:"Such a peaceful conclusion to a memorable story."}
-];
-export const feedbackCommentCount=comments.length;
+type Rating={id:string;user:string;story:string;format:Format;score:number;date:string;comment:string};
+type Comment={id:string;user:string;story:string;format:Format;chapter:string;date:string;comment:string};
 const PAGE_SIZE=4;
 function Stars({score}:{score:number}){
 return <span className="rc-feedback-stars" role="img" aria-label={score+" out of 5 stars"}>
@@ -133,7 +108,8 @@ function FeedbackSelect({
   </div>;
 }
 
-export default function ReaderFeedback({stories}:{stories:FeedbackStory[]}){
+export default function ReaderFeedback({stories,reviews,comments=null}:{stories:FeedbackStory[];reviews:Rating[];comments?:Comment[]|null}){
+const commentRows=comments??[];
 const [tab,setTab]=useState<"ratings"|"comments">("ratings");
 const [format,setFormat]=useState<"all"|Format>("all");
 const [story,setStory]=useState("all");
@@ -141,10 +117,9 @@ const [rating,setRating]=useState("all");
 const [query,setQuery]=useState("");
 const [sort,setSort]=useState("newest");
 const [page,setPage]=useState(1);
-const [reviewed,setReviewed]=useState<number[]>([]);
-const average=reviews.reduce((total,r)=>total+r.score,0)/reviews.length;
+const average=reviews.length?reviews.reduce((total,r)=>total+r.score,0)/reviews.length:null;
 const storyOptions=useMemo(()=>{
-  const entries=tab==="ratings"?reviews:comments;
+  const entries=tab==="ratings"?reviews:commentRows;
   return Array.from(new Set(entries.filter(item=>format==="all"||item.format===format).map(item=>item.story)))
     .map((name):FeedbackOption=>{
       const source=stories.find(item=>item.title===name);
@@ -157,9 +132,9 @@ const storyOptions=useMemo(()=>{
       };
     }).sort((a,b)=>
       (a.group==="Manga"?0:1)-(b.group==="Manga"?0:1)||a.label.localeCompare(b.label));
-},[tab,format,stories]);
+},[tab,format,stories,reviews,comments]);
 const filtered=useMemo(()=>{
- const entries=tab==="ratings"?reviews:comments;
+ const entries=tab==="ratings"?reviews:commentRows;
  const word=query.trim().toLowerCase();
  return entries.filter(item=>
  (format==="all"||item.format===format)&&
@@ -173,7 +148,7 @@ const filtered=useMemo(()=>{
  }
  return sort==="oldest"?Date.parse(a.date)-Date.parse(b.date):Date.parse(b.date)-Date.parse(a.date);
  });
-},[tab,format,story,rating,query,sort]);
+},[tab,format,story,rating,query,sort,reviews,comments]);
 const pageCount=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
 const currentPage=Math.min(page,pageCount);
 const visible=filtered.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE);
@@ -182,7 +157,7 @@ function switchFormat(value:"all"|Format){setFormat(value);setStory("all");setPa
 return <section className="rc-reader-feedback" aria-label="Reader ratings and chapter comments">
 <div className="rc-feedback-overview">
 <div className="rc-feedback-metric"><span className="rc-feedback-metric-icon"><Star size={20}/></span>
-<div><small>Average Rating</small><strong>{average.toFixed(1)} <Star size={20} fill="currentColor" aria-hidden="true"/></strong><span>Out of 5 stars</span></div></div>
+<div><small>Average Rating</small><strong>{average===null?"—":average.toFixed(1)} <Star size={20} fill="currentColor" aria-hidden="true"/></strong><span>Out of 5 stars</span></div></div>
 <div className="rc-feedback-metric"><span className="rc-feedback-metric-icon"><UsersRound size={20}/></span>
 <div><small>Total Reviews</small><strong>{reviews.length}</strong><span>Across your stories</span></div></div></div>
 <div className="rc-feedback-heading-row"><div><span className="rp-eyebrow">READER ACTIVITY</span><h2>Reviews &amp; Ratings</h2>
@@ -223,17 +198,15 @@ aria-label="Search reader feedback" onChange={event=>{setQuery(event.target.valu
 {visible.map(item=><article className="rc-feedback-review" key={item.id}>
 <div className="rc-feedback-review-top"><div className="rc-feedback-review-user">
 <span className="rc-feedback-user-avatar" aria-hidden="true">{item.user.slice(0,2).toUpperCase()}</span>
-<div><strong>@{item.user}</strong><small>{item.date}</small></div></div>
+<div><strong>{item.user}</strong><small>{new Date(item.date).toLocaleDateString("en-PH",{timeZone:"Asia/Manila",year:"numeric",month:"short",day:"numeric"})}</small></div></div>
 <span className="rc-feedback-format-tag">{item.format==="Manga"?<BookOpen size={13}/>:<FileText size={13}/>} {item.format}</span></div>
 <div className="rc-feedback-storyline"><strong>{item.story}</strong>{"chapter" in item&&<span>{item.chapter}</span>}</div>
 {"score" in item&&<Stars score={item.score}/>}<p>{item.comment}</p>
 {tab==="comments"&&<div className="rc-feedback-comment-foot"><span><MessageSquareText size={14}/> Chapter comment</span>
-<button type="button" className={reviewed.includes(item.id)?"is-reviewed":""} onClick={()=>
-setReviewed(prev=>prev.includes(item.id)?prev.filter(id=>id!==item.id):[...prev,item.id])}>
-<Check size={14}/>{reviewed.includes(item.id)?"Reviewed":"Mark Reviewed"}</button></div>}
+</div>}
 </article>)}
-{!visible.length&&<div className="rc-feedback-empty"><Search size={25}/><strong>No matching feedback</strong>
-<p>Try another story, format, rating, or search term.</p>
+{!visible.length&&<div className="rc-feedback-empty"><Search size={25}/><strong>{tab==="comments"&&comments===null?"Chapter comments unavailable":(tab==="ratings"?reviews:commentRows).length?"No matching feedback":tab==="ratings"?"No ratings yet":"No comments yet"}</strong>
+<p>{tab==="comments"&&comments===null?"Chapter comment retrieval is not connected.":(tab==="ratings"?reviews:commentRows).length?"Try another story, format, rating, or search term.":"Feedback from your readers will appear here."}</p>
 <button type="button" onClick={()=>{setFormat("all");setStory("all");setRating("all");setQuery("");setSort("newest");setPage(1);}}>Clear filters</button></div>}
 </div>
 <div className="rc-feedback-pagination"><span>Showing {filtered.length?(currentPage-1)*PAGE_SIZE+1:0}–{Math.min(currentPage*PAGE_SIZE,filtered.length)} of {filtered.length}</span>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import {
   BookOpenText, Clock3, Compass, Home, LayoutDashboard, LibraryBig,
-  Layers3, MoreHorizontal, PenLine, MessageSquareText, BarChart3,
+  Layers3, MoreHorizontal, PenLine, MessageSquareText,
 } from "lucide-react";
 
 /**
@@ -43,8 +43,8 @@ const mobileItems = {
   creator: [
     { id: "overview", label: "Home", Icon: Home },
     { id: "stories", label: "Stories", Icon: LibraryBig },
+    { id: "editor", label: "Chapters", Icon: PenLine },
     { id: "feedback", label: "Feedback", Icon: MessageSquareText },
-    { id: "insights", label: "Insights", Icon: BarChart3 },
   ],
   admin: [
     { id: "dashboard", label: "Dashboard", Icon: LayoutDashboard },

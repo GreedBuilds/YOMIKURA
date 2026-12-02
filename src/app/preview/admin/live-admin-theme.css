@@ -1,0 +1,103 @@
+/* Active Admin Console: shared Washi Light / Sumi Dark colors only.
+   Layout, artwork, motion and workflow behavior remain in their existing components.
+   Scoped to the authenticated live console; legacy preview CSS is not its palette. */
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app{
+ --admin-surface:var(--ym-theme-paper);
+ --admin-raised:var(--ym-theme-panel);
+ --admin-canvas:var(--ym-theme-bg);
+ --admin-text:var(--ym-theme-ink);
+ --admin-muted:var(--ym-theme-soft);
+ --admin-accent:var(--ym-theme-violet);
+ --admin-pink:var(--ym-theme-pink);
+ --admin-border:var(--ym-theme-line);
+ --admin-edge:var(--ym-theme-line-strong);
+ --admin-selected:color-mix(in srgb,var(--admin-accent) 15%,var(--admin-raised));
+ --admin-hover:color-mix(in srgb,var(--admin-accent) 8%,var(--admin-surface));
+ --admin-card:linear-gradient(145deg,color-mix(in srgb,var(--admin-surface) 94%,var(--admin-pink)),var(--admin-surface) 70%);
+ --admin-cta:var(--ym-theme-cta);
+ --admin-on-cta:#30243c;
+ --admin-success:#28613f;
+ --admin-warning:#805118;
+ --admin-danger:#943b57;
+ --admin-gold:#805118;
+ --admin-silver:#5b4b66;
+ --admin-bronze:#943b57;
+ color-scheme:light;
+ color:var(--admin-text);
+}
+:root[data-theme="dark"] .ym-role-preview.rp-admin.rp-live-workspace.ya-app{
+ color-scheme:dark;
+ --admin-success:#9bdab0;
+ --admin-warning:#f2c78b;
+ --admin-danger:#f2a9bc;
+ --admin-gold:#f2c78b;
+ --admin-silver:#d0c6db;
+ --admin-bronze:#e6a5a0;
+}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-dashboard,.as-root,.ac-root,.sc-root,.ar-root,.hm-root,.ys-root,.restore-stack){
+ color:var(--admin-text);
+ --as-text:var(--admin-text);--as-muted:var(--admin-muted);--as-accent:var(--admin-accent);--as-line:var(--admin-edge);--as-faint:var(--admin-border);
+ --ac-pale:var(--admin-text);--ac-muted:var(--admin-muted);--ac-border:var(--admin-edge);--ac-line:var(--admin-border);
+}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-stat,.yd-stat:first-child,.yd-panel,.as-table-panel,.as-inspector,.ac-metric,.ac-panel,.sc-stat,.sc-panel,.ar-card,.hm-panel,.ys-stat,.ys-application,.ys-content-list,.rp-panel){background:var(--admin-card);border-color:var(--admin-edge);color:var(--admin-text);box-shadow:var(--ym-theme-shadow)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-system-line,.yd-period,.as-search,.ac-search,.ac-filter,.sc-view-picker,.ar-period,.ar-search,.hm-tabs,.ys-search,.live-select,.live-notice,.restore-cover,.restore-select select){background:var(--admin-raised);border-color:var(--admin-edge);color:var(--admin-text)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-stat-symbol,.yd-cover,.yd-date,.yd-event-symbol,.ac-metric-icon,.sc-stat-icon,.sc-date-box,.sc-publication-thumb,.ys-avatar,.restore-cover,.ar-cover,.as-cover,.hm-feature-num){background:var(--admin-selected);color:var(--admin-accent);border-color:var(--admin-edge)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-stat,.ac-metric,.sc-stat)::after{background:radial-gradient(ellipse,color-mix(in srgb,var(--admin-pink) 25%,transparent),transparent 72%)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-panel-header,.yd-engagement-footer,.yd-queue-entry,.yd-queue-footer,.yd-release,.yd-popular,.yd-event,.as-inspector-head,.as-table-footer,.as-facts>div,.ac-panel-head,.ac-table-footer,.ac-properties>div,.sc-card-heading,.sc-calendar-bottom,.sc-publication,.ar-card-header,.ar-review,.ar-list-footer,.ar-flag,.ar-flag-footer,.ar-trend-stat>div,.ar-summary-grid>div,.hm-card-heading,.ys-detail+.ys-detail,.ys-review,.restore-record,.restore-table-head){border-color:var(--admin-border)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-stat-data strong,.yd-panel-heading h2,.yd-engagement-summary strong,.yd-queue-entry strong,.yd-review-notice strong,.yd-release-body strong,.yd-popular strong,.yd-event strong,.yd-system-line>div,.as-series-name strong,.as-inspector-head h2,.as-inspector-head>span strong,.as-inspector-copy h3,.as-summary,.as-facts strong,.as-number,.ac-metric-copy strong,.ac-panel-head h2,.ac-book strong,.ac-chapter-title strong,.ac-selected-identity h3,.ac-properties strong,.sc-stat strong,.sc-card-heading h2,.sc-month-switch strong,.sc-month-intro>span strong,.sc-selected-info strong,.sc-publication-info,.sc-publication-text strong,.ar-card-header h2,.ar-overall-value strong,.ar-distribution h3,.ar-rating-line strong,.ar-trend-stat h3,.ar-trend-stat>div>strong,.ar-review-identity strong,.ar-review p,.ar-flag-name strong,.ar-flag-text,.ar-flag-stats strong,.hm-heading-title h2,.ys-detail p,.ys-section-head h2,.ys-application-head h3,.ys-review h4,.restore-table-head h2,.restore-home-preview h3){color:var(--admin-text)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-stat-data small,.yd-stat-data em,.yd-panel-heading p,.yd-engagement-summary>div span,.yd-plot-axis,.yd-plot-days,.yd-engagement-footer>span,.yd-queue-entry small,.yd-review-notice p,.yd-release-body small,.yd-release-time,.yd-timezone,.yd-popular small,.yd-event small,.yd-event time,.yd-system,.as-index,.as-author,.as-series-name small,.as-inspector-head>span,.as-japanese,.as-facts>div>span:first-child,.as-table-footer,.as-empty,.ac-metric-copy small,.ac-metric-copy>span,.ac-filter>span,.ac-book small,.ac-selected-identity p,.ac-properties>div>span,.ac-empty,.ac-table-footer>label,.sc-stat small,.sc-stat em,.sc-calendar-key>span,.sc-weekdays span,.sc-selected-info span,.sc-calendar-bottom>span,.sc-publication-text small,.sc-publication-text>span,.sc-no-releases,.sc-timezone,.ar-overall-value>span,.ar-overall>span:last-child,.ar-distribution h3 small,.ar-rating-line>span,.ar-rating-line strong small,.ar-trend-stat>div>span,.ar-chart-labels,.ar-no-chart,.ar-card-count,.ar-order>span,.ar-review-identity>span,.ar-review-work,.ar-flag-name span,.ar-flag-status span,.ar-flag-stats span,.ar-empty,.ar-list-footer,.hm-heading-title p,.hm-heading-hint,.ys-muted,.ys-record-scope,.restore-footnote,.restore-table-head span){color:var(--admin-muted)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-panel-heading>svg,.yd-stat-link,.yd-queue-entry>svg:last-child,.yd-system-line>div svg,.as-inspector-head h2>svg,.as-format svg,.ac-panel-head h2 svg,.ac-time svg,.ac-properties>div>span>svg,.sc-card-heading h2>svg,.sc-month-intro>span svg,.ar-card-header h2>svg,.ar-trend-stat h3>svg,.ar-trend-stat>div>svg,.ar-order>svg,.ar-review-work>svg,.ar-flag-stats svg,.hm-heading-title>svg,.ys-section-head>svg,.ys-stat>svg,.ys-detail>span svg,.ys-review h4 svg){color:var(--admin-accent)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.as-table th,.ac-table th){background:var(--admin-raised);color:var(--admin-text);border-color:var(--admin-border)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.as-table td,.ac-table td){color:var(--admin-text);border-color:var(--admin-border)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.as-table tbody tr:hover,.ac-table tbody tr:hover,.ar-review:hover,.yd-queue-entry:hover,.yd-release:hover,.yd-popular:hover){background:var(--admin-hover)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.as-table tbody tr.as-selected,.ac-table tbody tr.ac-row-selected,.sc-publication.highlight,.hm-feature-row.is-active){background:var(--admin-selected);border-color:var(--admin-edge)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-header-action,.yd-queue-tabs button,.yd-review-notice button,.as-tabs button,.as-inspect-btn,.as-pagination button,.as-action,.ac-inspect,.ac-pages button,.ac-details-actions button,.sc-today-btn,.sc-month-switch button,.sc-release-control,.sc-form-actions button,.ar-status-tabs button,.ar-more,.ar-list-footer nav button,.ar-flag-actions button,.ar-review-all,.ys-filter-group button,.ys-action){background:var(--admin-raised);color:var(--admin-text);border-color:var(--admin-edge)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-header-action:hover,.as-tabs button:hover,.as-inspect-btn:hover,.as-pagination button:hover:not(:disabled),.as-action:hover:not(:disabled),.ac-inspect:hover,.ac-pages button:hover:not(:disabled),.sc-today-btn:hover,.sc-month-switch button:hover,.sc-release-control:hover,.ar-status-tabs button:hover:not(.active),.ar-more:hover,.ar-flag-actions button:hover,.ys-filter-group button:hover,.ys-action:hover:not(:disabled)){background:var(--admin-hover);border-color:var(--admin-accent);color:var(--admin-text)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-period button,.sc-view-picker button,.hm-tabs button:not(.is-active)){color:var(--admin-muted)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-period button.active,.yd-queue-tabs button.active,.as-tabs button.active,.as-pagination button.active,.as-action.primary,.ac-pages button.current,.ac-details-actions button.ac-primary,.sc-view-picker button.active,.sc-form-actions button.sc-submit,.ar-status-tabs button.active,.ar-list-footer nav button.active,.ar-review-all,.hm-tabs button.is-active,.ys-filter-group button[aria-pressed='true'],.ys-action.ys-approve){background:var(--admin-cta);color:var(--admin-on-cta);border-color:var(--admin-pink)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.as-tabs button span,.yd-queue-tabs button span,.as-format,.as-tags span,.as-inspector-badges>span:not(.as-format),.ac-format,.ac-counter,.sc-upcoming-count,.ys-count,.ys-status,.ys-detail>span){background:var(--admin-selected);color:var(--admin-text);border-color:var(--admin-border)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.as-tabs button.active span,.yd-queue-tabs button.active span){background:color-mix(in srgb,var(--admin-on-cta) 12%,transparent);color:var(--admin-on-cta)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.as-search input,.ac-search input,.ar-search input,.ys-search input){background:transparent;color:var(--admin-text)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.as-search input,.ac-search input,.ar-search input,.ys-search input,.sc-field input)::placeholder{color:var(--admin-muted);opacity:1}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.as-sort-label select,.ac-filter select,.ac-table-footer select,.ar-period select,.ar-order select,.sc-field :is(input,select),.as-editor :is(input,textarea),.ac-editor input){background:var(--admin-raised)!important;color:var(--admin-text)!important;border-color:var(--admin-edge)!important}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-review-notice,.yd-queue-empty,.ar-empty,.ys-empty,.restore-empty,.ar-flag-stats>div){background:color-mix(in srgb,var(--admin-raised) 44%,var(--admin-surface));color:var(--admin-muted);border-color:var(--admin-border)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-plot-bars){border-color:var(--admin-border);background:repeating-linear-gradient(to bottom,transparent,transparent calc(25% - 1px),var(--admin-border) calc(25% - 1px),var(--admin-border) 25%)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-bar span,.ar-rating-track>span,.hm-distribution i){background:linear-gradient(180deg,var(--admin-pink),var(--admin-accent));box-shadow:none}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-indicator){background:var(--admin-accent)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.ar-rating-track){background:var(--admin-raised);border-color:var(--admin-border)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.ar-review-stars,.ar-rating-line>span>svg,.yd-popular-score,.as-rating){color:var(--admin-accent)!important}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.ar-avatar){background:var(--admin-selected);color:var(--admin-text);border-color:var(--admin-edge)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.sc-day){background:var(--admin-surface);color:var(--admin-text);border-color:var(--admin-border)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.sc-day:hover){background:var(--admin-hover);color:var(--admin-text)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.sc-day.out-month){background:var(--admin-canvas);color:var(--admin-muted)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.sc-day.selected){background:var(--admin-selected);color:var(--admin-text);border-color:var(--admin-accent)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.sc-day.today .sc-day-number){background:var(--admin-cta);color:var(--admin-on-cta)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.sc-day-chip,.sc-calendar-key i){background:var(--admin-accent);color:var(--admin-surface)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.sc-day-chip.multiple,.sc-calendar-key i.multiple){background:var(--admin-pink);color:var(--admin-on-cta)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.sc-day-chip.paused,.sc-calendar-key i.paused){background:var(--admin-raised);color:var(--admin-muted);border-color:var(--admin-edge)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.live-status){background:var(--admin-selected);color:var(--admin-text);border-color:var(--admin-edge)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.live-active,.live-approved,.live-published,.yd-growth,.yd-status-on,.ac-status-published){color:var(--admin-success);background:color-mix(in srgb,var(--admin-success) 9%,var(--admin-surface));border-color:color-mix(in srgb,var(--admin-success) 45%,var(--admin-edge))}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.live-pending,.live-pending_review,.live-in_review,.live-changes_requested,.yd-alert-count,.ar-attention,.ac-status-scheduled){color:var(--admin-warning);background:color-mix(in srgb,var(--admin-warning) 9%,var(--admin-surface));border-color:color-mix(in srgb,var(--admin-warning) 45%,var(--admin-edge))}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.live-rejected,.live-suspended,.live-error,.sc-form-error,.ar-flag-status){color:var(--admin-danger);border-color:color-mix(in srgb,var(--admin-danger) 45%,var(--admin-edge))}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-rank-1,.hm-rank--1){color:var(--admin-gold)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-rank-2,.hm-rank--2){color:var(--admin-silver)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-rank-3,.hm-rank--3){color:var(--admin-bronze)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.as-table-scroll,.ac-table-scroll,.live-review-body,.live-table-wrap){scrollbar-color:var(--admin-edge) var(--admin-raised)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(button,input,select,textarea,a):focus-visible{outline-color:var(--admin-accent)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app .sc-calendar-landscape{background-image:linear-gradient(180deg,var(--admin-surface),transparent 60%),url("/art/admin-sakura-banner.svg");background-position:center;background-size:cover}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.rp-live-workspace.ya-app .sc-calendar-landscape{background-image:linear-gradient(180deg,var(--admin-surface),transparent 65%),url("/art/loading-light-graded.webp")}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app .restore-home-preview{background-image:linear-gradient(90deg,var(--admin-surface) 8%,color-mix(in srgb,var(--admin-surface) 88%,transparent) 52%,transparent),url("/art/admin-sakura-banner.svg")}
+:root:not([data-theme="dark"]) .ym-role-preview.rp-admin.rp-live-workspace.ya-app .restore-home-preview{background-image:linear-gradient(90deg,var(--admin-surface) 8%,color-mix(in srgb,var(--admin-surface) 80%,transparent) 58%,transparent),url("/art/loading-light-graded.webp")}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app .rp-sidebar{background:var(--admin-surface);border-color:var(--admin-border)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app .rp-topbar{background:var(--ym-theme-nav);border-color:var(--admin-border)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app .rp-main{color:var(--admin-text)}
+
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app .ys-stat-accent{background:linear-gradient(120deg,var(--admin-selected),var(--admin-surface));border-color:var(--admin-pink)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app .ys-empty{background:radial-gradient(ellipse at 50% 140%,var(--ym-theme-wash),transparent 75%),var(--admin-surface)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-queue-entry,.yd-release,.yd-popular,.yd-event,.as-series-name,.sc-publication-info,.ar-review,.hm-feature-row){color:var(--admin-text)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.as-search,.ac-search,.ar-search,.ys-search):focus-within{border-color:var(--admin-accent);box-shadow:0 0 0 2px var(--ym-theme-wash)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-rank,.ar-flag-status,.yd-status-off,.ac-status-draft){border-color:var(--admin-border)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app :is(.yd-queue-empty,.ar-empty,.restore-empty) svg{color:var(--admin-accent)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app .yd-review-notice button:hover{background:var(--admin-hover)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app .sc-day.today .sc-day-number{border-color:var(--admin-pink)}
+.ym-role-preview.rp-admin.rp-live-workspace.ya-app .ar-review-all:hover,.ym-role-preview.rp-admin.rp-live-workspace.ya-app .as-action.primary:hover:not(:disabled){background:var(--admin-cta);color:var(--admin-on-cta);filter:brightness(.97)}

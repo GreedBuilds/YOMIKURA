@@ -1,0 +1,62 @@
+{
+  "sources": [
+    {
+      "id": "gutenberg",
+      "url": "https://www.gutenberg.org/policy/robot_access.html",
+      "status": "blocked",
+      "reason": "Use approved bulk/mirror access; verify each edition and territory."
+    },
+    {
+      "id": "standard-ebooks",
+      "url": "https://standardebooks.org/about/standard-ebooks-and-the-public-domain",
+      "status": "approved-editions-only",
+      "reason": "Pinned, vetted public-domain editions; contributions CC0."
+    },
+    {
+      "id": "pepper-carrot",
+      "url": "https://www.peppercarrot.com/en/about/index.html",
+      "status": "blocked",
+      "reason": "CC BY 4.0 episode credits, image renderer and series completion verification needed."
+    },
+    {
+      "id": "wikimedia-commons",
+      "url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+      "status": "blocked",
+      "reason": "Verify each file, territory and complete work."
+    },
+    {
+      "id": "densho-bato",
+      "url": "https://www.densho810.com/free/",
+      "status": "blocked",
+      "reason": "Official files only; third-party rights, store restrictions and reporting unresolved."
+    }
+  ],
+  "works": [
+    {
+      "slug": "alice-adventures-in-wonderland",
+      "title": "Alice’s Adventures in Wonderland",
+      "creator": "Lewis Carroll",
+      "source": "https://standardebooks.org/ebooks/lewis-carroll/alices-adventures-in-wonderland/john-tenniel",
+      "repository": "standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel",
+      "revision": "22e95777836f210049106f953983af7fc13cf40a",
+      "chapterCount": 12,
+      "preface": "epigraph.xhtml",
+      "genres": [
+        "Fantasy"
+      ],
+      "synopsis": "Classic novel by Lewis Carroll (1865). Alice follows a white rabbit into a fantastical world of curious characters and unexpected adventures. Complete narrative text, including the opening poem; original illustrations and ebook layout are not included. Text edition prepared by Standard Ebooks.",
+      "rights": "Original English text published 1865; Lewis Carroll died 1898. Public-domain basis in the US and Philippines (RA 8293 sec. 213); Standard Ebooks contributions CC0 1.0. Text-only adaptation, illustrations omitted. Other territories may differ.",
+      "authorEvidence": "https://www.britishlibrary.cn/en/works/alice-in-wonderland/",
+      "rightsEvidence": "https://standardebooks.org/about/standard-ebooks-and-the-public-domain",
+      "territoryEvidence": "https://www.ipophil.gov.ph/copyright/",
+      "artwork": {
+        "cover": "https://raw.githubusercontent.com/standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel/22e95777836f210049106f953983af7fc13cf40a/src/epub/images/cover.svg",
+        "illustrator": "John Tenniel",
+        "coverArtist": "Ivan Ivanovich Shishkin",
+        "illustrationCount": 42,
+        "delivery": "revision-pinned external image references",
+        "manifest": "src/lib/catalog/alice-illustrations.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+/* Loading screen uses the same source-of-truth tokens as the rest of Yomikura. */
+.ym-sakura-loading{
+ --loader-bg:var(--ym-theme-bg);--loader-title:var(--ym-theme-ink);--loader-copy:var(--ym-theme-soft);--loader-ring:var(--ym-theme-violet);--loader-tip:var(--ym-theme-pink);--loader-flower:var(--ym-theme-pink);--loader-divider:var(--ym-theme-violet);--loader-flower-center:var(--ym-theme-paper);
+ --loader-art:url('/art/loading-light-graded.webp');
+ position:fixed;inset:0;min-height:100dvh;overflow:hidden;isolation:isolate;z-index:30;display:grid;place-items:center;background:var(--loader-bg);color:var(--loader-title);text-align:center;box-sizing:border-box;
+}
+:root[data-theme="dark"] .ym-sakura-loading{--loader-art:url('/art/loading-dark-graded.webp');--loader-tip:color-mix(in srgb,var(--ym-theme-pink) 75%,var(--ym-theme-ink))}
+.ym-sakura-loader-art{position:absolute;inset:0;z-index:-2;background-image:var(--loader-art);background-size:cover;background-position:center;background-repeat:no-repeat;pointer-events:none}
+.ym-sakura-ambient{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,color-mix(in srgb,var(--loader-bg) 38%,transparent) 0%,transparent 53%),radial-gradient(ellipse at 84% 82%,var(--ym-theme-wash),transparent 45%);animation:ym-sakura-breathe 5s ease-in-out infinite}
+.ym-sakura-petals{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.ym-sakura-petal{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:calc(var(--size) * 1.33);color:var(--loader-flower);opacity:0;animation:ym-sakura-drift var(--duration) var(--delay) linear infinite}
+.ym-sakura-petal svg{width:100%;height:100%;display:block}
+.ym-sakura-loading-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:min(94%,850px);transform:translateY(-1.5vh);padding:20px;box-sizing:border-box}
+.ym-sakura-orbit{position:relative;width:clamp(110px,12vw,190px);aspect-ratio:1;margin-bottom:clamp(20px,2.2vw,32px);color:var(--loader-tip)}
+.ym-sakura-orbit-halo{position:absolute;inset:-11%;border-radius:50%;background:radial-gradient(circle,transparent 44%,var(--ym-theme-wash) 61%,transparent 74%);animation:ym-sakura-breathe 3s ease-in-out infinite}
+.ym-sakura-orbit-track{position:absolute;inset:6.5%;border:clamp(2px,.18vw,3px) solid var(--loader-ring);opacity:.65;border-radius:50%;box-shadow:0 0 16px var(--ym-theme-wash)}
+.ym-sakura-orbit-motion{position:absolute;inset:0;animation:ym-sakura-orbit-turn 1.85s linear infinite;filter:drop-shadow(0 0 5px var(--loader-tip))}
+.ym-sakura-orbit-motion svg{display:block;width:100%;height:100%}
+.ym-sakura-trail{opacity:.45}
+.ym-sakura-blossom-orbit{position:absolute;inset:0;animation:ym-sakura-sway 4.8s ease-in-out infinite}
+.ym-sakura-flower-large,.ym-sakura-flower-small{position:absolute;color:var(--loader-flower);filter:drop-shadow(0 0 4px var(--ym-theme-wash));z-index:2}
+.ym-sakura-flower-large{width:29%;top:-3%;right:1%;transform:rotate(18deg);animation:ym-sakura-blossom 3.2s ease-in-out infinite}
+.ym-sakura-flower-small{width:19%;bottom:8%;left:0;transform:rotate(-15deg);animation:ym-sakura-blossom 3.2s -1.6s ease-in-out infinite}
+.ym-sakura-orbit-star{position:absolute;inset:-9%;transform:rotate(var(--angle));pointer-events:none}
+.ym-sakura-orbit-star::before{content:"";position:absolute;top:0;left:50%;width:3px;height:3px;border-radius:50%;background:var(--loader-divider);box-shadow:0 0 4px var(--loader-tip);animation:ym-sakura-twinkle 2.2s var(--delay) ease-in-out infinite}
+.ym-sakura-loading h1{font:400 clamp(25px,2.1vw,36px)/1.2 var(--ym-serif,Georgia),"Yu Mincho",serif;color:var(--loader-title);margin:0 0 clamp(10px,1vw,16px);animation:ym-sakura-reveal .42s ease-out both}
+.ym-sakura-ellipsis{display:inline-block;white-space:nowrap}
+.ym-sakura-ellipsis i{font-style:normal;display:inline-block;animation:ym-sakura-dot 1.5s ease-in-out infinite}
+.ym-sakura-ellipsis i:nth-child(2){animation-delay:.16s}
+.ym-sakura-ellipsis i:nth-child(3){animation-delay:.32s}
+.ym-sakura-loading p{font:400 clamp(13px,1.1vw,18px)/1.5 "Segoe UI",Inter,system-ui,sans-serif;color:var(--loader-copy);margin:0;max-width:100%;text-wrap:balance;animation:ym-sakura-reveal .48s .05s ease-out both}
+.ym-sakura-loading-divider{display:flex;align-items:center;gap:12px;color:var(--loader-divider);margin-top:clamp(16px,1.7vw,28px);width:clamp(160px,18vw,290px);animation:ym-sakura-reveal .48s .1s ease-out both}
+.ym-sakura-loading-divider span{flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.ym-sakura-loading-divider span:last-child{transform:scaleX(-1)}
+.ym-sakura-loading-divider svg{width:21px;height:21px;animation:ym-sakura-blossom 3.2s -.8s ease-in-out infinite}
+@keyframes ym-sakura-orbit-turn{to{transform:rotate(360deg)}}
+@keyframes ym-sakura-drift{0%{opacity:0;transform:translate(-20px,-26px) rotate(-25deg)}15%{opacity:.65}55%{opacity:.55;transform:translate(28px,62px) rotate(45deg)}85%{opacity:.35}100%{opacity:0;transform:translate(65px,135px) rotate(112deg)}}
+@keyframes ym-sakura-breathe{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes ym-sakura-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}
+@keyframes ym-sakura-blossom{0%,100%{scale:1}50%{scale:1.08}}
+@keyframes ym-sakura-twinkle{0%,100%{opacity:.18;scale:.7}50%{opacity:.9;scale:1.2}}
+@keyframes ym-sakura-dot{0%,70%,100%{opacity:.4;transform:translateY(0)}35%{opacity:1;transform:translateY(-2px)}}
+@keyframes ym-sakura-reveal{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.ym-sakura-loading-content{transform:none}.ym-sakura-loading p{max-width:290px}.ym-sakura-orbit{width:130px}.ym-sakura-petal:nth-child(n+7){display:none}}
+@media(max-height:460px){.ym-sakura-orbit{width:85px;margin-bottom:12px}.ym-sakura-loading-content{transform:none}.ym-sakura-loading-divider{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.ym-sakura-loading *,.ym-sakura-loading *::before,.ym-sakura-loading *::after{animation:none!important}.ym-sakura-petal{display:none}.ym-sakura-orbit-star::before{opacity:.45}}

@@ -1,0 +1,70 @@
+.ym-live-cover{display:block;overflow:hidden;background:var(--ym-card,#282334);position:relative}.ym-live-cover-placeholder{display:grid;place-items:center;width:100%;height:100%;min-height:110px;color:var(--ym-violet,#bd94c8);opacity:.75}.ym-catalog-empty button{margin-left:8px;cursor:pointer}.ym-catalog-current button:disabled{opacity:.45;cursor:not-allowed}
+/* Real covers never inherit the demo sprite artwork. */
+.ym-home .ym-live-cover{background-image:none!important;background-color:var(--ym-theme-panel)}
+/* Match portrait artwork to the card instead of letterboxing it in a landscape slot. */
+.ym-home .ym-catalog-book-art.ym-live-cover{height:auto;aspect-ratio:13/15;width:100%;min-height:0;isolation:isolate}
+.ym-home .ym-catalog-book-art.ym-live-cover img{display:block;position:relative;width:100%;height:100%;object-fit:contain!important;object-position:center}
+.ym-home .ym-catalog-book-art.ym-live-cover .ym-catalog-cover-backdrop{position:absolute;inset:0;object-fit:cover!important;filter:blur(12px) brightness(.65);transform:scale(1.15);z-index:-1;pointer-events:none}
+
+/* Compact portrait cards: cap the grid track, not the artwork. The full original
+   cover remains visible, and a single result cannot grow into a large poster. */
+.ym-home .ym-catalog-book-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),260px));justify-content:start;align-items:start;gap:18px}
+.ym-home .ym-catalog-book{width:100%;max-width:260px}
+.ym-home .ym-catalog-book-body{min-height:0;padding:12px;gap:5px;align-items:stretch;text-align:start}
+.ym-home .ym-catalog-book-body strong{font-size:17px;line-height:1.2;overflow-wrap:anywhere}
+.ym-home .ym-catalog-book-tags{margin-top:3px;justify-content:center}
+@media(max-width:620px){.ym-home .ym-catalog-book-grid{grid-template-columns:repeat(2,minmax(0,230px));gap:12px}.ym-home .ym-catalog-book-body{padding:10px;min-height:0}.ym-home .ym-catalog-book-body strong{font-size:16px}}
+@media(max-width:320px){.ym-home .ym-catalog-book-grid{grid-template-columns:minmax(0,230px)}}
+
+.ym-home .ym-catalog-book-rating{gap:5px;line-height:1.3;font-size:12px;display:flex;align-items:center;color:var(--ym-theme-soft)}.ym-home .ym-catalog-book-rating svg{color:var(--ym-theme-violet);flex:none}.ym-home .ym-catalog-book-rating small{font-size:11px;color:inherit}
+
+/* Japanese bookstore edition: an editorial title spine, quiet metadata, and a clear action strip. */
+.ym-home.ym-catalog-view .ym-catalog-book .ym-catalog-book-body{
+ display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:14px 14px 0;
+ min-width:0;min-height:0;text-align:start;
+ background:linear-gradient(160deg,var(--ym-theme-wash),var(--ym-theme-panel) 65%);
+}
+.ym-home.ym-catalog-view .ym-catalog-book .ym-book-meta-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ym-home.ym-catalog-view .ym-catalog-book .ym-catalog-book-type{
+ display:inline-flex;align-items:center;gap:6px;color:var(--ym-theme-violet);
+ font-size:10px;line-height:1.3;letter-spacing:.07em;font-weight:800;
+}
+.ym-home.ym-catalog-view .ym-catalog-book .ym-book-stamp{
+ display:grid;place-items:center;width:25px;height:25px;flex:none;
+ border:1px solid var(--ym-theme-line-strong);border-radius:5px;
+ color:var(--ym-theme-violet);font:700 13px/1 var(--ym-serif);opacity:.85;
+}
+.ym-home.ym-catalog-view .ym-catalog-book .ym-book-identity{
+ display:grid;justify-items:start;gap:7px;min-width:0;text-align:start;
+ padding:2px 0 2px 11px;border-inline-start:2px solid var(--ym-theme-violet);
+}
+.ym-home.ym-catalog-view .ym-catalog-book .ym-book-identity strong{
+ font:800 20px/1.2 var(--ym-serif);color:var(--ym-theme-ink);overflow-wrap:anywhere;max-width:100%;
+}
+.ym-home.ym-catalog-view .ym-catalog-book .ym-book-identity small{font-size:12px;color:var(--ym-theme-soft)}
+.ym-home.ym-catalog-view .ym-catalog-book .ym-catalog-book-tags{margin:0;justify-content:center;gap:5px;min-width:0;padding:1px 0 3px}
+.ym-home.ym-catalog-view .ym-catalog-book .ym-catalog-book-tags:empty{display:none}
+.ym-home.ym-catalog-view .ym-catalog-book .ym-catalog-book-tags em{
+ font-size:10px;border-radius:999px;padding:3px 9px;background:var(--ym-theme-panel);color:var(--ym-theme-soft);overflow-wrap:anywhere;
+}
+.ym-home.ym-catalog-view .ym-catalog-book .ym-book-card-footer{
+ display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+ border-top:1px solid var(--ym-theme-line);margin:0 -14px;padding:11px 14px;background:var(--ym-theme-wash);
+}
+.ym-home.ym-catalog-view .ym-catalog-book .ym-book-score{
+ display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--ym-theme-ink);line-height:1.3;
+}
+.ym-home.ym-catalog-view .ym-catalog-book .ym-book-score svg{color:var(--ym-theme-violet);flex:none}
+.ym-home.ym-catalog-view .ym-catalog-book .ym-book-score small{font-size:10px;font-weight:500;color:var(--ym-theme-soft)}
+.ym-home.ym-catalog-view .ym-catalog-book .ym-book-card-action{
+ display:inline-flex;gap:5px;align-items:center;white-space:nowrap;margin-inline-start:auto;
+ font-size:11px;font-weight:750;color:var(--ym-theme-violet);
+}
+.ym-home.ym-catalog-view .ym-catalog-book .ym-book-card-action svg{flex:none;transition:transform .18s ease}
+.ym-home.ym-catalog-view .ym-catalog-book:is(:hover,:focus-visible) .ym-book-card-action svg{transform:translateX(3px)}
+@media(max-width:620px){
+ .ym-home.ym-catalog-view .ym-catalog-book .ym-catalog-book-body{padding:10px 10px 0;gap:9px}
+ .ym-home.ym-catalog-view .ym-catalog-book .ym-book-identity strong{font-size:16px}
+ .ym-home.ym-catalog-view .ym-catalog-book .ym-book-card-footer{margin:0 -10px;padding:9px 10px;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){.ym-home.ym-catalog-view .ym-catalog-book .ym-book-card-action svg{transition:none;transform:none!important}}

@@ -1,8 +1,10 @@
 "use client";
 import { useState } from "react";
+import { useAccount, useAccountStatus } from "@/lib/auth/use-account";
+import { homeForRole } from "@/lib/auth/roles";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, House, Compass, Layers, Zap, Menu, X, Search, LogIn } from "lucide-react";
+import { BookOpen, House, Compass, Layers, Zap, Menu, X, Search, LogIn, UserRound } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
 import { SakugaThemeToggle } from "@/components/sakuga-theme-toggle";
 import { SakugaSearch } from "@/components/sakuga-experiences";
@@ -16,8 +18,11 @@ const destinations = [
 ] as const;
 
 /** Site navigation always routes to pages, never surprise-scrolls. */
-export function CatalogHeader({search,onSearchChange}:{search:string;onSearchChange:(next:string)=>void}) {
+export function CatalogHeader({search="",onSearchChange,hideSearch=false}:{search?:string;onSearchChange?:(next:string)=>void;hideSearch?:boolean}) {
   const pathname=usePathname();
+  const account=useAccount();
+  const accountStatus=useAccountStatus();
+  const destination=account?(account.role==="reader"&&!account.onboardingChoice?"/onboarding":homeForRole(account.role)):"/login";
   const [open,setOpen]=useState(false);
   return <>
   <header className="ym-nav">
@@ -27,25 +32,25 @@ export function CatalogHeader({search,onSearchChange}:{search:string;onSearchCha
     </Link>
     <nav id="ym-primary-navigation" className={open?"ym-navlinks is-open":"ym-navlinks"} aria-label="Main navigation">
       {destinations.map(({href,label,Icon})=><Link
-        data-sakuga-ink="tab" key={href} href={href} onClick={()=>setOpen(false)}
+        data-sakuga-ink="tab" key={href} href={href} prefetch={href==="/library"?false:undefined} onClick={()=>setOpen(false)}
         className={pathname===href?"ym-nav-selected":undefined}
         aria-current={pathname===href?"page":undefined}
       ><Icon size={17}/><span>{label}</span></Link>)}
     </nav>
-    <label className="ym-search"><Search size={18}/><SakugaSearch value={search} onChange={onSearchChange}/></label>
+    {!hideSearch&&onSearchChange&&<label className="ym-search"><Search size={18}/><SakugaSearch value={search} onChange={onSearchChange}/></label>}
     <SakugaThemeToggle placement="catalog" />
-    <Link className="ym-user ym-login-link" href="/login" aria-label="Log in to Yomikura"><LogIn size={17} aria-hidden="true"/><span>Log in</span></Link>
+    <Link data-sakuga-ink="compact" className="ym-user ym-login-link" href={accountStatus==="denied"?"/account-unavailable":destination} prefetch={false} aria-label={account?"Open your dashboard":accountStatus==="guest"?"Log in to Yomikura":"Open account"}>{account?<UserRound size={17} aria-hidden="true"/>:<LogIn size={17} aria-hidden="true"/>}<span>{account?"My Account":accountStatus==="guest"?"Log in":"Account"}</span></Link>
     <button data-sakuga-ink="compact" className="ym-mobile-menu" type="button" onClick={()=>setOpen(!open)} aria-label={open?"Close navigation":"Open navigation"}
       aria-controls="ym-primary-navigation" aria-expanded={open}>{open?<X size={23}/>:<Menu size={23}/>}</button>
-    <div className="ym-mobile-guest-actions" aria-label="Guest account actions">
-      <Link href="/login">Sign In</Link>
-      <Link href="/register">Sign Up</Link>
+    <div className="ym-mobile-guest-actions" aria-label="Account actions">
+      {account?<Link href={destination} prefetch={false}>My Account</Link>:accountStatus==="guest"?<><Link href="/login" prefetch={false}>Sign In</Link><Link href="/register" prefetch={false}>Sign Up</Link></>:<Link href={accountStatus==="denied"?"/account-unavailable":"/login"} prefetch={false}>Account</Link>}
     </div>
 
   </header>
-    <nav className="ym-public-mobile-tabs" aria-label="Guest mobile navigation">
+    <nav className="ym-public-mobile-tabs" aria-label="Mobile navigation">
       <Link href="/" aria-current={pathname==="/"?"page":undefined} className={pathname==="/"?"is-active":""}><House size={19}/><span>Home</span></Link>
       <Link href="/explore" aria-current={pathname==="/explore"?"page":undefined} className={pathname==="/explore"?"is-active":""}><Compass size={19}/><span>Discover</span></Link>
+      <Link href="/library" aria-current={pathname==="/library"?"page":undefined} className={pathname==="/library"?"is-active":""}><BookOpen size={19}/><span>Library</span></Link>
       <Link href="/genres" aria-current={pathname==="/genres"?"page":undefined} className={pathname==="/genres"?"is-active":""}><Layers size={19}/><span>Genres</span></Link>
       <Link href="/latest" aria-current={pathname==="/latest"?"page":undefined} className={pathname==="/latest"?"is-active":""}><Zap size={19}/><span>Latest</span></Link>
     </nav>
@@ -82,7 +87,7 @@ export function CatalogFooter(){
       </div>
     </div>
     <div className="ym-footer-bottom"><small>© 2026 YOMIKURA 読み蔵. Original YOMIKURA interface.</small>
-      <span>UI preview · Fictional showcase titles · Only authorized content will be published.</span>
+      <span>Only authorized content will be published.</span>
     </div>
   </div></footer>;
 }
